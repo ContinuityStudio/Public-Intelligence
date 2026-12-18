@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in the pipeline, the data or the docs is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If the problem exposes personal data or is a security issue,
+        do not file it here. [Report it privately](https://github.com/ContinuityStudio/Public-Intelligence/security/advisories/new) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Platform (pi_platform)
+        - Transform (dbt)
+        - Product (domains)
+        - Published figures or data
+        - Documentation
+        - CI or tooling
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, including the exact error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: The commands you ran, in order.
+      render: bash
+  - type: input
+    id: version
+    attributes:
+      label: Commit or release
+      description: Output of `git rev-parse --short HEAD`, or the release tag.

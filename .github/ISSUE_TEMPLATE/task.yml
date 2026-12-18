@@ -1,0 +1,40 @@
+name: Task card
+description: A work package for the project board. Maintainers usually create these from a blueprint.
+labels: [tech]
+body:
+  - type: input
+    id: card-id
+    attributes:
+      label: Card ID
+      placeholder: PLT-08
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What this card achieves, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: touches
+    attributes:
+      label: Touches
+      description: Files or folders this card is expected to change.
+  - type: input
+    id: blocked-by
+    attributes:
+      label: Blocked by
+      placeholder: Card IDs, or "none"
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: How we know the card is finished.
+    validations:
+      required: true
+  - type: input
+    id: blueprint
+    attributes:
+      label: Blueprint
+      description: Link to the blueprint section that describes this card.

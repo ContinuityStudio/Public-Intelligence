@@ -235,7 +235,8 @@ flowchart LR
 ### The five gates
 
 Every product declares its gates in `domains/<product>/question.yaml`. CI reports them on every
-push, and a `release-*` tag is blocked unless all five are passed and signed.
+push. Publishing a GitHub release, which deploys to production, is blocked unless all five are
+passed and signed.
 
 ```mermaid
 flowchart LR

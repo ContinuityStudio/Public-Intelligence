@@ -2,7 +2,10 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
+  release:
+    types: [published]
 
 jobs:
   pipeline:
@@ -28,9 +31,9 @@ jobs:
       - name: Tests (fixtures only, no live fetch; includes dbt build raw -> harmonised)
         run: uv run pytest -q
 
-  # Release is blocked unless every gate is pass and signed. Runs only on release tags.
+  # A release goes to production only if every gate is passed and signed.
   release-gates:
-    if: startsWith(github.ref, 'refs/tags/release-')
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
