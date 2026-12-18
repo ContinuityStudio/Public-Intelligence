@@ -9,7 +9,7 @@ Open tools that turn scattered public data into evidence that residents, journal
 
 <br>
 
-[![CI](https://github.com/ContinuityStudio/Public-Intelligence/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/ContinuityStudio/Public-Intelligence/actions/workflows/ci.yml)
+[![CI](https://github.com/ContinuityStudio/Public-Intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ContinuityStudio/Public-Intelligence/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-2dd4bf.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-38bdf8.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![uv](https://img.shields.io/badge/managed%20by-uv-de5fe9.svg)](https://github.com/astral-sh/uv)

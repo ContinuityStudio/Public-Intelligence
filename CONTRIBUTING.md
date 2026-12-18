@@ -124,10 +124,10 @@ Keep live fetches bounded (one day, as above). Never commit anything from `data/
 
 ### Create a branch
 
-Always branch from `master`. Name the branch after the card: card ID first, then a short description in lowercase with hyphens.
+Always branch from `main`. Name the branch after the card: card ID first, then a short description in lowercase with hyphens.
 
 ```bash
-git checkout master
+git checkout main
 git pull
 git checkout -b plt-08-schema-change-alert
 ```
@@ -136,9 +136,9 @@ git checkout -b plt-08-schema-change-alert
 
 | Branch | Purpose |
 |---|---|
-| `master` | Always stable and deployable. Changes arrive only through reviewed pull requests |
-| `QA` | Integration branch for testing features together before they reach `master` |
-| Feature branches | One per card, branched from `master` |
+| `main` | Always stable and deployable. Changes arrive only through reviewed pull requests |
+| `QA` | Integration branch for testing features together before they reach `main` |
+| Feature branches | One per card, branched from `main` |
 
 ### Write your changes
 
@@ -186,7 +186,7 @@ Commit regularly as you make real progress. Push at the end of each session you 
 | Target | When |
 |---|---|
 | `QA` | Default. Your change is ready to be tested with other work |
-| `master` | Only for releases, merged from `QA` by a maintainer |
+| `main` | Only for releases, merged from `QA` by a maintainer |
 
 Your pull request description must include:
 
@@ -208,11 +208,11 @@ Your pull request description must include:
 | Day | What happens |
 |---|---|
 | Thursday | Last day to merge into `QA` for this week's release |
-| Friday | `QA` is reviewed and promoted to `master` |
+| Friday | `QA` is reviewed and promoted to `main` |
 
 Code for the Friday release must be merged into `QA` by Thursday, pass all checks, and be approved by QA review. A public data release also requires every gate in the product's `question.yaml` to pass and be signed off (`uv run pi gates-check --require-pass`).
 
-**Hotfixes.** Only critical bugs qualify. All hotfixes must be approved by the project lead before they reach `master`.
+**Hotfixes.** Only critical bugs qualify. All hotfixes must be approved by the project lead before they reach `main`.
 
 ---
 
@@ -284,11 +284,11 @@ uv run dagster definitions validate -m pi_platform.orchestration.definitions
 uv run pytest -q
 
 # Start a card
-git checkout master && git pull
+git checkout main && git pull
 git checkout -b <card-id>-<short-description>
 
 # Commit
 git commit -m "feat(<scope>): <summary> (<CARD-ID>)"
 ```
 
-**Flow:** pick a ⭐ card → assign it in Continuum → branch from `master` → build with tests → open a PR to `QA` → move the card to **Feedback** → reviewer approves → merged.
+**Flow:** pick a ⭐ card → assign it in Continuum → branch from `main` → build with tests → open a PR to `QA` → move the card to **Feedback** → reviewer approves → merged.
