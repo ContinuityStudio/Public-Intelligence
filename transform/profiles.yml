@@ -1,0 +1,11 @@
+pi_transform:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('PI_WAREHOUSE', '../data/warehouse.duckdb') }}"
+      threads: 4
+      extensions:
+        - spatial
+        - name: h3
+          repo: community

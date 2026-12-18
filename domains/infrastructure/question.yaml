@@ -1,0 +1,128 @@
+# Infrastructure (05) — first vertical slice: Cape Town water faults.
+# Governance file read by the `gates-check` CI job (see docs/plans/03-evidence-governance-controls.md §3).
+# Data facts below come from docs/research/cct-service-requests-profile.md (profiled 6 Dec 2026).
+
+id: infrastructure.water_faults.cct
+version: 0.1.0
+status: draft
+updated: 2026-12-06
+
+question: >
+  How often do residents in each City of Cape Town ward report water supply
+  failures and pipe leaks, how is that changing, and how quickly are those
+  reports closed?
+
+plain_question: >
+  Is water in my ward less reliable than elsewhere in Cape Town, is it getting
+  better or worse, and how fast does the City close the reports?
+
+users: [residents, journalists, ward_committees, researchers]
+
+scope:
+  area: City of Cape Town metropolitan municipality
+  unit_primary: ward            # 116 wards (2021 delimitation). ~91% of water reports carry a ward.
+  unit_secondary: h3_res8       # Only months where >= 85% of reports have coordinates. Not in v1 headline.
+  period: monthly
+  window: 2023-01 to latest settled month
+  settled_after_months: 3       # Coordinates and completion dates are back-filled. Newer months are "provisional".
+
+source:
+  id: cct_service_requests_tabular
+  publisher: City of Cape Town
+  item_id: da3b6d46845e4671bde500e8de7e1d3e
+  endpoint: https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/schema_jan2023_iso/FeatureServer/0
+  licence: City of Cape Town open data terms (https://www.capetown.gov.za/General/Terms-of-use-open-data) — confirm attribution wording before release
+  fields_used: [Notification, C3_Complaint_Type, Ward, Sub_Council, CreatedOnDT, ChangedOnDT, CompletedDT, Latitude, Longitude]
+  fields_not_used: [Notification_type]   # free text, inconsistent; C3_Complaint_Type is the coded field
+  companion_spatial_layer: service_requests_2023_01_02_spatial   # date fields named differently (Created_On_Date, Completed_Date)
+
+# Which complaint codes count. Grouped, never summed into one score.
+measures_groups:
+  supply_failure:
+    - "WMM: No Water Below 40mm"
+    - "WMM: No Water 20mm and below"
+    - "WAT: No Water 40mm and Above"
+    - "WAT: No Supply"
+    - "WAT: Low Pressure"
+  network_leak:
+    - "WAT: Burst Pipe"
+    - "WAT: Leak in Road/Pavement/Undergr"
+    - "WAT: Leak at Valve"
+    - "WAT: Leak at Fire Hydrant"
+    - "WAT: Run to Waste"
+    - "WAT: Broken Leading"
+  water_quality:
+    - "WAT: Quality Discoloration"
+    - "WAT: Quality Taste"
+  excluded_note: >
+    Meter faults, theft, missing covers, re-instatement follow-ups and admin
+    requests (shut-off, locate meter) are excluded: they are not service
+    failures as residents experience them. Meter leaks may become their own group later.
+
+measures:
+  - id: reports_per_1000
+    definition: Distinct notifications per group, per ward, per month, per 1,000 residents.
+    denominator: ward population (source TBD — see open_decisions)
+  - id: trend_12m
+    definition: Change in reports_per_1000 between the last 12 settled months and the 12 before.
+  - id: closed_within_days
+    definition: Share of reports with CompletedDT within 1, 3 and 7 days of CreatedOnDT.
+    resolution: days only (timestamps carry no time of day)
+    status: experimental   # completion recording fell from ~97% (2023) to ~80% (2025/26); cause unknown
+
+cleaning_rules:
+  - Deduplicate on Notification; keep the row with the latest ChangedOnDT. (~6% of rows repeat an ID.)
+  - Normalise Ward to 3-digit zero-padded text ("96" -> "096"). Ward "000" or empty = unknown; count it, never drop it.
+  - Treat Latitude/Longitude of 0 or null as missing.
+  - Do not merge same-day reports at the same place. Multiple reports of one burst are a real signal of impact, but publish the repeat share.
+
+claims_allowed:
+  - 'Observation: "Ward X logged N supply-failure reports per 1,000 residents in <period>."'
+  - 'Observation: "Reports in ward X rose/fell by N% year on year."'
+  - 'Association (needs 2+ observations): "Wards with more leak reports also had more no-water reports."'
+
+claims_not_allowed:
+  - Any statement that a ward had more outages. Reports are not outages.
+  - Any cause (age of pipes, neglect, politics) unless written or approved by a human reviewer.
+  - Any ranking or score of communities.
+  - Any reading of the completion-rate drop as a fall in performance until the City explains it.
+
+caveats_shown_with_every_view:
+  - Reports measure what people reported, not every fault. Some areas report less (cost, trust, access).
+  - Last 3 months are provisional; the City adds coordinates and completion dates later.
+  - Times are recorded as dates only.
+
+gates:
+  data:
+    status: pending
+    evidence: >
+      4.62M rows since Jan 2023; ~17–22k water reports per month. Ward present on ~91%.
+      Coordinates 87–96% in settled months, 14% in the latest month. Completion recorded
+      97–100% in 2023–24, 72–80% in 2025–26, ~30% in the latest months.
+      Blocker: ward population denominator not yet chosen.
+    signed_by: ""
+  method:
+    status: pending
+    evidence: "Complaint-code grouping and settled-month rule need review by a water-services expert."
+    domain_reviewer: ""
+  value:
+    status: pending
+    evidence: "To check: does the City or anyone else already publish ward-level, population-adjusted water fault trends?"
+  safety:
+    status: pending
+    risk_note: >
+      Points can sit on a single home. Publish ward and H3 res-8 aggregates only, never points.
+      Suppress cells with fewer than 5 reports. No naming of staff or work centres.
+  sustainability:
+    status: pending
+    maintenance_estimate_hours_per_month: 4
+    source_stability: >
+      The City replaced the previous service-request layer in Oct 2026. Pin by item_id,
+      check schema on every run, alert on change.
+
+open_decisions:
+  - Ward vintage. Reported wards mix 2021 (116) and 2026 (118) delimitations; 32% of points disagree with their reported ward in a Sep 2026 sample. Register 2021 boundaries and find the switch date, or use point-derived wards only.
+  - Ward population source: Stats SA Census 2022 ward tables vs WorldPop grid aggregated to wards.
+  - Settled-after window: 3 months is a first guess from the profile; confirm with 12 more months of history.
+  - Include meter leaks as a fourth group?
+  - Who is the water-services reviewer for the method gate?

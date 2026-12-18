@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: harm_geo_boundary
+    description: Boundary registry. One row per area, boundary set and vintage.
+    columns:
+      - name: area_code
+        data_tests: [not_null]
+      - name: geom
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [boundary_set, vintage, area_code]
+
+  - name: harm_service_request
+    description: City of Cape Town service requests with shared place, time and service keys.
+    columns:
+      - name: notification_id
+        data_tests: [unique, not_null]
+      - name: created_date
+        data_tests: [not_null]
+      - name: service
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [water, sanitation, other]
+      - name: geo_precision
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [point, ward, none]
+      - name: ward_2026_from_point
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('harm_geo_boundary')
+                field: area_code
+      - name: days_to_complete
+        data_tests:
+          - non_negative
+      - name: _transform_run_id
+        data_tests: [not_null]
+      - name: _raw_paths
+        data_tests: [not_null]

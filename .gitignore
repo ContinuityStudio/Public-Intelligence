@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+transform/target/
+transform/logs/
+transform/dbt_packages/
+transform/.user.yml
+.dagster/
+tmp*/
+.env
+
+# Local-only material (pitch, strategy docs, images)
+archives/

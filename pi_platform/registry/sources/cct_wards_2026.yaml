@@ -1,0 +1,33 @@
+id: cct_wards_2026
+title: City of Cape Town ward boundaries (2026 delimitation, 118 wards)
+publisher: City of Cape Town
+connector: arcgis_rest
+endpoint: https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_5/FeatureServer/6
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+legal_basis: open data publication by the City
+cadence: per delimitation
+geography: polygon (ward)
+temporal_grain: vintage
+personal_data: none
+sensitivity: public
+owner_domain: platform
+evidence_kind: verified
+boundary_vintage: "2026"
+fetch:
+  schedule: null
+  order_key: OBJECTID
+  format: geojson
+  out_sr: 4326
+  return_geometry: true
+staging:
+  columns:
+    OBJECTID: object_id
+    WARD_NAME: ward_name
+    WARD_YEAR: ward_year
+  types:
+    object_id: int
+    ward_year: int
+  keep_geometry: true
+quality_notes: >
+  2026 delimitation. Service requests logged before the change use 2021 ward numbers, which
+  cover different areas; 2021 boundaries (MDB) still to be registered.

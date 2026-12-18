@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Source registry
+        run: uv run pi registry-check
+      - name: Feasibility gates (report)
+        run: uv run pi gates-check
+      - name: Dagster definitions
+        run: uv run dagster definitions validate -m pi_platform.orchestration.definitions
+      - name: Tests (fixtures only, no live fetch; includes dbt build raw -> harmonised)
+        run: uv run pytest -q
+
+  # Release is blocked unless every gate is pass and signed. Runs only on release tags.
+  release-gates:
+    if: startsWith(github.ref, 'refs/tags/release-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pi gates-check --require-pass

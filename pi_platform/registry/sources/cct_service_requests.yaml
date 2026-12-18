@@ -1,0 +1,50 @@
+id: cct_service_requests
+title: City of Cape Town C3 service requests (Jan 2023 to present, tabular)
+publisher: City of Cape Town
+connector: arcgis_rest
+endpoint: https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/schema_jan2023_iso/FeatureServer/0
+item_id: da3b6d46845e4671bde500e8de7e1d3e
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+legal_basis: open data publication by the City
+cadence: daily
+geography: point (where present) and ward
+temporal_grain: day
+personal_data: indirect   # points can sit on a single home: publish aggregates only
+sensitivity: public
+owner_domain: infrastructure
+evidence_kind: reported
+fetch:
+  schedule: "30 4 * * *"          # 06:30 SAST
+  incremental_key: ChangedOnDT
+  order_key: ObjectId
+  format: json
+staging:
+  columns:
+    Notification: notification_id
+    C3_Complaint_Type: complaint_type
+    Notification_type: notification_type_text
+    Work_Center: work_centre
+    Sub_Council: sub_council
+    Ward: ward_reported
+    Suburb: suburb
+    Suburb_Clean: suburb_clean
+    Latitude: latitude
+    Longitude: longitude
+    CreatedOnDT: created_on
+    ChangedOnDT: changed_on
+    CompletedDT: completed_on
+    ObjectId: object_id
+  types:
+    notification_id: int
+    object_id: int
+    latitude: float
+    longitude: float
+    created_on: datetime_ms
+    changed_on: datetime_ms
+    completed_on: datetime_ms
+quality_notes: >
+  Dates only (no time of day). Coordinates and completion dates are back-filled for weeks to
+  months. Notification_type is free text; use C3_Complaint_Type. ~6% of rows repeat a
+  Notification ID. Ward values mix padding ("96"/"096"), "000" = unknown, and mix the 2021
+  (116 wards) and 2026 (118 wards) delimitations. Previous layer was retired Oct 2026.
+  See docs/research/cct-service-requests-profile.md.

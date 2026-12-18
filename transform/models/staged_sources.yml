@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: staged
+    description: Staged Parquet written by pi_platform.staging (one folder per raw release).
+    meta:
+      external_location: "read_parquet('{{ env_var('PI_LAKE_DIR', '../data/lake') }}/staged/{name}/*/*.parquet', hive_partitioning = true, union_by_name = true)"
+    tables:
+      - name: cct_service_requests
+      - name: cct_wards_2026

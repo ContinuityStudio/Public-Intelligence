@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import httpx
+import pytest
+
+FIX = Path(__file__).parent / "fixtures" / "arcgis"
+
+
+class FakeArcGIS:
+    """Serves fixture layers with ArcGIS-style keyset paging. Records every query."""
+
+    def __init__(self, layers: dict[str, tuple[str, str]]):
+        self.layers = {k: (json.loads((FIX / a).read_text()), json.loads((FIX / b).read_text()))
+                       for k, (a, b) in layers.items()}
+        self.queries: list[dict[str, str]] = []
+
+    def handler(self, request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        params = dict(request.url.params)
+        for key, (layer, rows) in self.layers.items():
+            if path.endswith(f"{key}/0") or path.endswith(f"{key}/6"):
+                return httpx.Response(200, json=layer)
+            if path.endswith(f"{key}/0/query") or path.endswith(f"{key}/6/query"):
+                self.queries.append(params)
+                feats = rows["features"]
+                order = params["orderByFields"].split()[0]
+                def get(f, order=order):
+                    return (f.get("attributes") or f.get("properties"))[order]
+
+                m = re.search(rf"{order} > (\d+)", params["where"])
+                if m:
+                    feats = [f for f in feats if get(f) > int(m.group(1))]
+                feats = sorted(feats, key=get)
+                n = int(params["resultRecordCount"])
+                page = feats[:n]
+                body = {**{k: v for k, v in rows.items() if k != "features"}, "features": page}
+                if len(feats) > n:
+                    body["exceededTransferLimit"] = True
+                return httpx.Response(200, json=body)
+        return httpx.Response(404, json={"error": {"message": f"no fixture for {path}"}})
+
+    def client(self) -> httpx.Client:
+        return httpx.Client(transport=httpx.MockTransport(self.handler))
+
+
+@pytest.fixture
+def fake_arcgis() -> FakeArcGIS:
+    return FakeArcGIS({
+        "schema_jan2023_iso/FeatureServer": ("sr_layer.json", "sr_rows.json"),
+        "ODP_SPLIT_5/FeatureServer": ("wards_layer.json", "wards_rows.geojson"),
+    })
+
+
+@pytest.fixture
+def zones(tmp_path, monkeypatch):
+    raw, lake, wh = tmp_path / "raw", tmp_path / "lake", tmp_path / "wh.duckdb"
+    monkeypatch.setenv("PI_RAW_URL", str(raw))
+    monkeypatch.setenv("PI_LAKE_DIR", str(lake))
+    monkeypatch.setenv("PI_WAREHOUSE", str(wh))
+    return {"raw": raw, "lake": lake, "warehouse": wh}

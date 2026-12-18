@@ -1,0 +1,436 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 2",
+    "Ward": "7",
+    "Suburb": "PROTEA VILLAGE",
+    "Suburb_Clean": "PROTEA VILLAGE",
+    "C3_Complaint_Type": "Mowing - Parks",
+    "Work_Center": "City Parks",
+    "Notification_type": "1023821545",
+    "Notification": 1023821545,
+    "Longitude": 0,
+    "Latitude": 0,
+    "ObjectId": 4493151,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": null,
+    "Ward": null,
+    "Suburb": null,
+    "Suburb_Clean": null,
+    "C3_Complaint_Type": "Housing rentals",
+    "Work_Center": "Debt Management Housing and Leases",
+    "Notification_type": "1023818815",
+    "Notification": 1023818815,
+    "Longitude": 0,
+    "Latitude": 0,
+    "ObjectId": 4494664,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": 1788220800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": null,
+    "Ward": "000",
+    "Suburb": null,
+    "Suburb_Clean": null,
+    "C3_Complaint_Type": "EPIC Electricity",
+    "Work_Center": "Energy",
+    "Notification_type": "1023818265",
+    "Notification": 1023818265,
+    "Longitude": 0,
+    "Latitude": 0,
+    "ObjectId": 4494665,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": 1788220800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 16",
+    "Ward": "115",
+    "Suburb": "WOODSTOCK",
+    "Suburb_Clean": "WOODSTOCK",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1023819908",
+    "Notification": 1023819908,
+    "Longitude": 18.455066898945837,
+    "Latitude": -33.93101026137163,
+    "ObjectId": 4495284,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 16",
+    "Ward": "57",
+    "Suburb": "SALT RIVER",
+    "Suburb_Clean": "SALT RIVER",
+    "C3_Complaint_Type": "SEW: Missing Manhole Cover",
+    "Work_Center": "Pinelands Sewer Depot Dispatch",
+    "Notification_type": "1023821152",
+    "Notification": 1023821152,
+    "Longitude": 18.456141192994917,
+    "Latitude": -33.93502437318885,
+    "ObjectId": 4495878,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": null,
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "Street Sweeping",
+    "Work_Center": "Solid Waste Management",
+    "Notification_type": "1023821112",
+    "Notification": 1023821112,
+    "Longitude": 18.608488164744053,
+    "Latitude": -33.922650778902806,
+    "ObjectId": 4496086,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 11",
+    "Ward": "47",
+    "Suburb": "HANOVER PARK",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "Street Lights - All Lights Out",
+    "Work_Center": "Electricity - FLR-Vanguard-Contractor",
+    "Notification_type": "1023819168",
+    "Notification": 1023819168,
+    "Longitude": 18.52710896629924,
+    "Latitude": -34.00107319485321,
+    "ObjectId": 4496259,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": 1788220800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "SEW: Empty Conservancy Tank",
+    "Work_Center": "Pinelands Sewer Depot Dispatch",
+    "Notification_type": "1023819651",
+    "Notification": 1023819651,
+    "Longitude": 18.527544167267763,
+    "Latitude": -34.03007792913211,
+    "ObjectId": 4496792,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "SEW: Empty Conservancy Tank",
+    "Work_Center": "Pinelands Sewer Depot Dispatch",
+    "Notification_type": "1023819660",
+    "Notification": 1023819660,
+    "Longitude": 18.52749776591752,
+    "Latitude": -34.03016338276644,
+    "ObjectId": 4496904,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 11",
+    "Ward": "30",
+    "Suburb": "MANENBERG",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "Street Sweeping",
+    "Work_Center": "Area Cleaning Contract Management",
+    "Notification_type": "1023818288",
+    "Notification": 1023818288,
+    "Longitude": 18.549663844220067,
+    "Latitude": -34.00123794401932,
+    "ObjectId": 4497033,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 16",
+    "Ward": "115",
+    "Suburb": "WOODSTOCK",
+    "Suburb_Clean": "WOODSTOCK",
+    "C3_Complaint_Type": "WMM: Leak at Meter/Stopcock Below 40mm",
+    "Work_Center": "Blaauwberg",
+    "Notification_type": "1023817724",
+    "Notification": 1023817724,
+    "Longitude": 18.44398027827553,
+    "Latitude": -33.92957733157798,
+    "ObjectId": 4497075,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": 1788220800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Re-instatement",
+    "Work_Center": "Reinst Reg 4 Wat T/O",
+    "Notification_type": "1023817827",
+    "Notification": 1023817827,
+    "Longitude": 18.566649361796703,
+    "Latitude": -34.07097665951618,
+    "ObjectId": 4497230,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "75",
+    "Suburb": "Rondevlei Park",
+    "Suburb_Clean": "WELTEVREDEN VALLEY",
+    "C3_Complaint_Type": "WMM: Leak at Meter/Stopcock Below 40mm",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1023822109",
+    "Notification": 1023822109,
+    "Longitude": 18.5843929186551,
+    "Latitude": -34.04218954425766,
+    "ObjectId": 4497249,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": null,
+    "Ward": null,
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "SEW: Blocked/Overflow",
+    "Work_Center": "Socony Sewer Depot Dispatch",
+    "Notification_type": "1023822021",
+    "Notification": 1023822021,
+    "Longitude": 18.606822611321647,
+    "Latitude": -33.9210592238904,
+    "ObjectId": 4497825,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "Strandfontein",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1023818075",
+    "Notification": 1023818075,
+    "Longitude": 18.55654196743313,
+    "Latitude": -34.07201923531581,
+    "ObjectId": 4497962,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "ROCKLANDS",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "Street Lights - All Lights Out",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1023818060",
+    "Notification": 1023818060,
+    "Longitude": 18.55083718503536,
+    "Latitude": -34.087282573720486,
+    "ObjectId": 4498005,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": 1788220800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WMM: Damaged Meter Below 40mm",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1023817701",
+    "Notification": 1023817701,
+    "Longitude": 18.564498139388007,
+    "Latitude": -34.07094971211821,
+    "ObjectId": 4498151,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "SANLAMHOF",
+    "Suburb_Clean": "SANLAMHOF",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Electricity-FLR_Bloemhof_Streetlights",
+    "Notification_type": "1023818172",
+    "Notification": 1023818172,
+    "Longitude": 18.643411318658835,
+    "Latitude": -33.90627957433776,
+    "ObjectId": 4498202,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1023817985",
+    "Notification": 1023817985,
+    "Longitude": 18.60509992341476,
+    "Latitude": -33.91299241000069,
+    "ObjectId": 4498204,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": 1788220800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "AVONDALE - PAROW",
+    "Suburb_Clean": "AVONDALE - PAROW",
+    "C3_Complaint_Type": "SEW: Blocked/Overflow",
+    "Work_Center": "Socony Sewer Depot Dispatch",
+    "Notification_type": "1023817892",
+    "Notification": 1023817892,
+    "Longitude": 18.599290342747725,
+    "Latitude": -33.9028940046643,
+    "ObjectId": 4498220,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "AVONDALE - PAROW",
+    "Suburb_Clean": "PAROW EAST",
+    "C3_Complaint_Type": "WMM: Leak at Meter/Stopcock Below 40mm",
+    "Work_Center": "Tygerberg",
+    "Notification_type": "1023821422",
+    "Notification": 1023821422,
+    "Longitude": 18.598693025495333,
+    "Latitude": -33.90531174653875,
+    "ObjectId": 4498223,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "OAKDALE",
+    "Suburb_Clean": "BELLVILLE CBD",
+    "C3_Complaint_Type": "WMM: Damaged Meter Below 40mm",
+    "Work_Center": "Tygerberg",
+    "Notification_type": "1023820554",
+    "Notification": 1023820554,
+    "Longitude": 18.630514001458685,
+    "Latitude": -33.89959379358495,
+    "ObjectId": 4498241,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "PAROW EAST",
+    "Suburb_Clean": "PAROW EAST",
+    "C3_Complaint_Type": "WAT: Re-instatement",
+    "Work_Center": "Reinst Reg 4 Wat T/O",
+    "Notification_type": "1023817752",
+    "Notification": 1023817752,
+    "Longitude": 18.604382510467232,
+    "Latitude": -33.90595517137254,
+    "ObjectId": 4498243,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788220800000,
+    "CompletedDT": null
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "PAROW EAST",
+    "Suburb_Clean": "PAROW EAST",
+    "C3_Complaint_Type": "WAT: Re-instatement",
+    "Work_Center": "Reinst Reg 4 Wat T/O",
+    "Notification_type": "1023817752",
+    "Notification": 1023817752,
+    "Longitude": 18.604382510467232,
+    "Latitude": -33.90595517137254,
+    "ObjectId": 4498244,
+    "CreatedOnDT": 1788220800000,
+    "ChangedOnDT": 1788307200000,
+    "CompletedDT": 1788307200000
+   }
+  }
+ ]
+}

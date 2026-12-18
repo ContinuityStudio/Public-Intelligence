@@ -1,0 +1,48 @@
+[project]
+name = "public-intelligence"
+version = "0.1.0"
+description = "Public data pipeline: raw -> staged -> harmonised, with lineage."
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dagster",
+    "dagster-dbt",
+    "dbt-duckdb",
+    "duckdb",
+    "pandas",
+    "pyarrow",
+    "pandera",
+    "pydantic>=2",
+    "pyyaml",
+    "httpx",
+    "fsspec",
+]
+
+[project.optional-dependencies]
+s3 = ["s3fs"]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "dagster-webserver"]
+
+[project.scripts]
+pi = "pi_platform.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pi_platform"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.dagster]
+module_name = "pi_platform.orchestration.definitions"

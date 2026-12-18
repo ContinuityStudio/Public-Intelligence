@@ -1,0 +1,40 @@
+"""Paths and settings, read from environment variables with local defaults."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _path(env: str, default: Path) -> str:
+    return os.environ.get(env, str(default))
+
+
+def raw_url() -> str:
+    """Root of the raw zone. Local folder by default; any fsspec URL (s3://...) works."""
+    return _path("PI_RAW_URL", REPO_ROOT / "data" / "raw")
+
+
+def lake_url() -> str:
+    """Root of the lake (staged Parquet, quarantine)."""
+    return _path("PI_LAKE_DIR", REPO_ROOT / "data" / "lake")
+
+
+def warehouse_path() -> str:
+    """DuckDB file shared by Python steps and dbt."""
+    return _path("PI_WAREHOUSE", REPO_ROOT / "data" / "warehouse.duckdb")
+
+
+def registry_dir() -> Path:
+    return Path(_path("PI_REGISTRY_DIR", REPO_ROOT / "pi_platform" / "registry" / "sources"))
+
+
+def domains_dir() -> Path:
+    return Path(_path("PI_DOMAINS_DIR", REPO_ROOT / "domains"))
+
+
+def user_agent() -> str:
+    # Generic client name. A project contact address is added once the project owns one.
+    return os.environ.get("PI_USER_AGENT", "public-intelligence-pipeline/0.1")

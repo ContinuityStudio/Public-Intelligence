@@ -1,0 +1,24 @@
+name: pi_transform
+version: "0.1.0"
+config-version: 2
+profile: pi_transform
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+on-run-start:
+  - "{{ audit_ddl() }}"
+on-run-end:
+  - "{{ record_transform_runs(results) }}"
+
+models:
+  pi_transform:
+    harmonised:
+      +schema: harm
+      +materialized: table
+
+seeds:
+  pi_transform:
+    +schema: ref

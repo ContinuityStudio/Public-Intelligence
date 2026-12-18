@@ -1,0 +1,128 @@
+{
+ "name": "schema_jan2023_iso",
+ "maxRecordCount": 10,
+ "fields": [
+  {
+   "name": "Sub_Council",
+   "type": "esriFieldTypeString",
+   "alias": "Sub_Council",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Ward",
+   "type": "esriFieldTypeString",
+   "alias": "Ward",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Suburb",
+   "type": "esriFieldTypeString",
+   "alias": "Suburb",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Suburb_Clean",
+   "type": "esriFieldTypeString",
+   "alias": "Suburb_Clean",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "C3_Complaint_Type",
+   "type": "esriFieldTypeString",
+   "alias": "C3_Complaint_Type",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Work_Center",
+   "type": "esriFieldTypeString",
+   "alias": "Work_Center",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Notification_type",
+   "type": "esriFieldTypeString",
+   "alias": "Notification_type",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 4000,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Notification",
+   "type": "esriFieldTypeInteger",
+   "alias": "Notification",
+   "sqlType": "sqlTypeInteger",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Longitude",
+   "type": "esriFieldTypeDouble",
+   "alias": "Longitude",
+   "sqlType": "sqlTypeFloat",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Latitude",
+   "type": "esriFieldTypeDouble",
+   "alias": "Latitude",
+   "sqlType": "sqlTypeFloat",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "ObjectId",
+   "type": "esriFieldTypeOID",
+   "alias": "ObjectId",
+   "sqlType": "sqlTypeInteger",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "CreatedOnDT",
+   "type": "esriFieldTypeDate",
+   "alias": "Created On ",
+   "sqlType": "sqlTypeOther",
+   "length": 8,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "ChangedOnDT",
+   "type": "esriFieldTypeDate",
+   "alias": "Changed On",
+   "sqlType": "sqlTypeOther",
+   "length": 8,
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "CompletedDT",
+   "type": "esriFieldTypeDate",
+   "alias": "Completed Date",
+   "sqlType": "sqlTypeOther",
+   "length": 8,
+   "domain": null,
+   "defaultValue": null
+  }
+ ]
+}
