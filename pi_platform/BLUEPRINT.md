@@ -89,22 +89,22 @@ transform/
 
 | ID | Title | Skill | Size | Blocked by | Status |
 |---|---|---|---|---|---|
-| PLT-01 | 2021 ward boundaries and a 2021 → 2026 crosswalk | `geo`, `dbt` | M | — | Open |
-| PLT-02 | Population per ward and H3 cell from WorldPop | `geo`, `python` | L | Decision: denominator source | Open |
-| PLT-03 | Indicator contract schema and `pi contract-check` | `python` | M | — | Open |
-| PLT-04 | Privacy filter: small-cell suppression | `python`, `dbt` | M | — | Open |
-| PLT-05 | Claims store v1 | `python` | L | — | Open |
-| PLT-06 | Read-only API: indicators, claims, corrections | `python` | L | PLT-03, PLT-05 | Open |
-| PLT-07 | Web shell: static, light, printable | `frontend` | L | PLT-06 | Open |
-| PLT-08 ⭐ | Schema-change alert for ArcGIS sources | `python` | S | — | Open |
-| PLT-09 ⭐ | Licence allowlist at publish time | `python` | S | — | Open |
-| PLT-10 ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Open |
-| PLT-11 | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Open |
-| PLT-12 | `osm` connector (Geofabrik extracts, tag filters) | `python`, `geo` | M | — | Later |
-| PLT-13 | `ckan` and `ocds` connectors | `python` | M each | — | Later |
-| PLT-14 | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
-| PLT-15 ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Open |
-| PLT-16 ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Open |
+| [PLT-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/4) | 2021 ward boundaries and a 2021 → 2026 crosswalk | `geo`, `dbt` | M | — | Open |
+| [PLT-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/5) | Population per ward and H3 cell from WorldPop | `geo`, `python` | L | Decision: denominator source | Open |
+| [PLT-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/6) | Indicator contract schema and `pi contract-check` | `python` | M | — | Open |
+| [PLT-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/7) | Privacy filter: small-cell suppression | `python`, `dbt` | M | — | Open |
+| [PLT-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/8) | Claims store v1 | `python` | L | — | Open |
+| [PLT-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/9) | Read-only API: indicators, claims, corrections | `python` | L | PLT-03, PLT-05 | Open |
+| [PLT-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/10) | Web shell: static, light, printable | `frontend` | L | PLT-06 | Open |
+| [PLT-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/11) ⭐ | Schema-change alert for ArcGIS sources | `python` | S | — | Open |
+| [PLT-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/12) ⭐ | Licence allowlist at publish time | `python` | S | — | Open |
+| [PLT-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/13) ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Open |
+| [PLT-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/14) | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Open |
+| [PLT-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/15) | `osm` connector (Geofabrik extracts, tag filters) | `python`, `geo` | M | — | Later |
+| [PLT-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/16) | `ckan` and `ocds` connectors | `python` | M each | — | Later |
+| [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
+| [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Open |
+| [PLT-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/19) ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Open |
 
 ### PLT-01: Boundary vintages and crosswalk
 
@@ -256,6 +256,18 @@ The platform has no data of its own. It follows the same rules as every product:
 | Access control | Cloudflare Access | In front of the web shell and the API while the release is private (free for up to 50 users) |
 | Dagster UI | Local only | For development and debugging. The asset graph and schedule stay in the repo |
 
+### Environments
+
+The Railway project has two environments. Each one has its own bucket and secrets.
+
+| Environment | Deploys when | Purpose |
+|---|---|---|
+| **Staging** | Every merge to `main` | Runs merged work together on real data before it goes public |
+| **Production** | A maintainer publishes a GitHub release (`vMAJOR.MINOR.PATCH`) | Public output |
+
+CI runs the release gates on every published release (`pi gates-check --require-pass`).
+Production deploys only if they pass. There is no QA branch: staging does that job.
+
 ### Why
 
 - **Fits the workload.** The pipeline is one batch run a day, and the API is small and read-only.
@@ -297,7 +309,9 @@ The platform has no data of its own. It follows the same rules as every product:
 
 ### Next steps
 
+- [ ] Create the Railway project with `staging` and `production` environments.
 - [ ] Add a `Dockerfile` and Railway config for the cron service and the API.
+- [ ] Add a deploy workflow: staging on merge to `main`, production on a published release (needs a `RAILWAY_TOKEN` secret).
 - [ ] Create the bucket, set `PI_RAW_URL`, and run one fetch end to end.
 - [ ] Add the snapshot publish step after `gates-check` passes.
 - [ ] Check raw service-request fields for personal information (POPIA, see above).
