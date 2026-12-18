@@ -9,6 +9,7 @@ import sys
 from pi_platform.gates import check as gates
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
+from pi_platform.validation.fields import SchemaChanged
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,7 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "gates-check":
         return gates.run(require_pass=args.require_pass)
     if args.cmd in ("fetch", "run"):
-        out = fetch_source(args.source_id, where_override=args.where)
+        try:
+            out = fetch_source(args.source_id, where_override=args.where)
+        except SchemaChanged as e:
+            print(f"FAIL {e}", file=sys.stderr)
+            return 2
         m = out.manifest
         print(json.dumps({k: m[k] for k in ("source_id", "fetch_ts", "rows", "unchanged", "watermark")}))
         print(f"manifest: {out.manifest_path}  mode={m['request']['params']['mode']}")

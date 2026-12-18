@@ -1,1 +1,1 @@
-{"name": "Ward", "maxRecordCount": 10000, "fields": []}
+{"name": "Ward", "maxRecordCount": 10000, "fields": [{"name": "OBJECTID", "type": "esriFieldTypeOID", "alias": "OBJECTID"}, {"name": "WARD_NAME", "type": "esriFieldTypeString", "alias": "Ward Name"}, {"name": "WARD_YEAR", "type": "esriFieldTypeInteger", "alias": "Ward Year"}, {"name": "Shape__Area", "type": "esriFieldTypeDouble", "alias": "Shape.STArea()"}, {"name": "Shape__Length", "type": "esriFieldTypeDouble", "alias": "Shape.STLength()"}]}
