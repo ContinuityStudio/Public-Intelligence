@@ -1,6 +1,6 @@
 # 04 — Data Pipeline: Fetch, Clean, Transform, Store (South Africa)
 
-Builds on `01-shared-data-foundation.md`. Source details and evidence in `../research/za-data-sources.md`.
+Builds on `01-shared-data-foundation.md`. Source details and evidence in [`../research/za-data-sources.md`](../research/za-data-sources.md).
 
 Jurisdiction: South Africa. First metro: City of Cape Town (proposed).
 

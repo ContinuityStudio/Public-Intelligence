@@ -14,3 +14,20 @@ tmp*/
 
 # Local-only material (pitch, strategy docs, images)
 archives/
+
+# Agent and editor files
+CLAUDE.md
+.claude/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Python build and tool output
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log

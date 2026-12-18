@@ -237,7 +237,7 @@ Note on method: the Stats SA website (statssa.gov.za) blocked automated access d
 
 ## 11. Recommended changes to the MVP and open questions
 
-**Changes to the plan (docs/plans/products/08-economic-opportunity.md)**
+**Changes to the plan (docs/products/08-economic-opportunity/plan.md)**
 1. **Replace "business registry + geocode → est. jobs per H3"** with **STP jobs per H3 res-7** as the primary source. Keep the OSM and Industrial Survey only for validation. Drop CIPC from the MVP.
 2. **Split the MVP into phases:**
    - A: STP jobs map plus walking and road-network gravity accessibility. Shippable now.

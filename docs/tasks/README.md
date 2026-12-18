@@ -8,8 +8,8 @@ Roadmap on the Campaign Strategy board. Each row becomes one card.
 - **One row = one card.** Put the ID in the card title, for example `P2-03: Interview journalists`.
 - **IDs never get reused.** `P<phase>-<number>` is a campaign task. `INF-xx` and `PLT-xx` are
   technical work packages that already exist. Their full description and "done when" are in
-  [`domains/infrastructure/BLUEPRINT.md`](../domains/infrastructure/BLUEPRINT.md) and
-  [`pi_platform/BLUEPRINT.md`](../pi_platform/BLUEPRINT.md). Link to them; don't copy them.
+  [`domains/infrastructure/BLUEPRINT.md`](../../domains/infrastructure/BLUEPRINT.md) and
+  [`pi_platform/BLUEPRINT.md`](../../pi_platform/BLUEPRINT.md). Link to them; don't copy them.
 - **Labels** say which kind of work it is:
   `org` (structure, governance, legal), `research` (interviews, validation),
   `tech` (code and data), `partnerships`, `funding`, `comms` (public material and documents).
@@ -190,7 +190,7 @@ Technical cards: full details are in the two blueprints.
 |---|---|---|---|---|
 | INF-14 | Sanitation v1.1 on the same pipeline | `tech` | INF-05 | See infrastructure blueprint |
 | P8-01 | Choose the next slice (second Cape Town product, such as ClearSkies, or a second metro) | `org`, `research` | P7-07 | Decision recorded with reasons |
-| P8-02 | Write the blueprint for the next slice from the template | `tech` | P8-01 | Blueprint follows `docs/blueprints/TEMPLATE.md` |
+| P8-02 | Write the blueprint for the next slice from the template | `tech` | P8-01 | Blueprint follows `docs/templates/blueprint.md` |
 | P8-03 | Write the Participation Strategy (Section 06) from what the pilot taught us | `comms`, `research` | P7-06 | Section 06 drafted |
 | P8-04 | Write the Institutional Partnerships strategy (Section 08) | `comms`, `partnerships` | P7-06 | Section 08 drafted |
 | P8-05 | Apply for multi-year funding | `funding` | P7-06 | At least one application sent |

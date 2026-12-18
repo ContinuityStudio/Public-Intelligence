@@ -10,8 +10,8 @@
 |---|---|
 | Status | Research ✔ · Plan ✔ · Code: partial (raw → harmonised runs) · Release: none |
 | Readiness tier | **Ready**: you can write code today |
-| Plan | [`docs/plans/products/05-infrastructure.md`](../../docs/plans/products/05-infrastructure.md) |
-| Research | [`docs/research/products/05-infrastructure.md`](../../docs/research/products/05-infrastructure.md) |
+| Plan | [`docs/products/05-infrastructure/plan.md`](../../docs/products/05-infrastructure/plan.md) |
+| Research | [`docs/products/05-infrastructure/research.md`](../../docs/products/05-infrastructure/research.md) |
 | Data profile | [`docs/research/cct-service-requests-profile.md`](../../docs/research/cct-service-requests-profile.md) |
 | Question and gates | [`question.yaml`](question.yaml) |
 | Maintainer | Wanted |

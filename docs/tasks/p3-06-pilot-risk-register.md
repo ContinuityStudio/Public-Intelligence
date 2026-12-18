@@ -128,5 +128,5 @@ Compile a risk register for the pilot that covers data, privacy, reputation and 
 
 - [P3-01 Pilot selection decision](p3-01-pilot-selection-decision.md)
 - [P3-02 Pilot brief](p3-02-pilot-brief.md)
-- [Project board](../project-board.md): Phase 3, Pilot Design
+- [Project board](README.md): Phase 3, Pilot Design
 - [Infrastructure question spec](../../domains/infrastructure/question.yaml)

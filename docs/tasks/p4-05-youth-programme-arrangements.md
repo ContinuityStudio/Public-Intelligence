@@ -208,7 +208,7 @@ These strategic questions affect the terms and should be answered before recruit
 
 ## Related
 
-- Section 07, Youth Development: [docs/supporting-docs/Public_Intelligence_Section_07_Youth_Development.pdf](../supporting-docs/Public_Intelligence_Section_07_Youth_Development.pdf)
+- Section 07, Youth Development (internal document, not in the repository)
 - [P4-04 Contributor incentives and certificate terms](p4-04-contributor-incentives.md)
 - [Contributor onboarding guide](../../CONTRIBUTING.md)
-- [Project board](../project-board.md): Phase 4
+- [Project board](README.md): Phase 4

@@ -49,7 +49,7 @@ The omission compounds a known bias. A City-commissioned study found that formal
 
 The reporting-intensity measure addresses the same problem from the other side. It shows how much a ward reports *in general*, so readers can tell a ward that reports a lot of everything from one that reports a lot of water faults.
 
-Source: [05-infrastructure research](../research/products/05-infrastructure.md), §6 step 2 and §11 changes 1–2.
+Source: [05-infrastructure research](../products/05-infrastructure/research.md), §6 step 2 and §11 changes 1–2.
 
 ---
 
@@ -143,6 +143,6 @@ Add a matching caveat under `caveats_shown_with_every_view`:
 
 - [Infrastructure blueprint](../../domains/infrastructure/BLUEPRINT.md): INF-01, INF-02, INF-04, INF-12
 - [Infrastructure question spec](../../domains/infrastructure/question.yaml)
-- [05-infrastructure research](../research/products/05-infrastructure.md)
+- [05-infrastructure research](../products/05-infrastructure/research.md)
 - [P3-06 Pilot risk register](p3-06-pilot-risk-register.md): risks R2 and D7
-- [Project board](../project-board.md): Phase 3, Pilot Design
+- [Project board](README.md): Phase 3, Pilot Design

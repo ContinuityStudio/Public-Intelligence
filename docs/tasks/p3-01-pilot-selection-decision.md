@@ -117,6 +117,6 @@ Explain why this pilot was chosen, with reference to the criteria above.
 
 ## Related
 
-- [Project board](../project-board.md): Phase 3, Pilot Design
-- Funding approach: [Section 09, Funding and Sustainability](../supporting-docs/Public_Intelligence_Section_09_Funding_and_Sustainability.pdf)
-- Budget model: [Pilot budget, six-part approach](../supporting-docs/Pilot_Budget_Six_Part_Approach.xlsx)
+- [Project board](README.md): Phase 3, Pilot Design
+- Funding approach: Section 09, Funding and Sustainability (internal document, not in the repository)
+- Budget model: Pilot budget, six-part approach (internal document, not in the repository)

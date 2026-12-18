@@ -140,6 +140,6 @@ The full risk register follows in P3-06.
 ## Related
 
 - [P3-01 Pilot selection decision](p3-01-pilot-selection-decision.md)
-- [Project board](../project-board.md): Phase 3, Pilot Design
+- [Project board](README.md): Phase 3, Pilot Design
 - [Infrastructure question spec](../../domains/infrastructure/question.yaml)
 - [Infrastructure blueprint](../../domains/infrastructure/BLUEPRINT.md)

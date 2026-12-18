@@ -21,7 +21,7 @@ Write the public page that explains how the Cape Town water figures are made. It
 
 - A reader with no data background understands **why a low rate does not mean good service**.
 - The page is written in plain language.
-- Every number links to the [research report](../research/products/05-infrastructure.md).
+- Every number links to the [research report](../products/05-infrastructure/research.md).
 
 ---
 
@@ -70,7 +70,7 @@ These figures count **reports**, not faults. A report is a request someone made 
 
 #### Where the data comes from
 
-We use the City of Cape Town's open service-request data. It lists every request residents made through the City's C3 system since January 2023, and the City updates it continuously. In December 2026 it held more than 4.6 million requests ([research, ref 1–2](../research/products/05-infrastructure.md)).
+We use the City of Cape Town's open service-request data. It lists every request residents made through the City's C3 system since January 2023, and the City updates it continuously. In December 2026 it held more than 4.6 million requests ([research, ref 1–2](../products/05-infrastructure/research.md)).
 
 #### What we count
 
@@ -113,8 +113,8 @@ A report's location can point to a single home. So we never publish individual r
 
 **Who reports, and who does not.** People report problems when they know how, can afford to, and trust that the City will act. Not everyone can.
 
-- A study for the City found that formal areas logged about **six times** more water and sanitation complaints than informal settlements, even though informal settlements are hit hardest ([research, ref 27](../research/products/05-infrastructure.md)).
-- Studies of complaint data in New York found that lower-income areas report less, despite greater need ([research, refs 28–29](../research/products/05-infrastructure.md)).
+- A study for the City found that formal areas logged about **six times** more water and sanitation complaints than informal settlements, even though informal settlements are hit hardest ([research, ref 27](../products/05-infrastructure/research.md)).
+- Studies of complaint data in New York found that lower-income areas report less, despite greater need ([research, refs 28–29](../products/05-infrastructure/research.md)).
 
 **What this means for you:** a ward with a low rate may have good water. It may also have many problems that nobody reported. We cannot tell these apart from report data alone. That is why we show the reporting-intensity figure, and why we never call a ward "reliable".
 
@@ -166,6 +166,6 @@ If you find an error, _[contact route to be agreed]_. We log every correction pu
 
 - [Infrastructure blueprint](../../domains/infrastructure/BLUEPRINT.md): INF-11
 - [Infrastructure question spec](../../domains/infrastructure/question.yaml)
-- [05-infrastructure research](../research/products/05-infrastructure.md)
+- [05-infrastructure research](../products/05-infrastructure/research.md)
 - [P3-04 Spec update (INF-01)](p3-04-inf-01-spec-update.md): adds the informal-settlement group and reporting-intensity measure this page describes
 - [P3-06 Pilot risk register](p3-06-pilot-risk-register.md): risks R1, R2, M1–M3

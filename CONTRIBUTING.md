@@ -175,7 +175,7 @@ docs(infrastructure): add source-bias section to methods page (INF-11)
 
 Commit regularly as you make real progress. Push at the end of each session you work, so your work is never only on your machine.
 
-> **Volunteers set their own pace.** Required hours, daily commits and release deadlines apply only to paid team members (fellows, interns and staff). If you are a volunteer, there are no targets or due dates on your cards. See [contributor incentives and terms](docs/plans/p4-04-contributor-incentives.md).
+> **Volunteers set their own pace.** Required hours, daily commits and release deadlines apply only to paid team members (fellows, interns and staff). If you are a volunteer, there are no targets or due dates on your cards. See [contributor incentives and terms](docs/tasks/p4-04-contributor-incentives.md).
 
 ---
 

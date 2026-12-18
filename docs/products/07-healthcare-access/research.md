@@ -4,7 +4,7 @@ Question: **"Can people actually reach a clinic?"**
 First version on the board: share of people more than 60 minutes from primary care, by ward, City of Cape Town.
 
 Research date: 8 December 2026. All "verified" dates below are 8 Dec 2026 unless stated otherwise.
-Reads: `docs/plans/products/07-healthcare-access.md`, `docs/research/za-data-sources.md`, `docs/plans/03-evidence-governance-controls.md`.
+Reads: `docs/products/07-healthcare-access/plan.md`, `docs/research/za-data-sources.md`, `docs/architecture/03-evidence-governance-controls.md`.
 
 How to read this report:
 - **Verified** means I opened the page or queried the live service on 8 Dec 2026 and saw the claim myself.

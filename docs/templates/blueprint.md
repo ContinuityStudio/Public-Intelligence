@@ -10,7 +10,7 @@ platform). It answers five questions for a newcomer:
 5. What must I never do?
 
 A blueprint does **not** repeat the plan or the research. It links to them. If a fact is in
-`docs/plans/products/` or `docs/research/products/`, link to it rather than copying it, so the
+`docs/products/<NN>-<product>/`, link to it rather than copying it, so the
 two never drift apart.
 
 ## Where blueprints live
@@ -19,7 +19,7 @@ two never drift apart.
 |---|---|
 | Each product | `domains/<product>/BLUEPRINT.md`, next to that product's `question.yaml` |
 | Shared platform | `pi_platform/BLUEPRINT.md` |
-| This template | `docs/blueprints/TEMPLATE.md` |
+| This template | `docs/templates/blueprint.md` |
 
 ## How to write one
 
@@ -47,8 +47,8 @@ Each work package becomes one GitHub issue with the same ID in its title, for ex
 |---|---|
 | Status | Research ✔ · Plan ✔ · Code: none / partial / MVP · Release: none / private / public |
 | Readiness tier | Ready · Ready after platform work · Plan only · Blocked by design |
-| Plan | `docs/plans/products/<NN>-<product>.md` |
-| Research | `docs/research/products/<NN>-<product>.md` |
+| Plan | `docs/products/<NN>-<product>/plan.md` |
+| Research | `docs/products/<NN>-<product>/research.md` |
 | Question and gates | `domains/<product>/question.yaml` |
 | Maintainer | <GitHub handle, or "wanted"> |
 | Domain reviewer | <role needed, plus name or "wanted"> |

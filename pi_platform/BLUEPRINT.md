@@ -9,12 +9,12 @@
 |---|---|
 | Status | Phase 0 done: one source flows raw → staged → harmonised with lineage, tested in CI |
 | Readiness tier | **Ready**: the best place for general developers to start |
-| Architecture | [`docs/plans/00-system-architecture.md`](../docs/plans/00-system-architecture.md) |
-| Shared foundation | [`docs/plans/01-shared-data-foundation.md`](../docs/plans/01-shared-data-foundation.md) |
-| AI layer | [`docs/plans/02-ai-integration.md`](../docs/plans/02-ai-integration.md) |
-| Evidence and gates | [`docs/plans/03-evidence-governance-controls.md`](../docs/plans/03-evidence-governance-controls.md) |
-| South Africa pipeline | [`docs/plans/04-data-pipeline-za.md`](../docs/plans/04-data-pipeline-za.md) |
-| Roadmap | [`docs/plans/99-build-roadmap.md`](../docs/plans/99-build-roadmap.md) |
+| Architecture | [`docs/architecture/00-system-architecture.md`](../docs/architecture/00-system-architecture.md) |
+| Shared foundation | [`docs/architecture/01-shared-data-foundation.md`](../docs/architecture/01-shared-data-foundation.md) |
+| AI layer | [`docs/architecture/02-ai-integration.md`](../docs/architecture/02-ai-integration.md) |
+| Evidence and gates | [`docs/architecture/03-evidence-governance-controls.md`](../docs/architecture/03-evidence-governance-controls.md) |
+| South Africa pipeline | [`docs/architecture/04-data-pipeline-za.md`](../docs/architecture/04-data-pipeline-za.md) |
+| Roadmap | [`docs/architecture/99-build-roadmap.md`](../docs/architecture/99-build-roadmap.md) |
 | Maintainer | Wanted |
 
 **The one rule:** the platform owns mechanics, and products own meaning. Platform code must not

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Public Intelligence: public data turned into evidence anyone can check">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1622"/>
+      <stop offset="1" stop-color="#10283a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="hex" width="56" height="48.5" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)">
+      <path d="M14 0h28l14 24.25-14 24.25H14L0 24.25z" fill="none" stroke="#1e3a4f" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx="0.82" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="m"><rect width="1280" height="400" fill="url(#fade)"/></mask>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#hex)" mask="url(#m)"/>
+
+  <!-- Highlighted cells: a ward-level signal on an H3-style grid -->
+  <g mask="url(#m)">
+    <path d="M938 145.5h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#2dd4bf" fill-opacity="0.55"/>
+    <path d="M980 169.75h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#2dd4bf" fill-opacity="0.35"/>
+    <path d="M980 121.25h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#38bdf8" fill-opacity="0.30"/>
+    <path d="M1022 145.5h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#38bdf8" fill-opacity="0.50"/>
+    <path d="M896 169.75h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#2dd4bf" fill-opacity="0.20"/>
+    <path d="M1022 194h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#2dd4bf" fill-opacity="0.22"/>
+    <path d="M938 194h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#38bdf8" fill-opacity="0.18"/>
+    <path d="M1064 169.75h28l14 24.25-14 24.25h-28l-14-24.25z" fill="#2dd4bf" fill-opacity="0.15"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="96" y="150" fill="#7dd3c7" font-size="18" font-weight="600" letter-spacing="4">OPEN DATA · OPEN METHODS · SOUTH AFRICA</text>
+    <text x="92" y="228" fill="#f1f5f9" font-size="76" font-weight="700" letter-spacing="-1.5">Public Intelligence</text>
+    <rect x="96" y="250" width="120" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="96" y="300" fill="#cbd5e1" font-size="26">Scattered public data, turned into evidence anyone can check.</text>
+  </g>
+</svg>

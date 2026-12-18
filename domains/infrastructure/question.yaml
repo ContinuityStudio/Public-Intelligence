@@ -1,5 +1,5 @@
 # Infrastructure (05) — first vertical slice: Cape Town water faults.
-# Governance file read by the `gates-check` CI job (see docs/plans/03-evidence-governance-controls.md §3).
+# Governance file read by the `gates-check` CI job (see docs/architecture/03-evidence-governance-controls.md §3).
 # Data facts below come from docs/research/cct-service-requests-profile.md (profiled 6 Dec 2026).
 
 id: infrastructure.water_faults.cct

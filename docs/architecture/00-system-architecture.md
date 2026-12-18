@@ -159,7 +159,8 @@ public-intelligence/
   serving/
     api/  tiles/  exports/
   apps/web/
-  docs/plans/
+  docs/
+    architecture/  products/  tasks/  research/  templates/
 ```
 
 ## 6. Cross-product connections

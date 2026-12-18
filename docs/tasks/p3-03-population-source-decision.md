@@ -45,7 +45,7 @@ Choose the population source for per-1,000 rate calculations: WorldPop or Stats 
 | **Official standing** | Official national statistics | Academic model; not official |
 | **Known weakness** | Tied to old boundaries; suppression in small cells | Least accurate in informal settlements and fast-growing areas |
 
-Sources: [05-infrastructure research](../research/products/05-infrastructure.md) §5–6, refs 46–47; [ZA data sources](../research/za-data-sources.md).
+Sources: [05-infrastructure research](../products/05-infrastructure/research.md) §5–6, refs 46–47; [ZA data sources](../research/za-data-sources.md).
 
 ---
 
@@ -121,7 +121,7 @@ population_source:
     openly licensed for republication. Calibration keeps the city total
     consistent with official statistics. Known weakness: modelled estimates
     are least accurate in informal settlements; disclosed on the methods page.
-  evidence: docs/research/products/05-infrastructure.md §5–6, refs 46–47
+  evidence: docs/products/05-infrastructure/research.md §5–6, refs 46–47
 ```
 
 Then:
@@ -159,6 +159,6 @@ Then:
 
 - [Platform blueprint](../../pi_platform/BLUEPRINT.md): PLT-02
 - [Infrastructure blueprint](../../domains/infrastructure/BLUEPRINT.md): INF-05
-- [05-infrastructure research](../research/products/05-infrastructure.md)
+- [05-infrastructure research](../products/05-infrastructure/research.md)
 - [P3-05 Methods page](p3-05-inf-11-methods-page.md)
 - [P3-06 Pilot risk register](p3-06-pilot-risk-register.md): risk D1

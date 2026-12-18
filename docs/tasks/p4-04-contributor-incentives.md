@@ -186,7 +186,7 @@ The certificate is a **record of verified contribution**. It is not a qualificat
 
 ## Related
 
-- Section 07, Youth Development: [docs/supporting-docs/Public_Intelligence_Section_07_Youth_Development.pdf](../supporting-docs/Public_Intelligence_Section_07_Youth_Development.pdf)
+- Section 07, Youth Development (internal document, not in the repository)
 - [P4-05 Legal arrangements per programme type](p4-05-youth-programme-arrangements.md)
 - [Contributor onboarding guide](../../CONTRIBUTING.md)
-- [Project board](../project-board.md): Phase 4
+- [Project board](README.md): Phase 4
