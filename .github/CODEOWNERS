@@ -1,0 +1,7 @@
+# Default owner for everything in the repository.
+* @Vele189
+
+# Release blocking, governance records and privacy rules need an owner's review.
+/pi_platform/gates/      @Vele189
+/domains/*/question.yaml @Vele189
+/.github/                @Vele189

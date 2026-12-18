@@ -1,0 +1,56 @@
+name: Data source request
+description: Propose a new public data source, or report a change in one we use.
+labels: [data-source, research]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Source name
+      placeholder: City of Cape Town, C3 service requests
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where it is published
+      description: A link to the dataset, API endpoint or document.
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence or terms of use
+      description: Sources with unknown licences are rejected by the registry. Link the terms if you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product it supports
+      multiple: true
+      options:
+        - 04 Civic spending
+        - 05 Infrastructure
+        - 06 Housing
+        - 07 Healthcare access
+        - 08 Economic opportunity
+        - 09 Education equity
+        - 10 Food access
+        - 11 Social vulnerability
+        - 12 ClearSkies
+        - 18 Curriculum and labour market
+        - Shared platform
+  - type: textarea
+    id: details
+    attributes:
+      label: What it contains
+      description: Format, update cadence, coverage, geography, and any known gaps or quirks.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: The source does not contain personal details, or I describe below how they would be removed.
+          required: true

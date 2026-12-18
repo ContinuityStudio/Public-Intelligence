@@ -136,9 +136,19 @@ git checkout -b plt-08-schema-change-alert
 
 | Branch | Purpose |
 |---|---|
-| `main` | Always stable and deployable. Changes arrive only through reviewed pull requests |
-| `QA` | Integration branch for testing features together before they reach `main` |
-| Feature branches | One per card, branched from `main` |
+| `main` | Always stable. Changes arrive only through reviewed pull requests. Every merge deploys to **staging** |
+| Feature branches | One per card, branched from `main`. Deleted automatically after merge |
+
+### Environments
+
+We host on Railway, with two environments:
+
+| Environment | Updated when | Used for |
+|---|---|---|
+| **Staging** | Every merge to `main` | Testing merged work together before it goes public |
+| **Production** | A maintainer publishes a GitHub release | Public output |
+
+There is no separate QA branch. Staging is where merged work is tested together.
 
 ### Write your changes
 
@@ -183,10 +193,7 @@ Commit regularly as you make real progress. Push at the end of each session you 
 
 ### Open a pull request
 
-| Target | When |
-|---|---|
-| `QA` | Default. Your change is ready to be tested with other work |
-| `main` | Only for releases, merged from `QA` by a maintainer |
+Open every pull request against `main`. The pull request template lists what to include.
 
 Your pull request description must include:
 
@@ -200,6 +207,8 @@ Your pull request description must include:
 
 - At least **one reviewer** must approve before merge.
 - **No self-merges.** Someone else merges your pull request.
+- Pull requests are **squash-merged**, so the pull request title becomes the commit message on `main`.
+  Write the title in the commit format above.
 - Pull requests with failing checks are not merged.
 - Reply to every review comment, either with a fix or an explanation.
 
@@ -207,12 +216,16 @@ Your pull request description must include:
 
 | Day | What happens |
 |---|---|
-| Thursday | Last day to merge into `QA` for this week's release |
-| Friday | `QA` is reviewed and promoted to `main` |
+| Monday to Thursday | Merge to `main`. Each merge deploys to staging |
+| Thursday | Last day to merge for this week's release |
+| Friday | A maintainer checks staging and publishes a GitHub release, which deploys to production |
 
-Code for the Friday release must be merged into `QA` by Thursday, pass all checks, and be approved by QA review. A public data release also requires every gate in the product's `question.yaml` to pass and be signed off (`uv run pi gates-check --require-pass`).
+Releases are tagged `vMAJOR.MINOR.PATCH`, for example `v0.2.0`. Publishing a release runs the
+release gates in CI: every gate in each product's `question.yaml` must pass and be signed off
+(`uv run pi gates-check --require-pass`). If the gates fail, the release does not go to production.
 
-**Hotfixes.** Only critical bugs qualify. All hotfixes must be approved by the project lead before they reach `main`.
+**Hotfixes.** Only critical bugs qualify. All hotfixes must be approved by the project lead. A hotfix
+is merged to `main` like any other change, checked on staging, and shipped as a patch release.
 
 ---
 
@@ -280,6 +293,7 @@ uv sync
 # Before every push
 uv run ruff check .
 uv run pi registry-check
+(cd transform && uv run dbt parse --profiles-dir .)
 uv run dagster definitions validate -m pi_platform.orchestration.definitions
 uv run pytest -q
 
@@ -291,4 +305,4 @@ git checkout -b <card-id>-<short-description>
 git commit -m "feat(<scope>): <summary> (<CARD-ID>)"
 ```
 
-**Flow:** pick a ⭐ card → assign it in Continuum → branch from `main` → build with tests → open a PR to `QA` → move the card to **Feedback** → reviewer approves → merged.
+**Flow:** pick a ⭐ card → assign it in Continuum → branch from `main` → build with tests → open a PR to `main` → move the card to **Feedback** → reviewer approves → squash-merged → staging → released to production on Friday.

@@ -1,0 +1,17 @@
+# Groups pull requests in auto-generated release notes by label.
+changelog:
+  exclude:
+    labels: [duplicate, invalid, wontfix]
+  categories:
+    - title: Features
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug]
+    - title: Data sources
+      labels: [data-source]
+    - title: Documentation
+      labels: [documentation, comms]
+    - title: Dependencies
+      labels: [dependencies]
+    - title: Other changes
+      labels: ["*"]

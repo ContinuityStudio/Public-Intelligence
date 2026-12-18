@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or privacy problem
+    url: https://github.com/ContinuityStudio/Public-Intelligence/security/advisories/new
+    about: Report it privately. Do not open a public issue.
+  - name: Read the contributor guide
+    url: https://github.com/ContinuityStudio/Public-Intelligence/blob/main/CONTRIBUTING.md
+    about: How to pick a card, set up the project and open a pull request.
