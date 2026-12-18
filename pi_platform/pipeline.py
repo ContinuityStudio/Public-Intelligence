@@ -8,7 +8,8 @@ from pi_platform.connectors import connector_for
 from pi_platform.registry.loader import get_source
 from pi_platform.registry.schema import SourceSpec
 from pi_platform.staging.stage import StageOutcome, stage_manifest
-from pi_platform.storage.raw import WriteOutcome, list_manifests, read_manifest, write_fetch
+from pi_platform.storage.raw import WriteOutcome, latest_manifest, list_manifests, read_manifest, write_fetch
+from pi_platform.validation.fields import check_fields
 
 
 def incremental_watermark(source_id: str, raw_root: str | None = None) -> Any:
@@ -41,6 +42,15 @@ def fetch_source(
         mode = "incremental" if state.get("watermark") is not None else "full"
     resource.params["mode"] = mode
     result = connector.fetch(source, resource)
+    previous = latest_manifest(source.id, raw_root)
+    diff = check_fields(  # raises SchemaChanged before anything is written
+        source,
+        result.metadata.get("layer_fields"),
+        (previous or {}).get("metadata", {}).get("layer_fields"),
+        (previous or {}).get("fetch_ts"),
+    )
+    if diff is not None:
+        result.metadata["field_changes"] = diff.as_dict()
     return write_fetch(source, result, root=raw_root)
 
 

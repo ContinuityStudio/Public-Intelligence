@@ -97,7 +97,8 @@ class ArcGISRestConnector:
             watermark=watermark,
             metadata={
                 "layer_name": layer.get("name"),
-                "layer_fields": [f["name"] for f in layer.get("fields", [])],
+                # None when the layer reports no field list, so the schema-change check is skipped.
+                "layer_fields": [f["name"] for f in layer["fields"]] if layer.get("fields") else None,
                 "max_record_count": layer.get("maxRecordCount"),
                 "edit_info": layer.get("editingInfo"),
             },
