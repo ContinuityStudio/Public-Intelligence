@@ -273,8 +273,8 @@ Contributions are welcome, whether you write code, know a dataset well, or work 
 and can review a method.
 
 1. Read the **[contributor guide](CONTRIBUTING.md)**. It takes you from first visit to first merged PR.
-2. Pick a work package marked as a good first card in a blueprint:
-   **[platform](pi_platform/BLUEPRINT.md)** or **[Cape Town water](domains/infrastructure/BLUEPRINT.md)**.
+2. Pick a card in **Ready** on the **[project board](https://github.com/orgs/ContinuityStudio/projects/1)**.
+   Cards labelled `good first issue` are small and well defined. Create your branch from the issue.
 3. New products start from the **[blueprint template](docs/templates/blueprint.md)**.
 
 **Most wanted right now:** a maintainer for the infrastructure product, and a water-services expert

@@ -1,6 +1,8 @@
 ## Card
 
-<!-- Card ID and a link to the card in Continuum, for example: PLT-08 -->
+Closes #
+
+<!-- Issue number and card ID, for example: Closes #11 (PLT-08). This links the pull request to the card. -->
 
 ## What changed
 

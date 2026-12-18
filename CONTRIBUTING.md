@@ -33,14 +33,22 @@ Read these, in this order:
 
 ## 2. Pick a card
 
-All work is tracked on the project board in **Continuum**. Each card matches a work package in a blueprint, for example `PLT-08` in the platform blueprint or `INF-11` in the infrastructure blueprint.
+All work is tracked on the **[GitHub project board](https://github.com/orgs/ContinuityStudio/projects/1)**. Each card is a GitHub issue that matches a work package in a blueprint, for example `PLT-08` in the platform blueprint or `INF-11` in the infrastructure blueprint. The issue title starts with the card ID.
+
+| Column | Meaning |
+|---|---|
+| **Backlog** | Blocked by another card or a decision, or not open for work yet |
+| **Ready** | Unblocked. Pick one of these |
+| **In progress** | Assigned and being worked on |
+| **Feedback** | Pull request open, waiting for review |
+| **Done** | Merged |
 
 **How to choose:**
 
-1. Start with a card marked ⭐ in a blueprint. These are good first cards: small, well defined, and not blocked.
-2. Check the card's **Blocked by** column. Do not pick a card that is waiting on another one.
-3. Read the full card in the blueprint. Note its **Goal**, **Touches** (files it changes) and **Done when** (how we know it is finished).
-4. Check that nobody else has the card. Assign it to yourself in Continuum and move it to the in-progress column.
+1. Start with a card in **Ready**. Cards labelled [`good first issue`](https://github.com/ContinuityStudio/Public-Intelligence/labels/good%20first%20issue) are small and well defined.
+2. Check the issue's **Blocked by** section and its "Blocked by" relationships. Do not pick a card that is waiting on another one.
+3. Read the issue and the blueprint section it links to. Note its **Goal**, **Touches** (files it changes) and **Done when** (how we know it is finished).
+4. Check that nobody else is assigned. Assign the issue to yourself and move the card to **In progress**. If you cannot assign yourself, comment "I'd like to take this" and a maintainer will assign you.
 5. Post in Discord that you have taken it.
 
 If anything on the card is unclear, ask before you start, not after.
@@ -124,20 +132,32 @@ Keep live fetches bounded (one day, as above). Never commit anything from `data/
 
 ### Create a branch
 
-Always branch from `main`. Name the branch after the card: card ID first, then a short description in lowercase with hyphens.
+**Create your branch from the issue**, so the branch, the pull request and the card stay linked.
+
+On GitHub: open the issue, and under **Development** in the sidebar choose **Create a branch**. Keep
+`main` as the source and keep the suggested name. It starts with the issue number, for example
+`11-plt-08-schema-change-alert-for-arcgis-sources`. Then check it out locally:
 
 ```bash
-git checkout main
-git pull
-git checkout -b plt-08-schema-change-alert
+git fetch origin
+git checkout 11-plt-08-schema-change-alert-for-arcgis-sources
 ```
+
+Or do both from the terminal with the GitHub CLI:
+
+```bash
+gh issue develop 11 --base main --checkout
+```
+
+If you work from a fork (no write access to this repository), create the branch in your fork and
+use the same name: issue number, then the card ID and title in lowercase with hyphens.
 
 ### Branches we use
 
 | Branch | Purpose |
 |---|---|
 | `main` | Always stable. Changes arrive only through reviewed pull requests. Every merge deploys to **staging** |
-| Feature branches | One per card, branched from `main`. Deleted automatically after merge |
+| Issue branches | One per card, created from the issue and based on `main`. Deleted automatically after merge |
 
 ### Environments
 
@@ -197,7 +217,7 @@ Open every pull request against `main`. The pull request template lists what to 
 
 Your pull request description must include:
 
-- **Card:** the card ID and a link to it in Continuum.
+- **Card:** `Closes #<issue number>` with the card ID, for example `Closes #11 (PLT-08)`. This links the pull request to the card and closes the issue on merge.
 - **What changed:** a short summary.
 - **How to test:** the commands a reviewer should run.
 - **Done when:** copy the card's "Done when" line and show how you met it.
@@ -233,8 +253,8 @@ is merged to `main` like any other change, checked on staging, and shipped as a 
 
 When your pull request is open and all checks pass:
 
-1. **Move the card to the Feedback column in Continuum.**
-2. Add the pull request link to the card.
+1. **Move the card to the Feedback column on the project board.**
+2. Check that the pull request appears under **Development** on the issue. If it does not, add `Closes #<issue number>` to the pull request description.
 3. Post in Discord that the card is ready for review.
 
 Do not skip step 1. Moving the card to Feedback is what tells the reviewer to review, test and move the task on. **Nothing moves forward until this handover is done.**
@@ -297,12 +317,11 @@ uv run pi registry-check
 uv run dagster definitions validate -m pi_platform.orchestration.definitions
 uv run pytest -q
 
-# Start a card
-git checkout main && git pull
-git checkout -b <card-id>-<short-description>
+# Start a card (creates the branch from the issue and checks it out)
+gh issue develop <issue-number> --base main --checkout
 
 # Commit
 git commit -m "feat(<scope>): <summary> (<CARD-ID>)"
 ```
 
-**Flow:** pick a ⭐ card → assign it in Continuum → branch from `main` → build with tests → open a PR to `main` → move the card to **Feedback** → reviewer approves → squash-merged → staging → released to production on Friday.
+**Flow:** pick a **Ready** card on the board → assign yourself → create the branch from the issue → build with tests → open a PR to `main` with `Closes #<issue>` → move the card to **Feedback** → reviewer approves → squash-merged → staging → released to production on Friday.
