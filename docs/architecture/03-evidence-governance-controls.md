@@ -9,6 +9,7 @@ Board sections 14 (evidence), 15 (ethics), 16 (public value) and 17 (feasibility
 ```sql
 create type claim_level as enum ('observation', 'association', 'explanation');
 create type evidence_kind as enum ('verified_record', 'reported', 'estimate', 'inference');
+create type epistemic_status as enum ('known', 'estimated', 'reported');  -- see §6; 'missing' is a coverage gap, not a claim
 
 create table claim (
   claim_id         bigserial primary key,
@@ -20,6 +21,7 @@ create table claim (
   geography        jsonb,                  -- boundary_set, vintage, unit ids
   period           jsonb,
   confidence       text check (confidence in ('high','medium','low')),
+  epistemic        epistemic_status not null,   -- derived from claim_evidence, see §6
   limitations      text[] not null,
   author_type      text check (author_type in ('analyst','machine','machine_reviewed')),
   reviewed_by      text,
@@ -69,7 +71,7 @@ create table claim_dependency (            -- explanation depends on association
 
 ## 3. Feasibility gates (section 17)
 
-Each product has `domains/<x>/question.yaml`. A product cannot be deployed to `prod` until every gate is `pass` and signed.
+Each topic pack (formerly product, see `00` §1.1) has `domains/<x>/question.yaml`. A topic pack cannot be deployed to `prod` until every gate is `pass` and signed. Since the search-first decision, passing the gates is what lets search treat a topic as covered for a place (§6.1).
 
 ```yaml
 question: "Where does public money go, what is it intended to achieve, and what can be established about the public value delivered?"
@@ -121,3 +123,80 @@ flowchart LR
   G -->|yes| P[Tag release\ncopy to serving\nbuild tiles + exports]
   G -->|no| X[Blocked\nissue opened]
 ```
+
+## 6. Epistemic status and coverage
+
+Every claim tells the user what kind of knowledge it is. The label appears in every view and every audience lens.
+
+| Status | Meaning | Derived from `claim_evidence.evidence_kind` |
+|---|---|---|
+| **Known** | Directly measured or officially recorded | All evidence is `verified_record` |
+| **Estimated** | Modelled or derived; method linked | Any evidence is `estimate` or `inference` |
+| **Reported** | Comes from complaints, media or community input. It reflects reporting, not necessarily reality | Any evidence is `reported`, and none is `estimate` or `inference` |
+| **Missing** | No evidence available | Not a claim. Recorded as a coverage gap (§6.2) |
+
+The weakest evidence decides the status. For example, water fault reports from C3 service requests are **Reported**: they measure reporting, not outages.
+
+CI check: `epistemic` on each claim must match the rule above, computed from its evidence rows.
+
+### 6.1 Coverage bar
+
+A topic counts as **covered** for a place only when:
+
+- At least one verified indicator exists at ward level, with history.
+- The indicator is linked to Place, Topic and Source nodes in the knowledge graph (`01` §5.8).
+- Every claim shown carries an epistemic status.
+- The topic pack's gates pass (§3), and its methods page and caveats are published.
+
+Search shows a topic × place as covered only when this bar is met.
+
+### 6.2 Coverage gaps and the "not covered yet" page
+
+When a query resolves to a place or topic that is not covered, the result is a *not covered yet* page, never an empty list and never a generated answer. It shows:
+
+- The closest thing we do cover (a nearby topic or place).
+- Candidate sources found, labelled unverified (§7).
+- A "request this" or "notify me" action, with a count of how many others asked.
+
+```sql
+create table coverage_request (
+  place_id     text,                       -- gazetteer place, null if unresolved
+  topic_id     text,                       -- taxonomy topic, null if unresolved
+  query_text   text not null,
+  asked_at     timestamptz not null,
+  notify       boolean not null default false
+  -- contact details for "notify me" are stored separately, under the privacy filter
+);
+```
+
+Request counts per place × topic are published. They become an evidence-based roadmap of what to build next.
+
+## 7. Unverified sources
+
+Sources found during a search (`02` touchpoint H) are useful to users before they are verified, but they are not evidence.
+
+| Rule | Check |
+|---|---|
+| Shown only in a separate *found, not yet verified* panel | Result-page schema keeps `candidates[]` apart from `claims[]`; UI test |
+| Never blended into verified charts, numbers or summaries | Agent eval F: unverified material in answers must be 0 (`02` §6) |
+| Link, metadata and a short excerpt only; full content after verification | Snapshot served to reviewers, not to the public |
+| Never a source for a claim | `claim_evidence.source_ids` may only hold registry IDs; CI check |
+| Rejected candidates keep their reason | `candidate_source.status_reason` required when `rejected` |
+| Promotion goes through the normal registry path | Registry PR, licence allowlist, staging schema (`01` §1.1) |
+
+This limits exposure to disinformation, scraped personal data and unlicensed content.
+
+## 8. Audience lenses
+
+Users choose how results are shown: concerned citizen, journalist, ward councillor or researcher.
+
+| Lens | Emphasis |
+|---|---|
+| Concerned citizen | Plain language, "what this means for my area", short digests |
+| Journalist | Sources first, contradictions, quotable figures, downloads |
+| Ward councillor | Ward comparisons, budget against outcomes, trend over a term |
+| Researcher | Methods, uncertainty, raw data, lineage, exports |
+
+Rule: **a lens changes presentation, never facts.** Every lens shows the same claims, values, epistemic status, limitations and source conflicts. A lens may change order, wording level and default detail, but it may never hide a caveat or an unfavourable finding that another lens shows.
+
+Check: for a fixed query, the set of `claim_id`s, limitations and conflict IDs in the result payload is identical across lenses. Snapshot test per lens in CI.

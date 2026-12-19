@@ -17,7 +17,7 @@ If you get stuck at any step, ask in the team's Discord server (see [Communicati
 
 ## 1. Understand the project
 
-Public Intelligence turns scattered public data into evidence anyone can check. We start in South Africa with the City of Cape Town. The first product shows how reliable water is in each ward.
+Public Intelligence turns scattered public data into evidence anyone can check. We start in South Africa with the City of Cape Town. Users begin with a question in a search box, and the platform assembles verified evidence for it. The first topic covered in depth is how reliable water is in each ward.
 
 Read these, in this order:
 
