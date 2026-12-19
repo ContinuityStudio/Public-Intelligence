@@ -36,8 +36,13 @@ flowchart LR
   VAL -->|pass| REV[Editorial review]
   VAL -->|fail| X5
   REV --> PUB[Published finding]
-  MART & CL --> X6[F. Question agent\nread-only tools]
-  X6 --> USER[Answer + query + sources]
+  Q[User search query] --> X7[G. Query interpretation]
+  X7 --> X6[F. Question agent\ngraph walk, read-only tools]
+  MART & CL --> X6
+  X6 --> USER[Result page: evidence + tool calls + sources]
+  X7 -. no verified match .-> X8[H. Source discovery]
+  X8 --> CAND[(candidate sources\nnot yet verified)]
+  CAND --> USER
 ```
 
 | ID | Touchpoint | Zone in → out | Runs | Human in loop |
@@ -47,7 +52,11 @@ flowchart LR
 | C | Classification / taxonomy coding | staged → harmonised | Batch | Sample audit + low confidence |
 | D | Entity-resolution adjudication | harmonised review queue | On demand | Always final say |
 | E | Grounded narrative | claims → draft text | Per release | Always before publish |
-| F | Question agent | marts + claims → answer | Interactive | User sees query and sources |
+| F | Question agent | graph + marts + claims → result | Interactive | User sees tool calls and sources |
+| G | Query interpretation | free text → place, topic, time, intent | Interactive, every search | Gold set audit; gazetteer decides |
+| H | Source discovery | query → candidate sources | Interactive, when no verified match | Every candidate is reviewed before use as evidence |
+
+Since the search-first decision (`00` §1.1), F, G and H run on every search. They are the user-facing path, so their evals gate releases like E does.
 
 ## 3. Touchpoint details
 
@@ -115,17 +124,40 @@ This is the highest-risk use. Design:
 
 ### F. Question agent
 
-For researchers and journalists who want to ask ad hoc questions.
+Assembles the result for every search, after G has resolved the query. It retrieves by walking the knowledge graph (GraphRAG, `01` §5.8) from the resolved Place and Topic nodes, then reads values from marts and claims.
 
 - Tools exposed to the model (read-only):
-  - `list_indicators(domain)` — returns indicator contracts
+  - `walk_graph(start_nodes, edge_types, max_depth)` — returns nodes, edges and their evidence
+  - `list_indicators(topic)` — returns indicator contracts
   - `query_metric(metric, dims, filters)` — runs against a semantic layer (dbt metrics / Cube), not free SQL
-  - `get_claims(filters)`
+  - `get_claims(filters)` — returns claims with epistemic status
   - `get_source(source_id)` — returns registry metadata, licence, coverage
-- Every answer returns: the tool calls made, the result tables, and source IDs. The UI shows them.
+  - `get_candidates(place, topic)` — returns candidate sources, always labelled unverified
+- Every answer returns: the tool calls made, the graph path, the result tables, and source IDs. The UI shows them as the evidence chain.
+- Any prose follows the same rules as E: every sentence cites a claim, and numbers must match the cited claim. Candidate sources are listed, never summarised into the answer.
+- When the walk finds no claim that meets the coverage bar (`03` §6.1), the result is the *not covered yet* page (`03` §6.2), not a generated answer.
 - No access to suppressed or non-public tiers.
 - Use the Tool Runner from the Anthropic SDK with `strict: true` tools; `tool_choice` `auto` (forced tool choice is rejected on `claude-opus-5-5`).
 - Refusal handling: check `stop_reason` before reading content; configure server-side fallbacks.
+
+### G. Query interpretation
+
+Turns free text into a structured query. It does not answer the question.
+
+- Output schema (structured outputs): `places[]` (text as typed), `topics[]`, `period` (start, end or `latest`), `intent` (`overview | trend | comparison | money | sources`), `ambiguities[]`.
+- The model proposes; code decides. Place strings resolve through the gazetteer (`01` §5.6) and topic strings through the topic taxonomy (`01` §5.7). A string that matches nothing is reported as unresolved, never guessed.
+- Ambiguity is shown to the user ("Did you mean Ward 87 or the Khayelitsha suburb?"), not settled silently.
+- Places outside the pilot area resolve to a *not covered yet* page with the reason.
+- Taxonomy and gazetteer summaries go in the cached part of the prompt; only the query varies.
+
+### H. Source discovery
+
+Runs when G resolves a query but the graph has no verified evidence for it, or only thin evidence.
+
+- Searches an allowlist of domains (government, municipal, Stats SA, statutory bodies, recognised research bodies). The allowlist and live-fetch policy are open decisions (`00` §8).
+- Respects robots.txt, terms and rate limits, as for `web_listing`.
+- For each result: URL, publisher, a short excerpt, and a snapshot written to object storage. The record goes to the candidate source store (`01` §1.1).
+- The model may say why a candidate looks relevant. It may not extract numbers from it into the answer, and it may not merge it with verified evidence.
 
 ## 4. Model configuration
 
@@ -137,6 +169,8 @@ For researchers and journalists who want to ask ad hoc questions.
 | D ER notes | `claude-opus-5-5` | low | Sync |
 | E Narrative | `claude-opus-5-5` | high | Sync, streaming |
 | F Agent | `claude-opus-5-5` | medium | Streaming, tool use |
+| G Query interpretation | `claude-opus-5-5` | low | Sync, structured outputs |
+| H Source discovery | `claude-opus-5-5` | low | Sync, tool use |
 
 Cost levers to evaluate later, measured against the eval suite before switching: `claude-sonnet-5-5` or `claude-haiku-5-5` for high-volume classification (C) and extraction (A); lower effort per route. Decide per route from measured precision, not by default.
 
@@ -157,7 +191,9 @@ All calls through one wrapper `ai/client.py` that logs: model, prompt version, i
 | A | 50–200 hand-labelled pages per document type | Field-level precision/recall, quote verification rate | No regression > 2 pts |
 | C | 300+ labelled items per taxonomy | Top-1 accuracy, calibration of `confidence` | No regression > 2 pts |
 | E | 30+ claim sets with reference violations | Validator pass rate, causal-language violations (must be 0), unsupported numbers (must be 0) | Hard gate |
-| F | 50+ questions with expected tool calls and answers | Answer correctness, source citation rate | No regression |
+| F | 50+ questions with expected tool calls, graph paths and answers | Answer correctness, source citation rate, unverified material in answers (must be 0) | Hard gate on unverified material; no regression otherwise |
+| G | 200+ Cape Town queries with expected place, topic, period and intent, including misspellings and other languages | Resolution accuracy, wrongly resolved places (must be near 0; unresolved is acceptable) | No regression > 2 pts |
+| H | 50+ queries with known relevant and irrelevant sources | Share of candidates a reviewer accepts, off-allowlist fetches (must be 0) | Hard gate on allowlist |
 
 Prompt or model changes are PRs; the eval suite runs on every PR touching `ai/`.
 
@@ -168,3 +204,6 @@ Prompt or model changes are PRs; the eval suite runs on every PR touching `ai/`.
 - Deciding entity links, conflict resolutions or thresholds.
 - Assigning scores to communities (board section 11).
 - Inferring health status, intent or wrongdoing.
+- Answering a search from its own knowledge. A search with no covered evidence gets the *not covered yet* page.
+- Turning unverified candidate sources into findings.
+- Resolving places or topics on its own. The gazetteer and topic taxonomy decide.

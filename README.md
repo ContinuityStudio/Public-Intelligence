@@ -20,7 +20,7 @@ Open tools that turn scattered public data into evidence that residents, journal
 [**Quick start**](#quick-start) ·
 [**Architecture**](#architecture) ·
 [**How it works**](#how-it-works) ·
-[**Products**](#products) ·
+[**Topics**](#topics) ·
 [**Contributing**](#contributing) ·
 [**Docs**](docs/README.md)
 
@@ -44,8 +44,16 @@ Public Intelligence does that work in the open:
 - **Reproducible.** One command rebuilds everything from raw files. The tests run on fixtures, with
   no network access.
 
-We start with the **City of Cape Town** and one question about **water**, then reuse the same
-platform for housing, health, food access, air quality and more.
+**Search first.** People start with a question, such as *"water in Khayelitsha"*, not with a
+dataset or a dashboard. The platform resolves the question to a place, a topic and a time range,
+then assembles verified evidence from one connected information layer. Every claim shows whether
+it is known, estimated or reported, and gaps are shown as gaps. Sources found along the way that
+we have not checked yet are listed separately as *found, not yet verified*, then reviewed so the
+next person gets them as verified evidence.
+
+We start with the **City of Cape Town**: a few topics covered in depth, with **water** as the
+anchor, then more topics on the same platform. See
+[`00-system-architecture.md` §1.1](docs/architecture/00-system-architecture.md#11-search-first-entry-point).
 
 ## Quick start
 
@@ -121,16 +129,18 @@ flowchart LR
         REG --> RAW --> STG --> HRM
     end
 
-    subgraph DOM["3. Products"]
+    subgraph DOM["3. Topic packs"]
         Q["question.yaml<br>question + five gates"]
         MART[("Domain marts<br>indicator contracts")]
     end
 
     subgraph OUT["4. Public understanding"]
         CLM[("Claims store")]
+        KG[("Knowledge graph")]
+        SRCH["Search<br>result pages, audience lenses"]
         API["API, tiles, exports"]
-        WEB["Web app"]
-        CLM --> API --> WEB
+        CLM --> KG --> SRCH
+        CLM --> API
     end
 
     SRC --> PLAT
@@ -138,13 +148,14 @@ flowchart LR
     MART --> GATE{"Gates<br>check"}
     Q --> GATE
     GATE --> CLM
+    HRM --> KG
 
     classDef planned stroke-dasharray: 5 5,color:#64748b
-    class A2,A3,MART,CLM,API,WEB planned
+    class A2,A3,MART,CLM,KG,SRCH,API planned
 ```
 
-**The one rule:** the platform owns mechanics, and products own meaning. Code in `pi_platform/`
-never knows what a "water fault" is. That knowledge lives in `domains/` and in each product's dbt
+**The one rule:** the platform owns mechanics, and topic packs own meaning. Code in `pi_platform/`
+never knows what a "water fault" is. That knowledge lives in `domains/` and in each topic pack's dbt
 models.
 
 ## How it works
@@ -195,14 +206,16 @@ sequenceDiagram
 | **Harmonised** | Deduplicated, ward codes normalised, 2026 ward from point, H3 res 8, service. | `transform/`, DuckDB schema `harm` |
 | **Audit** | One `audit.transform_run` row per staging run and per dbt model. | `data/warehouse.duckdb` |
 
-## Products
+## Topics
 
-Each product answers one public question. Each one has a plan, a research brief and, once it is
-ready for code, a blueprint with work packages you can pick up.
+Search covers topics, not separate products. Each topic has a **topic pack**: a plan, a research
+brief and, once it is ready for code, a blueprint with work packages you can pick up. The folder
+numbers come from when these were planned as products. See
+[`docs/products/README.md`](docs/products/README.md).
 
-| Product | The question | Status |
+| Topic pack | The question | Status |
 |---|---|---|
-| [05 Infrastructure](domains/infrastructure/BLUEPRINT.md) | Is water in my ward less reliable than elsewhere in Cape Town, and how fast are reports closed? | **Building**: raw → harmonised runs |
+| [05 Infrastructure](domains/infrastructure/BLUEPRINT.md) | Is water in my ward less reliable than elsewhere in Cape Town, and how fast are reports closed? | **Building**: raw → harmonised runs. Phase 1 anchor topic |
 | [04 Civic spending](docs/products/04-civic-spending/plan.md) | Where does public money go, and what does it deliver? | Planned |
 | [06 Housing](docs/products/06-housing/plan.md) | Where is housing becoming unaffordable, and who faces pressure to move? | Planned |
 | [07 Healthcare access](docs/products/07-healthcare-access/plan.md) | Can people realistically reach appropriate healthcare? | Planned |
@@ -216,8 +229,8 @@ ready for code, a blueprint with work packages you can pick up.
 **Registered sources today:** `cct_service_requests` (C3 service requests, daily) and
 `cct_wards_2026` (2026 ward boundaries).
 
-Products share their results through **indicator contracts**. Social vulnerability (11) owns no
-raw connectors of its own; it reads the contracts the other products publish:
+Topic packs share their results through **indicator contracts**. Social vulnerability (11) owns no
+raw connectors of its own; it reads the contracts the other topic packs publish:
 
 ```mermaid
 flowchart LR
@@ -234,7 +247,7 @@ flowchart LR
 
 ### The five gates
 
-Every product declares its gates in `domains/<product>/question.yaml`. CI reports them on every
+Every topic pack declares its gates in `domains/<topic>/question.yaml`. CI reports them on every
 push. Publishing a GitHub release, which deploys to production, is blocked unless all five are
 passed and signed.
 
@@ -253,12 +266,12 @@ flowchart LR
 pi_platform/   Shared platform: registry, connectors, storage, staging, validation,
                provenance, gates, orchestration (Dagster), CLI
 transform/     dbt project: harmonised models, tests, lineage hooks
-domains/       One folder per product. question.yaml holds the question and the five gates
+domains/       One folder per topic pack. question.yaml holds the question and the five gates
 tests/         Fixtures are small real extracts of City of Cape Town open data
 docs/
   architecture/  System design, governance, pipeline and roadmap
-  products/      One folder per product: plan.md and research.md
-  research/      Cross-product research: data sources, source profiles
+  products/      Topic packs (formerly products): plan.md and research.md
+  research/      Cross-topic research: data sources, source profiles
   tasks/         Project board and one document per board task
   templates/     Templates for new blueprints
 ```
@@ -275,9 +288,9 @@ and can review a method.
 1. Read the **[contributor guide](CONTRIBUTING.md)**. It takes you from first visit to first merged PR.
 2. Pick a card in **Ready** on the **[project board](https://github.com/orgs/ContinuityStudio/projects/1)**.
    Cards labelled `good first issue` are small and well defined. Create your branch from the issue.
-3. New products start from the **[blueprint template](docs/templates/blueprint.md)**.
+3. New topic packs start from the **[blueprint template](docs/templates/blueprint.md)**.
 
-**Most wanted right now:** a maintainer for the infrastructure product, and a water-services expert
+**Most wanted right now:** a maintainer for the infrastructure topic pack, and a water-services expert
 to sign the method gate.
 
 ## Licence

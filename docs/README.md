@@ -3,7 +3,7 @@
 | Folder | What is in it |
 |---|---|
 | [`architecture/`](architecture/) | The whole system: architecture, shared data foundation, AI, governance, pipeline, roadmap |
-| [`products/`](products/) | One folder per product, each with `plan.md` and `research.md` |
+| [`products/`](products/) | Topic packs (formerly products): one folder per topic, each with `plan.md` and `research.md`. See [`products/README.md`](products/README.md) |
 | [`research/`](research/) | Research that spans products: South African data sources, source data profiles |
 | [`tasks/`](tasks/) | The project board (`README.md`) and one document per board task, named by task ID |
 | [`templates/`](templates/) | Templates for new documents, such as product blueprints |
@@ -18,7 +18,7 @@ The board mixes two kinds of content. These plans separate them:
 
 | Board section | Kind | Plan file |
 |---|---|---|
-| 01 Problem space, 02 Product thesis, 03 Intelligence model | Framing | [00-system-architecture.md](architecture/00-system-architecture.md) |
+| 01 Problem space, 02 Product thesis, 03 Intelligence model | Framing, including the search-first entry point (§1.1) | [00-system-architecture.md](architecture/00-system-architecture.md) |
 | 13 Shared data foundation | Platform | [01-shared-data-foundation.md](architecture/01-shared-data-foundation.md) |
 | (implied by 03, 14, 15) | Platform | [02-ai-integration.md](architecture/02-ai-integration.md) |
 | 14 Evidence, 15 Ethics, 16 Public value, 17 Feasibility gates | Platform controls | [03-evidence-governance-controls.md](architecture/03-evidence-governance-controls.md) |
@@ -41,16 +41,16 @@ The board mixes two kinds of content. These plans separate them:
 
 ## Reading order
 
-1. `00` — the whole system on one page, layer by layer.
-2. `01` — what every product reuses (ingestion, raw store, provenance, geo, entity resolution).
+1. `00` — the whole system on one page, layer by layer. Start with §1.1, the search-first entry point.
+2. `01` — what every topic reuses (ingestion, raw store, provenance, geo, entity resolution), plus the gazetteer, topic taxonomy, knowledge graph and candidate source store.
 3. `02` — where AI sits in the pipeline, and where it is not allowed.
-4. `03` — evidence model, governance checks and feasibility gates as code, not as policy text.
-5. Product plans — each one uses the same template so they can be compared.
-6. `99` — build order and the first vertical slice.
+4. `03` — evidence model, epistemic status, coverage, unverified sources, audience lenses and feasibility gates as code, not as policy text.
+5. Topic packs (formerly product plans) — each one uses the same template so they can be compared.
+6. `99` — build order and Phase 1, the Cape Town coverage seed.
 
-## Product plan template
+## Topic pack template
 
-Every product file has the same sections:
+Every topic pack plan has the same sections (written when these were products, so some still say "product"):
 
 1. Question (from the board)
 2. Sources and connectors
@@ -65,4 +65,4 @@ Every product file has the same sections:
 
 ## Jurisdiction
 
-**South Africa** (decided 28 Nov 2026). First metro: **City of Cape Town** (confirmed 6 Dec 2026). First vertical slice: **05 Infrastructure** (decided 6 Dec 2026; replaces ClearSkies, which moves to second). Product plans written before this decision still mark local sources as `TBD`; the concrete sources are in [`research/za-data-sources.md`](research/za-data-sources.md).
+**South Africa** (decided 28 Nov 2026). First metro: **City of Cape Town** (confirmed 6 Dec 2026). First vertical slice: **05 Infrastructure** (decided 6 Dec 2026; replaces ClearSkies, which moves to second). Entry point: **search-first** (decided 19 Dec 2026, [#37](https://github.com/ContinuityStudio/Public-Intelligence/issues/37)); Phase 1 is now a Cape Town coverage seed with water as the anchor topic. Product plans written before this decision still mark local sources as `TBD`; the concrete sources are in [`research/za-data-sources.md`](research/za-data-sources.md).

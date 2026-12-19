@@ -2,7 +2,7 @@
 
 Board section 13: *reuse the infrastructure, not the assumptions.*
 
-The platform owns mechanics. Products own meaning. This file defines the mechanics.
+The platform owns mechanics. Topic packs (formerly products, see `00` §1.1) own meaning. This file defines the mechanics, including the concept layer that search needs: candidate sources (§1.1), gazetteer (§5.6), topic taxonomy (§5.7) and knowledge graph (§5.8).
 
 ## 1. Source registry
 
@@ -33,6 +33,47 @@ Fields that drive behaviour:
 - `personal_data`, `sensitivity` — route data through the privacy filter.
 - `cadence` — generates the Dagster schedule.
 - `owner_domain` — who reviews changes.
+
+### 1.1 Candidate source store
+
+A search can find a relevant source that has no registry entry (`02` touchpoint H). The source is shown to the user at once, labelled *found, not yet verified*, and stored as a candidate. The team works through candidates in its own time. An approved candidate becomes a registry entry with a connector, and from then on serves every search as verified evidence. Each search therefore improves the verified layer for the next person.
+
+The rule above still holds: nothing is *fetched into the pipeline* without a registry entry. A candidate keeps only a snapshot of what the user saw.
+
+```sql
+create type candidate_status as enum ('candidate', 'in_review', 'verified', 'rejected');
+
+create table candidate_source (
+  candidate_id     bigserial primary key,
+  url              text not null unique,
+  publisher        text,
+  licence          text,                   -- null when unknown
+  first_found_at   timestamptz not null,
+  last_seen_at     timestamptz not null,
+  request_count    integer not null default 1,  -- verification priority
+  snapshot_path    text not null,          -- object storage: what the user saw
+  snapshot_sha256  text not null,
+  status           candidate_status not null default 'candidate',
+  status_reason    text,                   -- required for 'rejected'
+  registry_id      text,                   -- set when promoted to sources.yaml
+  reviewed_by      text,
+  reviewed_at      timestamptz
+);
+
+create table candidate_query (            -- queries that surfaced each candidate
+  candidate_id     bigint references candidate_source(candidate_id),
+  query_text       text not null,
+  resolved_place   text,
+  resolved_topic   text,
+  asked_at         timestamptz not null
+);
+```
+
+Rules:
+- Rejected candidates keep their record and reason, so they are not proposed again without review.
+- Status changes are append-only in an audit table, like other reviewer actions (`03` §2).
+- Promotion follows the normal path: registry entry by PR, licence check, connector, staging schema.
+- Showing candidates to users follows `03` §7.
 
 ## 2. Connectors
 
@@ -155,6 +196,107 @@ create table source_conflict (
 ```
 
 Downstream marts read the resolution rule; the API exposes conflicts next to the value.
+
+### 5.6 Gazetteer
+
+Search needs to turn the place names people type into geography keys. The gazetteer does that.
+
+```sql
+create table gazetteer_place (
+  place_id       text primary key,          -- e.g. 'cct:suburb:khayelitsha'
+  place_type     text not null,             -- 'municipality' | 'ward' | 'suburb' | 'informal_settlement' | ...
+  canonical_name text not null,
+  boundary_set   text,                      -- link to geo_boundary when a polygon exists
+  vintage        text,
+  unit_id        text,
+  parent_ids     text[] not null,           -- suburb → ward(s) → municipality
+  source_ids     text[] not null
+);
+
+create table gazetteer_alias (
+  place_id   text references gazetteer_place(place_id),
+  alias      text not null,                 -- other spellings, languages, abbreviations
+  alias_kind text,                          -- 'spelling' | 'language' | 'historic' | 'colloquial'
+  source     text
+);
+```
+
+Rules:
+- Suburbs and wards do not nest cleanly. A suburb can map to several wards through `geo_crosswalk`, with weights. The result page says so.
+- Aliases are data with a source, not prompt text. The query interpreter proposes; the gazetteer decides.
+- The authority for Cape Town suburb names and aliases is an open decision (`00` §8).
+
+### 5.7 Topic taxonomy
+
+Maps the words people use to topics, and topics to indicators and sources.
+
+`topic(topic_id, label, parent_id, synonyms text[], topic_pack)` and `topic_indicator(topic_id, indicator_contract, version)`.
+
+- Built from the topic packs in `docs/products/` and the `indicators.yaml` files in `domains/`.
+- A topic is **covered** for a place only when it meets the coverage bar in `03` §6.1.
+
+### 5.8 Knowledge graph
+
+The graph is the connected layer that search walks, and the evidence chain users see. It is built in Postgres next to PostGIS and the claims store (see `00` §4).
+
+Two jobs:
+
+1. **Retrieval (GraphRAG).** The query resolves to Place and Topic nodes. Retrieval follows edges instead of matching loose text, and every retrieved fact keeps its path back to a source.
+2. **Visible evidence.** A result page shows the local chain behind a claim, for example `Claim → Indicator → Dataset → Publisher` with `Place → Ward → Municipality`. Show the chain for the current query, never the whole graph. Candidate sources appear as dashed nodes.
+
+Schema v0:
+
+| Node type | Examples | Built from |
+|---|---|---|
+| `Place` | Ward 87, Khayelitsha, City of Cape Town | Gazetteer |
+| `Topic` | Water and sanitation, electricity, municipal spending | Topic taxonomy |
+| `Indicator` | Water fault reports per 1,000 people | Indicator contracts |
+| `Source` | CCT C3 service requests layer | Source registry |
+| `CandidateSource` | A municipal notice page found during a search | Candidate store (§1.1) |
+| `Institution` | City of Cape Town Water and Sanitation Directorate | Entity registry (`public_body`) + curated |
+| `Asset` | Treatment works, reservoir | Harmonised zone |
+| `Event` | Reported interruption, planned maintenance | Marts |
+| `Document` | Budget, audit report, council minutes | `pdf_document` connector |
+| `Claim` | "Ward 87 had the highest fault rate in 2025" | Claims store |
+
+| Edge type | Meaning |
+|---|---|
+| `LOCATED_IN` | Place or asset sits inside a larger place |
+| `MEASURES` | Indicator measures a topic |
+| `DERIVED_FROM` | Claim or indicator comes from a source |
+| `PUBLISHED_BY` | Source or document comes from an institution |
+| `RESPONSIBLE_FOR` | Institution is responsible for a service or asset |
+| `REPORTS_ON` | Document covers a place, topic or event |
+| `CONTRADICTS` | Two sources or claims disagree; links to `source_conflict` (§5.5) |
+| `CANDIDATE_FOR` | Candidate source might support a topic or place |
+
+```sql
+create table graph_node (
+  node_id    text primary key,              -- '{type}:{natural key}'
+  node_type  text not null,
+  label      text not null,
+  props      jsonb not null default '{}',
+  origin     text not null check (origin in ('generated', 'curated')),
+  release_tag text
+);
+
+create table graph_edge (
+  src_id     text references graph_node(node_id),
+  dst_id     text references graph_node(node_id),
+  edge_type  text not null,
+  props      jsonb not null default '{}',   -- weights, periods, confidence
+  origin     text not null check (origin in ('generated', 'curated')),
+  evidence   jsonb,                         -- source_ids, transform_run_id
+  primary key (src_id, dst_id, edge_type)
+);
+```
+
+Rules:
+- Generated nodes and edges are rebuilt from harmonised rows, marts and claims at each release. Curated ones live as YAML in the repo and are reviewed by PR.
+- Every edge carries evidence. An edge with no evidence is not served.
+- No nodes for private individuals. Entity types follow §5.3 and the privacy filter (§9).
+- The graph never stores numbers that are not already in a mart or claim. It links; it does not compute.
+- If query load needs it, the same tables can be loaded into Apache AGE or a graph database. The schema is the contract, not the engine.
 
 ## 6. Travel-time service
 
