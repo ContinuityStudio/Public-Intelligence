@@ -66,6 +66,27 @@ Boundary: service requests measure *reported faults*, not outages. Reporting rat
 
 Exit for the water topic: meets the coverage bar, with methods, exports and claims.
 
+### 1.4 Work packages
+
+Tracking card: [#39 SEED-00](https://github.com/ContinuityStudio/Public-Intelligence/issues/39). All Phase 1 cards sit in the milestone *Phase 1: Cape Town coverage seed*.
+
+| Group | Cards | Where described |
+|---|---|---|
+| Backbone | PLT-01 to PLT-11 | [`pi_platform/BLUEPRINT.md`](../../pi_platform/BLUEPRINT.md) |
+| Search | PLT-17 to PLT-23, AI-01 to AI-05 | [`pi_platform/BLUEPRINT.md`](../../pi_platform/BLUEPRINT.md) |
+| Water (anchor topic) | INF-01 to INF-13 | [`domains/infrastructure/BLUEPRINT.md`](../../domains/infrastructure/BLUEPRINT.md) |
+| Other seed topics and decisions | SEED-01 to SEED-07 | Below |
+
+| ID | Title | Goal | Done when | Blocked by |
+|---|---|---|---|---|
+| [SEED-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/49) | Scope the municipal spending topic for Cape Town | Find the sources for a municipal spending topic at ward level or finer: City budget and capital project data, National Treasury municipal finance data (MFMA), and Municipal Money. For each: coverage, grain, licence, update cadence and how it links to place and time. Build on `docs/products/04-civic-spending/research.md`. | A short section says whether the topic can meet the coverage bar (`03` §6.1) in Phase 1, lists the sources with licences, and proposes the first indicator. | — |
+| [SEED-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/50) | Scope the electricity topic for Cape Town | Find the sources for an electricity topic: electricity complaint codes in C3 service requests, City outage and load-shedding data, Eskom versus City supply areas, and planned-maintenance notices. For each: coverage, grain, licence and how it links to place and time. | The research note says whether the topic can meet the coverage bar in Phase 1, lists the sources with licences, and flags areas the City does not supply directly. | — |
+| [SEED-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/52) | Map all C3 complaint types to topics | Service requests cut across every topic. Map every C3 complaint type in `cct_service_requests` to a topic in the taxonomy, or mark it `unmapped` with a reason. Water codes follow INF-02; do not change them here. | Every complaint type seen in the fixtures and in the profile is mapped or marked `unmapped`. A test fails on an unknown type or an unknown topic. | PLT-18 |
+| [SEED-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/40) | Decision: gazetteer authority for Cape Town places | Decide which sources are the authority for Cape Town suburb names, informal settlement names and aliases in the gazetteer (`docs/architecture/01-shared-data-foundation.md` §5.6). Candidates include City of Cape Town open data layers, Stats SA main and sub places, and OSM. Record licence and update cadence for each. | The decision, with reasons and licences, is recorded in 01 §5.6 and `docs/architecture/00-system-architecture.md` §8 marks it decided. | — |
+| [SEED-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/41) | Decision: live-fetch policy for source discovery | Write the policy for touchpoint H (`02` §3): which domains source discovery may query in real time, rate limits, robots.txt and terms handling, what is snapshotted, and what may be shown to users before verification. | The policy and a first domain allowlist are merged, and `00` §8 marks the question decided. | — |
+| [SEED-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/42) | Decision: verification checklist and reviewer capacity | Decide who reviews candidate sources, how often, and against what checklist (publisher identity, licence, method, coverage, personal data, stability). Set a target review time for high-demand candidates. | The checklist is in 03 §7, named reviewers or a rota exist, and `00` §8 marks the question decided. | — |
+| [SEED-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/43) | Test the name "Public Intelligence" with community organisations and municipal staff | "Intelligence" carries state-security associations in South Africa. Test how the name reads with at least 5 community organisations and 3 municipal staff, and note alternatives they suggest. | A findings note lists who was asked (by role, not name), what they understood, and a recommendation to keep or change the name. | — |
+
 ## Phase 1b — ClearSkies MVP (moved, after Phase 1)
 
 Unchanged scope. Starts once a science reviewer is found and SAAQIS/OpenAQ coverage for Cape Town is confirmed.
