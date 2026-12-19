@@ -23,13 +23,22 @@ that product's dbt models.
 
 ## 1. What we are building next
 
-Everything the first product (05 Infrastructure, Cape Town water) needs to reach a private
-release: more boundary vintages, a population denominator, indicator contracts, a privacy filter,
-a claims store, a small API and a light web shell. After that come the pieces that unblock other
-products: more connectors and the travel-time service.
+Phase 1 of the roadmap is now the **Cape Town coverage seed** (search-first decision,
+`00` §1.1; tracking card [#39](https://github.com/ContinuityStudio/Public-Intelligence/issues/39)).
+The platform needs two groups of work:
 
-**Not now:** the AI layer (Phase 2 in the roadmap, led by maintainers), entity resolution
-(needed first by 04 Civic spending), and Postgres serving (DuckDB is enough until Phase 3).
+- **Backbone for the first private release:** more boundary vintages, a population denominator,
+  indicator contracts, a privacy filter, a claims store with epistemic status, a small API and a
+  light web shell for search (PLT-01 to PLT-11).
+- **Search:** gazetteer, topic taxonomy, knowledge graph, graph walk, candidate source store,
+  coverage check and search API (PLT-17 to PLT-23), plus the first AI touchpoints for search
+  (AI-01 to AI-05, led by maintainers, with AI-03 open to anyone).
+
+After that come the pieces that unblock other topics: more connectors and the travel-time service.
+
+**Not now:** the rest of the AI layer (extraction, classification and narrative stay in Phase 2),
+entity resolution (needed first by 04 Civic spending), and Postgres serving (DuckDB is enough
+until Phase 3; graph and candidate tables start in DuckDB).
 
 ## 2. What exists today
 
@@ -59,6 +68,10 @@ products: more connectors and the travel-time service.
 | PLT-12 `osm` connector | 07 Healthcare, 10 Food, 12 ClearSkies |
 | PLT-13 `ckan` / `ocds` connectors | 04 Civic spending, 09 Education |
 | PLT-14 Travel-time service | 07 Healthcare, 08 Economic, 10 Food |
+| PLT-17 Gazetteer, PLT-18 Taxonomy | Query interpretation (AI-02), knowledge graph (PLT-19) |
+| PLT-19 Graph, PLT-20 Walk | Question agent (AI-04), search API (PLT-23), coverage check (PLT-22) |
+| PLT-21 Candidate store | Source discovery (AI-05) |
+| PLT-23 Search API | Web shell (PLT-07) |
 
 ## 4. Where the code goes
 
@@ -77,6 +90,17 @@ pi_platform/
   privacy/         suppression, location coarsening (PLT-04)
   claims/          claims store (PLT-05)
   routing/         travel times (PLT-14)
+  gazetteer/       places and aliases (PLT-17)
+  taxonomy/        topic taxonomy (PLT-18)
+  graph/           knowledge graph and walk (PLT-19, PLT-20)
+  candidates/      candidate source store (PLT-21)
+  coverage/        coverage check and requests (PLT-22)
+ai/
+  client.py        Claude API wrapper and call log (AI-01)
+  query/           query interpretation (AI-02)
+  agent/           question agent (AI-04)
+  discovery/       source discovery (AI-05)
+  evals/           gold sets, including Cape Town queries (AI-03)
 serving/
   api/             FastAPI (PLT-06)
 apps/
@@ -105,6 +129,23 @@ transform/
 | [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
 | [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Open |
 | [PLT-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/19) ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Open |
+
+**Search and AI (Phase 1 coverage seed, [#39](https://github.com/ContinuityStudio/Public-Intelligence/issues/39)).** Added 19 Dec 2026 for the search-first direction (`00` §1.1). Decision and topic cards (SEED-xx) are in the roadmap, Phase 1.4.
+
+| ID | Title | Skill | Size | Blocked by | Status |
+|---|---|---|---|---|---|
+| [PLT-17](https://github.com/ContinuityStudio/Public-Intelligence/issues/46) | Gazetteer v0: wards, suburbs and aliases | `geo`, `python` | M | SEED-04 (suburbs only) | Open |
+| [PLT-18](https://github.com/ContinuityStudio/Public-Intelligence/issues/47) | Topic taxonomy v0 | `python` | M | — | Open |
+| [PLT-19](https://github.com/ContinuityStudio/Public-Intelligence/issues/51) | Knowledge graph v0: schema and builder | `python`, `dbt` | L | PLT-17, PLT-18 | Open |
+| [PLT-20](https://github.com/ContinuityStudio/Public-Intelligence/issues/53) | Graph walk | `python` | M | PLT-19 | Open |
+| [PLT-21](https://github.com/ContinuityStudio/Public-Intelligence/issues/48) | Candidate source store and review CLI | `python` | M | — | Open |
+| [PLT-22](https://github.com/ContinuityStudio/Public-Intelligence/issues/54) | Coverage check and coverage requests | `python` | M | PLT-05, PLT-18, PLT-19 | Open |
+| [PLT-23](https://github.com/ContinuityStudio/Public-Intelligence/issues/57) | Search API and audience-lens parity | `python` | L | PLT-06, PLT-20, PLT-22, AI-02 | Open |
+| [AI-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/44) | ai/client.py wrapper with call log | `python` | M | — | Open |
+| [AI-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/55) | Query interpretation (touchpoint G) | `python`, `ai` | M | AI-01, AI-03, PLT-17, PLT-18 | Open |
+| [AI-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/45) ⭐ | Gold set: Cape Town search queries | `data-research` | M | — | Open |
+| [AI-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/56) | Question agent over the graph (touchpoint F) | `python`, `ai` | L | AI-01, PLT-05, PLT-20 | Open |
+| [AI-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/58) | Source discovery (touchpoint H) | `python`, `ai` | M | SEED-05, PLT-21, AI-02 | Later |
 
 ### PLT-01: Boundary vintages and crosswalk
 
@@ -207,6 +248,86 @@ transform/
 - **Goal:** one command that checks a contributor's setup: Python version, `uv sync` done, dbt
   profile found, DuckDB spatial and H3 extensions load, fixtures present.
 - **Done when:** it prints a clear pass or fail line per check and exits non-zero on failure.
+
+### PLT-17: Gazetteer v0: wards, suburbs and aliases
+
+- **Goal:** Build `gazetteer_place` and `gazetteer_alias` (`01` §5.6) in DuckDB. Start with the municipality and 2026 wards from `harm_geo_boundary`; add suburbs once SEED-04 names the source. Aliases live in a reviewed YAML file. Add `pi gazetteer lookup <text>`.
+- **Touches:** `pi_platform/gazetteer/`, `transform/models/harmonised/`, `pi_platform/cli.py`, tests.
+- **Done when:** Fixture tests resolve ward numbers, the municipality and at least 10 aliases to the right `place_id`. Every place has a parent chain up to the municipality. Unknown text returns no match, never a guess.
+- **Blocked by:** SEED-04 (suburbs only).
+
+### PLT-18: Topic taxonomy v0
+
+- **Goal:** Define `topic` and `topic_indicator` (`01` §5.7) as YAML in the repo, with a loader and `pi taxonomy-check`. Seed it with the Phase 1 topics (water and sanitation, service requests, municipal spending, electricity) and their synonyms, taken from the topic packs.
+- **Touches:** `pi_platform/taxonomy/`, `taxonomy/topics.yaml`, `pi_platform/cli.py`, CI workflow, tests.
+- **Done when:** The check runs in CI. It fails on duplicate synonyms across topics, unknown parent topics, and `topic_indicator` rows that name a contract that does not exist (once PLT-03 lands).
+
+### PLT-19: Knowledge graph v0: schema and builder
+
+- **Goal:** Build `graph_node` and `graph_edge` (`01` §5.8) in DuckDB. Generate nodes and edges from the source registry, gazetteer and topic taxonomy, plus curated YAML for institutions and responsibilities. Indicator and Claim nodes join when PLT-03 and PLT-05 land.
+- **Touches:** `pi_platform/graph/`, `graph/curated/*.yaml`, Dagster asset, tests.
+- **Done when:** Building from fixtures gives Place, Topic, Source and Institution nodes with `LOCATED_IN`, `PUBLISHED_BY` and `RESPONSIBLE_FOR` edges. A test fails if any edge has no evidence. Rebuilding twice gives the same graph.
+- **Blocked by:** PLT-17, PLT-18.
+
+### PLT-20: Graph walk
+
+- **Goal:** A deterministic `walk_graph(start_nodes, edge_types, max_depth)` that returns nodes, edges and their evidence, used by the question agent and the search API. No AI.
+- **Touches:** `pi_platform/graph/walk.py`, tests.
+- **Done when:** Fixture tests: starting from a ward and the water topic returns the expected sources and institutions; edges without evidence never appear; `max_depth` is respected; results are stable in order.
+- **Blocked by:** PLT-19.
+
+### PLT-21: Candidate source store and review CLI
+
+- **Goal:** Build `candidate_source` and `candidate_query` (`01` §1.1) with an append-only status history, and `pi candidates list | review | promote | reject`. Promote writes a draft registry entry for a PR; reject requires a reason.
+- **Touches:** `pi_platform/candidates/`, `pi_platform/cli.py`, tests.
+- **Done when:** Tests cover add, repeat request (count goes up), review, reject without a reason (fails), reject with a reason, and promote (draft registry YAML written, status `verified`). Snapshots go through the raw-zone writer.
+
+### PLT-22: Coverage check and coverage requests
+
+- **Goal:** `pi coverage` computes which topic × place pairs meet the coverage bar (`03` §6.1). Add the `coverage_request` table (`03` §6.2) and a function to log a request; contact details stay out of it.
+- **Touches:** `pi_platform/coverage/`, `pi_platform/cli.py`, tests.
+- **Done when:** Fixture tests show a pair failing for each missing condition and passing when all are met. Request counts aggregate per place × topic. No personal data in the table.
+- **Blocked by:** PLT-05, PLT-18, PLT-19.
+
+### PLT-23: Search API and audience-lens parity
+
+- **Goal:** `GET /search?q=&lens=` returns the result payload: resolved query, `claims[]` with epistemic status, `candidates[]` kept apart, graph path, coverage state, and `not_covered_yet` details when needed. Lenses change presentation fields only (`03` §8).
+- **Touches:** `serving/api/`, tests.
+- **Done when:** The response schema makes `claims[]` and `candidates[]` separate and required. A snapshot test shows the same claim IDs, limitations and conflict IDs for every lens. Tests run on fixtures.
+- **Blocked by:** PLT-06, PLT-20, PLT-22, AI-02.
+
+### AI-01: ai/client.py wrapper with call log
+
+- **Goal:** One wrapper for every Claude API call (`02` §4). It logs model, prompt version, input hash, output, token usage, latency, stop reason and run ID, and checks `stop_reason` before reading content.
+- **Touches:** `ai/client.py`, `ai/__init__.py`, tests.
+- **Done when:** Tests with a stubbed client show every call written to the log with all fields, and a refusal or max-tokens stop handled without reading empty content. No network calls in CI.
+
+### AI-02: Query interpretation (touchpoint G)
+
+- **Goal:** Turn free text into `places[]`, `topics[]`, `period`, `intent` and `ambiguities[]` with structured outputs (`02` §3 G). Places resolve through the gazetteer and topics through the taxonomy; the model never decides them alone.
+- **Touches:** `ai/query/`, `ai/evals/search/`, tests.
+- **Done when:** The eval runner scores the AI-03 gold set and reports resolution accuracy and wrongly resolved places. CI uses recorded responses, not live calls. Out-of-area places return `not covered yet`.
+- **Blocked by:** AI-01, AI-03, PLT-17, PLT-18.
+
+### AI-03 ⭐: Gold set: Cape Town search queries
+
+- **Goal:** Write 200+ realistic Cape Town search queries with the expected place, topic, period and intent (`02` §6, touchpoint G). Include misspellings, suburb names that span wards, isiXhosa and Afrikaans place names, and queries outside the pilot area.
+- **Touches:** `ai/evals/search/query_interpretation.yaml`.
+- **Done when:** The file has 200+ queries, each with expected fields or `unresolved`, and at least 20 each of misspellings, other languages and out-of-area queries.
+
+### AI-04: Question agent over the graph (touchpoint F)
+
+- **Goal:** Assemble the result for a resolved query: walk the graph, read claims and indicator values, list candidate sources separately (`02` §3 F). Any prose cites claims and follows the touchpoint E validator.
+- **Touches:** `ai/agent/`, `ai/evals/search/`, tests.
+- **Done when:** Evals report answer correctness and citation rate, and the hard gate holds: unverified material in answers is 0. With no covered evidence the agent returns `not covered yet`, never a generated answer.
+- **Blocked by:** AI-01, PLT-05, PLT-20.
+
+### AI-05: Source discovery (touchpoint H)
+
+- **Goal:** When a query resolves but has no or thin verified evidence, search the allowlisted domains, snapshot results and store them as candidates (`02` §3 H). Never extract numbers into answers.
+- **Touches:** `ai/discovery/`, `ai/evals/search/`, tests.
+- **Done when:** Evals report reviewer acceptance rate, and the hard gate holds: off-allowlist fetches are 0. Every candidate has a snapshot and the query that found it.
+- **Blocked by:** SEED-05, PLT-21, AI-02.
 
 ## 6. Rules for platform code
 
@@ -321,7 +442,8 @@ Production deploys only if they pass. There is no QA branch: staging does that j
 
 - Choose the population denominator (blocks PLT-02).
 - Set up the hosting in section 9 (accounts, secrets, access list).
-- Lead the AI layer in Phase 2.
+- Lead the AI layer, starting with the search touchpoints (AI-01 to AI-05).
+- Make the Phase 1 decisions in the roadmap (SEED-04 to SEED-06).
 
 ## 11. Open questions
 

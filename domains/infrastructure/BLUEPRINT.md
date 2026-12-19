@@ -113,7 +113,7 @@ another product's marts. They read published contracts only.
 | [INF-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/29) | Observation claims from the marts | `python` | M | INF-05, PLT-05 | Open |
 | [INF-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/30) ⭐ | `methods.md` with source-bias section | `docs` | S | — | Open |
 | [INF-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/31) ⭐ | Extend fixtures: several months, `WINF` codes, a provisional month | `python` | S | — | Open |
-| [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward page: funnel plot, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Open |
+| [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward water section: funnel plot, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Open |
 | [INF-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/33) | Sanitation v1.1: `SEW` and `SINF` groups on the same pipeline | `dbt`, `data-research` | M | INF-05 | Later |
 
 ### INF-01: Update the spec with the research findings
@@ -212,9 +212,9 @@ another product's marts. They read published contracts only.
 - **Done when:** fixtures stay small (under 200 rows), come from the live open layer (note the
   query and date in `tests/fixtures/README.md`), and contain no free-text field values.
 
-### INF-13: Ward page
+### INF-13: Ward water section
 
-- **Goal:** a mobile-first page per ward: funnel-plot position, trend chart with a provisional
+- **Goal:** the water section of a ward's search result page (`00` §1.1): funnel-plot position, trend chart with a provisional
   hatch, the reporting-intensity baseline, caveats, and links to source and method.
 - **Done when:** the page weighs under 500 KB on first load, works without a map, prints on one
   A4 page, and shows every caveat in `question.yaml`.
