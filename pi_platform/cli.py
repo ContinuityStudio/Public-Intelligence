@@ -1,4 +1,4 @@
-"""Command line: pi registry-check | fetch | stage | run | gates-check"""
+"""Command line: pi registry-check | fetch | stage | run | gates-check | contract-check"""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 
+from pi_platform.contracts import check as contracts
 from pi_platform.gates import check as gates
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
@@ -24,6 +25,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("source_id")
     g = sub.add_parser("gates-check", help="report feasibility gates for every product")
     g.add_argument("--require-pass", action="store_true")
+    c = sub.add_parser("contract-check", help="validate every indicator contract and warehouse columns")
+    c.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    c.add_argument("--require-warehouse", action="store_true", help="fail if contracts exist and warehouse is missing")
+    c.add_argument("--base-ref", help="git ref to compare published contract versions against")
     args = p.parse_args(argv)
 
     if args.cmd == "registry-check":
@@ -33,6 +38,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "gates-check":
         return gates.run(require_pass=args.require_pass)
+    if args.cmd == "contract-check":
+        return contracts.run(
+            warehouse=args.warehouse,
+            require_warehouse=args.require_warehouse,
+            base_ref=args.base_ref,
+        )
     if args.cmd in ("fetch", "run"):
         try:
             out = fetch_source(args.source_id, where_override=args.where)

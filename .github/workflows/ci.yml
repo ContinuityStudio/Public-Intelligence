@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
@@ -23,6 +25,13 @@ jobs:
         run: uv run pi registry-check
       - name: Feasibility gates (report)
         run: uv run pi gates-check
+      - name: Indicator contracts
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            uv run pi contract-check --base-ref "origin/${{ github.base_ref }}"
+          else
+            uv run pi contract-check
+          fi
       - name: dbt manifest (target/ is not committed)
         working-directory: transform
         run: uv run dbt parse --profiles-dir .
