@@ -1,0 +1,1354 @@
+version: '1.0'
+description: Gold set for Cape Town search query interpretation (AI-03)
+total_queries: 225
+queries:
+- query: Water leak report in Khayelitsha
+  expected_place: Khayelitsha
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Khayelitsha 2026
+  expected_place: Khayelitsha
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Khayelitsha
+  expected_place: Khayelitsha
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Khayelitsha
+  expected_place: Khayelitsha
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Khayelitsha
+  expected_place: Khayelitsha
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Mitchells Plain
+  expected_place: Mitchells Plain
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Mitchells Plain 2026
+  expected_place: Mitchells Plain
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Mitchells Plain
+  expected_place: Mitchells Plain
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Mitchells Plain
+  expected_place: Mitchells Plain
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Mitchells Plain
+  expected_place: Mitchells Plain
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Bellville
+  expected_place: Bellville
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Bellville 2026
+  expected_place: Bellville
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Bellville
+  expected_place: Bellville
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Bellville
+  expected_place: Bellville
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Bellville
+  expected_place: Bellville
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Rondebosch
+  expected_place: Rondebosch
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Rondebosch 2026
+  expected_place: Rondebosch
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Rondebosch
+  expected_place: Rondebosch
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Rondebosch
+  expected_place: Rondebosch
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Rondebosch
+  expected_place: Rondebosch
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Claremont
+  expected_place: Claremont
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Claremont 2026
+  expected_place: Claremont
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Claremont
+  expected_place: Claremont
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Claremont
+  expected_place: Claremont
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Claremont
+  expected_place: Claremont
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Wynberg
+  expected_place: Wynberg
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Wynberg 2026
+  expected_place: Wynberg
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Wynberg
+  expected_place: Wynberg
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Wynberg
+  expected_place: Wynberg
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Wynberg
+  expected_place: Wynberg
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Observatory
+  expected_place: Observatory
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Observatory 2026
+  expected_place: Observatory
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Observatory
+  expected_place: Observatory
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Observatory
+  expected_place: Observatory
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Observatory
+  expected_place: Observatory
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Woodstock
+  expected_place: Woodstock
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Woodstock 2026
+  expected_place: Woodstock
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Woodstock
+  expected_place: Woodstock
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Woodstock
+  expected_place: Woodstock
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Woodstock
+  expected_place: Woodstock
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Camps Bay
+  expected_place: Camps Bay
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Camps Bay 2026
+  expected_place: Camps Bay
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Camps Bay
+  expected_place: Camps Bay
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Camps Bay
+  expected_place: Camps Bay
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Camps Bay
+  expected_place: Camps Bay
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Sea Point
+  expected_place: Sea Point
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Sea Point 2026
+  expected_place: Sea Point
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Sea Point
+  expected_place: Sea Point
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Sea Point
+  expected_place: Sea Point
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Sea Point
+  expected_place: Sea Point
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Muizenberg
+  expected_place: Muizenberg
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Muizenberg 2026
+  expected_place: Muizenberg
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Muizenberg
+  expected_place: Muizenberg
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Muizenberg
+  expected_place: Muizenberg
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Muizenberg
+  expected_place: Muizenberg
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Gugulethu
+  expected_place: Gugulethu
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Gugulethu 2026
+  expected_place: Gugulethu
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Gugulethu
+  expected_place: Gugulethu
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Gugulethu
+  expected_place: Gugulethu
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Gugulethu
+  expected_place: Gugulethu
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Athlone
+  expected_place: Athlone
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Athlone 2026
+  expected_place: Athlone
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Athlone
+  expected_place: Athlone
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Athlone
+  expected_place: Athlone
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Athlone
+  expected_place: Athlone
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Somerset West
+  expected_place: Somerset West
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Somerset West 2026
+  expected_place: Somerset West
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Somerset West
+  expected_place: Somerset West
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Somerset West
+  expected_place: Somerset West
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Somerset West
+  expected_place: Somerset West
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Durbanville
+  expected_place: Durbanville
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Durbanville 2026
+  expected_place: Durbanville
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Durbanville
+  expected_place: Durbanville
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Durbanville
+  expected_place: Durbanville
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Durbanville
+  expected_place: Durbanville
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Table View
+  expected_place: Table View
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Table View 2026
+  expected_place: Table View
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Table View
+  expected_place: Table View
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Table View
+  expected_place: Table View
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Table View
+  expected_place: Table View
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Milnerton
+  expected_place: Milnerton
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Milnerton 2026
+  expected_place: Milnerton
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Milnerton
+  expected_place: Milnerton
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Milnerton
+  expected_place: Milnerton
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Milnerton
+  expected_place: Milnerton
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Goodwood
+  expected_place: Goodwood
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Goodwood 2026
+  expected_place: Goodwood
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Goodwood
+  expected_place: Goodwood
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Goodwood
+  expected_place: Goodwood
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Goodwood
+  expected_place: Goodwood
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Parow
+  expected_place: Parow
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Parow 2026
+  expected_place: Parow
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Parow
+  expected_place: Parow
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Parow
+  expected_place: Parow
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Parow
+  expected_place: Parow
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Hout Bay
+  expected_place: Hout Bay
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Hout Bay 2026
+  expected_place: Hout Bay
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Hout Bay
+  expected_place: Hout Bay
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Hout Bay
+  expected_place: Hout Bay
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Hout Bay
+  expected_place: Hout Bay
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Constantia
+  expected_place: Constantia
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Constantia 2026
+  expected_place: Constantia
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Constantia
+  expected_place: Constantia
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Constantia
+  expected_place: Constantia
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Constantia
+  expected_place: Constantia
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Fish Hoek
+  expected_place: Fish Hoek
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Fish Hoek 2026
+  expected_place: Fish Hoek
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Fish Hoek
+  expected_place: Fish Hoek
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Fish Hoek
+  expected_place: Fish Hoek
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Fish Hoek
+  expected_place: Fish Hoek
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Kommetjie
+  expected_place: Kommetjie
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Kommetjie 2026
+  expected_place: Kommetjie
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Kommetjie
+  expected_place: Kommetjie
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Kommetjie
+  expected_place: Kommetjie
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Kommetjie
+  expected_place: Kommetjie
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Langa
+  expected_place: Langa
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Langa 2026
+  expected_place: Langa
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Langa
+  expected_place: Langa
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Langa
+  expected_place: Langa
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Langa
+  expected_place: Langa
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Nyanga
+  expected_place: Nyanga
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Nyanga 2026
+  expected_place: Nyanga
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Nyanga
+  expected_place: Nyanga
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Nyanga
+  expected_place: Nyanga
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Nyanga
+  expected_place: Nyanga
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Delft
+  expected_place: Delft
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Delft 2026
+  expected_place: Delft
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Delft
+  expected_place: Delft
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Delft
+  expected_place: Delft
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Delft
+  expected_place: Delft
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Eerste River
+  expected_place: Eerste River
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Eerste River 2026
+  expected_place: Eerste River
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Eerste River
+  expected_place: Eerste River
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Eerste River
+  expected_place: Eerste River
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Eerste River
+  expected_place: Eerste River
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Kuils River
+  expected_place: Kuils River
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Kuils River 2026
+  expected_place: Kuils River
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Kuils River
+  expected_place: Kuils River
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Kuils River
+  expected_place: Kuils River
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Kuils River
+  expected_place: Kuils River
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Brackenfell
+  expected_place: Brackenfell
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Brackenfell 2026
+  expected_place: Brackenfell
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Brackenfell
+  expected_place: Brackenfell
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Brackenfell
+  expected_place: Brackenfell
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Brackenfell
+  expected_place: Brackenfell
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Water leak report in Kraaifontein
+  expected_place: Kraaifontein
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Power outage schedule Kraaifontein 2026
+  expected_place: Kraaifontein
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: standard
+- query: Sewer spill near main road Kraaifontein
+  expected_place: Kraaifontein
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: standard
+- query: Refuse removal day for Kraaifontein
+  expected_place: Kraaifontein
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: standard
+- query: Water meter replacement Kraaifontein
+  expected_place: Kraaifontein
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: standard
+- query: Watr leak in Khayelisha
+  expected_place: Khayelitsha
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Mitchels Plain sewer pipe burst
+  expected_place: Mitchells Plain
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Powe outages Rondeboshe
+  expected_place: Rondebosch
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Garbage bin not picked up Woodstok
+  expected_place: Woodstock
+  expected_topic: waste_management
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Stretlight broken Observatry
+  expected_place: Observatory
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Pothol on main rd Bellvil
+  expected_place: Bellville
+  expected_topic: roads
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Wter cut off Claremon
+  expected_place: Claremont
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Sewerage spil Gugulethu sec 2
+  expected_place: Gugulethu
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: No electrcity Camp Bay
+  expected_place: Camps Bay
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Dirty tap wter Sea Poin
+  expected_place: Sea Point
+  expected_topic: water_quality
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Bursted pipe Muisenberg beach
+  expected_place: Muizenberg
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Stormwatr drain blocked Athlon
+  expected_place: Athlone
+  expected_topic: stormwater
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Watr meter broken Somersit West
+  expected_place: Somerset West
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Trash collection schedule Durbanvil
+  expected_place: Durbanville
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: misspelling
+- query: Road work delay Tableview
+  expected_place: Table View
+  expected_topic: roads
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Electrcity meter faulty Milnertn
+  expected_place: Milnerton
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Watr pressure low Goodwd
+  expected_place: Goodwood
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Sewer pipe leaking Parow West
+  expected_place: Parow
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: No water supply Houtbay
+  expected_place: Hout Bay
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Power failur Constancia
+  expected_place: Constantia
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Burst pipe Fishook main rd
+  expected_place: Fish Hoek
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Watr quality report Kometjie
+  expected_place: Kommetjie
+  expected_topic: water_quality
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Refus bin missing Langa
+  expected_place: Langa
+  expected_topic: waste_management
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Street lites out Nyanga East
+  expected_place: Nyanga
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: report_fault
+  category: misspelling
+- query: Water cut Delft South ward 106
+  expected_place: Delft
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: misspelling
+- query: Imiphumela yamanzi eKhayelitsha
+  expected_place: Khayelitsha
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: multilingual
+- query: Umasipala weKapa amanzi eGugulethu
+  expected_place: Gugulethu
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: multilingual
+- query: Amanzi awekho eLanga namhlanje
+  expected_place: Langa
+  expected_topic: water
+  expected_period: today
+  expected_intent: check_status
+  category: multilingual
+- query: Umbane ucimile eNyanga
+  expected_place: Nyanga
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: check_status
+  category: multilingual
+- query: Ukuchitheka kwamanzi eMfuleni
+  expected_place: Mfuleni
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Izikhalazo zamazi eMitchells Plain
+  expected_place: Mitchells Plain
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Amanzi mdaka ePhilippi
+  expected_place: Philippi
+  expected_topic: water_quality
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Izitalato ezingakhanyiyo eKhayelitsha
+  expected_place: Khayelitsha
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Wateronderbreking in Bellville vandag
+  expected_place: Bellville
+  expected_topic: water
+  expected_period: today
+  expected_intent: check_status
+  category: multilingual
+- query: Roolpyp gebreek in Durbanville
+  expected_place: Durbanville
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Kragonderbreking skedule Parow 2026
+  expected_place: Parow
+  expected_topic: electricity
+  expected_period: '2026'
+  expected_intent: check_status
+  category: multilingual
+- query: Vuil water in Somerset-Wes
+  expected_place: Somerset West
+  expected_topic: water_quality
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Vullisverwydering skedule Rondebosch
+  expected_place: Rondebosch
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: check_status
+  category: multilingual
+- query: Slaggat op Hoofweg Claremont
+  expected_place: Claremont
+  expected_topic: roads
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Waterdruk laag in Goodwood
+  expected_place: Goodwood
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Rioolpyp lek in Milnerton
+  expected_place: Milnerton
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Moederstad waterbeperkings 2026
+  expected_place: Cape Town
+  expected_topic: water_policy
+  expected_period: '2026'
+  expected_intent: policy_inquiry
+  category: multilingual
+- query: Damvlakte Kaapstad Januarie 2026
+  expected_place: Cape Town
+  expected_topic: water_supply
+  expected_period: 2026-01
+  expected_intent: check_status
+  category: multilingual
+- query: Amanzi acimile eKhayelitsha Site C
+  expected_place: Khayelitsha
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: multilingual
+- query: Ukusikwa kwamanzi eDelft
+  expected_place: Delft
+  expected_topic: water
+  expected_period: recent
+  expected_intent: check_status
+  category: multilingual
+- query: Straatligte werk nie in Brackenfell
+  expected_place: Brackenfell
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Water meter vervanging Kuilsrivier
+  expected_place: Kuils River
+  expected_topic: water
+  expected_period: recent
+  expected_intent: service_request
+  category: multilingual
+- query: Geen krag in Kraaifontein nie
+  expected_place: Kraaifontein
+  expected_topic: electricity
+  expected_period: today
+  expected_intent: check_status
+  category: multilingual
+- query: Izibi azicholwanga eGugulethu
+  expected_place: Gugulethu
+  expected_topic: waste_management
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Water lekage eKhayelitsha Ward 116
+  expected_place: Khayelitsha Ward 116
+  expected_topic: water
+  expected_period: recent
+  expected_intent: report_fault
+  category: multilingual
+- query: Water leak in Johannesburg CBD
+  expected_place: unresolved
+  expected_topic: water
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Power outage Durban North
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Sewer overflow Pretoria Central
+  expected_place: unresolved
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Refuse collection schedule Soweto
+  expected_place: unresolved
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: unresolved
+  category: out_of_area
+- query: Pothole on N1 near Bloemfontein
+  expected_place: unresolved
+  expected_topic: roads
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water restrictions Gqeberha 2026
+  expected_place: unresolved
+  expected_topic: water_policy
+  expected_period: '2026'
+  expected_intent: unresolved
+  category: out_of_area
+- query: Loadshedding schedule Sandton
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: current
+  expected_intent: unresolved
+  category: out_of_area
+- query: Dam levels Vaal Dam 2026
+  expected_place: unresolved
+  expected_topic: water_supply
+  expected_period: '2026'
+  expected_intent: unresolved
+  category: out_of_area
+- query: Streetlight outage Pietermaritzburg
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Tap water quality Kimberley
+  expected_place: unresolved
+  expected_topic: water_quality
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water outage Stellenbosch Central
+  expected_place: unresolved
+  expected_topic: water
+  expected_period: today
+  expected_intent: unresolved
+  category: out_of_area
+- query: Sewer leak Paarl East
+  expected_place: unresolved
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Potholes R44 Franschhoek
+  expected_place: unresolved
+  expected_topic: roads
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Trash collection George Municipality
+  expected_place: unresolved
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water tariffs City of Tshwane 2026
+  expected_place: unresolved
+  expected_topic: water_tariff
+  expected_period: '2026'
+  expected_intent: unresolved
+  category: out_of_area
+- query: Power outage East London Central
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water leak London Oxford Street
+  expected_place: unresolved
+  expected_topic: water
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Power outage New York Brooklyn
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Sewer spill Sydney Harbour
+  expected_place: unresolved
+  expected_topic: sewerage
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Refuse collection Toronto Central
+  expected_place: unresolved
+  expected_topic: waste_management
+  expected_period: current
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water outage Polokwane Ward 12
+  expected_place: unresolved
+  expected_topic: water
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Streetlight repair Rustenburg
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water leak Hermanus Overstrand
+  expected_place: unresolved
+  expected_topic: water
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
+- query: Loadshedding Mbombela Nelspruit
+  expected_place: unresolved
+  expected_topic: electricity
+  expected_period: current
+  expected_intent: unresolved
+  category: out_of_area
+- query: Water cut Beaufort West
+  expected_place: unresolved
+  expected_topic: water
+  expected_period: recent
+  expected_intent: unresolved
+  category: out_of_area
