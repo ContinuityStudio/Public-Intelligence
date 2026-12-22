@@ -1,5 +1,8 @@
 # Public Intelligence: documentation
 
+Start with the [manifesto](MANIFESTO.md): why Public Intelligence exists and where it aims to go.
+It is a statement of vision. Decisions live in `architecture/`.
+
 | Folder | What is in it |
 |---|---|
 | [`architecture/`](architecture/) | The whole system: architecture, shared data foundation, AI, governance, pipeline, roadmap |
