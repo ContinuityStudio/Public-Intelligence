@@ -25,13 +25,6 @@ jobs:
         run: uv run pi registry-check
       - name: Feasibility gates (report)
         run: uv run pi gates-check
-      - name: Indicator contracts
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            uv run pi contract-check --base-ref "origin/${{ github.base_ref }}"
-          else
-            uv run pi contract-check
-          fi
       - name: dbt manifest (target/ is not committed)
         working-directory: transform
         run: uv run dbt parse --profiles-dir .
@@ -39,6 +32,13 @@ jobs:
         run: uv run dagster definitions validate -m pi_platform.orchestration.definitions
       - name: Tests (fixtures only, no live fetch; includes dbt build raw -> harmonised)
         run: uv run pytest -q
+      - name: Indicator contracts
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            uv run pi contract-check --require-warehouse --base-ref "origin/${{ github.base_ref }}"
+          else
+            uv run pi contract-check --require-warehouse
+          fi
 
   # A release goes to production only if every gate is passed and signed.
   release-gates:
