@@ -118,7 +118,12 @@ def check_published_immutability(
     current: dict[str, ContractSpec],
     baseline: dict[str, ContractSpec],
 ) -> list[str]:
-    """Fails if any previously published contract version changes or drops its columns."""
+    """Fails if any previously published contract version changes in any way.
+
+    The only permitted change is moving status from published to deprecated.
+    Every other field, including column nullability and descriptions, must
+    stay exactly as published.
+    """
     errors: list[str] = []
     for key, old_spec in sorted(baseline.items()):
         if old_spec.status != "published":
@@ -130,15 +135,42 @@ def check_published_immutability(
                 f"keep published versions and add a new version instead"
             )
             continue
-        if old_spec.column_map() != new_spec.column_map():
+        if new_spec.status not in ("published", "deprecated"):
             errors.append(
-                f"{key}: published contract v{old_spec.version} changed columns; "
-                f"breaking changes require a new version file ({old_spec.name}.v{old_spec.version + 1}.yaml)"
+                f"{key}: published contract v{old_spec.version} changed status "
+                f"from 'published' to '{new_spec.status}'; a published version "
+                f"may only stay published or move to deprecated"
+            )
+            continue
+        old_dump = old_spec.model_dump()
+        new_dump = new_spec.model_dump()
+        old_dump.pop("status")
+        new_dump.pop("status")
+        if old_dump != new_dump:
+            changed = sorted(
+                field_name
+                for field_name in old_dump
+                if old_dump[field_name] != new_dump[field_name]
+            )
+            errors.append(
+                f"{key}: published contract v{old_spec.version} changed "
+                f"{', '.join(changed)}; breaking changes require a new version "
+                f"file ({old_spec.name}.v{old_spec.version + 1}.yaml)"
             )
     return errors
 
 
-def _load_contracts_from_git_ref(base_ref: str, repo_root: Path) -> dict[str, ContractSpec] | None:
+def _load_contracts_from_git_ref(
+    base_ref: str, repo_root: Path
+) -> tuple[dict[str, ContractSpec] | None, list[str]]:
+    """Loads baseline contracts from a git ref, collecting per file errors.
+
+    Returns None for the contracts only when the baseline cannot be listed
+    at all, which the caller must surface as an error because an explicit
+    base ref was requested. A single unreadable or invalid baseline file is
+    reported and skipped so the remaining baseline contracts still get
+    checked instead of the whole run crashing.
+    """
     ls = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", base_ref, "domains"],
         cwd=repo_root,
@@ -147,11 +179,17 @@ def _load_contracts_from_git_ref(base_ref: str, repo_root: Path) -> dict[str, Co
         capture_output=True,
     )
     if ls.returncode != 0:
-        return None
+        detail = ls.stderr.strip() or f"git ls-tree exited with code {ls.returncode}"
+        return None, [
+            f"could not read baseline contracts from base ref '{base_ref}': {detail}; "
+            f"the published contract immutability check cannot run"
+        ]
     contracts: dict[str, ContractSpec] = {}
+    errors: list[str] = []
     for rel in sorted(ls.stdout.splitlines()):
         parts = Path(rel).parts
         if len(parts) == 4 and parts[0] == "domains" and parts[2] == "contracts" and parts[3].endswith(".yaml"):
+            key = f"{parts[1]}/{parts[3]}"
             show = subprocess.run(
                 ["git", "show", f"{base_ref}:{rel}"],
                 cwd=repo_root,
@@ -160,10 +198,20 @@ def _load_contracts_from_git_ref(base_ref: str, repo_root: Path) -> dict[str, Co
                 capture_output=True,
             )
             if show.returncode != 0:
+                detail = show.stderr.strip() or f"git show exited with code {show.returncode}"
+                errors.append(
+                    f"{key}: could not read baseline contract from base ref "
+                    f"'{base_ref}': {detail}; skipping it in the immutability check"
+                )
                 continue
-            key = f"{parts[1]}/{parts[3]}"
-            contracts[key] = validate_contract_yaml(parts[3], show.stdout)
-    return contracts
+            try:
+                contracts[key] = validate_contract_yaml(parts[3], show.stdout)
+            except Exception as exc:
+                errors.append(
+                    f"{key}: invalid baseline contract on base ref '{base_ref}': {exc}; "
+                    f"skipping it in the immutability check"
+                )
+    return contracts, errors
 
 
 def check_contracts(
@@ -195,7 +243,8 @@ def check_contracts(
         result.errors.extend(check_published_immutability(contracts, baseline))
     elif base_ref:
         repo_root = domains_root.resolve().parent
-        baseline = _load_contracts_from_git_ref(base_ref, repo_root)
+        baseline, baseline_errors = _load_contracts_from_git_ref(base_ref, repo_root)
+        result.errors.extend(baseline_errors)
         if baseline is not None:
             result.immutability_checked = True
             result.errors.extend(check_published_immutability(contracts, baseline))
