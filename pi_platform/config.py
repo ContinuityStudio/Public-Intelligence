@@ -44,6 +44,11 @@ def products_dir() -> Path:
     return Path(_path("PI_PRODUCTS_DIR", REPO_ROOT / "docs" / "products"))
 
 
+def ai_log_path() -> Path:
+    """JSON Lines call log for every Claude API call (02 §4). Same access tier as the inputs."""
+    return Path(_path("PI_AI_LOG", REPO_ROOT / "data" / "ai" / "calls.jsonl"))
+
+
 def user_agent() -> str:
     # Generic client name. A project contact address is added once the project owns one.
     return os.environ.get("PI_USER_AGENT", "public-intelligence-pipeline/0.1")
