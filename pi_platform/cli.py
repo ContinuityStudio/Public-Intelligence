@@ -1,4 +1,4 @@
-"""Command line: pi registry-check | fetch | stage | run | gates-check"""
+"""Command line: pi registry-check | fetch | stage | run | gates-check | taxonomy-check"""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import sys
 from pi_platform.gates import check as gates
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
+from pi_platform.taxonomy import check as taxonomy
 from pi_platform.validation.fields import SchemaChanged
 
 
@@ -24,6 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("source_id")
     g = sub.add_parser("gates-check", help="report feasibility gates for every product")
     g.add_argument("--require-pass", action="store_true")
+    sub.add_parser("taxonomy-check", help="validate the topic taxonomy and its indicator links")
     args = p.parse_args(argv)
 
     if args.cmd == "registry-check":
@@ -33,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "gates-check":
         return gates.run(require_pass=args.require_pass)
+    if args.cmd == "taxonomy-check":
+        return taxonomy.run()
     if args.cmd in ("fetch", "run"):
         try:
             out = fetch_source(args.source_id, where_override=args.where)
