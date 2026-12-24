@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from pi_platform.config import warehouse_path
+from pi_platform.contracts import check as contracts
 from pi_platform.gates import check as gates
 from pi_platform.gazetteer import store as gazetteer
 from pi_platform.pipeline import fetch_source, stage_latest
@@ -28,6 +29,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("source_id")
     g = sub.add_parser("gates-check", help="report feasibility gates for every product")
     g.add_argument("--require-pass", action="store_true")
+    c = sub.add_parser("contract-check", help="validate every indicator contract and warehouse columns")
+    c.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    c.add_argument("--require-warehouse", action="store_true", help="fail if contracts exist and warehouse is missing")
+    c.add_argument("--base-ref", help="git ref to compare published contract versions against")
     sub.add_parser("taxonomy-check", help="validate the topic taxonomy and its indicator links")
     gz = sub.add_parser("gazetteer", help="build the alias table or look up a place name")
     gz_sub = gz.add_subparsers(dest="gz_cmd", required=True)
@@ -45,6 +50,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "gates-check":
         return gates.run(require_pass=args.require_pass)
+    if args.cmd == "contract-check":
+        return contracts.run(
+            warehouse=args.warehouse,
+            require_warehouse=args.require_warehouse,
+            base_ref=args.base_ref,
+        )
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
     if args.cmd == "gazetteer":
