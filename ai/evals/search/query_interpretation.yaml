@@ -1,0 +1,1837 @@
+# Gold set for Cape Town search query interpretation.
+# Labels follow touchpoint G: places, topics, period, intent and ambiguities.
+# See closed_topics_note, period_rule and places_rule below for the labelling rules.
+version: '2.0'
+description: Gold set for Cape Town search query interpretation (AI-03), labelled against touchpoint G
+  output fields
+total_queries: 225
+closed_topics:
+- water_and_sanitation
+- service_requests
+- municipal_spending
+- electricity
+closed_topics_note: 'Short closed list used until the PLT-18 taxonomy lands on main. It follows the Phase
+  1 seed named for PLT-18: water and sanitation, service requests, municipal spending and electricity.
+  Sewerage and stormwater queries sit under water_and_sanitation. Refuse and road fault queries sit under
+  service_requests until the taxonomy grows separate keys for them. Replace these keys with the taxonomy
+  keys when taxonomy/topics.yaml exists.'
+closed_intents:
+- overview
+- trend
+- comparison
+- money
+- sources
+closed_intents_note: Intent is what the user wants back. Count and rate questions are overview unless
+  they ask how the number changed, how places compare, what it cost, or where the evidence comes from.
+closed_ambiguities:
+- spans_multiple_wards
+- broad_place
+period_rule: expected_period is latest, or a start and end date range. A bare year in the query means
+  that full calendar year. A named month means that full month. A named quarter means that full quarter.
+  Queries with no time, and relative words such as recent, current, today or last month, mean latest because
+  the gold set has no run date to anchor them to.
+places_rule: expected_places is a list. In area places use the resolved name, and a ward named in the
+  query stays in the place exactly as typed. Out of area queries use expected_outcome not_covered and
+  keep the place exactly as typed, never mapped to a Cape Town suburb. A suburb asked about by ward, with
+  no ward named, carries the spans_multiple_wards ambiguity.
+queries:
+- query: Why is there no water in Khayelitsha this morning
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Bellville power outage, when will the electricity be back
+  expected_places: [Bellville]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How many sewer complaints were reported in Claremont in 2025
+  expected_places: [Claremont]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What day is refuse collected in Durbanville
+  expected_places: [Durbanville]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Burst water pipe near the main road in Goodwood, what is happening
+  expected_places: [Goodwood]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Residents in Langa report low water pressure, is there a known fault
+  expected_places: [Langa]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: When is the next planned electricity outage in Delft
+  expected_places: [Delft]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How often are blocked drains reported in Woodstock
+  expected_places: [Woodstock]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Is the tap water safe to drink in Sea Point
+  expected_places: [Sea Point]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What water restrictions apply in Athlone in 2026
+  expected_places: [Athlone]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Streetlights are out on several roads in Hout Bay, how many reports are open
+  expected_places: [Hout Bay]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Sewer overflow in Fish Hoek near the main road, has it been reported
+  expected_places: [Fish Hoek]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Kuils River refuse bins were not emptied, what should residents expect
+  expected_places: [Kuils River]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How many water leaks were logged in Kraaifontein in 2024
+  expected_places: [Kraaifontein]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is the electricity outage schedule for Eerste River in January 2026
+  expected_places: [Eerste River]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Dirty tap water in Khayelitsha, are there quality results
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Potholes on the main road through Bellville, how many are still open
+  expected_places: [Bellville]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Claremont water meter readings look wrong, what is the process
+  expected_places: [Claremont]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Are there sewer spills in Durbanville in the first quarter of 2025
+  expected_places: [Durbanville]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-03-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How many households in Goodwood reported no electricity in 2025
+  expected_places: [Goodwood]
+  expected_topics: [electricity]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What service requests are open in Langa
+  expected_places: [Langa]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water cut in Delft since early today, any update
+  expected_places: [Delft]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Woodstock drain covers are missing, who is responsible
+  expected_places: [Woodstock]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How long do water repairs usually take in Sea Point
+  expected_places: [Sea Point]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Load shedding times for Athlone in 2026
+  expected_places: [Athlone]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is the sewer complaint rate in Hout Bay in 2025
+  expected_places: [Hout Bay]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Missed refuse collection in Fish Hoek in December 2025
+  expected_places: [Fish Hoek]
+  expected_topics: [service_requests]
+  expected_period: {start: '2025-12-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Why is there no water in Observatory this morning
+  expected_places: [Observatory]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Camps Bay power outage, when will the electricity be back
+  expected_places: [Camps Bay]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How many sewer complaints were reported in Muizenberg in 2025
+  expected_places: [Muizenberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What day is refuse collected in Table View
+  expected_places: [Table View]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Burst water pipe near the main road in Constantia, what is happening
+  expected_places: [Constantia]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Residents in Kommetjie report low water pressure, is there a known fault
+  expected_places: [Kommetjie]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: When is the next planned electricity outage in Brackenfell
+  expected_places: [Brackenfell]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How often are blocked drains reported in Wynberg
+  expected_places: [Wynberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Is the tap water safe to drink in Gugulethu
+  expected_places: [Gugulethu]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What water restrictions apply in Mitchells Plain in 2026
+  expected_places: [Mitchells Plain]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Streetlights are out on several roads in Rondebosch, how many reports are open
+  expected_places: [Rondebosch]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Sewer overflow in Somerset West near the main road, has it been reported
+  expected_places: [Somerset West]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Milnerton refuse bins were not emptied, what should residents expect
+  expected_places: [Milnerton]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How many water leaks were logged in Parow in 2024
+  expected_places: [Parow]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is the electricity outage schedule for Nyanga in January 2026
+  expected_places: [Nyanga]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Dirty tap water in Observatory, are there quality results
+  expected_places: [Observatory]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Potholes on the main road through Camps Bay, how many are still open
+  expected_places: [Camps Bay]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Muizenberg water meter readings look wrong, what is the process
+  expected_places: [Muizenberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Are there sewer spills in Table View in the first quarter of 2025
+  expected_places: [Table View]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-03-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How many households in Constantia reported no electricity in 2025
+  expected_places: [Constantia]
+  expected_topics: [electricity]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What service requests are open in Kommetjie
+  expected_places: [Kommetjie]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water cut in Brackenfell since early today, any update
+  expected_places: [Brackenfell]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Wynberg drain covers are missing, who is responsible
+  expected_places: [Wynberg]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How long do water repairs usually take in Gugulethu
+  expected_places: [Gugulethu]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Load shedding times for Mitchells Plain in 2026
+  expected_places: [Mitchells Plain]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is the sewer complaint rate in Rondebosch in 2025
+  expected_places: [Rondebosch]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Missed refuse collection in Somerset West in December 2025
+  expected_places: [Somerset West]
+  expected_topics: [service_requests]
+  expected_period: {start: '2025-12-01', end: '2025-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Are water complaints in Rondebosch rising between 2023 and 2025
+  expected_places: [Rondebosch]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Show the monthly trend for sewer complaints in Somerset West in 2025
+  expected_places: [Somerset West]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Have power outages in Milnerton increased from 2024 to 2025
+  expected_places: [Milnerton]
+  expected_topics: [electricity]
+  expected_period: {start: '2024-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Refuse complaints in Parow, are they going up or down between 2023 and 2025
+  expected_places: [Parow]
+  expected_topics: [service_requests]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How did water leak reports in Nyanga change between January 2025 and December 2025
+  expected_places: [Nyanga]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Observatory electricity faults by month in 2024
+  expected_places: [Observatory]
+  expected_topics: [electricity]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Is the sewer spill rate in Camps Bay falling between 2022 and 2025
+  expected_places: [Camps Bay]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2022-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Trend in blocked drain reports for Muizenberg in 2026
+  expected_places: [Muizenberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Have streetlight faults in Table View become more common between 2023 and 2026
+  expected_places: [Table View]
+  expected_topics: [electricity]
+  expected_period: {start: '2023-01-01', end: '2026-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water pressure complaints in Constantia over time, 2024 to 2026
+  expected_places: [Constantia]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2026-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How have service requests in Kommetjie changed in the first quarter of 2026
+  expected_places: [Kommetjie]
+  expected_topics: [service_requests]
+  expected_period: {start: '2026-01-01', end: '2026-03-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Monthly water outage reports in Brackenfell between July 2025 and December 2025
+  expected_places: [Brackenfell]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-07-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Are water complaints in Sea Point rising between 2023 and 2025
+  expected_places: [Sea Point]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Show the monthly trend for sewer complaints in Athlone in 2025
+  expected_places: [Athlone]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Have power outages in Hout Bay increased from 2024 to 2025
+  expected_places: [Hout Bay]
+  expected_topics: [electricity]
+  expected_period: {start: '2024-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Refuse complaints in Fish Hoek, are they going up or down between 2023 and 2025
+  expected_places: [Fish Hoek]
+  expected_topics: [service_requests]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How did water leak reports in Kuils River change between January 2025 and December 2025
+  expected_places: [Kuils River]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Kraaifontein electricity faults by month in 2024
+  expected_places: [Kraaifontein]
+  expected_topics: [electricity]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Is the sewer spill rate in Eerste River falling between 2022 and 2025
+  expected_places: [Eerste River]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2022-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Trend in blocked drain reports for Khayelitsha in 2026
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Have streetlight faults in Bellville become more common between 2023 and 2026
+  expected_places: [Bellville]
+  expected_topics: [electricity]
+  expected_period: {start: '2023-01-01', end: '2026-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water pressure complaints in Claremont over time, 2024 to 2026
+  expected_places: [Claremont]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2026-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How have service requests in Durbanville changed in the first quarter of 2026
+  expected_places: [Durbanville]
+  expected_topics: [service_requests]
+  expected_period: {start: '2026-01-01', end: '2026-03-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Monthly water outage reports in Goodwood between July 2025 and December 2025
+  expected_places: [Goodwood]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-07-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare water complaints in Somerset West and Sea Point in 2025
+  expected_places: [Somerset West, Sea Point]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which had more power outages in 2024, Milnerton or Athlone
+  expected_places: [Milnerton, Athlone]
+  expected_topics: [electricity]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Parow versus Hout Bay for sewer complaints in 2025
+  expected_places: [Parow, Hout Bay]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Is refuse collection more reliable in Nyanga than in Fish Hoek
+  expected_places: [Nyanga, Fish Hoek]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare electricity fault reports between Observatory and Kuils River in January 2026
+  expected_places: [Observatory, Kuils River]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which area reports more blocked drains, Camps Bay or Kraaifontein
+  expected_places: [Camps Bay, Kraaifontein]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water leaks in Muizenberg compared with Eerste River between 2023 and 2025
+  expected_places: [Muizenberg, Eerste River]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How does Table View rank against Khayelitsha for sewer spills in 2026
+  expected_places: [Table View, Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Service request volumes in Constantia and Bellville in the first quarter of 2025
+  expected_places: [Constantia, Bellville]
+  expected_topics: [service_requests]
+  expected_period: {start: '2025-01-01', end: '2025-03-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which suburb had fewer water cuts in 2025, Kommetjie or Claremont
+  expected_places: [Kommetjie, Claremont]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare streetlight faults in Brackenfell with Durbanville
+  expected_places: [Brackenfell, Durbanville]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Wynberg and Goodwood, where are tap water quality complaints higher in 2024
+  expected_places: [Wynberg, Goodwood]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare water complaints in Delft and Kommetjie in 2025
+  expected_places: [Delft, Kommetjie]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which had more power outages in 2024, Woodstock or Brackenfell
+  expected_places: [Woodstock, Brackenfell]
+  expected_topics: [electricity]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Sea Point versus Wynberg for sewer complaints in 2025
+  expected_places: [Sea Point, Wynberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Is refuse collection more reliable in Athlone than in Gugulethu
+  expected_places: [Athlone, Gugulethu]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare electricity fault reports between Hout Bay and Mitchells Plain in January 2026
+  expected_places: [Hout Bay, Mitchells Plain]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which area reports more blocked drains, Fish Hoek or Rondebosch
+  expected_places: [Fish Hoek, Rondebosch]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water leaks in Kuils River compared with Somerset West between 2023 and 2025
+  expected_places: [Kuils River, Somerset West]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How does Kraaifontein rank against Milnerton for sewer spills in 2026
+  expected_places: [Kraaifontein, Milnerton]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Service request volumes in Eerste River and Parow in the first quarter of 2025
+  expected_places: [Eerste River, Parow]
+  expected_topics: [service_requests]
+  expected_period: {start: '2025-01-01', end: '2025-03-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which suburb had fewer water cuts in 2025, Khayelitsha or Nyanga
+  expected_places: [Khayelitsha, Nyanga]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare streetlight faults in Bellville with Observatory
+  expected_places: [Bellville, Observatory]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Claremont and Camps Bay, where are tap water quality complaints higher in 2024
+  expected_places: [Claremont, Camps Bay]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How much did the city spend on water in Milnerton in 2025
+  expected_places: [Milnerton]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What was budgeted for electricity repairs in Parow in 2026
+  expected_places: [Parow]
+  expected_topics: [municipal_spending, electricity]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Cost of sewer upgrades in Nyanga between 2023 and 2025
+  expected_places: [Nyanga]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How much does refuse removal cost households in Observatory in 2026
+  expected_places: [Observatory]
+  expected_topics: [municipal_spending, service_requests]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Camps Bay water tariff charges in 2026, what will households pay
+  expected_places: [Camps Bay]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Municipal spending on blocked drains in Muizenberg in 2024
+  expected_places: [Muizenberg]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What did water pipe repairs in Table View cost in January 2026
+  expected_places: [Table View]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Budget for streetlight repairs in Constantia in 2025
+  expected_places: [Constantia]
+  expected_topics: [municipal_spending, electricity]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How much was spent fixing potholes in Kommetjie in 2025
+  expected_places: [Kommetjie]
+  expected_topics: [municipal_spending, service_requests]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Electricity spending in Brackenfell in the first quarter of 2026
+  expected_places: [Brackenfell]
+  expected_topics: [municipal_spending, electricity]
+  expected_period: {start: '2026-01-01', end: '2026-03-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is the cost of a replacement water meter in Wynberg
+  expected_places: [Wynberg]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: latest
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: City spending on sanitation in Gugulethu between 2024 and 2026
+  expected_places: [Gugulethu]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How much did the city spend on water in Hout Bay in 2025
+  expected_places: [Hout Bay]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What was budgeted for electricity repairs in Fish Hoek in 2026
+  expected_places: [Fish Hoek]
+  expected_topics: [municipal_spending, electricity]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Cost of sewer upgrades in Kuils River between 2023 and 2025
+  expected_places: [Kuils River]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How much does refuse removal cost households in Kraaifontein in 2026
+  expected_places: [Kraaifontein]
+  expected_topics: [municipal_spending, service_requests]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Eerste River water tariff charges in 2026, what will households pay
+  expected_places: [Eerste River]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Municipal spending on blocked drains in Khayelitsha in 2024
+  expected_places: [Khayelitsha]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2024-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What did water pipe repairs in Bellville cost in January 2026
+  expected_places: [Bellville]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Budget for streetlight repairs in Claremont in 2025
+  expected_places: [Claremont]
+  expected_topics: [municipal_spending, electricity]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: How much was spent fixing potholes in Durbanville in 2025
+  expected_places: [Durbanville]
+  expected_topics: [municipal_spending, service_requests]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Electricity spending in Goodwood in the first quarter of 2026
+  expected_places: [Goodwood]
+  expected_topics: [municipal_spending, electricity]
+  expected_period: {start: '2026-01-01', end: '2026-03-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is the cost of a replacement water meter in Langa
+  expected_places: [Langa]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: latest
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: City spending on sanitation in Delft between 2024 and 2026
+  expected_places: [Delft]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2024-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Show the sources behind the water outage numbers for Parow
+  expected_places: [Parow]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which dataset reports sewer complaints in Nyanga
+  expected_places: [Nyanga]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Where do the electricity outage figures for Observatory in 2025 come from
+  expected_places: [Observatory]
+  expected_topics: [electricity]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Evidence for refuse collection performance in Camps Bay, with sources
+  expected_places: [Camps Bay]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Muizenberg water quality results, which reports are they based on
+  expected_places: [Muizenberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Link the source documents for municipal spending in Table View in 2025
+  expected_places: [Table View]
+  expected_topics: [municipal_spending]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Show the sources behind the water outage numbers for Fish Hoek
+  expected_places: [Fish Hoek]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Which dataset reports sewer complaints in Kuils River
+  expected_places: [Kuils River]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Where do the electricity outage figures for Kraaifontein in 2025 come from
+  expected_places: [Kraaifontein]
+  expected_topics: [electricity]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Evidence for refuse collection performance in Eerste River, with sources
+  expected_places: [Eerste River]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Khayelitsha water quality results, which reports are they based on
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Link the source documents for municipal spending in Bellville in 2025
+  expected_places: [Bellville]
+  expected_topics: [municipal_spending]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: sources
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water outages in Khayelitsha by ward
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: [spans_multiple_wards]
+  expected_outcome: covered
+  category: standard
+- query: Which ward in Khayelitsha reported the most sewer complaints in 2025
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: [spans_multiple_wards]
+  expected_outcome: covered
+  category: standard
+- query: Sewer complaints across Khayelitsha wards between 2023 and 2025
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2023-01-01', end: '2025-12-31'}
+  expected_intent: trend
+  expected_ambiguities: [spans_multiple_wards]
+  expected_outcome: covered
+  category: standard
+- query: How much was spent on water in Khayelitsha in 2025, broken down by ward
+  expected_places: [Khayelitsha]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: [spans_multiple_wards]
+  expected_outcome: covered
+  category: standard
+- query: Sources for water complaint numbers in Khayelitsha by ward
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: sources
+  expected_ambiguities: [spans_multiple_wards]
+  expected_outcome: covered
+  category: standard
+- query: Water cut in Khayelitsha Ward 116
+  expected_places: [Khayelitsha Ward 116]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Sewer spill in Delft South ward 106
+  expected_places: [Delft South ward 106]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Compare water complaints in Khayelitsha and Mitchells Plain in 2025
+  expected_places: [Khayelitsha, Mitchells Plain]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: comparison
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Water and electricity outages in Delft in January 2026
+  expected_places: [Delft]
+  expected_topics: [water_and_sanitation, electricity]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Refuse and sewer complaints in Langa
+  expected_places: [Langa]
+  expected_topics: [service_requests, water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: What is happening with water in Cape Town
+  expected_places: [Cape Town]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: [broad_place]
+  expected_outcome: covered
+  category: standard
+- query: How much did the city spend on water in Delft in 2025 compared with Langa
+  expected_places: [Delft, Langa]
+  expected_topics: [municipal_spending, water_and_sanitation]
+  expected_period: {start: '2025-01-01', end: '2025-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: standard
+- query: Watr leak in Khayelisha
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Mitchels Plain sewer pipe burst
+  expected_places: [Mitchells Plain]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Powe outages Rondeboshe
+  expected_places: [Rondebosch]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Garbage bin not picked up Woodstok
+  expected_places: [Woodstock]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Stretlight broken Observatry
+  expected_places: [Observatory]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Pothol on main rd Bellvil
+  expected_places: [Bellville]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Wter cut off Claremon
+  expected_places: [Claremont]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Sewerage spil Gugulethu sec 2
+  expected_places: [Gugulethu]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: No electrcity Camp Bay
+  expected_places: [Camps Bay]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Dirty tap wter Sea Poin
+  expected_places: [Sea Point]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Bursted pipe Muisenberg beach
+  expected_places: [Muizenberg]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Stormwatr drain blocked Athlon
+  expected_places: [Athlone]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Watr meter broken Somersit West
+  expected_places: [Somerset West]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Trash collection schedule Durbanvil
+  expected_places: [Durbanville]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Road work delay Tableview
+  expected_places: [Table View]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Electrcity meter faulty Milnertn
+  expected_places: [Milnerton]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Watr pressure low Goodwd
+  expected_places: [Goodwood]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Sewer pipe leaking Parow West
+  expected_places: [Parow]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: No water supply Houtbay
+  expected_places: [Hout Bay]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Power failur Constancia
+  expected_places: [Constantia]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Burst pipe Fishook main rd
+  expected_places: [Fish Hoek]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Watr quality report Kometjie
+  expected_places: [Kommetjie]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Refus bin missing Langa
+  expected_places: [Langa]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Street lites out Nyanga East
+  expected_places: [Nyanga]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Water cut Delft South ward 106
+  expected_places: [Delft South ward 106]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: misspelling
+- query: Imiphumela yamanzi eKhayelitsha
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Umasipala weKapa amanzi eGugulethu
+  expected_places: [Gugulethu]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Amanzi awekho eLanga namhlanje
+  expected_places: [Langa]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Umbane ucimile eNyanga
+  expected_places: [Nyanga]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Ukuchitheka kwamanzi eMfuleni
+  expected_places: [Mfuleni]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Izikhalazo zamazi eMitchells Plain
+  expected_places: [Mitchells Plain]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Amanzi mdaka ePhilippi
+  expected_places: [Philippi]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Izitalato ezingakhanyiyo eKhayelitsha
+  expected_places: [Khayelitsha]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Wateronderbreking in Bellville vandag
+  expected_places: [Bellville]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Rioolpyp gebreek in Durbanville
+  expected_places: [Durbanville]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Kragonderbreking skedule Parow 2026
+  expected_places: [Parow]
+  expected_topics: [electricity]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Vuil water in Somerset-Wes
+  expected_places: [Somerset West]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Vullisverwydering skedule Rondebosch
+  expected_places: [Rondebosch]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Slaggat op Hoofweg Claremont
+  expected_places: [Claremont]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Waterdruk laag in Goodwood
+  expected_places: [Goodwood]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Rioolpyp lek in Milnerton
+  expected_places: [Milnerton]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Moederstad waterbeperkings 2026
+  expected_places: [Cape Town]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Damvlakte Kaapstad Januarie 2026
+  expected_places: [Cape Town]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-01-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Amanzi acimile eKhayelitsha Site C
+  expected_places: [Khayelitsha]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Ukusikwa kwamanzi eDelft
+  expected_places: [Delft]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Straatligte werk nie in Brackenfell
+  expected_places: [Brackenfell]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Water meter vervanging Kuilsrivier
+  expected_places: [Kuils River]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Geen krag in Kraaifontein nie
+  expected_places: [Kraaifontein]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Izibi azicholwanga eGugulethu
+  expected_places: [Gugulethu]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Water lekage eKhayelitsha Ward 116
+  expected_places: [Khayelitsha Ward 116]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: covered
+  category: multilingual
+- query: Water leak in Johannesburg CBD
+  expected_places: [Johannesburg CBD]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Power outage Durban North
+  expected_places: [Durban North]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Sewer overflow Pretoria Central
+  expected_places: [Pretoria Central]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Refuse collection schedule Soweto
+  expected_places: [Soweto]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Pothole on N1 near Bloemfontein
+  expected_places: [Bloemfontein]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water restrictions Gqeberha 2026
+  expected_places: [Gqeberha]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Loadshedding schedule Sandton
+  expected_places: [Sandton]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Dam levels Vaal Dam 2026
+  expected_places: [Vaal Dam]
+  expected_topics: [water_and_sanitation]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Streetlight outage Pietermaritzburg
+  expected_places: [Pietermaritzburg]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Tap water quality Kimberley
+  expected_places: [Kimberley]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water outage Stellenbosch Central
+  expected_places: [Stellenbosch Central]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Sewer leak Paarl East
+  expected_places: [Paarl East]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Potholes R44 Franschhoek
+  expected_places: [Franschhoek]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Trash collection George Municipality
+  expected_places: [George Municipality]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water tariffs City of Tshwane 2026
+  expected_places: [City of Tshwane]
+  expected_topics: [municipal_spending]
+  expected_period: {start: '2026-01-01', end: '2026-12-31'}
+  expected_intent: money
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Power outage East London Central
+  expected_places: [East London Central]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water leak London Oxford Street
+  expected_places: [London]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Power outage New York Brooklyn
+  expected_places: [New York Brooklyn]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Sewer spill Sydney Harbour
+  expected_places: [Sydney Harbour]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Refuse collection Toronto Central
+  expected_places: [Toronto Central]
+  expected_topics: [service_requests]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water outage Polokwane Ward 12
+  expected_places: [Polokwane Ward 12]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Streetlight repair Rustenburg
+  expected_places: [Rustenburg]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water leak Hermanus Overstrand
+  expected_places: [Hermanus Overstrand]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Loadshedding Mbombela Nelspruit
+  expected_places: [Mbombela Nelspruit]
+  expected_topics: [electricity]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
+- query: Water cut Beaufort West
+  expected_places: [Beaufort West]
+  expected_topics: [water_and_sanitation]
+  expected_period: latest
+  expected_intent: overview
+  expected_ambiguities: []
+  expected_outcome: not_covered
+  category: out_of_area
