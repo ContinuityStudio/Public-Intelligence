@@ -32,6 +32,16 @@ jobs:
         run: uv run dagster definitions validate -m pi_platform.orchestration.definitions
       - name: Tests (fixtures only, no live fetch; includes dbt build raw -> harmonised)
         run: uv run pytest -q
+      # The tests build their warehouse in a tmp dir, so stage the same
+      # fixtures into the default zones and dbt build the default warehouse
+      # path that the contract check below requires.
+      - name: Build fixture warehouse at default path
+        env:
+          PI_GIT_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p data
+          uv run python -c "from tests.conftest import stage_fixture_sources; stage_fixture_sources()"
+          cd transform && uv run dbt build --profiles-dir .
       - name: Indicator contracts
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
