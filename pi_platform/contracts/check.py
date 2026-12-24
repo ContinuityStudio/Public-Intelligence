@@ -13,7 +13,6 @@ from pi_platform.contracts.schema import (
     ContractSpec,
     LogicalColumnType,
     discover_contract_paths,
-    load_contracts,
     validate_contract_yaml,
 )
 
@@ -168,8 +167,8 @@ def _load_contracts_from_git_ref(
     Returns None for the contracts only when the baseline cannot be listed
     at all, which the caller must surface as an error because an explicit
     base ref was requested. A single unreadable or invalid baseline file is
-    reported and skipped so the remaining baseline contracts still get
-    checked instead of the whole run crashing.
+    reported as an error, so the run fails, while the remaining baseline
+    contracts still get checked instead of the whole run crashing.
     """
     ls = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", base_ref, "domains"],
@@ -201,17 +200,35 @@ def _load_contracts_from_git_ref(
                 detail = show.stderr.strip() or f"git show exited with code {show.returncode}"
                 errors.append(
                     f"{key}: could not read baseline contract from base ref "
-                    f"'{base_ref}': {detail}; skipping it in the immutability check"
+                    f"'{base_ref}': {detail}"
                 )
                 continue
             try:
                 contracts[key] = validate_contract_yaml(parts[3], show.stdout)
             except Exception as exc:
-                errors.append(
-                    f"{key}: invalid baseline contract on base ref '{base_ref}': {exc}; "
-                    f"skipping it in the immutability check"
-                )
+                errors.append(f"{key}: invalid baseline contract on base ref '{base_ref}': {exc}")
     return contracts, errors
+
+
+def _load_contracts_collecting_errors(
+    root: Path, *, baseline: bool = False
+) -> tuple[dict[str, ContractSpec], list[str], int]:
+    """Loads every contract under root, collecting per file errors.
+
+    One invalid file is reported as an error, so the run fails, while the
+    remaining contracts still load and get checked.
+    """
+    contracts: dict[str, ContractSpec] = {}
+    errors: list[str] = []
+    paths = discover_contract_paths(root)
+    for path in paths:
+        rel_key = f"{path.parent.parent.name}/{path.name}"
+        try:
+            contracts[rel_key] = validate_contract_yaml(path.name, path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            label = "invalid baseline contract: " if baseline else ""
+            errors.append(f"{rel_key}: {label}{exc}")
+    return contracts, errors, len(paths)
 
 
 def check_contracts(
@@ -224,21 +241,14 @@ def check_contracts(
     domains_root = domains_root or domains_dir()
     result = ContractCheckResult()
 
-    paths = discover_contract_paths(domains_root)
-    contracts: dict[str, ContractSpec] = {}
-    for path in paths:
-        rel_key = f"{path.parent.parent.name}/{path.name}"
-        try:
-            contracts[rel_key] = validate_contract_yaml(path.name, path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            result.errors.append(f"{rel_key}: {exc}")
-
-    result.checked = len(paths)
+    contracts, errors, result.checked = _load_contracts_collecting_errors(domains_root)
+    result.errors.extend(errors)
     if result.errors:
         return result
 
     if baseline_dir is not None:
-        baseline = load_contracts(baseline_dir)
+        baseline, baseline_errors, _ = _load_contracts_collecting_errors(baseline_dir, baseline=True)
+        result.errors.extend(baseline_errors)
         result.immutability_checked = True
         result.errors.extend(check_published_immutability(contracts, baseline))
     elif base_ref:
