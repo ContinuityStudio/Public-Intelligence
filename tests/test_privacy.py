@@ -3,6 +3,7 @@ from __future__ import annotations
 import random
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -245,6 +246,92 @@ def test_attack_finds_nothing_on_random_tables():
             else:
                 totals[((), ())] = int(df["n"].sum())
         assert _attack(res.frame, totals) == {}, cells
+
+
+# --- combined totals: no linear combination of totals pins down a hidden cell -------
+
+
+def _rank_attack(published: pd.DataFrame, margins: list[list[str]]) -> list[int]:
+    """Positions of hidden cells whose value follows from any combination of the totals.
+
+    A cell is exposed when adding its unit vector to the system of hidden-cell equations
+    does not raise the rank, so some combination of totals isolates it.
+    """
+    hidden = list(np.flatnonzero(published["suppressed"].to_numpy()))
+    if not hidden:
+        return []
+    frame = published.reset_index(drop=True)
+    rows = []
+    for margin in margins:
+        if margin:
+            groups = frame.groupby(margin[0] if len(margin) == 1 else margin).indices.values()
+        else:
+            groups = [np.arange(len(frame))]
+        for pos in groups:
+            row = [1.0 if h in set(pos) else 0.0 for h in hidden]
+            if any(row):
+                rows.append(row)
+    a = np.array(rows)
+    rank = np.linalg.matrix_rank(a)
+    exposed = []
+    for k, h in enumerate(hidden):
+        unit = np.zeros(len(hidden))
+        unit[k] = 1.0
+        if np.linalg.matrix_rank(np.vstack([a, unit])) == rank:
+            exposed.append(int(h))
+    return exposed
+
+
+def _grid(cells: dict[tuple[int, int], int], size: int, fill: int) -> pd.DataFrame:
+    rows = [{"r": r, "c": c, "n": cells.get((r, c), fill)} for r in range(size) for c in range(size)]
+    return pd.DataFrame(rows)
+
+
+def test_combined_totals_cannot_isolate_a_hidden_cell():
+    # Every row and column passes the per-total rule on primaries alone, yet
+    # (rows 0+1) minus (columns 0+1) gives cell (1, 2) exactly. Regression for PR #73.
+    small = {(0, 0): 2, (0, 1): 3, (1, 0): 3, (1, 1): 2, (1, 2): 2, (2, 2): 3, (2, 3): 2, (3, 2): 2, (3, 3): 3}
+    df = _grid(small, 4, 50)
+    margins = [["r"], ["c"]]
+    primary_only = df.assign(suppressed=(df["n"] > 0) & (df["n"] < DEFAULT_MIN_CELL))
+    assert _rank_attack(primary_only, margins) == [6]  # the attack works without the fix
+    res = suppress(df, "n", margins=margins)
+    assert res.unsafe_totals == []
+    assert res.secondary >= 1
+    assert _rank_attack(res.frame, margins) == []
+
+
+def test_rank_attack_finds_nothing_on_random_tables():
+    rng = random.Random(73)
+    margins = [["r"], ["c"], []]
+    checked = 0
+    for _ in range(150):
+        cells = {(r, c): rng.choice([0, 1, 2, 3, 6, 20, 50]) for r in range(4) for c in range(4)}
+        res = suppress(_grid(cells, 4, 0), "n", margins=margins)
+        if res.unsafe_totals:
+            continue
+        checked += 1
+        assert _rank_attack(res.frame, margins) == [], cells
+    assert checked > 50
+
+
+# --- index labels -------------------------------------------------------------------
+
+
+def test_repeated_index_labels_still_get_a_complement():
+    df = pd.DataFrame({"w": ["a", "a", "a"], "n": [3, 50, 60]}, index=[0, 0, 1])
+    res = suppress(df, "n", margins=[["w"]])
+    assert res.primary == 1 and res.secondary == 1
+    assert list(res.frame.index) == [0, 0, 1]
+    assert _reasons(res.frame) == [PRIMARY, SECONDARY, None]
+    assert res.frame["n"].isna().tolist() == [True, True, False]
+
+
+def test_original_index_is_kept():
+    df = _one_row_table([3, 50, 60]).set_axis(["x", "y", "z"])
+    res = suppress(df, "n", margins=[["ward"]])
+    assert list(res.frame.index) == ["x", "y", "z"]
+    pd.testing.assert_frame_equal(res.frame.drop(columns=["n", "suppressed", "suppression"]), df.drop(columns=["n"]))
 
 
 # --- min_cell from question.yaml ----------------------------------------------------
