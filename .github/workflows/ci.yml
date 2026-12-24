@@ -25,6 +25,8 @@ jobs:
         run: uv run pi registry-check
       - name: Feasibility gates (report)
         run: uv run pi gates-check
+      - name: Topic taxonomy
+        run: uv run pi taxonomy-check
       - name: dbt manifest (target/ is not committed)
         working-directory: transform
         run: uv run dbt parse --profiles-dir .

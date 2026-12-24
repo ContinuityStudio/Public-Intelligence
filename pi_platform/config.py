@@ -35,6 +35,15 @@ def domains_dir() -> Path:
     return Path(_path("PI_DOMAINS_DIR", REPO_ROOT / "domains"))
 
 
+def taxonomy_path() -> Path:
+    return Path(_path("PI_TAXONOMY", REPO_ROOT / "taxonomy" / "topics.yaml"))
+
+
+def products_dir() -> Path:
+    """Topic pack folders, named <NN>-<pack>."""
+    return Path(_path("PI_PRODUCTS_DIR", REPO_ROOT / "docs" / "products"))
+
+
 def user_agent() -> str:
     # Generic client name. A project contact address is added once the project owns one.
     return os.environ.get("PI_USER_AGENT", "public-intelligence-pipeline/0.1")

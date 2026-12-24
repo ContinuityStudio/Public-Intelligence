@@ -1,0 +1,114 @@
+# Topic taxonomy v0 (PLT-18). Shape: docs/architecture/01-shared-data-foundation.md §5.7.
+#
+# topic(topic_id, label, parent_id, synonyms[], topic_pack)
+# topic_indicator(topic_id, indicator_contract, version)
+#
+# Seeded with the Phase 1 topics. Synonyms come from the topic packs in
+# docs/products/ and from the words used in ai/evals/search/query_interpretation.yaml.
+# A synonym may belong to one topic only: `pi taxonomy-check` fails on overlaps.
+# Synonyms are compared case-folded with punctuation as spaces, so list one
+# spelling only ('load-shedding' also covers 'load shedding').
+# Words that mean different things by context (outage, complaint, report, pipe,
+# tariff/tarief) are left out on purpose: query interpretation settles those,
+# not a lookup.
+#
+# topic_pack is the slug of a docs/products/<NN>-<pack>/ folder.
+# topic_indicator rows name domains/<product>/contracts/<name>.v<N>.yaml and stay
+# empty until the first contract is published (INF-09).
+
+version: 1
+
+topics:
+  - topic_id: water_and_sanitation
+    label: Water and sanitation
+    parent_id: null
+    topic_pack: infrastructure
+    synonyms:
+      - water
+      - water supply
+      - no water
+      - water leak
+      - burst pipe
+      - water pressure
+      - water quality
+      - tap
+      - water meter
+      - sanitation
+      - sewer
+      - sewerage
+      - sewage
+      - sewer spill
+      - blocked drain
+      - toilet
+      - wastewater
+      - stormwater
+      # Afrikaans
+      - riool
+      - rioolpyp
+      - waterpyp
+      # isiXhosa
+      - amanzi
+
+  - topic_id: electricity
+    label: Electricity
+    parent_id: null
+    topic_pack: infrastructure
+    synonyms:
+      - power
+      - no power
+      - power cut
+      - power failure
+      - load-shedding
+      - load reduction
+      - streetlight
+      - street light
+      - electricity meter
+      - prepaid electricity
+      # Afrikaans
+      - krag
+      - kragonderbreking
+      - elektrisiteit
+      # isiXhosa
+      - umbane
+
+  - topic_id: service_requests
+    label: Service requests
+    parent_id: null
+    topic_pack: infrastructure
+    synonyms:
+      - service request
+      - c3 notification
+      - fault report
+      - refuse
+      - refuse collection
+      - rubbish
+      - garbage
+      - bin
+      - pothole
+      - drain cover
+      # Afrikaans
+      - vullis
+      - diensversoek
+      # isiXhosa
+      - inkunkuma
+
+  - topic_id: municipal_spending
+    label: Municipal spending
+    parent_id: null
+    topic_pack: civic-spending
+    synonyms:
+      - spending
+      - spend
+      - expenditure
+      - budget
+      - revised budget
+      - allocation
+      - procurement
+      - tender
+      - contract award
+      # Afrikaans
+      - begroting
+      - besteding
+      - uitgawes
+
+topic_indicators: []
