@@ -1,0 +1,75 @@
+# Gazetteer aliases (PLT-17, 01 §5.6). Reviewed data, not prompt text.
+#
+# Each alias names a place_id from harm.harm_gazetteer_place. `pi gazetteer build`
+# fails if a place_id does not exist, so an alias can never point at nothing.
+# Ward aliases ("ward 10", "ward 010", "wyk 10") are generated from the ward table
+# and are not listed here.
+#
+# Suburb names and their aliases wait for SEED-04, which decides the authority for
+# Cape Town place names. Add spelling variants only when they are seen in real
+# queries (for example the AI-03 gold set), never invented.
+#
+# alias_kind: official | short_name | abbreviation | spelling | language | historic | colloquial
+
+version: 1
+
+aliases:
+  - place_id: cct:municipality:cape_town
+    alias: City of Cape Town Metropolitan Municipality
+    alias_kind: official
+    source: Municipal Demarcation Board
+
+  - place_id: cct:municipality:cape_town
+    alias: Cape Town
+    alias_kind: short_name
+    source: common usage
+
+  - place_id: cct:municipality:cape_town
+    alias: CPT
+    alias_kind: abbreviation
+    source: Municipal Demarcation Board (municipality code)
+
+  - place_id: cct:municipality:cape_town
+    alias: CCT
+    alias_kind: abbreviation
+    source: City of Cape Town open data portal
+
+  - place_id: cct:municipality:cape_town
+    alias: CoCT
+    alias_kind: abbreviation
+    source: common usage
+
+  - place_id: cct:municipality:cape_town
+    alias: Capetown
+    alias_kind: spelling
+    source: common misspelling
+
+  - place_id: cct:municipality:cape_town
+    alias: Kaapstad
+    alias_kind: language
+    source: Afrikaans name
+
+  - place_id: cct:municipality:cape_town
+    alias: Stad Kaapstad
+    alias_kind: language
+    source: Afrikaans name of the City
+
+  - place_id: cct:municipality:cape_town
+    alias: iKapa
+    alias_kind: language
+    source: isiXhosa name
+
+  - place_id: cct:municipality:cape_town
+    alias: eKapa
+    alias_kind: language
+    source: isiXhosa locative ("in Cape Town")
+
+  - place_id: cct:municipality:cape_town
+    alias: Mother City
+    alias_kind: colloquial
+    source: common usage
+
+  - place_id: cct:municipality:cape_town
+    alias: Cape Town metro
+    alias_kind: colloquial
+    source: common usage

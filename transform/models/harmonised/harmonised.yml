@@ -15,6 +15,23 @@ models:
           arguments:
             columns: [boundary_set, vintage, area_code]
 
+  - name: harm_gazetteer_place
+    description: Gazetteer places (01 §5.6). Municipality and 2026 wards; suburbs follow SEED-04.
+    columns:
+      - name: place_id
+        data_tests: [unique, not_null]
+      - name: place_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [municipality, ward]
+      - name: canonical_name
+        data_tests: [not_null]
+      - name: parent_ids
+        data_tests: [not_null]
+      - name: source_ids
+        data_tests: [not_null]
+
   - name: harm_service_request
     description: City of Cape Town service requests with shared place, time and service keys.
     columns:

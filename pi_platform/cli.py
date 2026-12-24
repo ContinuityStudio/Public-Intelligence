@@ -1,4 +1,4 @@
-"""Command line: pi registry-check | fetch | stage | run | gates-check | taxonomy-check"""
+"""Command line: pi registry-check | fetch | stage | run | gates-check | taxonomy-check | gazetteer"""
 
 from __future__ import annotations
 
@@ -6,7 +6,9 @@ import argparse
 import json
 import sys
 
+from pi_platform.config import warehouse_path
 from pi_platform.gates import check as gates
+from pi_platform.gazetteer import store as gazetteer
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
 from pi_platform.taxonomy import check as taxonomy
@@ -26,6 +28,13 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser("gates-check", help="report feasibility gates for every product")
     g.add_argument("--require-pass", action="store_true")
     sub.add_parser("taxonomy-check", help="validate the topic taxonomy and its indicator links")
+    gz = sub.add_parser("gazetteer", help="build the alias table or look up a place name")
+    gz_sub = gz.add_subparsers(dest="gz_cmd", required=True)
+    gz_build = gz_sub.add_parser("build", help="validate places and aliases, then write gazetteer.gazetteer_alias")
+    gz_build.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    gz_look = gz_sub.add_parser("lookup", help="resolve typed text to place_ids; no match is never a guess")
+    gz_look.add_argument("text")
+    gz_look.add_argument("--warehouse", help="path to DuckDB warehouse file")
     args = p.parse_args(argv)
 
     if args.cmd == "registry-check":
@@ -37,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
         return gates.run(require_pass=args.require_pass)
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
+    if args.cmd == "gazetteer":
+        return _gazetteer(args)
     if args.cmd in ("fetch", "run"):
         try:
             out = fetch_source(args.source_id, where_override=args.where)
@@ -50,6 +61,34 @@ def main(argv: list[str] | None = None) -> int:
             return 0
     res = stage_latest(args.source_id)
     print(f"staged: {res.path or '(unchanged, skipped)'} rows={res.rows} run_id={res.run_id}")
+    return 0
+
+
+def _gazetteer(args: argparse.Namespace) -> int:
+    import duckdb
+
+    db = args.warehouse or warehouse_path()
+    try:
+        con = duckdb.connect(str(db), read_only=args.gz_cmd == "lookup")
+    except duckdb.IOException as exc:
+        print(f"FAIL cannot open warehouse {db}: {exc}", file=sys.stderr)
+        return 2
+    try:
+        if args.gz_cmd == "build":
+            n = gazetteer.build(con)
+            print(f"ok  {n} alias(es) written to {gazetteer.ALIAS_TABLE}")
+            return 0
+        matches = gazetteer.lookup(con, args.text)
+    except gazetteer.GazetteerError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 2
+    finally:
+        con.close()
+    if not matches:
+        print(f"no match for {args.text!r}")
+        return 1
+    for m in matches:
+        print(f"{m.place_id:32} {m.place_type:12} {m.canonical_name}  (matched {m.matched})")
     return 0
 
 
