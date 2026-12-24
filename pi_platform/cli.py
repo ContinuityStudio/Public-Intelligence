@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from pi_platform.contracts import check as contracts
 from pi_platform.config import warehouse_path
+from pi_platform.contracts import check as contracts
 from pi_platform.gates import check as gates
 from pi_platform.gazetteer import store as gazetteer
 from pi_platform.pipeline import fetch_source, stage_latest
