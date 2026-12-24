@@ -8,14 +8,17 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+NON_WORD = re.compile(r"[\W_]+")
 SNAKE = re.compile(r"[a-z][a-z0-9_]*")
 PACK = re.compile(r"[a-z][a-z0-9-]*")
 CONTRACT_REF = re.compile(r"[a-z][a-z0-9_-]*/[a-z][a-z0-9_]*")
 
 
 def normalise_term(term: str) -> str:
-    """The form used to compare synonyms: case folded, underscores as spaces, single spaces."""
-    return " ".join(term.replace("_", " ").casefold().split())
+    """The form used to compare synonyms: case folded, with every run of punctuation,
+    underscores and whitespace turned into one space, so 'load-shedding' and
+    'load shedding' compare equal."""
+    return NON_WORD.sub(" ", term.casefold()).strip()
 
 
 class Topic(BaseModel):

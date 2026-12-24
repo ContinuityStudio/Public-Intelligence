@@ -149,6 +149,19 @@ def test_known_topic_packs_strips_number_prefix(roots):
 
 def test_normalise_term():
     assert normalise_term("  Water_and   SANITATION ") == "water and sanitation"
+    assert normalise_term("Load-Shedding") == normalise_term("load shedding") == "load shedding"
+    assert normalise_term("stage 4 / load–shedding") == "stage 4 load shedding"
+
+
+def test_hyphen_variant_counts_as_overlap(tmp_path, roots):
+    path = tmp_path / "topics.yaml"
+    path.write_text(
+        "version: 1\ntopics:\n"
+        "  - topic_id: a\n    label: A\n    topic_pack: infrastructure\n    synonyms: [load-shedding]\n"
+        "  - topic_id: b\n    label: B\n    topic_pack: infrastructure\n    synonyms: [load shedding]\n"
+    )
+    res = check_taxonomy(path, domains_root=roots["domains"], products_root=roots["products"])
+    assert res.errors == ["synonym 'load shedding' is used by both 'a' and 'b'"]
 
 
 def test_cli_taxonomy_check(capsys):
