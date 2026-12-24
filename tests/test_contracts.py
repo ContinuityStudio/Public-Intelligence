@@ -297,6 +297,30 @@ def test_invalid_baseline_contract_is_reported_and_others_still_checked(tmp_path
     assert res.immutability_checked is True
     assert any("broken_indicator.v1.yaml" in e and "invalid baseline contract" in e for e in res.errors)
     assert any("sample_indicator.v1.yaml" in e and "definition" in e for e in res.errors)
+    # An invalid baseline file fails the run, so the message must not claim it is skipped.
+    assert not any("skipping" in e for e in res.errors)
+
+
+def test_invalid_baseline_dir_contract_is_reported_and_others_still_checked(tmp_path: Path):
+    domains = tmp_path / "domains"
+    changed = _valid_contract(definition="A different definition.")
+    _write_contract(domains, "demo", "sample_indicator.v1.yaml", changed)
+
+    baseline = tmp_path / "baseline"
+    broken = _valid_contract(name="broken_indicator", licence="unknown")
+    _write_contract(baseline, "demo", "broken_indicator.v1.yaml", broken)
+    _write_contract(baseline, "demo", "sample_indicator.v1.yaml", _valid_contract())
+
+    res = check_contracts(
+        domains_root=domains,
+        warehouse=tmp_path / "missing.duckdb",
+        baseline_dir=baseline,
+    )
+
+    assert res.immutability_checked is True
+    assert any("broken_indicator.v1.yaml" in e and "invalid baseline contract" in e for e in res.errors)
+    assert any("sample_indicator.v1.yaml" in e and "definition" in e for e in res.errors)
+    assert not any("skipping" in e for e in res.errors)
 
 
 def test_cli_contract_check_runs_cleanly_on_repo(tmp_path: Path, monkeypatch, capsys):
