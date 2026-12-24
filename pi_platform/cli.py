@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from pi_platform.config import warehouse_path
 from pi_platform.gates import check as gates
@@ -68,6 +69,10 @@ def _gazetteer(args: argparse.Namespace) -> int:
     import duckdb
 
     db = args.warehouse or warehouse_path()
+    if not Path(db).is_file():
+        # Checked first: connecting would create an empty warehouse at a mistyped path.
+        print(f"FAIL warehouse {db} not found; run the pipeline and dbt first", file=sys.stderr)
+        return 2
     try:
         con = duckdb.connect(str(db), read_only=args.gz_cmd == "lookup")
     except duckdb.IOException as exc:

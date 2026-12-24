@@ -19,7 +19,7 @@ from typing import Literal
 
 import duckdb
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from pi_platform.config import REPO_ROOT
 
@@ -64,13 +64,34 @@ class AliasFile(BaseModel):
         return [] if v is None else v
 
 
+class GazetteerError(RuntimeError):
+    pass
+
+
 def load_aliases(path: Path | None = None) -> list[Alias]:
     path = path or aliases_path()
-    return AliasFile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8"))).aliases
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise GazetteerError(f"{path.name}: cannot read: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise GazetteerError(f"{path.name}: must be a mapping with 'version' and 'aliases'")
+    try:
+        return AliasFile.model_validate(doc).aliases
+    except ValidationError as exc:
+        problems = "; ".join(
+            f"{'.'.join(str(p) for p in err['loc'])}: {err['msg']}" for err in exc.errors()
+        )
+        raise GazetteerError(f"{path.name}: {problems}") from exc
+
+
+WARD_CODE = re.compile(r"\d+")
 
 
 def ward_aliases(place_id: str, unit_id: str) -> list[Alias]:
-    """'010' -> 'ward 10', 'ward 010', 'wyk 10' (Afrikaans)."""
+    """'010' -> 'ward 10', 'ward 010', 'wyk 10' (Afrikaans). unit_id must be all digits."""
+    if not WARD_CODE.fullmatch(unit_id):
+        raise GazetteerError(f"{place_id}: ward code {unit_id!r} is not a number")
     number = str(int(unit_id))
     forms = [("ward " + number, "short_name"), ("ward " + unit_id, "spelling"), ("wyk " + number, "language")]
     return [
@@ -89,9 +110,12 @@ class Place:
 
 
 def _places(con: duckdb.DuckDBPyConnection) -> dict[str, Place]:
-    rows = con.execute(
-        f"select place_id, place_type, canonical_name, parent_ids, unit_id from {PLACE_TABLE}"
-    ).fetchall()
+    try:
+        rows = con.execute(
+            f"select place_id, place_type, canonical_name, parent_ids, unit_id from {PLACE_TABLE}"
+        ).fetchall()
+    except duckdb.CatalogException as exc:
+        raise GazetteerError(f"{PLACE_TABLE} missing; run dbt first") from exc
     return {r[0]: Place(r[0], r[1], r[2], tuple(r[3] or ()), r[4]) for r in rows}
 
 
@@ -120,10 +144,6 @@ def check_places(places: dict[str, Place]) -> list[str]:
     return errors
 
 
-class GazetteerError(RuntimeError):
-    pass
-
-
 def build(con: duckdb.DuckDBPyConnection, path: Path | None = None) -> int:
     """Validates places and aliases, then rewrites gazetteer.gazetteer_alias. Returns the alias count."""
     places = _places(con)
@@ -138,25 +158,38 @@ def build(con: duckdb.DuckDBPyConnection, path: Path | None = None) -> int:
             errors.append(f"alias '{a.alias}' is listed twice for {a.place_id}")
         seen.add(key)
         aliases.append(a)
-    if errors:
-        raise GazetteerError("; ".join(errors))
     for place in places.values():
         if place.place_type == "ward" and place.unit_id:
-            for a in ward_aliases(place.place_id, place.unit_id):
+            try:
+                generated = ward_aliases(place.place_id, place.unit_id)
+            except GazetteerError as exc:
+                errors.append(str(exc))
+                continue
+            for a in generated:
                 if (a.place_id, normalise(a.alias)) not in seen:
                     seen.add((a.place_id, normalise(a.alias)))
                     aliases.append(a)
+    if errors:
+        raise GazetteerError("; ".join(errors))
 
-    con.execute("create schema if not exists gazetteer")
-    con.execute(
-        f"""create or replace table {ALIAS_TABLE} (
-            place_id varchar not null, alias varchar not null, alias_norm varchar not null,
-            alias_kind varchar, source varchar)"""
-    )
-    con.executemany(
-        f"insert into {ALIAS_TABLE} values (?, ?, ?, ?, ?)",
-        [(a.place_id, a.alias, normalise(a.alias), a.alias_kind, a.source) for a in aliases],
-    )
+    # One transaction: a failure part way leaves the previous alias table in place,
+    # never an empty one that would make every lookup look like a normal miss.
+    con.execute("begin transaction")
+    try:
+        con.execute("create schema if not exists gazetteer")
+        con.execute(
+            f"""create or replace table {ALIAS_TABLE} (
+                place_id varchar not null, alias varchar not null, alias_norm varchar not null,
+                alias_kind varchar, source varchar)"""
+        )
+        con.executemany(
+            f"insert into {ALIAS_TABLE} values (?, ?, ?, ?, ?)",
+            [(a.place_id, a.alias, normalise(a.alias), a.alias_kind, a.source) for a in aliases],
+        )
+        con.execute("commit")
+    except BaseException:
+        con.execute("rollback")
+        raise
     return len(aliases)
 
 

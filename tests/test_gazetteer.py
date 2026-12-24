@@ -117,8 +117,64 @@ def test_duplicate_alias_fails_build(tmp_path):
 
 def test_bad_alias_kind_is_rejected(tmp_path):
     con = _con_with_places(_base_rows())
-    with pytest.raises(ValueError):
+    with pytest.raises(GazetteerError, match="alias_kind"):
         build(con, _aliases(tmp_path, f"  - {{place_id: '{MUNI}', alias: X, alias_kind: nickname, source: t}}\n"))
+
+
+@pytest.mark.parametrize("body", ["", "- just a list\n", "version: [\n"])
+def test_unreadable_alias_file_is_a_gazetteer_error(tmp_path, body):
+    path = tmp_path / "aliases.yaml"
+    path.write_text(body, encoding="utf-8")
+    with pytest.raises(GazetteerError, match="aliases.yaml"):
+        load_aliases(path)
+
+
+def test_non_numeric_ward_code_fails_build(tmp_path):
+    con = _con_with_places([*_base_rows(), ("cct:ward:2026:10A", "ward", "Ward 10A", [MUNI], "10A")])
+    with pytest.raises(GazetteerError, match="cct:ward:2026:10A"):
+        build(con, _aliases(tmp_path, ""))
+
+
+def test_missing_place_table_is_a_gazetteer_error(tmp_path):
+    with pytest.raises(GazetteerError, match="run dbt first"):
+        build(duckdb.connect(), _aliases(tmp_path, ""))
+
+
+class _FailingInsert:
+    """Wraps a connection and fails the bulk insert, as a full disk would."""
+
+    def __init__(self, con: duckdb.DuckDBPyConnection):
+        self._con = con
+
+    def execute(self, *args, **kwargs):
+        return self._con.execute(*args, **kwargs)
+
+    def executemany(self, *args, **kwargs):
+        raise duckdb.IOException("disk full")
+
+
+def test_failed_build_keeps_the_previous_alias_table(tmp_path):
+    con = _con_with_places(_base_rows())
+    path = _aliases(tmp_path, "")
+    assert build(con, path) == 6
+    with pytest.raises(duckdb.IOException):
+        build(_FailingInsert(con), path)
+    assert con.execute(f"select count(*) from {ALIAS_TABLE}").fetchone()[0] == 6
+    assert [m.place_id for m in lookup(con, "wyk 10")] == ["cct:ward:2026:010"]
+
+
+def test_cli_missing_warehouse_fails_without_creating_it(tmp_path, capsys):
+    db = tmp_path / "typo.duckdb"
+    assert cli.main(["gazetteer", "build", "--warehouse", str(db)]) == 2
+    assert not db.exists()
+    assert "not found" in capsys.readouterr().err
+
+
+def test_cli_warehouse_without_places_fails_cleanly(tmp_path, capsys):
+    db = tmp_path / "empty.duckdb"
+    duckdb.connect(str(db)).close()
+    assert cli.main(["gazetteer", "build", "--warehouse", str(db)]) == 2
+    assert "run dbt first" in capsys.readouterr().err
 
 
 def test_lookup_before_build_says_so():

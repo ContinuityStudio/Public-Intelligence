@@ -27,6 +27,9 @@ models:
                 values: [municipality, ward]
       - name: canonical_name
         data_tests: [not_null]
+      - name: unit_id
+        description: One place per code, so one ward vintage only.
+        data_tests: [unique, not_null]
       - name: parent_ids
         data_tests: [not_null]
       - name: source_ids
