@@ -6,19 +6,14 @@ import os
 from pathlib import Path
 
 import duckdb
+from conftest import stage_fixture_sources
 from dbt.cli.main import dbtRunner
-
-from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
-from pi_platform.pipeline import fetch_source, stage_latest
 
 DBT_DIR = Path(__file__).resolve().parent.parent / "transform"
 
 
-def test_raw_to_harmonised_with_lineage(zones, fake_arcgis, monkeypatch):
-    conn = ArcGISRestConnector(client=fake_arcgis.client(), backoff_s=0)
-    for sid in ("cct_wards_2026", "cct_service_requests"):
-        fetch_source(sid, connector=conn)
-        stage_latest(sid)
+def test_raw_to_harmonised_with_lineage(zones, monkeypatch):
+    stage_fixture_sources()
 
     monkeypatch.chdir(DBT_DIR)
     os.environ["PI_GIT_SHA"] = "test"

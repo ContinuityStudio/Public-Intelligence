@@ -7,6 +7,9 @@ from pathlib import Path
 import httpx
 import pytest
 
+from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
+from pi_platform.pipeline import fetch_source, stage_latest
+
 FIX = Path(__file__).parent / "fixtures" / "arcgis"
 
 
@@ -47,12 +50,29 @@ class FakeArcGIS:
         return httpx.Client(transport=httpx.MockTransport(self.handler))
 
 
-@pytest.fixture
-def fake_arcgis() -> FakeArcGIS:
+def make_fake_arcgis() -> FakeArcGIS:
     return FakeArcGIS({
         "schema_jan2023_iso/FeatureServer": ("sr_layer.json", "sr_rows.json"),
         "ODP_SPLIT_5/FeatureServer": ("wards_layer.json", "wards_rows.geojson"),
     })
+
+
+@pytest.fixture
+def fake_arcgis() -> FakeArcGIS:
+    return make_fake_arcgis()
+
+
+def stage_fixture_sources() -> None:
+    """Fetch and stage both fixture sources into the configured raw and lake zones.
+
+    The end to end test points the zones at a tmp dir. CI leaves the defaults
+    in place, then runs dbt build so data/warehouse.duckdb exists at the
+    default path for the contract check.
+    """
+    conn = ArcGISRestConnector(client=make_fake_arcgis().client(), backoff_s=0)
+    for sid in ("cct_wards_2026", "cct_service_requests"):
+        fetch_source(sid, connector=conn)
+        stage_latest(sid)
 
 
 @pytest.fixture
