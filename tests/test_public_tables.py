@@ -27,7 +27,7 @@ def test_no_public_count_is_between_1_and_4(con):
     columns = con.execute("""select table_name, column_name from information_schema.columns
         where table_schema = 'pub' and column_name like 'reports%'""").fetchall()
     assert {t for t, _ in columns} == {"water_fault_reports", "water_fault_trend", "reporting_intensity",
-                                       "water_fault_small_areas"}
+                                       "water_fault_small_areas", "sanitation_fault_reports"}
     for table, column in columns:
         bad = con.execute(f"select count(*) from pub.{table} where {column} > 0 and {column} < 5").fetchone()[0]
         assert bad == 0, (table, column)
@@ -35,7 +35,8 @@ def test_no_public_count_is_between_1_and_4(con):
 
 def test_every_internal_row_stays_visible_in_public(con):
     for public, internal in (
-        ("water_fault_reports", "m_water_fault_reports"), ("reporting_intensity", "m_reporting_intensity"),
+        ("water_fault_reports", "m_water_fault_reports"),
+        ("sanitation_fault_reports", "m_sanitation_fault_reports"), ("reporting_intensity", "m_reporting_intensity"),
         ("time_to_complete", "m_time_to_complete"), ("water_fault_trend", "m_water_fault_trend"),
     ):
         n = [con.execute(f"select count(*) from {t}").fetchone()[0] for t in (f"pub.{public}", f"infra.{internal}")]
@@ -45,6 +46,7 @@ def test_every_internal_row_stays_visible_in_public(con):
 def test_nothing_derived_from_a_hidden_count_is_shown(con):
     for table, columns in {
         "water_fault_reports": ["reports", "per_1000", "repeat_share"],
+        "sanitation_fault_reports": ["reports", "per_1000", "repeat_share"],
         "reporting_intensity": ["reports", "per_1000"],
         "time_to_complete": ["closed_within_1_day_share", "closed_within_3_days_share", "closed_within_7_days_share"],
         "water_fault_trend": ["change_pct"],

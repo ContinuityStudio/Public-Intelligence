@@ -3,7 +3,7 @@
 # Data facts below come from docs/research/cct-service-requests-profile.md (profiled 6 Dec 2026).
 
 id: infrastructure.water_faults.cct
-version: 0.4.0
+version: 0.5.0
 status: draft
 updated: 2026-12-30
 
@@ -85,7 +85,77 @@ measures_groups:
     requests (shut-off, locate meter) are excluded: they are not service
     failures as residents experience them. Meter leaks may become their own group later.
 
-# How each group is named for readers.
+# Sanitation, v1.1 (INF-14). Counted with the same rules as water, in tables of its own. Two groups, shown
+# side by side, never summed, and never added to the water groups.
+# Codes checked against the live layer on 2026-12-30: distinct C3_Complaint_Type per year since 2023, for
+# types that start with SEW, SINF or Sewer or contain "oilet", "anhole" or " Sewer", counted by Work_Center.
+sanitation_measures_groups:
+  # The City's sewer network: sewer depots and pump stations handle these.
+  sewer_fault:
+    - "SEW: Blocked/Overflow"
+    - "SEW: Broken Pipe"
+    - "SEW: Collapse"
+    - "SEW: Faulty Pump Station"
+    - "SEW: Overflow Pump Station"
+    - "Sewer: Blocked/Overflow"
+    - "Sewer: Pipe Broken"
+    - "Sewer Pump Station: Faulty"
+  # Shared toilets and the sewers that serve them. The codes without a prefix are older ones. Over 85% of
+  # the reports in each larger code went to informal-settlement teams.
+  informal_settlement_sanitation:
+    - "SINF: Blocked Manhole"
+    - "SINF: Blocked Manhole - Overflow"
+    - "SINF: Blocked Gulley"
+    - "SINF: Blocked Sewerline"
+    - "SINF: Blocked Toilet"
+    - "SINF: Faulty Sewerline"
+    - "SINF: Faulty Outlet Bend"
+    - "SINF: Faulty Pan Connector"
+    - "SINF: Faulty Cistern"
+    - "SINF: Faulty Pump"
+    - "SINF: Faulty Toilet Door"
+    - "SINF: Faulty Toilet Top Structure"
+    - "SINF: Missing Toilet Door"
+    - "SINF: Missing Toilet Pan"
+    - "SINF: Missing Toilet Container"
+    - "SINF: Missing Toilet Top Structure"
+    - "SINF: Missing Rodding Eye"
+    - "SINF: Unhygienic Toilet"
+    - "Blocked Toilet - Full Flush Tlt"
+    - "Blocked Toilet - Chemical Tlt"
+    - "Blocked Toilet - Container Tlt"
+    - "Damaged Toilet - Full Flush Toilet"
+    - "Damaged Toilet - Chemical"
+    - "Damaged Toilet - Container Toilet"
+    - "Damaged Toilet - Portable Flush Toilet"
+    - "Damaged Toilet Foundation / Anchorage"
+    - "Damaged Concrete Toilet Top Structure"
+    - "Missed Toilet Emptying Service"
+    - "Dirty Toilet - Full Flush Toilet"
+    - "Manhole Blocked"
+    - "Sewerline Blocked"
+    - "Sewerline Defective"
+    - "Sewer Spillage"
+    - "Toilet Blocked"
+    - "Toilet Door Defective"
+    - "Toilet Door Missing"
+    - "Toilet Pan Missing"
+    - "Toilet Container Missing"
+    - "Toilet Top Structure Damaged"
+    - "Toilet Unhygienic"
+  excluded_note: >
+    Excluded because they are not a failure of the service as residents experience it: emptying of
+    conservancy and septic tanks (a routine service), re-instatement after repairs, requests for a new
+    toilet, cockroaches, bad smells, volumetric assessments and the blockage campaign. Manhole covers are a
+    theft and safety matter, and may become their own group. "Clear Blocked Sewers", "Sewer Stack Pipe" and
+    "Underground Sewer Pipe Repair/Replace" are plumbing at council rental homes (99% or more handled by
+    public housing teams). "OSL - Sewerage" names no fault. Spills in rivers go to stormwater teams.
+
+sanitation_measure_group_labels:
+  sewer_fault: Blocked, overflowing or broken sewers
+  informal_settlement_sanitation: Shared toilets in informal settlements
+
+# How each water group is named for readers.
 measure_group_labels:
   supply_failure: No water or low pressure
   network_leak: Leaks and burst pipes
@@ -321,7 +391,7 @@ gates:
       Complaint-code grouping and settled-month rule need review by a water-services expert.
       The informal-settlement group and the reporting-intensity proxy are in the spec since 0.2.0,
       pending that review. The expected range for a month (expected_range) and the checks under
-      explanations, both since 0.4.0, also need it.
+      explanations, both since 0.4.0, also need it. So do the sanitation codes, since 0.5.0.
     domain_reviewer: ""
   value:
     status: pending

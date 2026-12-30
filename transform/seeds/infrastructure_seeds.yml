@@ -16,6 +16,20 @@ seeds:
               arguments:
                 values: [supply_failure, network_leak, water_quality, informal_settlement_water]
 
+  - name: c3_sanitation_measure_group
+    description: >
+      C3 complaint codes that count as sanitation faults, one row per code (INF-14). Must match
+      `sanitation_measures_groups` in domains/infrastructure/question.yaml; a pytest fails if they drift.
+    columns:
+      - name: complaint_type
+        data_tests: [unique, not_null]
+      - name: measure_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [sewer_fault, informal_settlement_sanitation]
+
   - name: c3_infrastructure_prefix
     description: >
       Complaint types that start with one of these prefixes are water, sanitation or electricity

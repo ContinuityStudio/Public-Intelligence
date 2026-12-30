@@ -21,6 +21,25 @@ models:
       - name: _transform_run_id
         data_tests: [not_null]
 
+  - name: sanitation_fault_reports
+    description: Public. Contract domains/infrastructure/contracts/sanitation_fault_reports.v1.yaml.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month, measure_group]
+    columns:
+      - name: suppressed
+        data_tests: [not_null]
+      - name: confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [medium, low]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
+
   - name: water_fault_trend
     description: Public. Last 12 settled months against the 12 before, with 90% intervals. Empty until two full periods exist.
     data_tests:

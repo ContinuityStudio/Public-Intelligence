@@ -37,7 +37,7 @@ A ward page for Cape Town water. For each ward it shows:
 Wards appear in a funnel plot ("above, within or below the expected range"). Never in a ranked list.
 
 **Left out of the first version:** electricity (Eskom supplies part of the metro and the City's
-data does not see it), sanitation (planned for v1.1 on the same pipeline), maps of individual
+data does not see it), sanitation on the pages (the counts exist since INF-14), maps of individual
 points, interruption notices, and any AI-written text.
 
 ## 2. Gates
@@ -70,6 +70,7 @@ points, interruption notices, and any AI-written text.
 | Contract | Version | Consumed by | Status |
 |---|---|---|---|
 | `water_fault_reports` (ward × month × group, per 1,000) | v1 | 11 Social Vulnerability, 12 ClearSkies | Draft; published when the gates are signed |
+| `sanitation_fault_reports` (ward × month × group, per 1,000) | v1 | — | Draft; not in the topic taxonomy or on a page yet |
 | `service_reliability_index` | — | 11 | Later. The plan says no combined score; this will be a set of separate measures |
 
 ## 5. Where the code goes
@@ -114,7 +115,7 @@ another product's marts. They read published contracts only.
 | [INF-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/30) ⭐ | `methods.md` with source-bias section | `docs` | S | — | Done |
 | [INF-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/31) ⭐ | Extend fixtures: several months, `WINF` codes, a provisional month | `python` | S | — | Done |
 | [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward water section: ward comparison, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Done |
-| [INF-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/33) | Sanitation v1.1: `SEW` and `SINF` groups on the same pipeline | `dbt`, `data-research` | M | INF-05 | Later |
+| [INF-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/33) | Sanitation v1.1: `SEW` and `SINF` groups on the same pipeline | `dbt`, `data-research` | M | INF-05 | Done |
 | [INF-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/97) | Contracts for the trend, reporting-intensity and time-to-complete tables | `python`, `docs` | M | — | Done |
 | [INF-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/98) | Expected range for monthly water reports | `python`, `dbt` | L | — | Done |
 | [INF-17](https://github.com/ContinuityStudio/Public-Intelligence/issues/99) | Water reports by small area (H3 resolution 8), with suppression | `dbt`, `geo` | L | — | Done |
@@ -225,6 +226,19 @@ another product's marts. They read published contracts only.
   likely ranges), trend chart with provisional months dotted, the reporting-intensity baseline, caveats, and links to source and method.
 - **Done when:** the page weighs under 500 KB on first load, works without a map, prints on one
   A4 page, and shows every caveat in `question.yaml`.
+
+### INF-14: Sanitation v1.1
+
+- **Goal:** count sanitation faults per ward, month and group, and per 1,000 residents, with the same rules
+  as water. The rules live once, in `transform/macros/fault_reports.sql`.
+- **Groups:** `sewer_fault` (the City's network) and `informal_settlement_sanitation` (shared toilets and
+  their sewers). The codes and the reasons for leaving others out are in `question.yaml`.
+- **Suppression:** counts below 5 are hidden. No total over these counts is published, so none needs a second
+  hidden count. Add margins first if a trend or a small-area table is built.
+- **Not included:** trend, expected range, small areas, claims and pages. The topic taxonomy does not link
+  the contract, so search and coverage do not use it.
+- **Done when:** the seed matches `question.yaml`, no code counts as both water and sanitation, the totals
+  reconcile with the harmonised table, and the draft contract matches the table.
 
 ## 7. Rules for this product
 

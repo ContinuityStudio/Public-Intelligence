@@ -67,3 +67,12 @@ Leak at WMD Meter,water
 Leak at Water Meter,water
 No Water WMD,water
 Meter Leak,water
+Sewer Spillage,sanitation
+Sewer Pump Station,sanitation
+Toilet Door Defective,sanitation
+Toilet Pan,sanitation
+Toilet Container,sanitation
+Toilet Top Structure,sanitation
+Toilet Unhygienic,sanitation
+Dirty Toilet,sanitation
+Damaged Concrete Toilet,sanitation
