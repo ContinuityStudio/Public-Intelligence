@@ -230,7 +230,7 @@ Authority for Cape Town places (SEED-04, decided 30 December 2026):
 | Places | Authority | Licence | Updates |
 |---|---|---|---|
 | Municipality, wards | Municipal Demarcation Board codes; City ward layer for 2026 polygons | City open data terms | Per delimitation |
-| Suburbs | City **Official Suburb** layer (`ODP_SPLIT_5/FeatureServer/3`): 778 polygons, each with a unique `SL_OFC_SBRB_KEY` | City open data terms; written permission still pending | Not stated. Records were last edited in June 2025 |
+| Suburbs | City **Official Suburb** layer (`ODP_SPLIT_5/FeatureServer/3`): 778 polygons, each with a unique `SL_OFC_SBRB_KEY` | City open data terms; written permission still pending | Not stated. Records were last edited between June 2025 and July 2026 |
 | Informal settlements | None yet. No official public layer was found. Names stay unresolved until there is one | n/a | n/a |
 | Aliases | `gazetteer/aliases.yaml`, reviewed by pull request, each with a source | Ours | On change |
 
