@@ -43,6 +43,11 @@ create table claim_dependency (            -- explanation depends on association
   claim_id   bigint references claim(claim_id),
   depends_on bigint references claim(claim_id)
 );
+
+create table claim_change (                -- only for a claim that replaces another
+  claim_id   bigint primary key references claim(claim_id),
+  reason     text not null                 -- published in the corrections log
+);
 ```
 
 ### Rules enforced in code
@@ -53,7 +58,7 @@ create table claim_dependency (            -- explanation depends on association
 | Association claims cite ≥ 2 observations | `claim_dependency` count by level |
 | Explanation claims need analyst authorship or review | `author_type != 'machine'` |
 | Every finding shows: source, publisher, dates, coverage, definitions, missingness, transforms, assumptions, confidence, limitations | API response schema requires these fields; null → 500 in staging |
-| Corrections never overwrite | New claim with `supersedes`; old claim stays readable with a "superseded" flag |
+| Corrections never overwrite | New claim with `supersedes`; old claim stays readable with a "superseded" flag, and the new one needs a reason |
 
 ## 2. Governance checks (section 15)
 

@@ -172,7 +172,8 @@ cleaning_rules:
 
 # The only statements that may be published. Code creates observations, and only from these
 # templates (INF-10, `pi claims build`). `table`, `where`, `keys` and `values` say which public rows
-# a template reads; `values` are SQL expressions over one row. An entry without a table is
+# a template reads; `values` are SQL expressions over one row. `counted` is the number of reports
+# behind the figure, for the proof screen (PLT-29). An entry without a table is
 # written by an analyst. evidence_kind follows 03 §6: reports are `reported`, and a rate is an
 # `estimate` because the population is modelled.
 claims_allowed:
@@ -184,6 +185,7 @@ claims_allowed:
     where: per_1000_after is not null
     keys: [ward_2026, measure_group]
     period: [after_from, last_day(after_to)]
+    counted: reports_after
     values:
       ward: cast(cast(ward_2026 as integer) as varchar)
       rate: round(per_1000_after, 2)
@@ -198,6 +200,7 @@ claims_allowed:
     where: direction in ('up', 'down') and change_pct is not null
     keys: [ward_2026, measure_group]
     period: [before_from, last_day(after_to)]
+    counted: reports_before + reports_after
     values:
       ward: cast(cast(ward_2026 as integer) as varchar)
       group: upper(measure_group[1]) || replace(measure_group[2:], '_', '-')
@@ -207,6 +210,16 @@ claims_allowed:
   - id: leaks_and_no_water
     level: association        # needs 2 or more observations, written by an analyst
     statement: "Wards with more leak reports also had more no-water reports."
+
+# The steps between the source and the count, for the proof screen (PLT-29). Each one is a column of
+# the table, which has one row per month.
+proof_steps:
+  table: pub.water_fault_steps
+  steps:
+    received: Service requests received from the City, all kinds, whole city
+    distinct_requests: Left after repeated requests are removed
+    water_faults: Left after everything that is not a water fault is removed
+    with_known_ward: Left after reports without a known ward are removed
 
 claims_not_allowed:
   - Any statement that a ward had more outages. Reports are not outages.

@@ -102,6 +102,8 @@ class Store:
         if place_id is not None:
             kind, unit = self._unit(place_id)
             if kind == "ward":
+                if spec.boundary_set not in WARD_ROWS:
+                    raise NotFound(f"indicator '{contract}' is for the whole city only")
                 where.append(WARD_ROWS[spec.boundary_set])
                 params.append(unit)
         first_col, last_col = spec.period_columns or ("month", "month")
@@ -138,17 +140,23 @@ class Store:
 
     # --- claims -----------------------------------------------------------------------------------
 
+    def _has_claims(self) -> bool:
+        return bool(self.con.execute(
+            "select count(*) from information_schema.tables where table_schema = 'claims' and table_name = 'claim'"
+        ).fetchone()[0])
+
+    def every_claim(self) -> list[dict[str, Any]]:
+        """Stored claims, corrected ones included. The caller must check `packs` before showing one."""
+        return get_claims(self.con, include_superseded=True) if self._has_claims() else []
+
     def claims(
         self, place_id: str | None = None, domain: str | None = None, claim_ids: list[int] | None = None,
         limit: int = 100, offset: int = 0,
     ) -> m.ClaimsResponse:
         if place_id is not None:
             self._unit(place_id)
-        exists = self.con.execute(
-            "select count(*) from information_schema.tables where table_schema = 'claims' and table_name = 'claim'"
-        ).fetchone()[0]
         found = [
-            c for c in (get_claims(self.con, claim_ids=claim_ids, domain=domain) if exists else [])
+            c for c in (get_claims(self.con, claim_ids=claim_ids, domain=domain) if self._has_claims() else [])
             if c["domain"] in self.packs
             and (place_id is None or (c["geography"] or {}).get("place_id") == place_id)
         ]

@@ -111,20 +111,30 @@ def test_check_store_finds_a_stored_status_that_does_not_match(con):
 def test_correction_adds_a_claim_and_never_changes_the_old_one(con):
     old = add_claim(con, _claim(), REG)
     before = con.execute("select * from claims.claim where claim_id = ?", [old]).fetchall()
-    new = supersede_claim(con, old, _claim(values={"ward": "010", "n": 13}), REG)
+    new = supersede_claim(con, old, _claim(values={"ward": "010", "n": 13}), REG, "One report was missing.")
     assert con.execute("select * from claims.claim where claim_id = ?", [old]).fetchall() == before
     assert [c["claim_id"] for c in get_claims(con)] == [new]
     history = get_claims(con, include_superseded=True)
     assert [(c["claim_id"], c["superseded_by"]) for c in history] == [(old, new), (new, None)]
     with pytest.raises(ClaimError, match="already superseded"):
-        supersede_claim(con, old, _claim(), REG)
+        supersede_claim(con, old, _claim(), REG, "x")
     with pytest.raises(ClaimError, match="does not exist"):
-        supersede_claim(con, 999, _claim(), REG)
+        supersede_claim(con, 999, _claim(), REG, "x")
+
+
+def test_a_correction_needs_a_reason_that_readers_see(con):
+    old = add_claim(con, _claim(), REG)
+    with pytest.raises(ClaimError, match="needs a reason"):
+        supersede_claim(con, old, _claim(), REG, "  ")
+    with pytest.raises(ClaimError, match="only a correction"):
+        add_claim(con, _claim(), REG, reason="x")
+    new = supersede_claim(con, old, _claim(), REG, "One report was missing.")
+    assert [c["change_reason"] for c in get_claims(con, claim_ids=[new])] == ["One report was missing."]
 
 
 def test_failed_write_leaves_nothing_behind(con):
     with pytest.raises(duckdb.ConstraintException):
-        add_claim(con, _claim(), REG, supersedes=999)
+        add_claim(con, _claim(), REG, supersedes=999, reason="x")
     assert con.execute("select count(*) from claims.claim").fetchone()[0] == 0
     add_claim(con, _claim(), REG)
 
