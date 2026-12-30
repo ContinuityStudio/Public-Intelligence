@@ -1,0 +1,18 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "SignalsResponse",
+ "data": {
+  "rule": "Sample rule.",
+  "signals": [],
+  "note": "Nothing is outside its expected range.",
+  "sources": [
+   "City of Cape Town service requests"
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ]
+ }
+}

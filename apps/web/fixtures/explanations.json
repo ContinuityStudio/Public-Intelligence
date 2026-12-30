@@ -1,0 +1,463 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "ExplanationResponse",
+ "data": {
+  "sources": [
+   {
+    "source_id": "cct_service_requests",
+    "title": "Sample source",
+    "publisher": "City of Cape Town",
+    "url": "https://example.org/sample",
+    "licence": "sample",
+    "evidence_kind": "reported"
+   }
+  ],
+  "dates": {
+   "start": "2024-10-01",
+   "end": "2026-09-30",
+   "fetched": "2026-10-05T00:00:00Z"
+  },
+  "coverage": {
+   "place_id": "cct:ward:2026:087",
+   "boundary_vintage": "2026",
+   "note": "One ward."
+  },
+  "definitions": [
+   "Sample definition: reports about water faults. Reports are not outages."
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "confidence": "medium",
+  "place": {
+   "place_id": "cct:ward:2026:087",
+   "place_type": "ward",
+   "name": "Ward 87"
+  },
+  "measure": {
+   "measure_group": "supply_failure",
+   "label": "No water or low pressure",
+   "nature": "measure"
+  },
+  "period": {
+   "start": "2025-07-01",
+   "end": "2026-06-30"
+  },
+  "reviewed_by": null,
+  "checks": [
+   {
+    "check_id": "general_reporting",
+    "question": "More reporting in general?",
+    "verdict": "not_supported",
+    "verdict_label": "Unlikely",
+    "finding": "Other kinds of reports in Ward 87 stayed at their usual level.",
+    "compared_with": "Other reports",
+    "line": [
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.94,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.06,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.05,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.23,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.37,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.38,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.48,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.68,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.77,
+      "provisional": false
+     }
+    ],
+    "other_line": [
+     {
+      "state": "shown",
+      "value": 1.0,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.0,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.01,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     }
+    ],
+    "needed": null
+   },
+   {
+    "check_id": "citywide",
+    "question": "The whole city?",
+    "verdict": "not_supported",
+    "verdict_label": "No",
+    "finding": "City-wide reports stayed flat over the same months.",
+    "compared_with": "Whole city",
+    "line": [
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.94,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.06,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.05,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.23,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.37,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.38,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.48,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.68,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.77,
+      "provisional": false
+     }
+    ],
+    "other_line": [
+     {
+      "state": "shown",
+      "value": 1.0,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.0,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.01,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     }
+    ],
+    "needed": null
+   },
+   {
+    "check_id": "season",
+    "question": "The season?",
+    "verdict": "cannot_tell",
+    "verdict_label": "Cannot tell",
+    "finding": "There is less than two years of history.",
+    "compared_with": "Year before",
+    "line": [
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.94,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.06,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.05,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.23,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.37,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.38,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.48,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.68,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.77,
+      "provisional": false
+     }
+    ],
+    "other_line": [
+     {
+      "state": "shown",
+      "value": 1.0,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.0,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.03,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.01,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     }
+    ],
+    "needed": null
+   },
+   {
+    "check_id": "spending",
+    "question": "Pipe work in the ward?",
+    "verdict": "missing",
+    "verdict_label": "Not known",
+    "finding": "We hold no project records yet.",
+    "compared_with": null,
+    "line": [],
+    "other_line": [],
+    "needed": "the City's project completion records"
+   }
+  ]
+ }
+}

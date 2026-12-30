@@ -1,0 +1,1815 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "ComparisonResponse",
+ "data": {
+  "sources": [
+   {
+    "source_id": "cct_service_requests",
+    "title": "Sample source",
+    "publisher": "City of Cape Town",
+    "url": "https://example.org/sample",
+    "licence": "sample",
+    "evidence_kind": "reported"
+   }
+  ],
+  "dates": {
+   "start": "2024-10-01",
+   "end": "2026-09-30",
+   "fetched": "2026-10-05T00:00:00Z"
+  },
+  "coverage": {
+   "place_id": "cct:ward:2026:087",
+   "boundary_vintage": "2026",
+   "note": "All 118 wards."
+  },
+  "definitions": [
+   "Sample definition: reports about water faults. Reports are not outages."
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "confidence": "medium",
+  "measure": {
+   "measure_group": "supply_failure",
+   "label": "No water or low pressure",
+   "nature": "measure"
+  },
+  "period": {
+   "start": "2025-07-01",
+   "end": "2026-06-30"
+  },
+  "wards": [
+   {
+    "place": {
+     "place_id": "cct:ward:2026:001",
+     "place_type": "ward",
+     "name": "Ward 1"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.18,
+     "provisional": false
+    },
+    "low": 1.05,
+    "high": 1.32,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:002",
+     "place_type": "ward",
+     "name": "Ward 2"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.95,
+     "provisional": false
+    },
+    "low": 0.77,
+    "high": 1.12,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:003",
+     "place_type": "ward",
+     "name": "Ward 3"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.91,
+     "provisional": false
+    },
+    "low": 0.7,
+    "high": 1.11,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:004",
+     "place_type": "ward",
+     "name": "Ward 4"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.93,
+     "provisional": false
+    },
+    "low": 0.69,
+    "high": 1.18,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:005",
+     "place_type": "ward",
+     "name": "Ward 5"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.26,
+     "provisional": false
+    },
+    "low": 0.98,
+    "high": 1.54,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:006",
+     "place_type": "ward",
+     "name": "Ward 6"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.85,
+     "provisional": false
+    },
+    "low": 0.54,
+    "high": 1.17,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:007",
+     "place_type": "ward",
+     "name": "Ward 7"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.98,
+     "provisional": false
+    },
+    "low": 0.88,
+    "high": 1.08,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:008",
+     "place_type": "ward",
+     "name": "Ward 8"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.89,
+     "provisional": false
+    },
+    "low": 0.76,
+    "high": 1.03,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:009",
+     "place_type": "ward",
+     "name": "Ward 9"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.31,
+     "provisional": false
+    },
+    "low": 1.14,
+    "high": 1.48,
+    "band": "above"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:010",
+     "place_type": "ward",
+     "name": "Ward 10"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.8,
+     "provisional": false
+    },
+    "low": 0.59,
+    "high": 1.0,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:011",
+     "place_type": "ward",
+     "name": "Ward 11"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.01,
+     "provisional": false
+    },
+    "low": 0.77,
+    "high": 1.25,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:012",
+     "place_type": "ward",
+     "name": "Ward 12"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.9,
+     "provisional": false
+    },
+    "low": 0.62,
+    "high": 1.17,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:013",
+     "place_type": "ward",
+     "name": "Ward 13"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.3,
+     "provisional": false
+    },
+    "low": 0.99,
+    "high": 1.62,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:014",
+     "place_type": "ward",
+     "name": "Ward 14"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.79,
+     "provisional": false
+    },
+    "low": 0.69,
+    "high": 0.89,
+    "band": "below"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:015",
+     "place_type": "ward",
+     "name": "Ward 15"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.99,
+     "provisional": false
+    },
+    "low": 0.86,
+    "high": 1.13,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:016",
+     "place_type": "ward",
+     "name": "Ward 16"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.95,
+     "provisional": false
+    },
+    "low": 0.78,
+    "high": 1.12,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:017",
+     "place_type": "ward",
+     "name": "Ward 17"
+    },
+    "ratio": {
+     "state": "hidden",
+     "reason": "fewer than 5 reports"
+    },
+    "low": null,
+    "high": null,
+    "band": null
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:018",
+     "place_type": "ward",
+     "name": "Ward 18"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.83,
+     "provisional": false
+    },
+    "low": 0.59,
+    "high": 1.07,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:019",
+     "place_type": "ward",
+     "name": "Ward 19"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.93,
+     "provisional": false
+    },
+    "low": 0.66,
+    "high": 1.21,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:020",
+     "place_type": "ward",
+     "name": "Ward 20"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.04,
+     "provisional": false
+    },
+    "low": 0.73,
+    "high": 1.35,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:021",
+     "place_type": "ward",
+     "name": "Ward 21"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.16,
+     "provisional": false
+    },
+    "low": 1.06,
+    "high": 1.26,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:022",
+     "place_type": "ward",
+     "name": "Ward 22"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.9,
+     "provisional": false
+    },
+    "low": 0.76,
+    "high": 1.04,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:023",
+     "place_type": "ward",
+     "name": "Ward 23"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.86,
+     "provisional": false
+    },
+    "low": 0.68,
+    "high": 1.03,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:024",
+     "place_type": "ward",
+     "name": "Ward 24"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.14,
+     "provisional": false
+    },
+    "low": 0.94,
+    "high": 1.35,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:025",
+     "place_type": "ward",
+     "name": "Ward 25"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.06,
+     "provisional": false
+    },
+    "low": 0.81,
+    "high": 1.3,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:026",
+     "place_type": "ward",
+     "name": "Ward 26"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.97,
+     "provisional": false
+    },
+    "low": 0.69,
+    "high": 1.25,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:027",
+     "place_type": "ward",
+     "name": "Ward 27"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.79,
+     "provisional": false
+    },
+    "low": 0.47,
+    "high": 1.1,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:028",
+     "place_type": "ward",
+     "name": "Ward 28"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.23,
+     "provisional": false
+    },
+    "low": 1.13,
+    "high": 1.33,
+    "band": "above"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:029",
+     "place_type": "ward",
+     "name": "Ward 29"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.97,
+     "provisional": false
+    },
+    "low": 0.84,
+    "high": 1.11,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:030",
+     "place_type": "ward",
+     "name": "Ward 30"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.02,
+     "provisional": false
+    },
+    "low": 0.85,
+    "high": 1.19,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:031",
+     "place_type": "ward",
+     "name": "Ward 31"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.75,
+     "provisional": false
+    },
+    "low": 0.54,
+    "high": 0.96,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:032",
+     "place_type": "ward",
+     "name": "Ward 32"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.29,
+     "provisional": false
+    },
+    "low": 1.04,
+    "high": 1.53,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:033",
+     "place_type": "ward",
+     "name": "Ward 33"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.93,
+     "provisional": false
+    },
+    "low": 0.65,
+    "high": 1.21,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:034",
+     "place_type": "ward",
+     "name": "Ward 34"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.03,
+     "provisional": false
+    },
+    "low": 0.71,
+    "high": 1.34,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:035",
+     "place_type": "ward",
+     "name": "Ward 35"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.76,
+     "provisional": false
+    },
+    "low": 0.66,
+    "high": 0.86,
+    "band": "below"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:036",
+     "place_type": "ward",
+     "name": "Ward 36"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.29,
+     "provisional": false
+    },
+    "low": 1.15,
+    "high": 1.42,
+    "band": "above"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:037",
+     "place_type": "ward",
+     "name": "Ward 37"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.94,
+     "provisional": false
+    },
+    "low": 0.77,
+    "high": 1.11,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:038",
+     "place_type": "ward",
+     "name": "Ward 38"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.98,
+     "provisional": false
+    },
+    "low": 0.78,
+    "high": 1.19,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:039",
+     "place_type": "ward",
+     "name": "Ward 39"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.82,
+     "provisional": false
+    },
+    "low": 0.58,
+    "high": 1.07,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:040",
+     "place_type": "ward",
+     "name": "Ward 40"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.24,
+     "provisional": false
+    },
+    "low": 0.96,
+    "high": 1.52,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:041",
+     "place_type": "ward",
+     "name": "Ward 41"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.98,
+     "provisional": false
+    },
+    "low": 0.67,
+    "high": 1.3,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:042",
+     "place_type": "ward",
+     "name": "Ward 42"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.9,
+     "provisional": false
+    },
+    "low": 0.8,
+    "high": 1.0,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:043",
+     "place_type": "ward",
+     "name": "Ward 43"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.92,
+     "provisional": false
+    },
+    "low": 0.78,
+    "high": 1.06,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:044",
+     "place_type": "ward",
+     "name": "Ward 44"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.16,
+     "provisional": false
+    },
+    "low": 0.99,
+    "high": 1.33,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:045",
+     "place_type": "ward",
+     "name": "Ward 45"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.05,
+     "provisional": false
+    },
+    "low": 0.85,
+    "high": 1.26,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:046",
+     "place_type": "ward",
+     "name": "Ward 46"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.81,
+     "provisional": false
+    },
+    "low": 0.56,
+    "high": 1.05,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:047",
+     "place_type": "ward",
+     "name": "Ward 47"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.03,
+     "provisional": false
+    },
+    "low": 0.75,
+    "high": 1.31,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:048",
+     "place_type": "ward",
+     "name": "Ward 48"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.08,
+     "provisional": false
+    },
+    "low": 0.76,
+    "high": 1.39,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:049",
+     "place_type": "ward",
+     "name": "Ward 49"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.12,
+     "provisional": false
+    },
+    "low": 1.02,
+    "high": 1.22,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:050",
+     "place_type": "ward",
+     "name": "Ward 50"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.73,
+     "provisional": false
+    },
+    "low": 0.59,
+    "high": 0.86,
+    "band": "below"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:051",
+     "place_type": "ward",
+     "name": "Ward 51"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.12,
+     "provisional": false
+    },
+    "low": 0.94,
+    "high": 1.29,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:052",
+     "place_type": "ward",
+     "name": "Ward 52"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.02,
+     "provisional": false
+    },
+    "low": 0.81,
+    "high": 1.23,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:053",
+     "place_type": "ward",
+     "name": "Ward 53"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.15,
+     "provisional": false
+    },
+    "low": 0.91,
+    "high": 1.4,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:054",
+     "place_type": "ward",
+     "name": "Ward 54"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.68,
+     "provisional": false
+    },
+    "low": 0.4,
+    "high": 0.96,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:055",
+     "place_type": "ward",
+     "name": "Ward 55"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.17,
+     "provisional": false
+    },
+    "low": 0.85,
+    "high": 1.48,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:056",
+     "place_type": "ward",
+     "name": "Ward 56"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.0,
+     "provisional": false
+    },
+    "low": 0.9,
+    "high": 1.1,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:057",
+     "place_type": "ward",
+     "name": "Ward 57"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.14,
+     "provisional": false
+    },
+    "low": 1.01,
+    "high": 1.28,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:058",
+     "place_type": "ward",
+     "name": "Ward 58"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.69,
+     "provisional": false
+    },
+    "low": 0.52,
+    "high": 0.86,
+    "band": "below"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:059",
+     "place_type": "ward",
+     "name": "Ward 59"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.16,
+     "provisional": false
+    },
+    "low": 0.96,
+    "high": 1.37,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:060",
+     "place_type": "ward",
+     "name": "Ward 60"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.03,
+     "provisional": false
+    },
+    "low": 0.79,
+    "high": 1.27,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:061",
+     "place_type": "ward",
+     "name": "Ward 61"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.08,
+     "provisional": false
+    },
+    "low": 0.8,
+    "high": 1.36,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:062",
+     "place_type": "ward",
+     "name": "Ward 62"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.75,
+     "provisional": false
+    },
+    "low": 0.43,
+    "high": 1.06,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:063",
+     "place_type": "ward",
+     "name": "Ward 63"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.12,
+     "provisional": false
+    },
+    "low": 1.02,
+    "high": 1.22,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:064",
+     "place_type": "ward",
+     "name": "Ward 64"
+    },
+    "ratio": {
+     "state": "hidden",
+     "reason": "fewer than 5 reports"
+    },
+    "low": null,
+    "high": null,
+    "band": null
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:065",
+     "place_type": "ward",
+     "name": "Ward 65"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.98,
+     "provisional": false
+    },
+    "low": 0.81,
+    "high": 1.16,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:066",
+     "place_type": "ward",
+     "name": "Ward 66"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.84,
+     "provisional": false
+    },
+    "low": 0.63,
+    "high": 1.04,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:067",
+     "place_type": "ward",
+     "name": "Ward 67"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.05,
+     "provisional": false
+    },
+    "low": 0.81,
+    "high": 1.29,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:068",
+     "place_type": "ward",
+     "name": "Ward 68"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.18,
+     "provisional": false
+    },
+    "low": 0.9,
+    "high": 1.46,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:069",
+     "place_type": "ward",
+     "name": "Ward 69"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.88,
+     "provisional": false
+    },
+    "low": 0.56,
+    "high": 1.19,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:070",
+     "place_type": "ward",
+     "name": "Ward 70"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.93,
+     "provisional": false
+    },
+    "low": 0.83,
+    "high": 1.03,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:071",
+     "place_type": "ward",
+     "name": "Ward 71"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.98,
+     "provisional": false
+    },
+    "low": 0.85,
+    "high": 1.12,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:072",
+     "place_type": "ward",
+     "name": "Ward 72"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.25,
+     "provisional": false
+    },
+    "low": 1.08,
+    "high": 1.42,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:073",
+     "place_type": "ward",
+     "name": "Ward 73"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.79,
+     "provisional": false
+    },
+    "low": 0.58,
+    "high": 1.0,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:074",
+     "place_type": "ward",
+     "name": "Ward 74"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.01,
+     "provisional": false
+    },
+    "low": 0.76,
+    "high": 1.25,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:075",
+     "place_type": "ward",
+     "name": "Ward 75"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.94,
+     "provisional": false
+    },
+    "low": 0.67,
+    "high": 1.22,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:076",
+     "place_type": "ward",
+     "name": "Ward 76"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.28,
+     "provisional": false
+    },
+    "low": 0.97,
+    "high": 1.6,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:077",
+     "place_type": "ward",
+     "name": "Ward 77"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.74,
+     "provisional": false
+    },
+    "low": 0.64,
+    "high": 0.84,
+    "band": "below"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:078",
+     "place_type": "ward",
+     "name": "Ward 78"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.04,
+     "provisional": false
+    },
+    "low": 0.9,
+    "high": 1.17,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:079",
+     "place_type": "ward",
+     "name": "Ward 79"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.95,
+     "provisional": false
+    },
+    "low": 0.78,
+    "high": 1.12,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:080",
+     "place_type": "ward",
+     "name": "Ward 80"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.27,
+     "provisional": false
+    },
+    "low": 1.06,
+    "high": 1.47,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:081",
+     "place_type": "ward",
+     "name": "Ward 81"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.74,
+     "provisional": false
+    },
+    "low": 0.5,
+    "high": 0.99,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:082",
+     "place_type": "ward",
+     "name": "Ward 82"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.02,
+     "provisional": false
+    },
+    "low": 0.74,
+    "high": 1.3,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:083",
+     "place_type": "ward",
+     "name": "Ward 83"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.0,
+     "provisional": false
+    },
+    "low": 0.69,
+    "high": 1.32,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:084",
+     "place_type": "ward",
+     "name": "Ward 84"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.2,
+     "provisional": false
+    },
+    "low": 1.1,
+    "high": 1.3,
+    "band": "above"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:085",
+     "place_type": "ward",
+     "name": "Ward 85"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.79,
+     "provisional": false
+    },
+    "low": 0.66,
+    "high": 0.93,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:086",
+     "place_type": "ward",
+     "name": "Ward 86"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.97,
+     "provisional": false
+    },
+    "low": 0.8,
+    "high": 1.14,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:087",
+     "place_type": "ward",
+     "name": "Ward 87"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.82,
+     "provisional": false
+    },
+    "low": 1.61,
+    "high": 2.03,
+    "band": "above"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:088",
+     "place_type": "ward",
+     "name": "Ward 88"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.1,
+     "provisional": false
+    },
+    "low": 0.86,
+    "high": 1.35,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:089",
+     "place_type": "ward",
+     "name": "Ward 89"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.87,
+     "provisional": false
+    },
+    "low": 0.59,
+    "high": 1.15,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:090",
+     "place_type": "ward",
+     "name": "Ward 90"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.89,
+     "provisional": false
+    },
+    "low": 0.58,
+    "high": 1.21,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:091",
+     "place_type": "ward",
+     "name": "Ward 91"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.19,
+     "provisional": false
+    },
+    "low": 1.09,
+    "high": 1.29,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:092",
+     "place_type": "ward",
+     "name": "Ward 92"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.0,
+     "provisional": false
+    },
+    "low": 0.86,
+    "high": 1.13,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:093",
+     "place_type": "ward",
+     "name": "Ward 93"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.94,
+     "provisional": false
+    },
+    "low": 0.77,
+    "high": 1.12,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:094",
+     "place_type": "ward",
+     "name": "Ward 94"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.83,
+     "provisional": false
+    },
+    "low": 0.62,
+    "high": 1.04,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:095",
+     "place_type": "ward",
+     "name": "Ward 95"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.27,
+     "provisional": false
+    },
+    "low": 1.03,
+    "high": 1.52,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:096",
+     "place_type": "ward",
+     "name": "Ward 96"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.92,
+     "provisional": false
+    },
+    "low": 0.64,
+    "high": 1.19,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:097",
+     "place_type": "ward",
+     "name": "Ward 97"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.99,
+     "provisional": false
+    },
+    "low": 0.68,
+    "high": 1.31,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:098",
+     "place_type": "ward",
+     "name": "Ward 98"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.8,
+     "provisional": false
+    },
+    "low": 0.7,
+    "high": 0.9,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:099",
+     "place_type": "ward",
+     "name": "Ward 99"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.31,
+     "provisional": false
+    },
+    "low": 1.18,
+    "high": 1.45,
+    "band": "above"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:100",
+     "place_type": "ward",
+     "name": "Ward 100"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.88,
+     "provisional": false
+    },
+    "low": 0.7,
+    "high": 1.05,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:101",
+     "place_type": "ward",
+     "name": "Ward 101"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.0,
+     "provisional": false
+    },
+    "low": 0.79,
+    "high": 1.21,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:102",
+     "place_type": "ward",
+     "name": "Ward 102"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.82,
+     "provisional": false
+    },
+    "low": 0.58,
+    "high": 1.06,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:103",
+     "place_type": "ward",
+     "name": "Ward 103"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.3,
+     "provisional": false
+    },
+    "low": 1.02,
+    "high": 1.58,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:104",
+     "place_type": "ward",
+     "name": "Ward 104"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.88,
+     "provisional": false
+    },
+    "low": 0.57,
+    "high": 1.2,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:105",
+     "place_type": "ward",
+     "name": "Ward 105"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.96,
+     "provisional": false
+    },
+    "low": 0.86,
+    "high": 1.06,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:106",
+     "place_type": "ward",
+     "name": "Ward 106"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.89,
+     "provisional": false
+    },
+    "low": 0.75,
+    "high": 1.03,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:107",
+     "place_type": "ward",
+     "name": "Ward 107"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.24,
+     "provisional": false
+    },
+    "low": 1.07,
+    "high": 1.42,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:108",
+     "place_type": "ward",
+     "name": "Ward 108"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.93,
+     "provisional": false
+    },
+    "low": 0.73,
+    "high": 1.14,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:109",
+     "place_type": "ward",
+     "name": "Ward 109"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.88,
+     "provisional": false
+    },
+    "low": 0.64,
+    "high": 1.13,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:110",
+     "place_type": "ward",
+     "name": "Ward 110"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.99,
+     "provisional": false
+    },
+    "low": 0.71,
+    "high": 1.27,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:111",
+     "place_type": "ward",
+     "name": "Ward 111"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.16,
+     "provisional": false
+    },
+    "low": 0.84,
+    "high": 1.47,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:112",
+     "place_type": "ward",
+     "name": "Ward 112"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.0,
+     "provisional": false
+    },
+    "low": 0.9,
+    "high": 1.1,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:113",
+     "place_type": "ward",
+     "name": "Ward 113"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.8,
+     "provisional": false
+    },
+    "low": 0.66,
+    "high": 0.93,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:114",
+     "place_type": "ward",
+     "name": "Ward 114"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.1,
+     "provisional": false
+    },
+    "low": 0.93,
+    "high": 1.27,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:115",
+     "place_type": "ward",
+     "name": "Ward 115"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.07,
+     "provisional": false
+    },
+    "low": 0.86,
+    "high": 1.28,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:116",
+     "place_type": "ward",
+     "name": "Ward 116"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.07,
+     "provisional": false
+    },
+    "low": 0.82,
+    "high": 1.31,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:117",
+     "place_type": "ward",
+     "name": "Ward 117"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 0.72,
+     "provisional": false
+    },
+    "low": 0.45,
+    "high": 1.0,
+    "band": "within"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:118",
+     "place_type": "ward",
+     "name": "Ward 118"
+    },
+    "ratio": {
+     "state": "shown",
+     "value": 1.18,
+     "provisional": false
+    },
+    "low": 0.87,
+    "high": 1.5,
+    "band": "within"
+   }
+  ]
+ }
+}

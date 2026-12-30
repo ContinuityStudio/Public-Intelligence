@@ -1,0 +1,261 @@
+"""Writes the sample files that the screens are built with (PLT-25).
+
+    uv run python apps/web/fixtures/generate.py
+
+Every figure here is made up. The wrapper marks each file as sample data, and `pi web-check` fails a
+production build that contains the marker.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from pi_platform.web_check import SAMPLE_MARKER
+
+HERE = Path(__file__).parent
+WARD = {"place_id": "cct:ward:2026:087", "place_type": "ward", "name": "Ward 87"}
+SOURCE = {"source_id": "cct_service_requests", "title": "Sample source", "publisher": "City of Cape Town",
+          "url": "https://example.org/sample", "licence": "sample", "evidence_kind": "reported"}
+CARE = [
+    "Reports measure what people reported, not every fault.",
+    "Low report counts may mean under-reporting, not good service.",
+    "Last 3 months are provisional.",
+    "Times are recorded as dates only.",
+]
+GROUPS = [("supply_failure", "No water or low pressure"), ("network_leak", "Leaks"),
+          ("water_quality", "Water quality"), ("informal_settlement_water", "Shared taps")]
+YEAR = {"start": "2025-07-01", "end": "2026-06-30"}
+METHOD = "/method/infrastructure"
+
+
+def shown(value: float, provisional: bool = False) -> dict[str, Any]:
+    return {"state": "shown", "value": round(value, 2), "provisional": provisional}
+
+
+HIDDEN = {"state": "hidden", "reason": "fewer than 5 reports"}
+
+
+def missing(reason: str) -> dict[str, Any]:
+    return {"state": "missing", "reason": reason}
+
+
+def finding(note: str) -> dict[str, Any]:
+    return {
+        "sources": [SOURCE],
+        "dates": {"start": "2024-10-01", "end": "2026-09-30", "fetched": "2026-10-05T00:00:00Z"},
+        "coverage": {"place_id": WARD["place_id"], "boundary_vintage": "2026", "note": note},
+        "definitions": ["Sample definition: reports about water faults. Reports are not outages."],
+        "limitations": CARE, "confidence": "medium",
+    }
+
+
+def measure(i: int) -> dict[str, Any]:
+    return {"measure_group": GROUPS[i][0], "label": GROUPS[i][1], "nature": "measure"}
+
+
+def month(i: int) -> str:
+    return date(2024 + (9 + i) // 12, (9 + i) % 12 + 1, 1).isoformat()
+
+
+def ratio(group: int, i: int) -> float:
+    wave = 0.06 * math.sin(i * 1.7 + group)
+    rise = {0: max(0, i - 13) * 0.105, 1: min(max(0, i - 6), 5) * 0.13}.get(group, 0)
+    return 1 + wave + rise
+
+
+def point(group: int, i: int) -> dict[str, Any]:
+    expected, provisional = [14, 22, 7, 8][group], i >= 21
+    if group == 3 and i == 4:
+        return {"month": month(i), "reports": missing("the City's file has no records for this month"),
+                "ratio": missing("no reports to compare"), "range": None,
+                "no_range_reason": "the month is missing", "band": None}
+    if group >= 2 and i % 9 == 5:
+        return {"month": month(i), "reports": HIDDEN, "ratio": HIDDEN, "range": None,
+                "no_range_reason": "a range would give the hidden count away", "band": None}
+    r = ratio(group, i)
+    band = None if provisional else "above" if r > 1.25 else "below" if r < 0.75 else "within"
+    return {"month": month(i), "reports": shown(round(r * expected), provisional), "ratio": shown(r, provisional),
+            "range": {"low": expected * 0.75, "expected": expected, "high": expected * 1.25},
+            "no_range_reason": None, "band": band}
+
+
+def ward(n: int) -> dict[str, Any]:
+    if n in (17, 64):
+        return {"ratio": HIDDEN, "low": None, "high": None, "band": None}
+    r = 1.82 if n == 87 else 1 + 0.32 * math.sin(n * 2.3) * math.cos(n * 0.7)
+    wide = 0.1 + 0.25 * (n % 7) / 7
+    band = "above" if r - wide > 1.1 else "below" if r + wide < 0.9 else "within"
+    return {"ratio": shown(r), "low": round(r - wide, 2), "high": round(r + wide, 2), "band": band}
+
+
+def hexagon(q: int, r: int) -> list[list[float]]:
+    size = 0.0052
+    x, y = 18.66 + size * math.sqrt(3) * (q + r / 2), -34.03 + size * 1.25 * r
+    return [[round(x + size * math.sin(math.pi / 3 * k), 5), round(y + size * 0.83 * math.cos(math.pi / 3 * k), 5)]
+            for k in range(6)]
+
+
+def cells() -> list[dict[str, Any]]:
+    out = []
+    for r in range(-4, 5):
+        for q in range(-5 - r // 2, 6 - r // 2):
+            away = math.hypot(q + r / 2, r)
+            hide = (q * 7 + r * 3) % 19 == 4
+            out.append({"cell": f"sample{q + 9:02d}{r + 9:02d}", "outline": hexagon(q, r),
+                        "reports": HIDDEN if hide else shown(round(60 * math.exp(-away / 3)) + 5),
+                        "crosses_ward_boundary": 1 < away < 2.4})
+    return out
+
+
+def line(group: int) -> list[dict[str, Any]]:
+    return [shown(ratio(group, i)) for i in range(9, 21)]
+
+
+FLAT = [shown(1 + 0.03 * math.sin(i)) for i in range(12)]
+
+
+def check(cid: str, question: str, verdict: str, label: str, text: str, other: str | None, needed=None) -> dict:
+    return {"check_id": cid, "question": question, "verdict": verdict, "verdict_label": label, "finding": text,
+            "compared_with": other, "line": line(0) if other else [], "other_line": FLAT if other else [],
+            "needed": needed}
+
+
+CLAIM = {
+    "claim_id": 1, "level": "observation", "epistemic": "reported",
+    "text": "Ward 87 logged 1.82 times the expected number of no-water reports in June 2026.",
+    "values": {"ward": "87", "ratio": 1.82}, "author_type": "machine", "release": "sample", "supersedes": None,
+    "evidence": [{"evidence_kind": "reported", "table": "pub.water_fault_reports", "row_keys": {"ward_2026": "087"},
+                  "source_ids": ["cct_service_requests"], "transform_run_id": "sample"}],
+    **finding("One area and one period."),
+}
+WATER = {"topic_id": "water_and_sanitation", "label": "Water and sanitation"}
+SPENDING = {"topic_id": "municipal_spending", "label": "Municipal spending"}
+
+
+def node(nid: str, kind: str, label: str, note: str | None, column: str, state: str = "checked") -> dict[str, Any]:
+    return {"node_id": nid, "node_type": kind, "label": label, "note": note, "column": column, "state": state}
+
+
+def link(src: str, dst: str, kind: str, words: str, why: str, not_shown: str) -> dict[str, Any]:
+    return {"link_id": f"{src}|{kind}|{dst}", "src_id": src, "dst_id": dst, "link_type": kind, "in_words": words,
+            "why": why, "evidence": {"source_ids": ["cct_service_requests"]}, "does_not_show": not_shown,
+            "origin": "generated"}
+
+
+def samples() -> dict[str, tuple[str, dict[str, Any]]]:
+    place = {"typed": "Ward 87", "corrected_to": None, "options": [WARD]}
+    row = {"topic_id": WATER["topic_id"], "topic": WATER["label"], "place_id": WARD["place_id"], "place": "Ward 87"}
+    query = {"text": "water in Ward 87", "intent": "overview", "places": [place], "topics": [WATER], "period": None,
+             "ambiguities": [], "unresolved_places": [], "unresolved_topics": [], "interpreted_by": "rules"}
+    view = {"lens": "citizen", "label": "Concerned citizen", "wording": "plain", "open_sections": ["claims"],
+            "section_order": ["summary", "claims", "limitations", "conflicts", "sources", "path", "candidates"],
+            "always_open": ["limitations"]}
+    candidate = {"candidate_id": 1, "url": "https://example.org/sample-article", "publisher": "Sample publisher",
+                 "found_at": "2026-06-01T00:00:00Z", "status": "candidate", "label": "found, not yet verified"}
+    empty = {"claims": [], "limitations": [], "conflicts": [], "path": {"nodes": [], "edges": []}, "steps": [],
+             "summary": None, "presentation": view}
+    result = {**empty, "query": query, "state": "covered", "coverage": [{**row, "covered": True, "missing": []}],
+              "claims": [CLAIM], "limitations": CARE, "candidates": [candidate], "not_covered_yet": None}
+    gap = {**empty, "query": {**query, "text": "spending in Ward 87", "topics": [SPENDING]}, "state": "not_covered",
+           "coverage": [{**row, "topic_id": SPENDING["topic_id"], "topic": SPENDING["label"], "covered": False,
+                         "missing": ["no published ward-level indicator"]}],
+           "candidates": [], "not_covered_yet": {"reason": "no published ward-level indicator",
+                                                 "nearest": [{**row, "covered": True, "missing": []}], "requests": 3}}
+    w, reports, source, city = "Place:cct:ward:2026:087", "Indicator:sample", "Source:sample", "Institution:cct"
+    versions = [
+        {"claim_id": 1, "text": CLAIM["text"], "release": "sample-2", "created_at": "2026-10-05T00:00:00Z",
+         "reason": "The City added late records."},
+        {"claim_id": 0, "text": "Ward 87 logged 1.75 times the expected number of no-water reports in June 2026.",
+         "release": "sample-1", "created_at": "2026-09-05T00:00:00Z", "reason": None},
+    ]
+    steps = [("fetched", "All reports the City published", 482310), ("distinct", "Duplicates removed", 453900),
+             ("ward", "Ward recorded", 412600), ("group", "No water or low pressure", 18420),
+             ("place", "In Ward 87", 312)]
+
+    def signal(p: dict, i: int, direction: str, words: str) -> dict[str, Any]:
+        return {"place": p, "measure": measure(i), "direction": direction, "since": "2026-01-01", "in_words": words,
+                "epistemic": "reported", "period": YEAR, "points": line(i), "query": f"{GROUPS[i][1]} in {p['name']}"}
+
+    return {
+        "search": ("SearchResponse", result),
+        "search-not-covered": ("SearchResponse", gap),
+        "series": ("SeriesResponse", {**finding("One ward."), "place": WARD, "method_url": METHOD, "series": [
+            {"measure": measure(g), "epistemic": "reported", "months": [point(g, i) for i in range(24)]}
+            for g in range(4)]}),
+        "comparison": ("ComparisonResponse", {
+            **finding("All 118 wards."), "measure": measure(0), "period": YEAR,
+            "wards": [{"place": {"place_id": f"cct:ward:2026:{n:03d}", "place_type": "ward", "name": f"Ward {n}"},
+                       **ward(n)} for n in range(1, 119)]}),
+        "area": ("AreaResponse", {**finding("In and around one ward."), "place": WARD, "measure": measure(0),
+                                  "period": YEAR, "located_share": 0.91, "cells": cells()}),
+        "explanations": ("ExplanationResponse", {
+            **finding("One ward."), "place": WARD, "measure": measure(0), "period": YEAR, "reviewed_by": None,
+            "checks": [
+                check("general_reporting", "More reporting in general?", "not_supported", "Unlikely",
+                      "Other kinds of reports in Ward 87 stayed at their usual level.", "Other reports"),
+                check("citywide", "The whole city?", "not_supported", "No",
+                      "City-wide reports stayed flat over the same months.", "Whole city"),
+                check("season", "The season?", "cannot_tell", "Cannot tell",
+                      "There is less than two years of history.", "Year before"),
+                check("spending", "Pipe work in the ward?", "missing", "Not known", "We hold no project records yet.",
+                      None, "the City's project completion records"),
+            ]}),
+        "connections": ("ConnectionsResponse", {
+            "title": "What connects to water in Ward 87",
+            "nodes": [node(reports, "Indicator", "No-water reports", "1.82x expected", "reports"),
+                      node(w, "Place", "Ward 87", "Khayelitsha", "place"),
+                      node(source, "Source", "Service requests", None, "records"),
+                      node(city, "Institution", "Water and Sanitation", "Responsible department", "records"),
+                      node("Missing:completion", "Record", "Completion record", "Not found", "records", "missing")],
+            "links": [link(reports, source, "DERIVED_FROM", "No-water reports come from the service requests.",
+                           "The measure is counted from this source.", "Faults that nobody reported."),
+                      link(source, w, "REPORTS_ON", "The service requests cover Ward 87.",
+                           "The records carry a ward number.", "That every record has the right ward."),
+                      link(source, city, "PUBLISHED_BY", "The City publishes the service requests.",
+                           "The City's data portal lists it.", "That the department checked each record.")],
+            "left_out": 0, "limitations": CARE, "candidates": [candidate]}),
+        "proof": ("ProofResponse", {
+            "claim": CLAIM, "review": "reviewed",
+            "steps": [{"step": s, "label": label, "records": shown(n)} for s, label, n in steps],
+            "steps_period": YEAR, "versions": versions, "method_url": METHOD,
+            "parts": [
+                {"part": "figure", "title": "1.82 times expected", "note": "Calculated by code, not by AI"},
+                {"part": "measure", "title": "No-water reports by ward and month", "note": "Method version sample"},
+                {"part": "records", "title": "City of Cape Town service requests", "note": "91% carry a ward number"},
+                {"part": "missing", "title": "Last three months", "note": "Still being filled in by the City"}],
+            "rows": [{"ward_2026": "087", "month": "2026-06-01", "measure_group": "supply_failure", "reports": 25}]}),
+        "corrections": ("CorrectionsResponse", {"total": 1, "corrections": [
+            {"corrected_at": versions[0]["created_at"], "claim_id": 1, "was": versions[1]["text"],
+             "now": versions[0]["text"], "reason": versions[0]["reason"]}]}),
+        "signals": ("SignalsResponse", {
+            "rule": "Sample rule: three settled months in a row outside the expected range.", "note": None,
+            "sources": ["City of Cape Town service requests"], "limitations": CARE, "signals": [
+                signal({"place_id": "cct:municipality:cape_town", "place_type": "municipality",
+                        "name": "City of Cape Town"}, 2, "below", "Fewer reports than expected since January"),
+                signal(WARD, 0, "above", "Above the expected range since January")]}),
+        "signals-none": ("SignalsResponse", {
+            "rule": "Sample rule.", "signals": [], "note": "Nothing is outside its expected range.",
+            "sources": ["City of Cape Town service requests"], "limitations": CARE}),
+        "suggestions": ("SuggestionsResponse", {
+            "places": [{"place": {"place_id": "cct:suburb:1", "place_type": "suburb", "name": "Khayelitsha"},
+                        "wards": ["Ward 87"]}, {"place": WARD, "wards": []}],
+            "topics": [{"topic": WATER, "covered": True}, {"topic": SPENDING, "covered": False}]}),
+        "coverage": ("CoverageResponse", {"rows": [], "topics": [
+            {"topic": WATER, "covered_places": 118, "places": 118, "missing": [], "requests": 0},
+            {"topic": SPENDING, "covered_places": 0, "places": 118, "requests": 3,
+             "missing": ["no published ward-level indicator"]}]}),
+    }
+
+
+def render(model: str, data: dict[str, Any]) -> str:
+    return json.dumps({"sample": SAMPLE_MARKER, "model": model, "data": data}, indent=1, ensure_ascii=False) + "\n"
+
+
+if __name__ == "__main__":
+    for name, (model, data) in samples().items():
+        (HERE / f"{name}.json").write_text(render(model, data), encoding="utf-8")
+        print(name)

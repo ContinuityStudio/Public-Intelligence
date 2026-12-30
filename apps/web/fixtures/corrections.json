@@ -1,0 +1,16 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "CorrectionsResponse",
+ "data": {
+  "total": 1,
+  "corrections": [
+   {
+    "corrected_at": "2026-10-05T00:00:00Z",
+    "claim_id": 1,
+    "was": "Ward 87 logged 1.75 times the expected number of no-water reports in June 2026.",
+    "now": "Ward 87 logged 1.82 times the expected number of no-water reports in June 2026.",
+    "reason": "The City added late records."
+   }
+  ]
+ }
+}

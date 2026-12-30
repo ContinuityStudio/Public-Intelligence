@@ -1,0 +1,31 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "CoverageResponse",
+ "data": {
+  "rows": [],
+  "topics": [
+   {
+    "topic": {
+     "topic_id": "water_and_sanitation",
+     "label": "Water and sanitation"
+    },
+    "covered_places": 118,
+    "places": 118,
+    "missing": [],
+    "requests": 0
+   },
+   {
+    "topic": {
+     "topic_id": "municipal_spending",
+     "label": "Municipal spending"
+    },
+    "covered_places": 0,
+    "places": 118,
+    "requests": 3,
+    "missing": [
+     "no published ward-level indicator"
+    ]
+   }
+  ]
+ }
+}
