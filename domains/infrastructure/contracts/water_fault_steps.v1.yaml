@@ -1,0 +1,24 @@
+# Published columns of pub.water_fault_steps (PLT-29). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: water_fault_steps
+version: 1
+status: draft   # becomes published when the product's gates are signed
+nature: measure
+table: pub.water_fault_steps
+unit_of_analysis: city
+boundary_set: city
+boundary_vintage: "2026"
+period_grain: month
+definition: >
+  How many service requests were left after each cleaning step, for the whole city per month: from the
+  records received to the water fault reports with a known ward. Every number is rounded to the nearest 10.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: month, type: date, nullable: false, description: First day of the month in which the requests were made.}
+  - {name: received, type: bigint, nullable: false, description: "Records received from the City, repeats included."}
+  - {name: distinct_requests, type: bigint, nullable: false, description: Different requests after repeats are removed.}
+  - {name: water_faults, type: bigint, nullable: false, description: Requests that count as a water fault.}
+  - {name: with_known_ward, type: bigint, nullable: false, description: Water fault reports that could be placed in a ward.}
+  - {name: is_provisional, type: bool, nullable: false, description: True for months that the City still updates.}
+  - {name: confidence, type: str, nullable: false, description: "low for provisional months, otherwise medium. Never high."}

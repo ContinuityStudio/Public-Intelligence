@@ -1,4 +1,4 @@
-"""Claims store v1 (PLT-05): claim, claim_evidence and claim_dependency in DuckDB (03 §1).
+"""Claims store v1 (PLT-05): claim, its evidence, dependencies and reason for change in DuckDB (03 §1).
 
 The store is append-only. There is no update or delete: a correction is a new claim that
 supersedes the old one, and the old one stays readable. Every rule is checked before anything is
@@ -54,6 +54,10 @@ create table if not exists claims.claim_dependency (
     claim_id   bigint not null references claims.claim (claim_id),
     depends_on bigint not null references claims.claim (claim_id),
     primary key (claim_id, depends_on)
+);
+create table if not exists claims.claim_change (
+    claim_id  bigint primary key references claims.claim (claim_id),
+    reason    varchar not null check (length(trim(reason)) > 0)
 );
 """
 
@@ -154,12 +158,17 @@ def add_claim(
     claim: NewClaim,
     registry_ids: Iterable[str],
     supersedes: int | None = None,
+    reason: str | None = None,
 ) -> int:
     """Stores one claim with its evidence and dependencies, and returns its id.
+
+    A claim that replaces another needs a `reason`, which is published in the corrections log.
 
     `registry_ids` are the source ids that may support a claim. A candidate source is never in the
     registry, so unverified material cannot become evidence (03 §7).
     """
+    if (supersedes is None) != (not (reason or "").strip()):
+        raise ClaimError("a correction needs a reason, and only a correction has one")
     known = set(registry_ids)
     unknown = sorted({s for e in claim.evidence for s in e.source_ids} - known)
     if unknown:
@@ -201,6 +210,8 @@ def add_claim(
             )
         for d in depends_on:
             con.execute("insert into claims.claim_dependency values (?, ?)", [claim_id, d])
+        if reason:
+            con.execute("insert into claims.claim_change values (?, ?)", [claim_id, reason.strip()])
         con.execute("commit")
     except Exception:
         con.execute("rollback")
@@ -209,9 +220,9 @@ def add_claim(
 
 
 def supersede_claim(
-    con: duckdb.DuckDBPyConnection, old_claim_id: int, claim: NewClaim, registry_ids: Iterable[str]
+    con: duckdb.DuckDBPyConnection, old_claim_id: int, claim: NewClaim, registry_ids: Iterable[str], reason: str,
 ) -> int:
-    """Corrects a claim by adding a new one. The old claim is not changed."""
+    """Corrects a claim by adding a new one. The old claim is not changed. Readers see the reason."""
     row = con.execute(
         """select c.claim_id, n.claim_id from claims.claim c
            left join claims.claim n on n.supersedes = c.claim_id where c.claim_id = ?""",
@@ -221,7 +232,7 @@ def supersede_claim(
         raise ClaimError(f"claim {old_claim_id} does not exist")
     if row[1] is not None:
         raise ClaimError(f"claim {old_claim_id} is already superseded by claim {row[1]}; correct that one")
-    return add_claim(con, claim, registry_ids, supersedes=old_claim_id)
+    return add_claim(con, claim, registry_ids, supersedes=old_claim_id, reason=reason)
 
 
 def get_claims(
@@ -230,7 +241,10 @@ def get_claims(
     domain: str | None = None,
     include_superseded: bool = False,
 ) -> list[dict[str, Any]]:
-    """Claims with evidence and dependencies, oldest first. `superseded_by` flags corrected ones."""
+    """Claims with evidence and dependencies, oldest first.
+
+    `superseded_by` flags corrected ones, and `change_reason` says why a claim replaced another.
+    """
     where, params = ["true"], []
     if claim_ids is not None:
         where.append("list_contains(?::bigint[], c.claim_id)")
@@ -241,8 +255,9 @@ def get_claims(
     if not include_superseded:
         where.append("n.claim_id is null")
     cur = con.execute(
-        f"""select c.*, n.claim_id as superseded_by from claims.claim c
+        f"""select c.*, n.claim_id as superseded_by, h.reason as change_reason from claims.claim c
             left join claims.claim n on n.supersedes = c.claim_id
+            left join claims.claim_change h on h.claim_id = c.claim_id
             where {" and ".join(where)} order by c.claim_id""",
         params,
     )

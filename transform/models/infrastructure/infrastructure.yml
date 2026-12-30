@@ -156,3 +156,9 @@ models:
       - dbt_utils_free_unique_combo:
           arguments:
             columns: [h3_r8, period_start, measure_group]
+
+  - name: m_water_fault_step
+    description: Exact number of records left after each cleaning step, citywide per month (PLT-29).
+    columns:
+      - name: month
+        data_tests: [unique, not_null]

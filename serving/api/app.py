@@ -30,6 +30,7 @@ from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
 from serving.api import models as m
 from serving.api import screens
 from serving.api.connections import NotReady, connections
+from serving.api.proof import corrections, one_claim, proof
 from serving.api.search import search
 from serving.api.store import NotFound, Store, open_warehouse, queue_correction, queue_coverage_request
 
@@ -106,6 +107,23 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     ) -> m.ClaimsResponse:
         """Current claims. A corrected claim replaces the one it supersedes."""
         return store.claims(place_id, domain, limit=limit, offset=offset)
+
+    @app.get("/claims/{claim_id}")
+    def get_claim(store: StoreDep, claim_id: int) -> m.ClaimOut:
+        """One current claim. For a corrected claim, the 404 message names the claim that replaced it."""
+        return one_claim(store, claim_id)
+
+    @app.get("/claims/{claim_id}/proof")
+    def get_proof(store: StoreDep, claim_id: int) -> screens.ProofResponse:
+        """How to check a claim: its rows, the records left after each cleaning step, what is missing, and
+        every earlier version with the reason for the change."""
+        one_claim(store, claim_id)
+        return proof(store, claim_id)
+
+    @app.get("/corrections")
+    def get_corrections(store: StoreDep, limit: Limit = 100, offset: Offset = 0) -> screens.CorrectionsResponse:
+        """Published corrections, newest first. Reports from readers are not listed here."""
+        return corrections(store, limit, offset)
 
     @app.get("/search")
     def get_search(

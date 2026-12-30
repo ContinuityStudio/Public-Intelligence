@@ -217,7 +217,8 @@ class ClaimVersion(_Out):
 class ProofResponse(_Out):
     claim: ClaimOut
     review: Literal["not_reviewed", "reviewed"]
-    steps: list[CleaningStep] = Field(description="Records left after each step, counted by the pipeline.")
+    steps: list[CleaningStep] = Field(description="Records left after each step, counted by the pipeline. "
+                                     "City totals are rounded to the nearest 10 per month.")
     steps_period: Period | None
     parts: list[ProofPart]
     versions: list[ClaimVersion] = Field(min_length=1, description="Newest first.")

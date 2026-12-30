@@ -55,9 +55,11 @@ def test_every_public_table_is_served_with_its_nature(api):
     natures = {c["contract"]: c["nature"] for c in api.get("/indicators").json()}
     assert natures == {WATER: "measure", "water_fault_trend.v1": "measure", "reporting_intensity.v1": "proxy",
                        "time_to_complete.v1": "experimental", "water_fault_expected.v1": "measure",
-                       "water_fault_small_areas.v1": "measure"}
+                       "water_fault_small_areas.v1": "measure", "water_fault_steps.v1": "measure"}
+    assert api.get("/indicators/water_fault_steps.v1", params={"place_id": WARD}).status_code == 404  # whole city
     for contract, nature in natures.items():
-        body = api.get(f"/indicators/{contract}", params={"place_id": WARD}).json()
+        where = {} if contract == "water_fault_steps.v1" else {"place_id": WARD}
+        body = api.get(f"/indicators/{contract}", params=where).json()
         assert REQUIRED <= set(body) and all(body[f] for f in REQUIRED), contract
         assert body["rows"] and body["status"] == "draft" and body["nature"] == nature
         if nature != "measure":

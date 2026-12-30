@@ -46,6 +46,7 @@ class Template(BaseModel):
     keys: list[str] = Field(default_factory=list)
     period: tuple[str, str] | None = None
     values: dict[str, str] = Field(default_factory=dict)
+    counted: str | None = Field(None, description="SQL for the number of reports behind the figure.")
 
 
 class ClaimRules(BaseModel):
@@ -111,6 +112,14 @@ def new_claim(domain: str, release_tag: str, rules: ClaimRules, statement: str, 
     )
 
 
+def change_reason(old: dict[str, Any], new: NewClaim) -> str:
+    """Why code replaced a claim. The text says what changed, never why the City changed its records."""
+    changed = [f"{k} from {old['values'].get(k)} to {v}" for k, v in new.values.items() if old["values"].get(k) != v]
+    if changed:
+        return f"Calculated again from newer records: {', '.join(changed)}."
+    return "The limitations shown with it changed. The figure did not."
+
+
 def build(
     con: duckdb.DuckDBPyConnection, domain: str, release_tag: str, registry_ids: list[str],
     rules: ClaimRules | None = None,
@@ -140,7 +149,7 @@ def build(
                 add_claim(con, claim, registry_ids)
                 done["added"] += 1
             elif old["values"] != claim.values or old["limitations"] != claim.limitations:
-                supersede_claim(con, old["claim_id"], claim, registry_ids)
+                supersede_claim(con, old["claim_id"], claim, registry_ids, change_reason(old, claim))
                 done["corrected"] += 1
             else:
                 done["kept"] += 1

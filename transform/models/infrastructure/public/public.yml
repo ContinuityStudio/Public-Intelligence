@@ -127,3 +127,13 @@ models:
         data_tests: [not_null]
       - name: _transform_run_id
         data_tests: [not_null]
+
+  - name: water_fault_steps
+    description: Public. Records left after each cleaning step, citywide per month, rounded to the nearest 10.
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
