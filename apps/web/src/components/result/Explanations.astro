@@ -1,0 +1,215 @@
+---
+/**
+ * What fixed checks say about the kind of report that stands out. Every verdict has the same weight on the
+ * page, so "Cannot tell" and "No record yet" are as easy to see as the others.
+ */
+import type { Cell, Explanations, Shown } from '../../lib/types';
+import { t } from '../../strings/en';
+import Status from '../Status.astro';
+
+interface Props {
+  found: Explanations;
+}
+const { found } = Astro.props;
+const [WIDTH, HEIGHT, PAD] = [250, 70, 5];
+
+const settled = (c: Cell): c is Shown => c.state === 'shown' && !c.provisional;
+/** Each line divided by its own mean, so that counts of very different size can share one chart. */
+const indexed = (cells: Cell[]) => {
+  const shown = cells.flatMap((c) => (settled(c) ? [c.value] : []));
+  const mean = shown.reduce((a, b) => a + b, 0) / (shown.length || 1);
+  return cells.map((c) => (settled(c) && mean > 0 ? c.value / mean : null));
+};
+function draw(check: Explanations['checks'][number]) {
+  const lines = [check.line, check.other_line].filter((l) => l.some(settled)).map(indexed);
+  const values = lines.flat().filter((v) => v !== null);
+  const [low, high] = [Math.min(...values), Math.max(...values)];
+  return lines.map((line) => {
+    let joined = false;
+    let d = '';
+    line.forEach((value, i) => {
+      if (value !== null) {
+        const x = (PAD + (i * (WIDTH - 2 * PAD)) / Math.max(1, line.length - 1)).toFixed(1);
+        const y = (HEIGHT - PAD - ((value - low) / (high - low || 1)) * (HEIGHT - 2 * PAD)).toFixed(1);
+        d += joined ? `L${x} ${y}` : `M${x} ${y}h0`;
+      }
+      joined = value !== null;
+    });
+    return d;
+  });
+}
+const checks = found.checks.map((check) => ({ ...check, lines: draw(check) }));
+const missing = found.checks.filter((c) => c.verdict === 'missing' && c.needed);
+const own = t.result.thisWard(found.measure.label);
+---
+
+<section aria-labelledby="explain" data-kind={found.measure.measure_group} data-no-print>
+  <h2 id="explain">{t.result.explain}</h2>
+  <p class="small quiet">{t.result.explainNote} {found.reviewed_by === null && t.result.explainNotReviewed}</p>
+  <ul class="checks">
+    {
+      checks.map((check) => (
+        <li data-verdict={check.verdict}>
+          <h3>{check.question}</h3>
+          <div class="chart">
+            {check.lines.length > 0 ? (
+              <Fragment>
+                <svg
+                  viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+                  role="img"
+                  aria-label={t.result.explainLabel(check.question, own, check.other_line.length ? check.compared_with : null)}
+                >
+                  {check.lines[1] && <path class="other" d={check.lines[1]} />}
+                  <path class={found.measure.measure_group} d={check.lines[0]} />
+                </svg>
+                <ul class="small">
+                  <li class={found.measure.measure_group}>{own}</li>
+                  {check.lines[1] && <li class="other">{check.compared_with}</li>}
+                </ul>
+              </Fragment>
+            ) : (
+              <p class="unverified none small">{t.result.noRecord}</p>
+            )}
+          </div>
+          <p>
+            {check.finding} <a class="small" href="#sources">{t.chart.method}</a>
+          </p>
+          <p class="verdict">
+            <Status unverified={check.verdict === 'missing'}>{check.verdict_label}</Status>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="small quiet">{t.result.explainScale}</p>
+  {
+    missing.length > 0 && (
+      <div class="missing">
+        <h3>{t.result.missingRecord}</h3>
+        {missing.map((c) => (
+          <p>
+            {c.question} {t.result.needed(c.needed!.replace(/\.$/, ''))}
+          </p>
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  section[hidden] {
+    display: none;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .checks {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .checks > li {
+    display: grid;
+    grid-template-columns: 260px 340px minmax(0, 1fr) 190px;
+    gap: 12px var(--gap);
+    align-items: center;
+    padding-block: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  h3 {
+    font: var(--body-strong);
+  }
+
+  svg {
+    display: block;
+    width: 250px;
+    height: 70px;
+    background: var(--wash);
+  }
+
+  path,
+  .chart li {
+    --line: var(--ink);
+  }
+
+  .supply_failure {
+    --line: var(--signal) !important;
+  }
+
+  .network_leak {
+    --line: var(--contrast) !important;
+  }
+
+  .other {
+    --line: var(--ink-quiet) !important;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  path.other {
+    stroke-width: 1.5;
+  }
+
+  .chart ul {
+    margin-top: 6px;
+  }
+
+  .chart li {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .chart li::before {
+    content: '';
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 16px;
+    border-top: 3px solid var(--line);
+  }
+
+  .chart li.other::before {
+    border-top-width: 1.5px;
+  }
+
+  .none {
+    width: fit-content;
+    padding: 8px 24px;
+  }
+
+  .missing {
+    display: grid;
+    gap: 8px;
+    padding: 36px;
+    background: var(--wash);
+  }
+
+  .missing h3 {
+    font: var(--title);
+  }
+
+  @media (max-width: 1100px) {
+    .checks > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .missing {
+      padding: 20px;
+    }
+  }
+</style>

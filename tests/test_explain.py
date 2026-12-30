@@ -157,7 +157,7 @@ def test_the_endpoint_shows_every_check_with_its_needed_record(busy):
         assert body["measure"]["nature"] == "experimental" and "do not find causes" in body["limitations"][0]
         by_id = {c["check_id"]: c for c in body["checks"]}
         spending = by_id["municipal_spending"]
-        assert spending["verdict"] == "missing" and "SEED-01" in spending["needed"]
+        assert spending["verdict"] == "missing" and "water projects" in spending["needed"]
         assert by_id["citywide"]["verdict"] != "missing" and len(by_id["citywide"]["other_line"]) == 24
         assert not any("{" in c["finding"] or CAUSE.search(c["finding"]) for c in body["checks"])
         for other in ({**params, "place_id": "cct:ward:2026:010"}, {**params, "measure_group": "x"},

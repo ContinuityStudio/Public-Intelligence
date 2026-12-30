@@ -146,3 +146,42 @@ test('choosing the kind that already leads keeps its charts', () =>
       assert.ok(await page.locator(`section[aria-labelledby="${id}"]`).isVisible(), id);
     assert.equal(await page.locator('section[aria-labelledby="trend"] svg:visible').count(), 1);
   }));
+
+test('each explanation has a question, a finding, a verdict and a method, and none states a cause', () =>
+  use.on(WARD, { javaScriptEnabled: false }, async (page) => {
+    const { data: sampled } = JSON.parse(await readFile(new URL('../fixtures/explanations.json', import.meta.url), 'utf8'));
+    const part = page.locator('section[aria-labelledby="explain"]');
+    const rows = part.locator('.checks > li');
+    assert.equal(await rows.count(), sampled.checks.length);
+    for (const [i, check] of sampled.checks.entries()) {
+      const row = rows.nth(i);
+      assert.equal(await row.locator('h3').innerText(), check.question);
+      assert.equal(await row.locator('.verdict').innerText(), check.verdict_label);
+      assert.equal(await row.getByRole('link', { name: 'Method' }).count(), 1);
+      assert.equal(await row.locator('svg[role="img"]').count(), check.line.length ? 1 : 0);
+    }
+    // Every verdict is drawn the same way. Only a missing record has a dashed line.
+    const looks = await rows.locator('.verdict .status').evaluateAll((all) => all.map((el) => {
+      const { color, fontWeight, fontSize, borderTopWidth } = getComputedStyle(el);
+      return [color, fontWeight, fontSize, borderTopWidth].join();
+    }));
+    assert.equal(new Set(looks).size, 1);
+    assert.equal(await part.locator('[data-verdict="missing"] .status.unverified').count(), 1);
+    const text = await page.locator('main').innerText();
+    assert.match(text, /They do not find a cause/);
+    assert.doesNotMatch(text, /because of|caused by|due to|the cause is|led to|resulted in/i);
+    assert.doesNotMatch(text, /draft a request|follow this question/i);
+  }));
+
+test('the timeline marks what is unverified or missing with a dashed line', () =>
+  use.on(WARD, {}, async (page) => {
+    const part = page.locator('section[aria-labelledby="timeline"]');
+    assert.match(await part.innerText(), /close in time are not necessarily related/);
+    const dots = part.locator('li');
+    assert.equal(await dots.count(), sample.candidates.length);
+    assert.equal(await dots.first().evaluate((el) => getComputedStyle(el).borderTopStyle), 'dashed');
+    assert.match(await dots.first().innerText(), /Not verified/);
+    assert.equal(await part.locator('.unverified').innerText(), 'No record yet');
+    assert.ok((await part.locator('rect.provisional').count()) > 0);
+    assert.notEqual(await part.locator('rect.none').first().evaluate((el) => getComputedStyle(el).strokeDasharray), 'none');
+  }));

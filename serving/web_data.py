@@ -52,11 +52,15 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
         out = Export(client, folder)
         wards = out.save("wards", "/wards")
         out.save("places", "/places")
-        out.save("signals", "/signals")
+        signals = out.save("signals", "/signals")
         out.save("coverage", "/coverage")
         out.save("corrections", "/corrections")
         for group in question()["measure_group_labels"]:
             out.save(f"comparison-{group}", "/comparison", measure_group=group)
+        for signal in signals["signals"] if signals else []:
+            place, group = signal["place"], signal["measure"]["measure_group"]
+            out.save(f"explanations-{place['place_id'].rsplit(':', 1)[-1]}-{group}", "/explanations",
+                     place_id=place["place_id"], measure_group=group)
         for ward in wards["features"] if wards else []:
             code, name = ward["properties"]["ward_code"], ward["properties"]["name"]
             out.save(f"series-{code}", "/series", place_id=ward["id"])

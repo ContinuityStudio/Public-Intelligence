@@ -1,0 +1,193 @@
+---
+/**
+ * Counts by month, one row for each kind, with the records we lack and the sources nobody has checked.
+ * A dashed line always means missing or unverified.
+ */
+import type { Candidate, Series } from '../../lib/types';
+import { count, day, month, shortMonth, whole } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  found: Series;
+  candidates: Candidate[];
+}
+const { found, candidates } = Astro.props;
+const months = found.series[0]!.months.map((m) => m.month);
+const slot = 100 / months.length;
+const rows = found.series.map(({ measure, months: all }) => {
+  const most = Math.max(0, ...all.flatMap((m) => (m.reports.state === 'shown' ? [m.reports.value] : [])));
+  return { measure, most, all };
+});
+/** The place of a date on the line, in per cent. Null when it is outside the months shown. */
+const at = (iso: string) => {
+  const i = months.findIndex((m) => m.slice(0, 7) === iso.slice(0, 7));
+  return i < 0 ? null : +((i + 0.5) * slot).toFixed(2);
+};
+const dots = candidates.flatMap((c) => {
+  const x = at(c.found_at);
+  return x === null ? [] : [{ x, label: `${c.publisher ?? new URL(c.url).hostname}, ${day(c.found_at)}` }];
+});
+---
+
+<section aria-labelledby="timeline" data-no-print>
+  <h2 id="timeline">{t.result.timeline}</h2>
+  <p class="small quiet">{t.result.timelineNote}</p>
+  <div>
+    {
+      rows.map(({ measure, most, all }) => (
+        <div class="row" data-kind={measure.measure_group}>
+          <p>
+            <strong>{measure.label}</strong>
+            <span class="small quiet">{most > 0 ? t.result.timelineMost(whole(most)) : t.result.timelineNone}</span>
+          </p>
+          <svg class={measure.measure_group} viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={t.result.timelineLabel(measure.label, whole(most))}>
+            {all.map((m, i) => {
+              const shown = m.reports.state === 'shown' ? m.reports : null;
+              const high = shown ? (100 * shown.value) / (most || 1) : 30;
+              return (
+                <rect
+                  class:list={[shown ? { provisional: shown.provisional } : 'none']}
+                  x={+(i * slot + 0.3).toFixed(2)}
+                  y={+(100 - high).toFixed(1)}
+                  width={+(slot - 0.6).toFixed(2)}
+                  height={+high.toFixed(1)}
+                >
+                  <title>{`${month(m.month)}: ${count(m.reports)}${shown?.provisional ? ` (${t.value.provisional})` : ''}`}</title>
+                </rect>
+              );
+            })}
+          </svg>
+        </div>
+      ))
+    }
+    <div class="row">
+      <p><strong>{t.result.projects}</strong></p>
+      <div class="line"><span class="unverified small">{t.result.noRecord}</span></div>
+    </div>
+    <div class="row">
+      <p>
+        <strong>{t.result.news}</strong>
+        <span class="small quiet">{t.result.newsNote}</span>
+      </p>
+      <div class="line">
+        {dots.length === 0 && <span class="small quiet">{t.result.noNews}</span>}
+        {
+          dots.length > 0 && (
+            <ul>
+              {dots.map((dot) => (
+                <li style={`left:${dot.x}%`} title={dot.label}>
+                  <span class="aside-text">{`${t.result.notVerified}: ${dot.label}`}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+    <p class="row small quiet">
+      <span></span>
+      <span class="ends">
+        <span>{shortMonth(months[0]!)}</span>
+        <span>{shortMonth(months.at(-1)!)}</span>
+      </span>
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: end;
+    padding-top: 14px;
+  }
+
+  .row[hidden] {
+    display: none;
+  }
+
+  .row strong {
+    display: block;
+    font: var(--body-strong);
+    line-height: 1.25;
+  }
+
+  svg {
+    --bar: var(--ink-quiet);
+    width: 100%;
+    height: 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .supply_failure {
+    --bar: var(--signal);
+  }
+
+  .network_leak {
+    --bar: var(--contrast);
+  }
+
+  .water_quality {
+    --bar: var(--sea-ink);
+  }
+
+  rect {
+    fill: var(--bar);
+  }
+
+  .provisional {
+    fill-opacity: 0.4;
+  }
+
+  .none {
+    fill: var(--paper);
+    stroke: var(--ink-quiet);
+    stroke-dasharray: 3 3;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .line .unverified {
+    padding: 4px 24px;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: absolute;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border: 1.5px dashed var(--ink);
+    border-radius: 50%;
+  }
+
+  .ends {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
