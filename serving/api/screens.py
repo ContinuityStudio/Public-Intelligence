@@ -190,12 +190,22 @@ class Check(_Out):
     needed: str | None = Field(description="The record that would settle it, when the verdict is `missing`.")
 
 
+class RecordRequest(_Out):
+    """A draft that the reader edits and sends. We never send it, and never receive what the reader writes."""
+
+    text: str
+    send_url: str = Field(description="Where the City takes such requests.")
+    reviewed: bool = Field(description="False until a person who knows the law has checked the text.")
+
+
 class ExplanationResponse(Finding):
     place: PlaceRef
     measure: Measure
     period: Period
     checks: list[Check] = Field(min_length=1)
     reviewed_by: str | None = Field(description="Null until a person has approved the rules and the wording.")
+    record_request: RecordRequest | None = Field(description="Null when no record is missing, or in public until "
+                                                 "its text has been checked.")
 
 
 # --- events --------------------------------------------------------------------------------------------

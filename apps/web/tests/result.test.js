@@ -171,7 +171,25 @@ test('each explanation has a question, a finding, a verdict and a method, and no
     const text = await page.locator('main').innerText();
     assert.match(text, /They do not find a cause/);
     assert.doesNotMatch(text, /because of|caused by|due to|the cause is|led to|resulted in/i);
-    assert.doesNotMatch(text, /draft a request|follow this question/i);
+    assert.doesNotMatch(text, /follow this question/i);
+  }));
+
+test('a request for a missing record can be edited, and nothing that is typed leaves the page', () =>
+  use.on(WARD, {}, async (page) => {
+    const part = page.locator('section[aria-labelledby="explain"] .missing');
+    await part.locator('summary').click();
+    const box = part.getByLabel('Your request');
+    assert.match(await box.inputValue(), /Ward 87, for the period January 2026 to June 2026/);
+    assert.match(await part.innerText(), /We do not send it/);
+    assert.equal(await part.locator('.unverified').count(), 1);
+    assert.equal(await part.locator('form, button').count(), 0);
+    const sent = [];
+    page.on('request', (r) => sent.push(r.url()));
+    await box.fill('My own words');
+    await box.blur();
+    await page.waitForTimeout(200);
+    assert.deepEqual(sent, []);
+    assert.equal(await box.evaluate((el) => el.form), null);
   }));
 
 test('announced City work is dated and linked, apart from what nobody has checked, and never called a cause', () =>

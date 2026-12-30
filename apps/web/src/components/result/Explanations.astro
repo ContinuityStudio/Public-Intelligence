@@ -42,6 +42,7 @@ function draw(check: Explanations['checks'][number]) {
 }
 const checks = found.checks.map((check) => ({ ...check, lines: draw(check) }));
 const missing = found.checks.filter((c) => c.verdict === 'missing' && c.needed);
+const request = found.record_request;
 const code = wardCode(found.place.place_id);
 const group = found.measure.measure_group;
 const how = figure(code, group) ? figurePage(code, group) : '#sources';
@@ -96,6 +97,19 @@ const own = t.result.thisWard(found.measure.label);
             {c.question} {t.result.needed(c.needed!.replace(/\.$/, ''))}
           </p>
         ))}
+        {request && (
+          <details>
+            <summary>{t.result.request}</summary>
+            <p>{t.result.requestHow}</p>
+            {!request.reviewed && <p class="unverified small">{t.result.requestNotReviewed}</p>}
+            <label for="record-request">{t.result.requestLabel}</label>
+            {/* Not in a form, so nothing can send it. */}
+            <textarea id="record-request" rows="16" autocomplete="off" spellcheck="true">{request.text}</textarea>
+            <p>
+              <a href={request.send_url} rel="noopener">{t.result.requestSend}</a>. {t.result.requestFee}
+            </p>
+          </details>
+        )}
       </div>
     )
   }
@@ -206,6 +220,30 @@ const own = t.result.thisWard(found.measure.label);
 
   .missing h3 {
     font: var(--title);
+  }
+
+  details > * + * {
+    margin-top: 12px;
+  }
+
+  label {
+    display: block;
+    font: var(--body-strong);
+  }
+
+  textarea {
+    width: 100%;
+    max-width: 760px;
+    padding: 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  details .unverified {
+    width: fit-content;
+    padding: 4px 12px;
   }
 
   @media (max-width: 1100px) {

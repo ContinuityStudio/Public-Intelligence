@@ -338,3 +338,25 @@ create table claim_challenge (
 - **Abuse limits.** Five challenges per address per day, no personal data in the text, and moderation before display. Repeats of a decided challenge are linked to it.
 
 `POST /corrections` (PLT-06) is the first step. It writes to a review queue only.
+
+## 12. Following a question, and requests for a missing record (PLT-33)
+
+### 12.1 Draft requests (in force)
+
+- The result page offers a draft only when a check says that a record is missing. The draft names the record, the ward and the months. Its text is `record_request` in the topic's `question.yaml`.
+- The reader edits the draft and sends it. We do not send it, store it or receive it. The text box is outside any form, and a test checks that typing in it sends nothing.
+- In public the draft stays hidden until a person who knows access-to-information requests (PAIA) signs `record_request.reviewed_by`. This is separate from the approval of the explanations.
+
+### 12.2 Contact details of people who follow a question (proposed, not in force)
+
+Nothing in this part is built. It needs a decision by a person who is responsible for POPIA, and a mail service.
+
+- **Basis.** Consent, given for one question and one place. The page says what we send and how to stop.
+- **What we keep.** The address, the question, the place, the date of consent and the date of confirmation. No name, no phone number, no IP address.
+- **Kept apart.** Contact details live in their own store. They never enter the warehouse, the search log, a request draft or an export. No record links an address to the text of a request.
+- **Confirmed first.** We send one message with a confirmation link. An address that is not confirmed within 7 days is deleted.
+- **Stopping.** Every message has a link that stops messages without a login. Stopping deletes the address within 24 hours.
+- **How long.** After 12 months we ask again. Without an answer in 30 days the address is deleted. If the question is withdrawn, all its addresses are deleted after one last message.
+- **Access and mistakes.** A person can ask what we hold and have it corrected or deleted. A leak is reported to the Information Regulator and to the people affected.
+
+Still to decide: who the information officer is, which mail service is used and in which country it stores data, and whether the periods above are right.

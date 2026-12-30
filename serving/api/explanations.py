@@ -5,6 +5,7 @@ The verdicts come from the pipeline and the texts from question.yaml. This modul
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 from serving.api import models as m
@@ -55,6 +56,19 @@ def _other_line(store: Store, check: str, ward: str, group: str, months: list) -
     return _cells(rows, months)
 
 
+def _record_request(store: Store, spec: dict[str, Any], place: str, start: date, end: date) -> s.RecordRequest | None:
+    rules = spec.get("record_request")
+    if not rules:
+        return None
+    reviewed = bool((rules["reviewed_by"] or "").strip())
+    if not reviewed and not store.preview:
+        return None
+    # The place in a request is a ward number and its year, because ward borders moved in 2026.
+    record = rules["record"].format(place=f"{place} (2026 ward boundaries)")
+    text = rules["text"].format(record=record, start=f"{start:%B %Y}", end=f"{end:%B %Y}")
+    return s.RecordRequest(text=text.strip(), send_url=rules["send_url"], reviewed=reviewed)
+
+
 def explanations(store: Store, place_id: str, group: str) -> s.ExplanationResponse:
     spec = question()
     rules, labels = spec["explanations"], spec["measure_group_labels"]
@@ -84,8 +98,11 @@ def explanations(store: Store, place_id: str, group: str) -> s.ExplanationRespon
             other_line=_other_line(store, c["id"], ward, group, months), needed=c.get("needed"),
         ))
     base = store.indicator(CHECKS, place_id, limit=1)
+    name = store.place(place_id)[1]
+    lacking = any(c.verdict == "missing" and c.needed for c in checks)
     return s.ExplanationResponse(
-        place=m.PlaceRef(place_id=place_id, place_type=kind, name=store.place(place_id)[1]),
+        place=m.PlaceRef(place_id=place_id, place_type=kind, name=name),
+        record_request=_record_request(store, spec, name, since, until) if lacking else None,
         measure=measure(labels, group, base.nature), period=m.Period(start=since, end=until), checks=checks,
         reviewed_by="an expert reviewer" if reviewer else None,
         sources=base.sources, dates=base.dates, coverage=base.coverage, definitions=base.definitions,

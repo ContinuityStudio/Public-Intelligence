@@ -274,6 +274,9 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
                            | {"label": "found, not yet verified"}]}),
         "explanations": ("ExplanationResponse", {
             **finding("One ward."), "place": WARD, "measure": measure(0), "period": YEAR, "reviewed_by": None,
+            "record_request": {"text": "To the City\n\nI would like to see sample records for Ward 87, for the period "
+                               "January 2026 to June 2026.\n\n[Your name]",
+                               "send_url": "https://example.org/sample-request", "reviewed": False},
             "checks": [
                 check("general_reporting", "More reporting in general?", "not_supported", "Unlikely",
                       "Other kinds of reports in Ward 87 stayed at their usual level.", "Other reports"),

@@ -191,6 +191,12 @@ export const en = {
     noNews: 'None found',
     missingRecord: 'A record that we do not have',
     needed: (what: string) => `This record would help to answer it: ${what}.`,
+    request: 'Draft a request to the City',
+    requestHow: 'Change the text as you like, copy it, and send it yourself. We do not send it, and what you write stays on your device.',
+    requestLabel: 'Your request',
+    requestSend: 'How to send a request to the City',
+    requestFee: 'The City may ask you to use its own form, and may charge a fee.',
+    requestNotReviewed: 'Nobody with knowledge of the law has checked this text yet.',
     cluster: 'Where reports cluster',
     clusterNote: (kind: string, place: string, start: string, end: string) =>
       `${kind}, in and around ${place}, ${start} to ${end}. Settled months only. Dashed cells hold fewer than five reports, or are hidden to protect such a count.`,
