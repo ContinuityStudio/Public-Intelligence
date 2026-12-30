@@ -38,3 +38,4 @@ A topic shows as **covered** in search only when it meets the coverage bar in [`
 | [11-social-vulnerability](11-social-vulnerability/plan.md) | Overlapping disadvantage (reads other topic packs) |
 | [12-clearskies](12-clearskies/plan.md) | Air quality and environmental exposure |
 | [18-curriculum-labour-market](18-curriculum-labour-market/plan.md) | Curriculum and labour-market fit |
+| [19-electricity](19-electricity/research.md) | Electricity supply faults (scoping note only) |
