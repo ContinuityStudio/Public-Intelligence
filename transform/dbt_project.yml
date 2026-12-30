@@ -8,6 +8,11 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
 
+vars:
+  # Copies of the thresholds in domains/infrastructure/question.yaml. A pytest fails if they drift.
+  settled_after_months: 3
+  min_completion_recorded_share: 0.9
+
 on-run-start:
   - "{{ audit_ddl() }}"
 on-run-end:
@@ -17,6 +22,9 @@ models:
   pi_transform:
     harmonised:
       +schema: harm
+      +materialized: table
+    infrastructure:
+      +schema: infra
       +materialized: table
 
 seeds:

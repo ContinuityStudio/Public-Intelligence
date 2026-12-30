@@ -94,6 +94,7 @@ measures:
   - id: closed_within_days
     definition: Share of reports with CompletedDT within 1, 3 and 7 days of CreatedOnDT.
     resolution: days only (timestamps carry no time of day)
+    min_completion_recorded_share: 0.9   # citywide, per month; months below this show no shares
     status: experimental   # completion recording fell from ~97% (2023) to ~80% (2025/26); cause unknown
   - id: reporting_intensity
     definition: >
