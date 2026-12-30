@@ -1,0 +1,56 @@
+---
+/** Where some wards are. The grey picture of all wards is one shared file, so a page stays small. */
+import { SMALL, smallShapes } from '../lib/map';
+import { wardPage } from '../lib/site';
+import type { Wards } from '../lib/types';
+
+interface Props {
+  wards: Wards;
+  codes: string[];
+  label: string;
+}
+const { wards, codes, label } = Astro.props;
+const { width, height } = SMALL.size;
+const some = smallShapes(wards).filter((s) => codes.includes(s.code));
+---
+
+<div class="small-map" style={`aspect-ratio: ${width} / ${height}`}>
+  <img src="/map/wards.svg" alt={label} {width} {height} loading="lazy" />
+  <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    {
+      some.map((s) => (
+        <a href={wardPage(s.code)} tabindex="-1">
+          <title>{s.name}</title>
+          <path d={s.d} />
+        </a>
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .small-map {
+    position: relative;
+    max-width: 420px;
+    border: 1px solid var(--ink);
+    background: var(--sea);
+  }
+
+  img,
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 1;
+  }
+
+  a:hover path {
+    fill: var(--signal);
+  }
+</style>

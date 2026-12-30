@@ -97,6 +97,12 @@ def ward(n: int) -> dict[str, Any]:
             "low": round(r - wide, 2), "high": round(r + wide, 2), "band": band}
 
 
+def suburb(number: int, name: str, *wards: int) -> dict[str, Any]:
+    return {"place": {"place_id": f"cct:suburb:{number}", "place_type": "suburb", "name": name},
+            "slug": name.lower().replace(" ", "-"),
+            "wards": [{"place_id": f"cct:ward:2026:{n:03d}", "place_type": "ward", "name": f"Ward {n}"} for n in wards]}
+
+
 def ward_shape(n: int) -> dict[str, Any]:
     """A made-up grid of squares. The real boundaries are not needed to test a map."""
     x, y = 18.36 + (n - 1) % 10 * 0.06, -33.52 - (n - 1) // 10 * 0.06
@@ -261,8 +267,14 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
             "sources": ["City of Cape Town service requests"], "limitations": CARE}),
         "suggestions": ("SuggestionsResponse", {
             "places": [{"place": {"place_id": "cct:suburb:1", "place_type": "suburb", "name": "Khayelitsha"},
-                        "wards": ["Ward 87"]}, {"place": WARD, "wards": []}],
-            "topics": [{"topic": WATER, "covered": True}, {"topic": SPENDING, "covered": False}]}),
+                        "wards": ["Ward 87", "Ward 88"], "path": "/suburb/khayelitsha/"},
+                       {"place": WARD, "wards": [], "path": "/water/ward-87/"}],
+            "topics": [{"topic": WATER, "covered": True, "path": "/#map"},
+                       {"topic": SPENDING, "covered": False, "path": "/ask/municipal-spending/"}]}),
+        "places": ("PlacesResponse", {
+            "suburbs": [suburb(1, "Khayelitsha", 87, 88), suburb(2, "Sample North", 12), suburb(3, "Sample South", 22)],
+            "shared_names": [{"name": "sample", "slug": "sample",
+                              "places": [suburb(2, "Sample North")["place"], suburb(3, "Sample South")["place"]]}]}),
         "coverage": ("CoverageResponse", {"rows": [], "topics": [
             {"topic": WATER, "covered_places": 118, "places": 118, "missing": [], "requests": 0},
             {"topic": SPENDING, "covered_places": 0, "places": 118, "requests": 3,

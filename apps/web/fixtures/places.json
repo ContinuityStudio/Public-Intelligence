@@ -1,0 +1,76 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "PlacesResponse",
+ "data": {
+  "suburbs": [
+   {
+    "place": {
+     "place_id": "cct:suburb:1",
+     "place_type": "suburb",
+     "name": "Khayelitsha"
+    },
+    "slug": "khayelitsha",
+    "wards": [
+     {
+      "place_id": "cct:ward:2026:087",
+      "place_type": "ward",
+      "name": "Ward 87"
+     },
+     {
+      "place_id": "cct:ward:2026:088",
+      "place_type": "ward",
+      "name": "Ward 88"
+     }
+    ]
+   },
+   {
+    "place": {
+     "place_id": "cct:suburb:2",
+     "place_type": "suburb",
+     "name": "Sample North"
+    },
+    "slug": "sample-north",
+    "wards": [
+     {
+      "place_id": "cct:ward:2026:012",
+      "place_type": "ward",
+      "name": "Ward 12"
+     }
+    ]
+   },
+   {
+    "place": {
+     "place_id": "cct:suburb:3",
+     "place_type": "suburb",
+     "name": "Sample South"
+    },
+    "slug": "sample-south",
+    "wards": [
+     {
+      "place_id": "cct:ward:2026:022",
+      "place_type": "ward",
+      "name": "Ward 22"
+     }
+    ]
+   }
+  ],
+  "shared_names": [
+   {
+    "name": "sample",
+    "slug": "sample",
+    "places": [
+     {
+      "place_id": "cct:suburb:2",
+      "place_type": "suburb",
+      "name": "Sample North"
+     },
+     {
+      "place_id": "cct:suburb:3",
+      "place_type": "suburb",
+      "name": "Sample South"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -29,6 +29,12 @@ The pages are made from answers of the read-only API. `uv run pi web-data` runs 
 
 `PI_WEB_DATA` can also be the path of a folder that `pi web-data --out` wrote. Only a public build may go live: `uv run pi web-check apps/web/dist` fails on the other two. When an answer does not exist, the page says that nothing is published yet.
 
+## Search and forms
+
+The pages are static, and the API answers under `/api/` on the same address. The web server must pass `/api/*` on to it and remove the prefix. Set `PI_API_URL` for the build if the API is elsewhere, and `PI_SITE_URL` for the API in that case.
+
+The search form is a plain form. `GET /api/find` reads the search and sends the reader to a page: a ward, a suburb with its wards, a choice between places with the same name, or a page that says what we do not have. With JavaScript the field also shows suggestions. The request form posts to `/api/ask` and asks for no name or contact details.
+
 ## The ward map
 
 `src/components/WardMap.astro` draws the wards as SVG at build time, without a map library and without tiles. Colour is only for wards outside their own expected range. A small ward can have twice its usual reports by chance, so the ratio alone gives no colour. Hidden counts, missing baselines and provisional months have a pattern. The tints pass the colour-blindness check at the values in `tokens.css`.

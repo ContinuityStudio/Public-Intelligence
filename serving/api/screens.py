@@ -284,16 +284,35 @@ class SignalsResponse(_Out):
 class PlaceSuggestion(_Out):
     place: PlaceRef
     wards: list[str] = Field(description="Wards the place lies in, so places with the same name can be told apart.")
+    path: str = Field(description="The page of the website for this place.")
 
 
 class TopicSuggestion(_Out):
     topic: TopicRef
     covered: bool = Field(description="True when at least one place is covered.")
+    path: str
 
 
 class SuggestionsResponse(_Out):
     places: list[PlaceSuggestion]
     topics: list[TopicSuggestion]
+
+
+class Suburb(_Out):
+    place: PlaceRef
+    slug: str
+    wards: list[PlaceRef] = Field(description="In ward order.")
+
+
+class SharedName(_Out):
+    name: str = Field(description="A name that people use for more than one place.")
+    slug: str
+    places: list[PlaceRef] = Field(min_length=2)
+
+
+class PlacesResponse(_Out):
+    suburbs: list[Suburb]
+    shared_names: list[SharedName]
 
 
 class TopicCoverage(_Out):

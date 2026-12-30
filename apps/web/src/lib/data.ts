@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Comparison, Coverage, Corrections, Series, Signals, Wards } from './types';
+import type { Comparison, Coverage, Corrections, Places, Series, Signals, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -42,6 +42,7 @@ export const MARKER = build.marker;
 const read = <T>(name: string, sampleName = name): T | null => (SAMPLE ? sample<T>(sampleName) : file<T>(name));
 
 export const wards = (): Wards | null => read('wards');
+export const places = (): Places | null => read('places');
 export const signals = (): Signals | null => read('signals');
 export const coverage = (): Coverage | null => read('coverage');
 export const corrections = (): Corrections | null => read('corrections');
@@ -57,6 +58,9 @@ export function series(code: string): Series | null {
   const found = read<Series>(`series-${code}`, 'series');
   return found?.place.place_id.endsWith(`:${code}`) ? found : null;
 }
+
+/** Every topic of the taxonomy, with what people asked for. */
+export const topics = (): Coverage['topics'] => coverage()?.topics ?? [];
 
 /** The kinds of report, in the order that the topic pack lists them, with their names. */
 export const groups = (): [string, string][] =>

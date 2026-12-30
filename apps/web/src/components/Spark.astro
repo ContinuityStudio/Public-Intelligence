@@ -1,0 +1,80 @@
+---
+/**
+ * A small line with the expected range behind it. Months without a shown count leave a gap in the line.
+ * It has no axis, so the words beside it must say what it shows.
+ */
+import type { Band, Cell, MonthPoint } from '../lib/types';
+
+interface Props {
+  months: { reports: Cell; range?: MonthPoint['range'] }[];
+  direction?: Band | null;
+  /** What the chart shows, for someone who cannot see it. */
+  label: string;
+}
+const { months, direction = null, label } = Astro.props;
+const [WIDTH, HEIGHT, PAD] = [170, 50, 6];
+
+const values = months.flatMap((m) => [
+  ...(m.reports.state === 'shown' ? [m.reports.value] : []),
+  ...(m.range ? [m.range.low, m.range.high] : []),
+]);
+const [low, high] = [Math.min(...values), Math.max(...values)];
+const x = (i: number) => +(PAD + (i * (WIDTH - 2 * PAD)) / Math.max(1, months.length - 1)).toFixed(1);
+const y = (v: number) => +(HEIGHT - PAD - ((v - low) / (high - low || 1)) * (HEIGHT - 2 * PAD)).toFixed(1);
+
+const line = months
+  .map((m, i) => {
+    if (m.reports.state !== 'shown') return '';
+    const joined = i > 0 && months[i - 1]!.reports.state === 'shown';
+    return `${joined ? 'L' : 'M'}${x(i)} ${y(m.reports.value)}`;
+  })
+  .join('');
+const inRange = months.flatMap((m, i) => (m.range ? [{ i, ...m.range }] : []));
+const band =
+  inRange.length > 1
+    ? `M${inRange.map((r) => `${x(r.i)} ${y(r.high)}`).join('L')}L${inRange
+        .toReversed()
+        .map((r) => `${x(r.i)} ${y(r.low)}`)
+        .join('L')}Z`
+    : '';
+const last = months.findLastIndex((m) => m.reports.state === 'shown');
+const end = months[last]?.reports;
+---
+
+<svg class={direction ?? 'within'} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT} role="img" aria-label={label}>
+  <path class="band" d={band}></path>
+  <path class="line" d={line}></path>
+  {end?.state === 'shown' && <circle cx={x(last)} cy={y(end.value)} r="4.5" />}
+</svg>
+
+<style>
+  svg {
+    flex: none;
+    color: var(--ink);
+  }
+
+  .above {
+    color: var(--signal);
+  }
+
+  .below {
+    color: var(--contrast);
+  }
+
+  .band {
+    fill: var(--expected);
+  }
+
+  .line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  circle {
+    fill: currentColor;
+    stroke: var(--paper);
+    stroke-width: 1;
+  }
+</style>

@@ -110,3 +110,8 @@ export interface Wards {
     geometry: { coordinates: Point[][][] };
   }[];
 }
+
+export interface Places {
+  suburbs: { place: Place; slug: string; wards: Place[] }[];
+  shared_names: { name: string; slug: string; places: Place[] }[];
+}

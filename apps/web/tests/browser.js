@@ -18,7 +18,7 @@ export function useSite() {
     const context = await use.browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
     try {
       const page = await context.newPage();
-      await page.goto(use.site.url + path, { waitUntil: 'networkidle' });
+      await page.goto(use.site.url + path, { waitUntil: 'load' });
       return await check(page);
     } finally {
       await context.close();

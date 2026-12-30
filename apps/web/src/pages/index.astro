@@ -1,51 +1,140 @@
 ---
 import ReadWithCare from '../components/ReadWithCare.astro';
 import SearchField from '../components/SearchField.astro';
+import SignalRow from '../components/SignalRow.astro';
+import Topics from '../components/Topics.astro';
 import WardMap from '../components/WardMap.astro';
 import Page from '../layouts/Page.astro';
 import * as data from '../lib/data';
+import { search, wardCode } from '../lib/site';
 import { t } from '../strings/en';
 
+const SHOWN = 4;
 const wards = data.wards();
 const first = data.groups()[0]?.[0];
-const signal = data.signals()?.signals.find((s) => s.place.place_type === 'ward');
+const standing = data.signals();
+const signals = standing?.signals ?? [];
+const onMap = signals.find((s) => s.place.place_type === 'ward' && s.measure.measure_group === first);
 ---
 
 <Page title={t.siteName}>
   <div class="wrap">
-    <div class="intro stack">
-      <h1>{t.home.title}</h1>
-      <p class="lead">{t.home.lead}</p>
-      <SearchField />
-    </div>
-    {
-      wards && (
-        <div class="map">
-          <WardMap
-            wards={wards}
-            comparison={first ? data.comparison(first) : null}
-            selected={signal?.place.place_id.split(':').at(-1)}
-          />
+    <div class="lead-part">
+      <div class="intro">
+        <div>
+          <h1>{t.home.title}</h1>
+          <p class="lead quiet">{t.home.lead}</p>
         </div>
-      )
-    }
-    <ReadWithCare />
+        <SearchField />
+        <p class="try">
+          <span class="quiet">{t.search.try}</span>
+          {t.search.examples.map((text) => <a href={search(text)}>{text}</a>)}
+        </p>
+        <section aria-labelledby="now">
+          <h2 id="now">{t.home.now}</h2>
+          {signals.length === 0 && <p class="none">{standing?.note ?? t.map.notPublished}</p>}
+          <ul>{signals.slice(0, SHOWN).map((signal) => <SignalRow signal={signal} />)}</ul>
+          {
+            signals.length > SHOWN && (
+              <details>
+                <summary>{t.home.showAll(signals.length - SHOWN)}</summary>
+                <ul>
+                  {signals.slice(SHOWN).map((signal) => (
+                    <SignalRow signal={signal} />
+                  ))}
+                </ul>
+              </details>
+            )
+          }
+          {
+            signals.length > 0 && (
+              <details>
+                <summary>{t.home.howChosen}</summary>
+                <p class="small">{standing!.rule}</p>
+              </details>
+            )
+          }
+        </section>
+      </div>
+      <div id="map" class="map">
+        {
+          wards && (
+            <WardMap
+              wards={wards}
+              comparison={first ? data.comparison(first) : null}
+              selected={onMap && wardCode(onMap.place.place_id)}
+            />
+          )
+        }
+      </div>
+    </div>
+    <ReadWithCare notes={standing?.limitations} />
+    <section class="topics" aria-labelledby="topics">
+      <h2 id="topics">{t.home.topics}</h2>
+      <Topics />
+    </section>
   </div>
 </Page>
 
 <style>
-  .intro {
-    max-width: 760px;
-    padding-block: 72px;
+  .lead-part {
+    display: grid;
+    grid-template-columns: 500px minmax(0, 760px);
+    gap: 36px;
+    padding-block: 40px;
   }
 
-  .map {
-    max-width: 760px;
-    margin-bottom: 48px;
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 24px;
   }
 
   h1 {
+    margin-bottom: 16px;
     font: var(--display);
     letter-spacing: var(--display-spacing);
+  }
+
+  .try {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .try a {
+    font: var(--body-strong);
+  }
+
+  ul {
+    margin-top: 10px;
+    padding: 0;
+    border-bottom: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  ul:empty {
+    display: none;
+  }
+
+  .none {
+    margin-top: 10px;
+    padding-block: 14px;
+    border-block: 1px solid var(--rule);
+  }
+
+  details {
+    margin-top: 12px;
+  }
+
+  .topics {
+    margin-top: 48px;
+  }
+
+  @media (max-width: 1300px) {
+    .lead-part {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

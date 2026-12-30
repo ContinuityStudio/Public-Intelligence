@@ -1,0 +1,65 @@
+---
+import * as data from '../lib/data';
+import { search, wardCode, wardPage } from '../lib/site';
+import type { Signal } from '../lib/types';
+import { shortMonth } from '../lib/words';
+import { t } from '../strings/en';
+import Spark from './Spark.astro';
+
+interface Props {
+  signal: Signal;
+}
+const { signal } = Astro.props;
+const { place, measure, period } = signal;
+const ward = place.place_type === 'ward' ? wardCode(place.place_id) : null;
+// With the ward's own months the chart can show the expected range as well.
+const settled = ward
+  ? data
+      .series(ward)
+      ?.series.find((s) => s.measure.measure_group === measure.measure_group)
+      ?.months.filter((m) => m.month <= period.end)
+  : undefined;
+const title = t.home.signal(measure.label, place.name);
+---
+
+<li>
+  <div>
+    <h3><a href={ward ? wardPage(ward) : search(signal.query)}>{title}</a></h3>
+    <p class="small quiet">{signal.in_words}</p>
+    <p class="small quiet">
+      {t.status[signal.epistemic]}. {t.home.span(shortMonth(settled?.[0]?.month ?? period.start), shortMonth(period.end))}
+    </p>
+  </div>
+  <Spark
+    months={settled ?? signal.points.map((reports) => ({ reports }))}
+    direction={signal.direction}
+    label={t.home.chart(title, signal.in_words)}
+  />
+</li>
+
+<style>
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 420px) {
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+</style>
