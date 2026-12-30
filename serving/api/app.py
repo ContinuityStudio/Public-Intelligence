@@ -32,6 +32,8 @@ from pi_platform.taxonomy.schema import load_taxonomy
 from serving.api import models as m
 from serving.api import screens
 from serving.api.connections import NotReady, connections
+from serving.api.coverage import coverage
+from serving.api.limits import RateLimit
 from serving.api.privacy import clean_access_log
 from serving.api.proof import corrections, one_claim, proof
 from serving.api.search import search
@@ -57,6 +59,12 @@ Limit = Annotated[int, Query(ge=1, le=5000)]
 Offset = Annotated[int, Query(ge=0)]
 
 
+def _limit_posts(request: Request) -> None:
+    wait = request.app.state.post_limit.allow(request.client.host if request.client else "")
+    if wait:
+        raise HTTPException(429, "too many requests; please try again later", headers={"Retry-After": str(wait)})
+
+
 def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AIClient | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -80,6 +88,7 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         "coverage, definitions, limitations and confidence.",
         lifespan=lifespan,
     )
+    app.state.post_limit = RateLimit(per_sender=10, overall=300, seconds=600)
     summaries = os.environ.get("PI_SEARCH_SUMMARY") == "1"
     if ai is None and (summaries or os.environ.get("PI_SEARCH_AI") == "1"):
         ai = AIClient()
@@ -204,7 +213,17 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
                     for t in index.find_topics(q, limit)],
         )
 
-    @app.post("/coverage-requests", status_code=202)
+    @app.get("/coverage")
+    def get_coverage(
+        request: Request, store: StoreDep, place_id: str | None = None, topic_id: str | None = None,
+    ) -> screens.CoverageResponse:
+        """What is covered per topic, what is still missing, and how many people asked for it.
+
+        Give `place_id` or `topic_id` to get a row per place and topic as well.
+        """
+        return coverage(store, request.app.state.coverage, place_id, topic_id)
+
+    @app.post("/coverage-requests", status_code=202, dependencies=[Depends(_limit_posts)])
     def post_coverage_request(store: StoreDep, body: m.CoverageRequestIn) -> m.CoverageRequestOut:
         """Asks us to cover something. Only the search, the place and the topic are kept, never who asked."""
         try:
@@ -212,7 +231,7 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         except CoverageError as exc:
             raise HTTPException(422, str(exc)) from exc
 
-    @app.post("/corrections", status_code=202)
+    @app.post("/corrections", status_code=202, dependencies=[Depends(_limit_posts)])
     def post_correction(body: m.CorrectionIn) -> m.CorrectionOut:
         """Reports an error. It goes to a review queue and changes nothing by itself."""
         return queue_correction(body)

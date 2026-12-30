@@ -158,7 +158,7 @@ transform/
 | [PLT-28](https://github.com/ContinuityStudio/Public-Intelligence/issues/100) | Connections API: the graph around a finding | `python` | M | PLT-25 | Done |
 | [PLT-29](https://github.com/ContinuityStudio/Public-Intelligence/issues/101) | Proof API: records, steps and history behind a claim | `python` | L | PLT-25 | Done |
 | [PLT-30](https://github.com/ContinuityStudio/Public-Intelligence/issues/102) | Suggestions API for the search field | `python` | M | PLT-25 | Done |
-| [PLT-31](https://github.com/ContinuityStudio/Public-Intelligence/issues/103) | Coverage and topic-request API | `python` | M | PLT-25 | Open |
+| [PLT-31](https://github.com/ContinuityStudio/Public-Intelligence/issues/103) | Coverage and topic-request API | `python` | M | PLT-25 | Done |
 | [PLT-32](https://github.com/ContinuityStudio/Public-Intelligence/issues/106) | Timeline events: public projects and news near a finding | `python`, `data-research` | L | SEED-01, AI-05 | Later |
 | [PLT-33](https://github.com/ContinuityStudio/Public-Intelligence/issues/107) | Follow a question, and draft a request for a missing record | `python`, `legal-review` | L | PLT-31, INF-19 | Later |
 | [PLT-34](https://github.com/ContinuityStudio/Public-Intelligence/issues/108) | Ward map component | `frontend`, `geo` | M | PLT-26, PLT-27 | Open |

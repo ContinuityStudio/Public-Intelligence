@@ -43,18 +43,18 @@ assert set(LENSES) == set(get_args(m.Lens))
 
 
 @lru_cache(maxsize=1)
-def _topic_labels() -> dict[str, str]:
+def topic_labels() -> dict[str, str]:
     from pi_platform.config import taxonomy_path
 
     return {t.topic_id: t.label for t in load_taxonomy(taxonomy_path()).topics}
 
 
-def _coverage_rows(store: Store, results: list[CoverageResult]) -> list[m.CoverageRow]:
+def coverage_rows(store: Store, results: list[CoverageResult]) -> list[m.CoverageRow]:
     ids = sorted({r.place_id for r in results})
     names = dict(store.con.execute(
         f"select place_id, canonical_name from {PLACE_TABLE} where list_contains(?::varchar[], place_id)", [ids]
     ).fetchall())
-    labels = _topic_labels()
+    labels = topic_labels()
     return [
         m.CoverageRow(topic_id=r.topic_id, topic=labels[r.topic_id], place_id=r.place_id, place=names[r.place_id],
                       covered=r.covered, missing=r.missing)
@@ -63,7 +63,7 @@ def _coverage_rows(store: Store, results: list[CoverageResult]) -> list[m.Covera
 
 
 def _resolved(q: QueryResult) -> m.ResolvedQuery:
-    labels = _topic_labels()
+    labels = topic_labels()
     return m.ResolvedQuery(
         text=q.query, intent=q.intent,
         places=[m.PlaceMatch(typed=p.typed, corrected_to=p.corrected_to,
@@ -99,13 +99,13 @@ def search(
     if evidence.state in ("not_covered", "needs_place", "partly_covered"):
         gap = {
             "reason": evidence.reason or "part of this search is not covered yet",
-            "nearest": _coverage_rows(store, evidence.nearest),
+            "nearest": coverage_rows(store, evidence.nearest),
             "requests": _requests(store, evidence, q),
         }
     return m.SearchResponse(
         query=_resolved(q),
         state=evidence.state,
-        coverage=_coverage_rows(store, evidence.coverage),
+        coverage=coverage_rows(store, evidence.coverage),
         claims=claims,
         limitations=list(dict.fromkeys(x for c in claims for x in c.limitations)),
         conflicts=[m.Conflict(conflict_id=f"{e['src_id']}|{e['dst_id']}", between=[e["src_id"], e["dst_id"]],
