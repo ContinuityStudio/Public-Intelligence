@@ -12,6 +12,7 @@ vars:
   # Copies of the thresholds in domains/infrastructure/question.yaml. A pytest fails if they drift.
   settled_after_months: 3
   min_completion_recorded_share: 0.9
+  min_cell: 5
 
 on-run-start:
   - "{{ audit_ddl() }}"
@@ -26,7 +27,11 @@ models:
     infrastructure:
       +schema: infra
       +materialized: table
+      public:
+        +schema: pub   # the only schema that may be served
 
 seeds:
   pi_transform:
     +schema: ref
+    geo_population:
+      +column_types: {area_type: varchar, area_code: varchar, vintage: varchar, year: integer, population: double, method: varchar, source_ids: varchar}

@@ -3,7 +3,7 @@
 # Data facts below come from docs/research/cct-service-requests-profile.md (profiled 6 Dec 2026).
 
 id: infrastructure.water_faults.cct
-version: 0.2.0
+version: 0.3.0
 status: draft
 updated: 2026-12-30
 
@@ -27,7 +27,7 @@ scope:
   settled_after_months: 3       # Coordinates and completion dates are back-filled. Newer months are "provisional".
 
 # Registry ids of every source this topic pack uses. Read by gates-check (licences) and methods-check.
-sources: [cct_service_requests, cct_wards_2026]
+sources: [cct_service_requests, cct_wards_2026, worldpop_zaf_100m_2026, statssa_midyear_2025]
 
 source:
   id: cct_service_requests_tabular
@@ -88,9 +88,15 @@ measures_groups:
 measures:
   - id: reports_per_1000
     definition: Distinct notifications per group, per ward, per month, per 1,000 residents.
-    denominator: ward population (source TBD — see open_decisions)
+    denominator: ward population — see population_source
   - id: trend_12m
     definition: Change in reports_per_1000 between the last 12 settled months and the 12 before.
+    interval_level: 0.9      # Poisson interval (Byar's approximation) for each 12-month count
+    min_reports: 30          # fewer reports in either period: no change is marked
+    rule: >
+      A change is marked only when the two intervals do not overlap, both for the counts as they are
+      and after dividing them by the citywide share of reports with a known ward. That share moves
+      over time, and would otherwise look like a change in every ward.
   - id: closed_within_days
     definition: Share of reports with CompletedDT within 1, 3 and 7 days of CreatedOnDT.
     resolution: days only (timestamps carry no time of day)
@@ -107,6 +113,32 @@ measures:
     use: >
       Shown next to the water rate on every ward view, never alone. It separates a ward that
       reports a lot in general from a ward that reports a lot about water.
+
+# The population used for every per-1,000 rate (P3-03, PLT-02).
+population_source:
+  decision: worldpop_calibrated_to_statssa
+  decided_on: 2026-12-30
+  decided_by: maintainer (delegated to the implementer of PLT-02)
+  primary:
+    id: worldpop_zaf_100m_2026
+    product: WorldPop South Africa 100 m, constrained, 2026 (R2025A v1)
+    url: https://doi.org/10.5258/SOTON/WP00839
+    licence: CC BY 4.0
+  calibration:
+    id: statssa_midyear_2025
+    target: 5,034,274 people (Western Cape 7,627,688 times Cape Town's 66.0% share, mid-2025)
+  check:
+    product: Stats SA ward-level Small Area Population Estimates 2022 (2021 wards)
+    status: not done; no usable download found yet
+  rationale: >
+    The only option that fits 2026 wards and H3 cells without a crosswalk, and is openly licensed.
+    Scaling to Stats SA keeps the city total close to official figures. WorldPop is least certain in
+    informal settlements; methods.md says so.
+  limits: >
+    One population is used for every month, so growth since 2023 is not in the rates.
+
+# Public tables hide every count from 1 to min_cell - 1, and what is derived from it (INF-08).
+min_cell: 5
 
 cleaning_rules:
   - Deduplicate on Notification; keep the row with the latest ChangedOnDT. (~6% of rows repeat an ID.)
@@ -139,7 +171,8 @@ gates:
       4.62M rows since Jan 2023; ~17–22k water reports per month. Ward present on ~91%.
       Coordinates 87–96% in settled months, 14% in the latest month. Completion recorded
       97–100% in 2023–24, 72–80% in 2025–26, ~30% in the latest months.
-      Blocker: ward population denominator not yet chosen.
+      Ward population: WorldPop scaled to the Stats SA city total (see population_source); no
+      independent ward-level check yet.
     signed_by: ""
   method:
     status: pending
@@ -165,7 +198,6 @@ gates:
 
 open_decisions:
   - Ward vintage. Reported wards mix 2021 (116) and 2026 (118) delimitations; 32% of points disagree with their reported ward in a Sep 2026 sample. Register 2021 boundaries and find the switch date, or use point-derived wards only.
-  - Ward population source: Stats SA Census 2022 ward tables vs WorldPop grid aggregated to wards.
   - Settled-after window: 3 months is a first guess from the profile; confirm with 12 more months of history.
   - Include meter leaks as a fifth group?
   - Source for an official City informal-settlements boundary layer (only third-party copies found).

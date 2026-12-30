@@ -21,6 +21,15 @@ institutions:
       - topic_id: municipal_spending
         evidence: "Municipal Finance Management Act 56 of 2003: a municipality approves and reports on its budget"
 
+  - id: statistics_south_africa
+    label: Statistics South Africa
+    publisher_names: [Statistics South Africa]
+    responsible_for: []
+  - id: worldpop
+    label: WorldPop, University of Southampton
+    publisher_names: ["WorldPop, University of Southampton"]
+    responsible_for: []
+
 # Which topics and place a registered source reports on.
 source_coverage:
   - source_id: cct_service_requests
@@ -31,3 +40,11 @@ source_coverage:
     topics: []
     place_id: cct:municipality:cape_town
     evidence: pi_platform/registry/sources/cct_wards_2026.yaml
+  - source_id: worldpop_zaf_100m_2026
+    topics: []
+    place_id: cct:municipality:cape_town
+    evidence: pi_platform/registry/sources/worldpop_zaf_100m_2026.yaml
+  - source_id: statssa_midyear_2025
+    topics: []
+    place_id: cct:municipality:cape_town
+    evidence: pi_platform/registry/sources/statssa_midyear_2025.yaml

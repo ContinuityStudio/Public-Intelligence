@@ -69,7 +69,7 @@ points, interruption notices, and any AI-written text.
 
 | Contract | Version | Consumed by | Status |
 |---|---|---|---|
-| `water_fault_reports` (ward × month × group, per 1,000) | v1 | 11 Social Vulnerability, 12 ClearSkies | Planned (INF-09) |
+| `water_fault_reports` (ward × month × group, per 1,000) | v1 | 11 Social Vulnerability, 12 ClearSkies | Draft; published when the gates are signed |
 | `service_reliability_index` | — | 11 | Later. The plan says no combined score; this will be a set of separate measures |
 
 ## 5. Where the code goes
@@ -101,18 +101,18 @@ another product's marts. They read published contracts only.
 
 | ID | Title | Skill | Size | Blocked by | Status |
 |---|---|---|---|---|---|
-| [INF-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/20) | Add informal-settlement water group and reporting-intensity measure to `question.yaml` | `data-research`, `domain-review` | S | — | Open |
-| [INF-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/21) ⭐ | Complaint code → measure group seed, with tests | `dbt` | S | INF-01 | Open |
-| [INF-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/22) | `m_water_fault_reports`: counts by ward, month and group | `dbt` | M | INF-02 | Open |
-| [INF-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/23) | `m_reporting_intensity`: all non-infrastructure requests by ward and month | `dbt` | M | INF-02 | Open |
-| [INF-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/24) | Rates per 1,000 residents | `dbt` | S | INF-03, INF-04, PLT-02 | Open |
-| [INF-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/25) | 12-month trend with intervals | `python`, `dbt` | M | INF-05 | Open |
-| [INF-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/26) ⭐ | `m_time_to_complete` (experimental) | `dbt` | S | INF-03 | Open |
-| [INF-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/27) | Apply suppression to every public mart | `dbt` | S | INF-03, PLT-04 | Open |
-| [INF-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/28) | `water_fault_reports` v1 contract | `python`, `docs` | S | INF-05, PLT-03 | Open |
+| [INF-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/20) | Add informal-settlement water group and reporting-intensity measure to `question.yaml` | `data-research`, `domain-review` | S | — | Done |
+| [INF-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/21) ⭐ | Complaint code → measure group seed, with tests | `dbt` | S | INF-01 | Done |
+| [INF-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/22) | `m_water_fault_reports`: counts by ward, month and group | `dbt` | M | INF-02 | Done |
+| [INF-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/23) | `m_reporting_intensity`: all non-infrastructure requests by ward and month | `dbt` | M | INF-02 | Done |
+| [INF-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/24) | Rates per 1,000 residents | `dbt` | S | INF-03, INF-04, PLT-02 | Done |
+| [INF-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/25) | 12-month trend with intervals | `python`, `dbt` | M | INF-05 | Done |
+| [INF-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/26) ⭐ | `m_time_to_complete` (experimental) | `dbt` | S | INF-03 | Done |
+| [INF-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/27) | Apply suppression to every public mart | `dbt` | S | INF-03, PLT-04 | Done |
+| [INF-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/28) | `water_fault_reports` v1 contract | `python`, `docs` | S | INF-05, PLT-03 | Done |
 | [INF-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/29) | Observation claims from the marts | `python` | M | INF-05, PLT-05 | Open |
 | [INF-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/30) ⭐ | `methods.md` with source-bias section | `docs` | S | — | Done |
-| [INF-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/31) ⭐ | Extend fixtures: several months, `WINF` codes, a provisional month | `python` | S | — | Open |
+| [INF-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/31) ⭐ | Extend fixtures: several months, `WINF` codes, a provisional month | `python` | S | — | Done |
 | [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward water section: funnel plot, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Open |
 | [INF-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/33) | Sanitation v1.1: `SEW` and `SINF` groups on the same pipeline | `dbt`, `data-research` | M | INF-05 | Later |
 

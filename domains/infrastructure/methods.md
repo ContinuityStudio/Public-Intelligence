@@ -35,7 +35,9 @@ If a report has no location, or its location is outside every ward, we count it 
 
 ## How we make fair comparisons
 
-Wards with more people produce more reports. So we plan to show **reports per 1,000 residents**. This needs a population figure for each ward, which is not in place yet.
+Wards with more people produce more reports. So we show **reports per 1,000 residents**. If 12 reports come from a ward with 48,000 residents, the rate is 0.25 per 1,000. A report with no known ward has no rate.
+
+The number of residents in each ward is an estimate. We take a map of estimated population for 2026 from WorldPop, add it up for each ward, and scale it so that all wards together match the city total from Stats SA, about 5.03 million people ([question file](question.yaml)). We use the same population for every month.
 
 Some wards report more of everything. So we also count the other requests from each ward, such as refuse, street lights and billing. We call this **reporting intensity**. It is a rough guide, not a measure of service. It helps you see whether a ward reports a lot in general, or mostly about water.
 
@@ -45,6 +47,12 @@ We do not rank wards.
 
 The City adds locations and completion dates weeks or months after a report is made. In October 2026, only 14% of that month's water requests had a location ([profile](../../docs/research/cct-service-requests-profile.md#the-data-settles-over-time)). So we label the latest three months **provisional**. Their figures can change.
 
+## How we decide that something changed
+
+We compare the last 12 settled months with the 12 months before. Counts go up and down by chance, so for each period we work out a range that the count could reasonably fall in (a 90% interval). We say "up" or "down" only when the two ranges do not overlap and there are at least 30 reports in each period. Otherwise we say that there is no clear change, or that there are too few reports.
+
+The share of reports with a location also changes over time. When fewer reports have a location, every ward seems to report less. So we repeat the comparison with that share taken into account, and we mark a change only when both comparisons agree.
+
 ## How long the City takes to close reports
 
 We measure the share of reports closed within 1, 3 and 7 days. The data has dates but no time of day, so we count whole days.
@@ -53,7 +61,7 @@ This measure is **experimental**. Completion dates were recorded for 97% to 100%
 
 ## How we protect privacy
 
-A report's location can point to one home. So we will never publish single reports or points. We will publish totals only, and hide any total below 5 reports. We never name City staff or work centres.
+A report's location can point to one home. So we will never publish single reports or points. We will publish totals only, and hide any count from 1 to 4. Sometimes we hide one more count, so that nobody can work out a hidden one from a total. We never name City staff or work centres.
 
 ## Source bias: cct_service_requests
 
@@ -79,6 +87,21 @@ This source is the City's map of ward boundaries.
 - It holds the 2026 boundaries only. We place older reports in the 2026 wards too, so a ward means the same area in every month. That area may differ from the ward people knew before 2026.
 - The ward that the City wrote on a report can differ from ours. In a sample from 1 September 2026, this happened for 32% of requests with a location ([profile](../../docs/research/cct-service-requests-profile.md#ward-boundaries-changed-in-2026)).
 - A ward is large. One figure for a ward can hide big differences between the streets and settlements inside it.
+
+## Source bias: worldpop_zaf_100m_2026
+
+This source is a map of estimated population from the University of Southampton.
+
+- It is a model, not a count. It spreads census totals over the land with the help of satellite images of buildings.
+- It is least certain in informal settlements and in areas that grow fast. If it counts too few people in a ward, the rate for that ward is too high. If it counts too many, the rate is too low.
+- The version we use is an early release, and its makers may still correct it.
+
+## Source bias: statssa_midyear_2025
+
+This source is the official population estimate from Statistics South Africa. We use one number from it: the total for Cape Town.
+
+- The total is for the middle of 2025. We work it out from the Western Cape total and Cape Town's rounded share of it.
+- It is higher than the 2022 census count of about 4.77 million. People disagree about how many residents that census missed. A different total would move every ward's rate up or down by the same proportion, so it would not change how wards compare.
 
 ## What we do not claim
 

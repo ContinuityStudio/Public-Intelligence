@@ -1,0 +1,20 @@
+id: worldpop_zaf_100m_2026
+title: WorldPop South Africa population 2026, 100 m, constrained (R2025A v1)
+publisher: WorldPop, University of Southampton
+connector: file_drop
+endpoint: https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/ZAF/v1/100m/constrained/zaf_pop_2026_CN_100m_R2025A_v1.tif
+licence: CC BY 4.0
+legal_basis: open licence
+cadence: per release
+geography: 100 m grid
+temporal_grain: year
+personal_data: none
+sensitivity: public
+owner_domain: platform
+evidence_kind: estimate
+fetch:
+  schedule: null
+quality_notes: >
+  Modelled estimate, released as an alpha version (doi 10.5258/SOTON/WP00839). Least certain in
+  informal settlements and fast-growing areas. Used only to spread the Stats SA city total over
+  wards and H3 cells; see pi_platform/geo/population.py.

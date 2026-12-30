@@ -9,3 +9,13 @@
 {% macro union_lists(column) -%}
 list_sort(list_distinct(flatten(list({{ column }}))))
 {%- endmacro %}
+
+{# Null, never zero, when the population is unknown. #}
+{% macro per_1000(reports, population) -%}
+{{ reports }} * 1000.0 / nullif({{ population }}, 0)
+{%- endmacro %}
+
+{# A row without a population does not depend on the population sources. #}
+{% macro with_population_sources(source_ids, population_source_ids) -%}
+list_sort(list_distinct(list_concat({{ source_ids }}, coalesce({{ population_source_ids }}, []))))
+{%- endmacro %}
