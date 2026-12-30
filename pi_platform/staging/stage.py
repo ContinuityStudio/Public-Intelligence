@@ -20,6 +20,7 @@ import pandera.errors as pa_errors
 
 from pi_platform.config import lake_url
 from pi_platform.connectors.ckan import decode_csv
+from pi_platform.connectors.osm import osm_records
 from pi_platform.provenance.runs import TransformRun
 from pi_platform.registry.schema import SourceSpec
 from pi_platform.validation.schemas import SCHEMAS
@@ -125,7 +126,11 @@ def stage_manifest(source: SourceSpec, manifest: dict[str, Any], lake: str | Non
     frames = []
     for f in manifest["files"]:
         with fsspec.open(f["path"], "rb") as fh:
-            recs = _records(fh.read(), f["path"].rsplit(".", 1)[-1], source.staging.keep_geometry)
+            content, ext = fh.read(), f["path"].rsplit(".", 1)[-1]
+        if ext == "pbf":
+            recs = osm_records(content, source.staging.osm_tags)
+        else:
+            recs = _records(content, ext, source.staging.keep_geometry)
         part = pd.DataFrame.from_records(recs)
         part["_raw_path"] = f["path"]
         frames.append(part)

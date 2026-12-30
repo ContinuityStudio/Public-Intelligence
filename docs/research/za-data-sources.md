@@ -27,7 +27,7 @@ Johannesburg's GIS data is mostly request-based from data custodians. Tshwane an
 | Census 2022 | Stats SA | Open file + SuperWEB2 (`superweb.statssa.gov.za/webapi`) | CSV, tables | Once | Population, households, services, income bands | Community Profiles at ward/main place/sub-place **not released** per DataFirst. Ward-level **Small Area Population Estimates 2022** (IPF/raking) released. Small cells suppressed under Statistics Act s17. |
 | Census 2022 harmonised geographies | DataFirst (UCT) | Registered | CSV/SHP | Once | Crosswalk Census geography ↔ wards | Use for `geo_crosswalk`. |
 | Population grid 100m | WorldPop (Southampton) | Open file | GeoTIFF | Annual products | Population per H3 cell, travel-time origins | 2020 constrained + UN-adjusted (`zaf_ppp_2020_UNadj_constrained.tif`); R2025A release adds age/sex 2015–2030. CC BY 4.0. Calibrate to Stats SA ward estimates. |
-| OpenStreetMap | Geofabrik extract `africa/south-africa` | Open file | PBF | Daily | Roads, shops, clinics, industrial land use | ODbL — share-alike on derived databases. |
+| OpenStreetMap | Geofabrik extract `africa/south-africa` | Open file | PBF | Daily | Roads, shops, clinics, industrial land use | ODbL — share-alike on derived databases. `robots.txt` does not allow automatic PBF downloads (30 Dec 2026): a person downloads the file, or we ask Geofabrik first. |
 | Quality of Life Survey (Gauteng) | GCRO via DataFirst | Mixed: Round 3 and 6 CC BY; Round 5 registered; Round 7 (2023-24) restricted | Microdata | ~2-yearly | Gauteng-only reported experience | Useful later if Gauteng metro added. |
 
 ## 2. Civic spending (04)

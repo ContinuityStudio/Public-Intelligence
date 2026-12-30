@@ -45,7 +45,7 @@ until Phase 3; graph and candidate tables start in DuckDB).
 | Piece | Where | Notes |
 |---|---|---|
 | Source registry | `pi_platform/registry/` | YAML entries, Pydantic schema. Unknown licence is rejected |
-| Connectors | `pi_platform/connectors/` | `arcgis_rest` (keyset paging, incremental watermark), `ckan`, `ocds`, `file_drop` |
+| Connectors | `pi_platform/connectors/` | `arcgis_rest` (keyset paging, incremental watermark), `ckan`, `ocds`, `osm` (from the inbox), `file_drop` |
 | Raw zone | `pi_platform/storage/raw.py` | Exact bytes named by SHA-256, plus `manifest.json`. Any fsspec URL |
 | Staging | `pi_platform/staging/` | Rename, cast, lineage columns, Pandera check, quarantine on failure |
 | Harmonised models | `transform/models/harmonised/` | `harm_geo_boundary`, `harm_service_request` (dedup, ward from point, H3 res 8) |
@@ -124,7 +124,7 @@ transform/
 | [PLT-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/12) ⭐ | Licence allowlist at publish time | `python` | S | — | Done |
 | [PLT-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/13) ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Done |
 | [PLT-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/14) | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Done |
-| [PLT-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/15) | `osm` connector (Geofabrik extracts, tag filters) | `python`, `geo` | M | — | Later |
+| [PLT-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/15) | `osm` connector (PBF extracts, tag filters) | `python`, `geo` | M | — | Done |
 | [PLT-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/16) | `ckan` and `ocds` connectors | `python` | M each | — | Done |
 | [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
 | [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Done |
@@ -261,6 +261,20 @@ transform/
   contract. Undeclared columns fail CI.
 - **Done when:** a test mart with an extra column fails the check.
 
+### PLT-12: `osm` connector
+
+- **Goal:** read shops, clinics and other places from an OpenStreetMap PBF extract.
+- **Fetch:** `endpoint` is a path in the inbox. Web addresses are refused, because Geofabrik's `robots.txt`
+  does not allow automatic clients to download PBF files. A person downloads the file. To automate this, ask
+  Geofabrik or use an extract from a publisher that allows it.
+- **Staging:** `staging.osm_tags` names the tags to keep, for example `amenity: [clinic, hospital]` or
+  `shop: ["*"]`. One row per matching node, way or multipolygon, with all its tags as JSON text. A node keeps
+  its point and larger objects get the middle of their bounding box; `position` says which. An object cut
+  by the edge of the extract has no point. Mapper names are never read.
+- **Not included:** no source is registered, and roads for travel times (PLT-14) read the PBF directly.
+- **Done when:** tests on an extract written by the test cover each object type, a cut object, a file that is
+  not PBF, and a refused web address.
+
 ### PLT-13: `ckan` and `ocds` connectors
 
 - **Goal:** fetch from CKAN portals and from Open Contracting Data Standard APIs.
@@ -394,7 +408,7 @@ The platform has no data of its own. It follows the same rules as every product:
 ## 8. Done when (platform ready for the first private release)
 
 - [ ] PLT-01 to PLT-11 merged.
-- [ ] `osm` connector started, so Phase 3 can begin.
+- [x] `osm` connector started, so Phase 3 can begin.
 - [ ] Runbook for the daily run: what to do when a source changes or fails.
 
 ## 9. Hosting decision (first release)

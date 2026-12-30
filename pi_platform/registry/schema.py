@@ -30,6 +30,9 @@ class StagingSpec(BaseModel):
     columns: dict[str, str] = Field(default_factory=dict, description="source name -> staged name")
     types: dict[str, ColumnType] = Field(default_factory=dict, description="staged name -> type")
     keep_geometry: bool = False
+    osm_tags: dict[str, list[str]] = Field(
+        default_factory=dict, description='OSM tag -> values to keep, or ["*"] for every value. Needed by osm.'
+    )
 
 
 class SourceSpec(BaseModel):
@@ -38,7 +41,7 @@ class SourceSpec(BaseModel):
     id: str
     title: str
     publisher: str
-    connector: Literal["arcgis_rest", "ckan", "file_drop", "ocds"]
+    connector: Literal["arcgis_rest", "ckan", "file_drop", "ocds", "osm"]
     endpoint: str
     item_id: str | None = None
     licence: str
