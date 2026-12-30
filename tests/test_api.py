@@ -54,7 +54,7 @@ def test_indicator_carries_every_required_field(api):
 def test_every_public_table_is_served_with_its_nature(api):
     natures = {c["contract"]: c["nature"] for c in api.get("/indicators").json()}
     assert natures == {WATER: "measure", "water_fault_trend.v1": "measure", "reporting_intensity.v1": "proxy",
-                       "time_to_complete.v1": "experimental"}
+                       "time_to_complete.v1": "experimental", "water_fault_expected.v1": "measure"}
     for contract, nature in natures.items():
         body = api.get(f"/indicators/{contract}", params={"place_id": WARD}).json()
         assert REQUIRED <= set(body) and all(body[f] for f in REQUIRED), contract

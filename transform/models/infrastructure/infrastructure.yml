@@ -121,3 +121,10 @@ models:
       - dbt_utils_free_unique_combo:
           arguments:
             columns: [ward_2026, month, measure_group]
+
+  - name: m_water_fault_expected
+    description: Expected range of reports per ward, month and measure group, worked out from the public counts only (INF-16).
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month, measure_group]

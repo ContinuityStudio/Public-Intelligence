@@ -53,6 +53,24 @@ We compare the last 12 settled months with the 12 months before. Counts go up an
 
 The share of reports with a location also changes over time. When fewer reports have a location, every ward seems to report less. So we repeat the comparison with that share taken into account, and we mark a change only when both comparisons agree.
 
+## How we decide that a month is unusual
+
+For each ward and each group, we work out how many reports would be normal in that month. We use three things:
+
+1. **The usual level of the ward.** We look at the other settled months, up to 24 months before and after. We leave out months that were far from normal.
+2. **The season.** Some months always have more reports than others. We measure this for the whole city, because one ward has too few reports to show it.
+3. **The share of reports with a location.** When fewer reports in the city have a location, we expect fewer in every ward.
+
+The month that we test is not part of its own usual level or season.
+
+The result is an expected number with a low end and a high end. A normal month falls between them about 99 times out of 100. There are many wards and months, so a few normal months will still fall outside. We say that a month had **more or fewer reports than expected**. We do not say that there was an outage, and we do not say why.
+
+We show no range when a ward has fewer than 5 reports in a normal month, or when there are fewer than 24 other settled months to learn from. We never mark a provisional month, because its number will still change. We also never mark a month whose count is hidden.
+
+We work out the range only from counts that are already public. For a hidden count we use 2.5, whatever the real number is. So nobody can use a range to find a hidden count.
+
+This method still has to be reviewed by an expert.
+
 ## How long the City takes to close reports
 
 We measure the share of reports closed within 1, 3 and 7 days. The data has dates but no time of day, so we count whole days.

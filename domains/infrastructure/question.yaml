@@ -3,7 +3,7 @@
 # Data facts below come from docs/research/cct-service-requests-profile.md (profiled 6 Dec 2026).
 
 id: infrastructure.water_faults.cct
-version: 0.3.0
+version: 0.4.0
 status: draft
 updated: 2026-12-30
 
@@ -97,6 +97,19 @@ measures:
       A change is marked only when the two intervals do not overlap, both for the counts as they are
       and after dividing them by the citywide share of reports with a known ward. That share moves
       over time, and would otherwise look like a change in every ward.
+  - id: expected_range
+    definition: >
+      The number of reports per ward, month and group that would be normal: the usual level of the ward,
+      times the season, times the citywide share of reports with a known ward in that month.
+    interval_level: 0.99         # prediction interval; at 0.95 about 1 normal month in 20 would be marked
+    window_months: 24            # the usual level comes from settled months at most this far before or after
+    min_history_months: 24       # fewer other settled months in the data: no range
+    min_expected: 5              # on average per month; below this a ward gets no range
+    rule: >
+      The tested month is not used for its own usual level or season. Season comes from all wards
+      together. A provisional month gets a range but is never marked. Only public counts are used, and
+      a hidden count is taken as half of min_cell, so a range cannot reveal it.
+    status: needs review by a water-services or statistics expert before it is shown
   - id: closed_within_days
     definition: Share of reports with CompletedDT within 1, 3 and 7 days of CreatedOnDT.
     resolution: days only (timestamps carry no time of day)
@@ -212,7 +225,7 @@ gates:
     evidence: >
       Complaint-code grouping and settled-month rule need review by a water-services expert.
       The informal-settlement group and the reporting-intensity proxy are in the spec since 0.2.0,
-      pending that review.
+      pending that review. The expected range for a month (expected_range, since 0.4.0) also needs it.
     domain_reviewer: ""
   value:
     status: pending

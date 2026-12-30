@@ -77,3 +77,30 @@ models:
                 values: [low]
       - name: _transform_run_id
         data_tests: [not_null]
+
+  - name: water_fault_expected
+    description: Public. How many reports would be normal per ward, month and measure group, and whether the month is outside that range.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month, measure_group]
+    columns:
+      - name: band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [above, within, below]
+      - name: no_band_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [too_few_reports, not_enough_history, provisional, hidden_count]
+      - name: confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [medium, low]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
