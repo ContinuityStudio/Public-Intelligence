@@ -111,4 +111,7 @@ topics:
       - besteding
       - uitgawes
 
-topic_indicators: []
+topic_indicators:
+  - topic_id: water_and_sanitation
+    indicator_contract: infrastructure/water_fault_reports
+    version: 1

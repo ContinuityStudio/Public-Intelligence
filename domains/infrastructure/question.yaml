@@ -146,10 +146,43 @@ cleaning_rules:
   - Treat Latitude/Longitude of 0 or null as missing.
   - Do not merge same-day reports at the same place. Multiple reports of one burst are a real signal of impact, but publish the repeat share.
 
+# The only statements that may be published. Code creates observations, and only from these
+# templates (INF-10, `pi claims build`). `table`, `where`, `keys` and `values` say which public rows
+# a template reads; `values` are SQL expressions over one row. An entry without a table is
+# written by an analyst. evidence_kind follows 03 §6: reports are `reported`, and a rate is an
+# `estimate` because the population is modelled.
 claims_allowed:
-  - 'Observation: "Ward X logged N supply-failure reports per 1,000 residents in <period>."'
-  - 'Observation: "Reports in ward X rose/fell by N% year on year."'
-  - 'Association (needs 2+ observations): "Wards with more leak reports also had more no-water reports."'
+  - id: rate_12m
+    level: observation
+    statement: "Ward {ward} logged {rate} {group} reports per 1,000 residents from {start} to {end}."
+    evidence_kind: estimate
+    table: pub.water_fault_trend
+    where: per_1000_after is not null
+    keys: [ward_2026, measure_group]
+    period: [after_from, last_day(after_to)]
+    values:
+      ward: cast(cast(ward_2026 as integer) as varchar)
+      rate: round(per_1000_after, 2)
+      group: replace(measure_group, '_', '-')
+      start: strftime(after_from, '%B %Y')
+      end: strftime(after_to, '%B %Y')
+  - id: change_12m
+    level: observation
+    statement: "{group} reports in ward {ward} {verb} by {change}% from the year before, in the 12 months to {end}."
+    evidence_kind: reported
+    table: pub.water_fault_trend
+    where: direction in ('up', 'down') and change_pct is not null
+    keys: [ward_2026, measure_group]
+    period: [before_from, last_day(after_to)]
+    values:
+      ward: cast(cast(ward_2026 as integer) as varchar)
+      group: upper(measure_group[1]) || replace(measure_group[2:], '_', '-')
+      verb: case direction when 'up' then 'rose' else 'fell' end
+      change: cast(round(abs(change_pct)) as integer)
+      end: strftime(after_to, '%B %Y')
+  - id: leaks_and_no_water
+    level: association        # needs 2 or more observations, written by an analyst
+    statement: "Wards with more leak reports also had more no-water reports."
 
 claims_not_allowed:
   - Any statement that a ward had more outages. Reports are not outages.
