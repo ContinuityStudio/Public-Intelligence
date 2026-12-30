@@ -1,0 +1,31 @@
+---
+/** The proof of the monthly figures of one ward, for one kind of report. */
+import Proof from '../../../../components/Proof.astro';
+import Page from '../../../../layouts/Page.astro';
+import * as data from '../../../../lib/data';
+import { figureCheck } from '../../../../lib/proof';
+import { figurePage, wardPage } from '../../../../lib/site';
+import type { FigureProof } from '../../../../lib/types';
+import { t } from '../../../../strings/en';
+
+export const getStaticPaths = () =>
+  data.figures().map(({ code, group, found }) => ({
+    params: { number: String(Number(code)), kind: group.replaceAll('_', '-') },
+    props: { code, group, found },
+  }));
+
+interface Props {
+  code: string;
+  group: string;
+  found: FigureProof;
+}
+const { code, group, found } = Astro.props;
+const check = figureCheck(found);
+---
+
+<Page title={t.proof.pageTitle(check.text)}>
+  <div class="wrap page stack">
+    <p><a href={wardPage(code)}>{t.proof.back(code)}</a></p>
+    <Proof check={check} download={`${figurePage(code, group).slice(0, -1)}.csv`} />
+  </div>
+</Page>

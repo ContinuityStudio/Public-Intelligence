@@ -1,0 +1,15 @@
+---
+/** Opens the proof beside the page that has the finding. Without JavaScript the same link opens a page. */
+import { t } from '../strings/en';
+import Button from './Button.astro';
+import '../styles/proof.css';
+---
+
+<dialog class="proof-panel" aria-label={t.proof.title}>
+  <p class="close"><Button kind="secondary">{t.proof.close}</Button></p>
+  <div></div>
+</dialog>
+
+<script>
+  import '../scripts/proof-panel';
+</script>

@@ -196,6 +196,18 @@ summary {
   background: var(--paper);
 }
 
+.report-form {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.report-form textarea {
+  display: block;
+  margin-top: 8px;
+  font: var(--body);
+}
+
 /* On paper: no controls, and closed details stay closed. */
 @media print {
   @page {

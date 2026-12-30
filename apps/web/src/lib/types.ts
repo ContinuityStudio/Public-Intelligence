@@ -29,9 +29,14 @@ export interface Source {
   licence: string;
   evidence_kind: string;
 }
+export interface Dates {
+  start: string;
+  end: string;
+  fetched: string | null;
+}
 export interface Finding {
   sources: Source[];
-  dates: { start: string; end: string; fetched: string | null };
+  dates: Dates;
   coverage: { place_id: string | null; boundary_vintage: string; note: string };
   definitions: string[];
   limitations: string[];
@@ -123,6 +128,26 @@ export interface Claim extends Finding {
   values: Record<string, string | number>;
   release: string;
 }
+/** The parts that a claim's proof and a monthly figure's proof share. */
+export interface ProofParts {
+  review: 'not_reviewed' | 'reviewed';
+  steps: { step: string; label: string; records: Cell }[];
+  steps_period: Period | null;
+  parts: { part: 'figure' | 'measure' | 'records' | 'missing'; title: string; note: string }[];
+  method_url: string;
+}
+export interface ClaimProof extends ProofParts {
+  claim: Claim;
+  versions: { claim_id: number; text: string; release: string; created_at: string; reason: string | null }[];
+  rows: Record<string, string | number | boolean | null>[];
+}
+export interface FigureProof extends ProofParts, Finding {
+  place: Place;
+  measure: Measure;
+  epistemic: Epistemic;
+  rows: { month: string; reports: Cell; expected: number | null; range_low: number | null; range_high: number | null; ratio: Cell }[];
+}
+
 /** A source that nobody has checked. Never show it among findings. */
 export interface Candidate {
   candidate_id: number;

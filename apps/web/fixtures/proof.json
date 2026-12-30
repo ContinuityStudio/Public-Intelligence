@@ -126,7 +126,7 @@
     "reason": null
    }
   ],
-  "method_url": "/method/infrastructure",
+  "method_url": "https://example.org/method",
   "parts": [
    {
     "part": "figure",

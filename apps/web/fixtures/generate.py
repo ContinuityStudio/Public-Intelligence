@@ -29,7 +29,7 @@ CARE = [
 GROUPS = [("supply_failure", "No water or low pressure"), ("network_leak", "Leaks"),
           ("water_quality", "Water quality"), ("informal_settlement_water", "Shared taps")]
 YEAR = {"start": "2025-07-01", "end": "2026-06-30"}
-METHOD = "/method/infrastructure"
+METHOD = "https://example.org/method"
 
 
 def shown(value: float, provisional: bool = False) -> dict[str, Any]:
@@ -272,6 +272,17 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
                       link(source, city, "PUBLISHED_BY", "The City publishes the service requests.",
                            "The City's data portal lists it.", "That the department checked each record.")],
             "left_out": 0, "limitations": CARE, "candidates": [candidate]}),
+        "figure": ("FigureProof", {
+            "place": WARD, "measure": measure(0), "epistemic": "estimated", "review": "not_reviewed",
+            "steps": [{"step": s, "label": label, "records": shown(n)} for s, label, n in steps],
+            "steps_period": YEAR, "method_url": METHOD,
+            "parts": [{"part": "figure", "title": "Sample figure", "note": "Calculated by code, not by AI"},
+                      {"part": "missing", "title": "The last 3 months", "note": "The City still adds records"}],
+            "rows": [{"month": p["month"], "reports": p["reports"], "ratio": p["ratio"],
+                      **{f"range_{k}": p["range"][k] if p["range"] else None for k in ("low", "high")},
+                      "expected": p["range"]["expected"] if p["range"] else None}
+                     for p in (point(0, i) for i in range(24))],
+            **finding("One ward, month by month.")}),
         "proof": ("ProofResponse", {
             "claim": CLAIM, "review": "reviewed",
             "steps": [{"step": s, "label": label, "records": shown(n)} for s, label, n in steps],

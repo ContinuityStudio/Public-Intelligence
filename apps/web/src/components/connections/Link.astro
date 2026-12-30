@@ -1,5 +1,7 @@
 ---
 /** One link in full. The list and the panel beside the diagram show this same part. */
+import { proof } from '../../lib/data';
+import { proofPage } from '../../lib/site';
 import type { Connections } from '../../lib/types';
 import { day } from '../../lib/words';
 import { t } from '../../strings/en';
@@ -12,13 +14,15 @@ interface Props {
 const { link, nodes } = Astro.props;
 const ends = [nodes.get(link.src_id)!, nodes.get(link.dst_id)!];
 const finding = ends.find((n) => n.node_type === 'Claim');
+const id = Number(finding?.node_id.replace('Claim:', ''));
+const claim = proof(id) ? id : null;
 const checked = ends.every((n) => n.state === 'checked');
 ---
 
 <article class:list={{ unverified: !checked }}>
   <h2>{link.in_words}</h2>
   <dl>
-    {finding && <div><dt>{t.connections.finding}</dt><dd>{finding.label}</dd></div>}
+    {finding && <div><dt>{t.connections.finding}</dt><dd>{finding.label}</dd>{claim && <dd><a href={proofPage(claim)}>{t.result.how}</a></dd>}</div>}
     <div><dt>{t.connections.why}</dt><dd>{link.why}</dd></div>
     <div><dt>{t.connections.by}</dt><dd>{t.connections.origin[link.origin]}</dd></div>
     <div>

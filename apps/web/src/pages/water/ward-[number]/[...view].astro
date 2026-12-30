@@ -9,9 +9,10 @@ import Sources from '../../../components/result/Sources.astro';
 import Timeline from '../../../components/result/Timeline.astro';
 import Trend from '../../../components/result/Trend.astro';
 import Unverified from '../../../components/result/Unverified.astro';
+import ProofPanel from '../../../components/ProofPanel.astro';
 import Page from '../../../layouts/Page.astro';
 import * as data from '../../../lib/data';
-import { connectionsPage } from '../../../lib/site';
+import { connectionsPage, figurePage } from '../../../lib/site';
 import { headline } from '../../../lib/headline';
 import { VIEWS, type Block, type View } from '../../../lib/views';
 import { t } from '../../../strings/en';
@@ -51,7 +52,7 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
           <p class="state">
             <Status>{t.status[main.status]}</Status>
             <span class="quiet">{main.note}</span>
-            <a href="#sources">{t.result.how}</a>
+            {group && data.figure(code, group) ? <a href={figurePage(code, group)} data-proof>{t.result.how}</a> : <a href="#sources">{t.result.how}</a>}
           </p>
         ) : (
           <p class="lead">{found ? t.ward.lead : t.ward.notPublished}</p>
@@ -75,6 +76,7 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
       })
     }
   </div>
+  <ProofPanel />
 </Page>
 
 <style>

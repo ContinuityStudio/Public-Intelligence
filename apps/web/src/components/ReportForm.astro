@@ -12,7 +12,7 @@ interface Props {
 const { about, reference } = Astro.props;
 ---
 
-<form action={`${API}/report`} method="post">
+<form class="report-form" action={`${API}/report`} method="post">
   <input type="hidden" name="about" value={about} />
   {reference && <input type="hidden" name="ref" value={reference} />}
   <p class="field">
@@ -24,17 +24,3 @@ const { about, reference } = Astro.props;
   <p class="small quiet">{t.report.privacy}</p>
   <p><Button type="submit">{t.report.send}</Button></p>
 </form>
-
-<style>
-  form {
-    display: grid;
-    gap: 12px;
-    max-width: 720px;
-  }
-
-  textarea {
-    display: block;
-    margin-top: 8px;
-    font: var(--body);
-  }
-</style>

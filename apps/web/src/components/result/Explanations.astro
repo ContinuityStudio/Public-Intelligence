@@ -3,6 +3,8 @@
  * What fixed checks say about the kind of report that stands out. Every verdict has the same weight on the
  * page, so "Cannot tell" and "No record yet" are as easy to see as the others.
  */
+import { figure } from '../../lib/data';
+import { figurePage, wardCode } from '../../lib/site';
 import type { Cell, Explanations, Shown } from '../../lib/types';
 import { t } from '../../strings/en';
 import Status from '../Status.astro';
@@ -40,6 +42,9 @@ function draw(check: Explanations['checks'][number]) {
 }
 const checks = found.checks.map((check) => ({ ...check, lines: draw(check) }));
 const missing = found.checks.filter((c) => c.verdict === 'missing' && c.needed);
+const code = wardCode(found.place.place_id);
+const group = found.measure.measure_group;
+const how = figure(code, group) ? figurePage(code, group) : '#sources';
 const own = t.result.thisWard(found.measure.label);
 ---
 
@@ -72,7 +77,7 @@ const own = t.result.thisWard(found.measure.label);
             )}
           </div>
           <p>
-            {check.finding} <a class="small" href="#sources">{t.chart.method}</a>
+            {check.finding} <a class="small" href={how} data-proof={how.startsWith('#') ? undefined : true}>{t.result.how}</a>
           </p>
           <p class="verdict">
             <Status unverified={check.verdict === 'missing'}>{check.verdict_label}</Status>

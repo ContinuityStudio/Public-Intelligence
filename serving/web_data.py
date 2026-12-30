@@ -62,14 +62,19 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
             place, group = signal["place"], signal["measure"]["measure_group"]
             out.save(f"explanations-{place['place_id'].rsplit(':', 1)[-1]}-{group}", "/explanations",
                      place_id=place["place_id"], measure_group=group)
+        claims: set[int] = set()
         for ward in wards["features"] if wards else []:
             code, name = ward["properties"]["ward_code"], ward["properties"]["name"]
             out.save(f"series-{code}", "/series", place_id=ward["id"])
             out.save(f"intensity-{code}", "/indicators/reporting_intensity.v1", place_id=ward["id"], limit=1000)
             for group in question()["measure_group_labels"]:
                 out.save(f"areas-{code}-{group}", "/areas", place_id=ward["id"], measure_group=group)
+                out.save(f"figure-{code}-{group}", "/series/proof", place_id=ward["id"], measure_group=group)
             out.save(f"connections-{code}", "/connections", place_id=ward["id"], topic_id="water_and_sanitation")
-            out.save(f"search-{code}", "/search", q=f"water in {name}")
+            found = out.save(f"search-{code}", "/search", q=f"water in {name}")
+            claims |= {c["claim_id"] for c in found["claims"]} if found else set()
+        for claim in sorted(claims):
+            out.save(f"proof-{claim}", f"/claims/{claim}/proof")
     manifest = {"mode": "preview" if preview else "public", "missing": out.missing,
                 "groups": question()["measure_group_labels"], **({"marker": DRAFT_MARKER} if preview else {})}
     (folder / MANIFEST).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
