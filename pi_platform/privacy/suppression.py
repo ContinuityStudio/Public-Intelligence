@@ -105,12 +105,15 @@ def suppress(
     value_col: str,
     margins: list[list[str]],
     min_cell: int = DEFAULT_MIN_CELL,
+    null_is_no_total: bool = False,
 ) -> SuppressionResult:
     """Suppresses small cells in `value_col` and protects every published margin total.
 
     `margins` lists the column sets whose groups have a published total. For a table of
     ward x month x group counts where ward-month totals and group-month totals are shown:
     margins=[["ward", "month"], ["group", "month"]]. A grand total is margins=[[]].
+    With `null_is_no_total`, rows with a null in a margin column belong to no published total of
+    that margin. Otherwise the nulls form a group of their own.
     """
     if min_cell < 2:
         raise ValueError("min_cell must be >= 2")
@@ -139,7 +142,7 @@ def suppress(
             groups.append((list(margin), (), np.arange(n)))
             continue
         by = margin[0] if len(margin) == 1 else margin
-        for key, idx in work.groupby(by, sort=True, dropna=False).indices.items():
+        for key, idx in work.groupby(by, sort=True, dropna=null_is_no_total).indices.items():
             key_tuple = key if isinstance(key, tuple) else (key,)
             groups.append((list(margin), key_tuple, np.asarray(idx)))
     positions = [pos for _, _, pos in groups]

@@ -104,3 +104,26 @@ models:
         data_tests: [not_null]
       - name: _transform_run_id
         data_tests: [not_null]
+
+  - name: water_fault_small_areas
+    description: Public. Water fault reports per H3 resolution 8 cell, half-year and measure group. Never a point.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [h3_r8, period_start, measure_group]
+    columns:
+      - name: wards_2026
+        data_tests: [not_null]
+      - name: suppressed
+        data_tests: [not_null]
+      - name: crosses_ward_boundary
+        data_tests: [not_null]
+      - name: confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [medium, low]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]

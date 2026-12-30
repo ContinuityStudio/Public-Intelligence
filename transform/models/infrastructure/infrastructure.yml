@@ -128,3 +128,31 @@ models:
       - dbt_utils_free_unique_combo:
           arguments:
             columns: [ward_2026, month, measure_group]
+
+  - name: int_located_month
+    description: Citywide share of water fault reports with a location per month, and whether the month counts for small areas (INF-17).
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+      - name: located_share
+        data_tests: [share]
+
+  - name: int_small_area_piece
+    description: Exact count of reports per H3 cell, ward, half-year and measure group. Never served.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [h3_r8, ward_2026, period_start, measure_group]
+
+  - name: int_small_area_ward
+    description: The 2026 wards that each H3 cell touches.
+    columns:
+      - name: h3_r8
+        data_tests: [unique, not_null]
+
+  - name: int_hidden_small_area
+    description: Small areas whose count is hidden in the public table (INF-17).
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [h3_r8, period_start, measure_group]

@@ -43,6 +43,14 @@ Some wards report more of everything. So we also count the other requests from e
 
 We do not rank wards.
 
+## Where in a ward the reports come from
+
+A ward is large, so we also count reports in small areas. Each one is a six-sided cell of about 0.7 square kilometres. All cells have about the same size, and they do not follow ward boundaries. A cell that crosses a ward boundary is labelled, because some of its reports come from the next ward.
+
+We count per half-year, not per month, because most cells have few reports in one month. We use only months in which at least 85% of the city's water reports have a location. We show that share, and how many months are included. A half-year appears only when all six of its months are settled.
+
+A cell with no reports has no row. That does not mean that the water there is good.
+
 ## Why recent months may change
 
 The City adds locations and completion dates weeks or months after a report is made. In October 2026, only 14% of that month's water requests had a location ([profile](../../docs/research/cct-service-requests-profile.md#the-data-settles-over-time)). So we label the latest three months **provisional**. Their figures can change.
@@ -79,7 +87,7 @@ This measure is **experimental**. Completion dates were recorded for 97% to 100%
 
 ## How we protect privacy
 
-A report's location can point to one home. So we will never publish single reports or points. We will publish totals only, and hide any count from 1 to 4. Sometimes we hide one more count, so that nobody can work out a hidden one from a total. We never name City staff or work centres.
+A report's location can point to one home. So we will never publish single reports or points. We will publish totals only, and hide any count from 1 to 4. Sometimes we hide one more count, so that nobody can work out a hidden one from a total. For small areas we also check this against the ward totals. We never name City staff or work centres.
 
 ## Source bias: cct_service_requests
 

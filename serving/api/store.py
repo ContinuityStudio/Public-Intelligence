@@ -27,7 +27,8 @@ from pi_platform.registry.loader import load_registry
 from serving.api import models as m
 
 FETCH_TS = re.compile(r"/(\d{8}T\d{6}Z)/")
-AREA_COLUMN = {"cct_ward": "ward_2026"}
+# How to find the rows of one ward, per boundary set. A small area can lie in more than one ward.
+WARD_ROWS = {"cct_ward": "ward_2026 = ?", "h3_res8": "list_contains(string_split(wards_2026, ','), ?)"}
 CONFIDENCE = ["low", "medium", "high"]
 PUBLIC_SCHEMA = "pub."
 
@@ -92,7 +93,7 @@ class Store:
         if place_id is not None:
             kind, unit = self._unit(place_id)
             if kind == "ward":
-                where.append(f"{AREA_COLUMN[spec.boundary_set]} = ?")
+                where.append(WARD_ROWS[spec.boundary_set])
                 params.append(unit)
         first_col, last_col = spec.period_columns or ("month", "month")
         for test, bound in ((f"{last_col} >= ?", start), (f"{first_col} <= ?", end)):
