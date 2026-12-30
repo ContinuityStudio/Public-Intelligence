@@ -31,6 +31,10 @@ def registry_dir() -> Path:
     return Path(_path("PI_REGISTRY_DIR", REPO_ROOT / "pi_platform" / "registry" / "sources"))
 
 
+def licences_path() -> Path:
+    return Path(_path("PI_LICENCES", REPO_ROOT / "pi_platform" / "registry" / "licences.yaml"))
+
+
 def domains_dir() -> Path:
     return Path(_path("PI_DOMAINS_DIR", REPO_ROOT / "domains"))
 

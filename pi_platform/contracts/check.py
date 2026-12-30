@@ -37,6 +37,10 @@ COMPATIBLE_DUCKDB_TYPES: dict[LogicalColumnType, set[str]] = {
 }
 
 
+# Every mart row carries these (platform rule), so a contract does not declare them.
+LINEAGE_COLUMNS = {"_source_ids", "_raw_paths", "_transform_run_id"}
+
+
 @dataclass
 class ContractCheckResult:
     checked: int = 0
@@ -110,6 +114,9 @@ def _check_against_warehouse(contracts: dict[str, ContractSpec], db_path: Path) 
                     f"{key}: column '{col.name}' has DuckDB type '{actual_type}', "
                     f"incompatible with contract type '{col.type}'"
                 )
+        declared = {col.name.lower() for col in spec.columns} | LINEAGE_COLUMNS
+        for extra in sorted(set(actual_cols) - declared):
+            errors.append(f"{key}: table '{spec.table}' exposes undeclared column '{extra}'")
     return errors
 
 
