@@ -51,6 +51,7 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
     with TestClient(create_app(warehouse, preview=preview)) as client:
         out = Export(client, folder)
         wards = out.save("wards", "/wards")
+        out.save("places", "/places")
         out.save("signals", "/signals")
         out.save("coverage", "/coverage")
         out.save("corrections", "/corrections")

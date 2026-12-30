@@ -18,11 +18,14 @@ from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated
+from urllib.parse import parse_qsl
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import RedirectResponse
 
 from ai.client import AIClient
+from ai.query.interpret import interpret
 from pi_platform.config import taxonomy_path, warehouse_path
 from pi_platform.coverage.store import CoverageError, check_all
 from pi_platform.gazetteer.store import GazetteerError
@@ -36,6 +39,7 @@ from serving.api.connections import NotReady, connections
 from serving.api.coverage import coverage
 from serving.api.explanations import explanations
 from serving.api.limits import RateLimit
+from serving.api.places import NOT_UNDERSTOOD, Places, request_text, topic_path
 from serving.api.privacy import clean_access_log
 from serving.api.proof import corrections, one_claim, proof
 from serving.api.search import search
@@ -68,6 +72,17 @@ def _limit_posts(request: Request) -> None:
         raise HTTPException(429, "too many requests; please try again later", headers={"Retry-After": str(wait)})
 
 
+def _places(request: Request) -> Places:
+    if request.app.state.places is None:
+        raise HTTPException(503, "places are not ready on this server")
+    return request.app.state.places
+
+
+def _to_site(path: str) -> RedirectResponse:
+    """To a page of the website. PI_SITE_URL is only needed when the API has its own address."""
+    return RedirectResponse(os.environ.get("PI_SITE_URL", "").rstrip("/") + path, status_code=303)
+
+
 def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AIClient | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -79,8 +94,9 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         app.state.topics = load_taxonomy(taxonomy_path()).topics
         try:
             app.state.suggest = build_index(app.state.con, app.state.topics)
-        except GazetteerError:  # `pi gazetteer build` has not run; the endpoint then answers 503
-            app.state.suggest = None
+            app.state.places = Places(app.state.con)
+        except GazetteerError:  # `pi gazetteer build` has not run; the endpoints then answer 503
+            app.state.suggest = app.state.places = None
         clean_access_log()
         yield
         app.state.con.close()
@@ -239,15 +255,44 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         if index is None:
             raise HTTPException(503, "suggestions are not ready on this server")
         response.headers["Cache-Control"] = "no-store"
+        places = request.app.state.places
         covered = {r.topic_id for r in request.app.state.coverage if r.covered}
         labels = {t.topic_id: t.label for t in request.app.state.topics}
         return screens.SuggestionsResponse(
             places=[screens.PlaceSuggestion(
                 place=m.PlaceRef(place_id=p.place_id, place_type=p.place_type, name=p.name), wards=list(p.wards),
+                path=places.path(p.place_id),
             ) for p in index.find_places(q, limit)],
-            topics=[screens.TopicSuggestion(topic=m.TopicRef(topic_id=t, label=labels[t]), covered=t in covered)
+            topics=[screens.TopicSuggestion(topic=m.TopicRef(topic_id=t, label=labels[t]), covered=t in covered,
+                                            path=topic_path(t))
                     for t in index.find_topics(q, limit)],
         )
+
+    @app.get("/places")
+    def get_places(request: Request) -> screens.PlacesResponse:
+        """Every suburb with its wards, and the names that people use for more than one place."""
+        return _places(request).response()
+
+    @app.get("/find", status_code=303, response_class=RedirectResponse)
+    def find(
+        request: Request, store: StoreDep, q: Annotated[str, Query(max_length=300)] = "",
+    ) -> RedirectResponse:
+        """The search form of the website, for use without JavaScript. Sends the reader to a page."""
+        places = _places(request)
+        path = places.answer(interpret(store.con, q, ai)) if q.strip() else NOT_UNDERSTOOD
+        return _to_site(path)
+
+    @app.post("/ask", status_code=303, response_class=RedirectResponse, dependencies=[Depends(_limit_posts)])
+    async def ask(request: Request, store: StoreDep) -> RedirectResponse:
+        """The "Ask for this" form. The same as POST /coverage-requests, for use without JavaScript."""
+        form = dict(parse_qsl((await request.body()).decode("utf-8", "replace"), max_num_fields=10))
+        labels = {t.topic_id: t.label for t in request.app.state.topics}
+        if form.get("topic_id") not in labels:
+            raise HTTPException(422, "unknown topic")
+        label = labels[form["topic_id"]]
+        queue_coverage_request(store.con, m.CoverageRequestIn(query=request_text(form, label),
+                                                              topic_id=form["topic_id"]))
+        return _to_site("/ask/thanks/")
 
     @app.get("/coverage")
     def get_coverage(

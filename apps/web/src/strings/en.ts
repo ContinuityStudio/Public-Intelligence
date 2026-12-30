@@ -20,6 +20,15 @@ export const en = {
     label: 'Search by suburb, ward or question',
     placeholder: 'Suburb, ward or question',
     submit: 'Search',
+    places: 'Places',
+    topics: 'Topics',
+    inWards: (wards: string) => `in ${wards}`,
+    andMore: (n: number) => `and ${n} more`,
+    notCovered: 'not covered yet',
+    found: (n: number) => (n === 1 ? '1 suggestion' : `${n} suggestions`),
+    nothing: 'No suggestions. You can still search.',
+    try: 'Try',
+    examples: ['Khayelitsha', 'Ward 87', 'burst pipes'],
   },
 
   filter: { remove: 'Remove filter:' },
@@ -90,8 +99,82 @@ export const en = {
   },
 
   home: {
-    title: 'What do public records say about your area?',
-    lead: 'Search for a suburb, a ward or a question about public services in Cape Town.',
+    title: 'See what is happening in your ward.',
+    lead: 'Search Cape Town by suburb, ward or question. Every figure leads back to the record behind it.',
+    now: 'Standing out now',
+    howChosen: 'How these are chosen',
+    showAll: (n: number) => `Show ${n} more`,
+    span: (start: string, end: string) => `${start} to ${end}`,
+    signal: (measure: string, place: string) => `${measure}, ${place}`,
+    chart: (title: string, words: string) => `${title}: ${words}. The grey band is the expected range.`,
+    topics: 'What you can look up',
+    open: 'Open',
+    ask: 'Ask for this',
+    ready: (month: string) => `Settled figures up to ${month}`,
+    review: 'Being reviewed',
+    notCovered: 'Not covered yet',
+    asked: (n: number) => (n === 1 ? '1 person asked' : `${n} people asked`),
+  },
+
+  /** What each topic holds. The names come from the topic list of the platform. */
+  topics: {
+    water_and_sanitation: 'Faults, leaks, quality and shared taps, by ward and month',
+    service_requests: 'Refuse, roads and other reports to the City',
+    municipal_spending: 'Budgets, projects and who was paid',
+    electricity: 'Outages and faults that people reported',
+  } as Record<string, string>,
+
+  /** How a kind of report is named on its own, in a short space. */
+  status: { known: 'Known', estimated: 'Estimated', reported: 'Reported' },
+
+  suburb: {
+    title: (name: string) => `Which part of ${name}?`,
+    oneTitle: (name: string) => `${name} is in one ward`,
+    lead: (name: string) => `Records are kept by ward. ${name} covers more than one.`,
+    oneLead: 'Records are kept by ward.',
+    small: 'The City’s suburb can be smaller than the area that people call by this name. If your street is somewhere else, choose your ward on the map.',
+    all: 'Not sure? Find your ward on the map',
+    list: 'Wards',
+    map: (name: string) => `Map of the wards of ${name}`,
+  },
+
+  choose: {
+    title: (name: string) => `Which ${name} do you mean?`,
+    lead: 'More than one place has this name.',
+    list: 'Places',
+    inWards: (wards: string) => `In ${wards}`,
+  },
+
+  ask: {
+    title: (topic: string) => `${topic} is not covered yet`,
+    lead: 'We only show figures that we can trace back to a public record. We do not have them for this topic yet.',
+    missing: 'What is missing',
+    formTitle: 'Ask for this topic',
+    why: 'The topics that most people ask for come first.',
+    place: 'Your suburb or ward (you can leave this out)',
+    privacy: 'We keep the topic and the place. Do not type your name, phone number or address. We do not ask who you are.',
+    submit: 'Ask for this',
+    meanwhile: 'What you can look up now',
+    thanks: 'Thank you. We have counted your request.',
+    thanksLead: 'We cannot write back, because we did not ask who you are. New topics appear on the first page.',
+    home: 'Back to the first page',
+  },
+
+  outside: {
+    title: 'We could not find that place',
+    lead: 'We only cover the City of Cape Town. Your place may be outside it, or we may know it by another name.',
+    tips: ['Try a smaller area, or your ward number.', 'Check the spelling.', 'Choose your ward on the map.'],
+    map: 'Open the map',
+  },
+
+  notUnderstood: {
+    title: 'We did not understand that search',
+    lead: 'We would rather ask than guess.',
+    tips: [
+      'Name one place at a time: a suburb, or a ward number.',
+      'Add what it is about, for example: water in Ward 87.',
+      'Use a few plain words.',
+    ],
   },
 
   components: {

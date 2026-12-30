@@ -2,8 +2,11 @@ import { t } from '../strings/en';
 
 export const REPOSITORY = 'https://github.com/ContinuityStudio/Public-Intelligence';
 
+/** Where the read-only API is. By default the web server passes /api/ on to it, so no other site is involved. */
+export const API = (process.env.PI_API_URL ?? '/api').replace(/\/$/, '');
 /** The API reads the question and sends the reader to the right page, so search works without JavaScript. */
-export const SEARCH_ACTION = '/find';
+export const SEARCH_ACTION = `${API}/find`;
+export const search = (text: string): string => `${SEARCH_ACTION}?q=${encodeURIComponent(text)}`;
 
 export interface Link {
   href: string;
@@ -16,3 +19,10 @@ export const FOOTER_LINKS: Link[] = [{ href: REPOSITORY, label: t.footer.source 
 
 /** The page of one ward for a topic. */
 export const wardPage = (code: string): string => `/water/ward-${Number(code)}/`;
+export const askPage = (topicId: string): string => `/ask/${topicId.replaceAll('_', '-')}/`;
+export const suburbPage = (slug: string): string => `/suburb/${slug}/`;
+/** The one topic that has pages of its own so far. */
+export const WATER = 'water_and_sanitation';
+export const MAP = '/#map';
+/** The three-digit code of a ward, from its place_id. */
+export const wardCode = (placeId: string): string => placeId.split(':').at(-1)!;

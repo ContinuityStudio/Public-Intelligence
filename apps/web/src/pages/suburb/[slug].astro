@@ -1,0 +1,52 @@
+---
+import SmallMap from '../../components/SmallMap.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { MAP, wardCode, wardPage } from '../../lib/site';
+import type { Places } from '../../lib/types';
+import { t } from '../../strings/en';
+
+export function getStaticPaths() {
+  return (data.places()?.suburbs ?? []).map((suburb) => ({ params: { slug: suburb.slug }, props: suburb }));
+}
+
+type Props = Places['suburbs'][number];
+const { place, wards } = Astro.props;
+const shapes = data.wards();
+const one = wards.length === 1;
+const title = one ? t.suburb.oneTitle(place.name) : t.suburb.title(place.name);
+---
+
+<Page title={title}>
+  <div class="wrap page parts">
+    <div class="stack">
+      <h1>{title}</h1>
+      <p class="lead">{one ? t.suburb.oneLead : t.suburb.lead(place.name)}</p>
+      <ul class="link-list" aria-label={t.suburb.list}>
+        {wards.map((ward) => <li><a href={wardPage(wardCode(ward.place_id))}>{ward.name}</a></li>)}
+      </ul>
+      <p class="small quiet">{t.suburb.small}</p>
+      <p><a href={MAP}>{t.suburb.all}</a></p>
+    </div>
+    {
+      shapes && (
+        <SmallMap wards={shapes} codes={wards.map((w) => wardCode(w.place_id))} label={t.suburb.map(place.name)} />
+      )
+    }
+  </div>
+</Page>
+
+<style>
+  .parts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: start;
+    gap: 36px 72px;
+  }
+
+  @media (max-width: 900px) {
+    .parts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

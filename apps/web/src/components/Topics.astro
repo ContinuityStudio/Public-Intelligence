@@ -1,0 +1,75 @@
+---
+/** Every topic that the platform knows, and what a reader can do with it today. */
+import * as data from '../lib/data';
+import { askPage, MAP, WATER } from '../lib/site';
+import { month } from '../lib/words';
+import { t } from '../strings/en';
+
+const first = data.groups()[0]?.[0];
+const latest = first ? data.comparison(first)?.period.start : undefined;
+// Water first: it is the one topic with pages of its own.
+const topics = data.topics().toSorted((a, b) => Number(b.topic.topic_id === WATER) - Number(a.topic.topic_id === WATER));
+---
+
+<ul>
+  {
+    topics.map(({ topic, requests }) => {
+      const water = topic.topic_id === WATER;
+      return (
+        <li>
+          <h3>{topic.label}</h3>
+          <p>{t.topics[topic.topic_id]}</p>
+          <p class="quiet">
+            {water ? (latest ? t.home.ready(month(latest)) : t.home.review) : t.home.notCovered}
+            {!water && requests > 0 && <span class="small">({t.home.asked(requests)})</span>}
+          </p>
+          <a class:list={{ open: water }} href={water ? MAP : askPage(topic.topic_id)}>
+            {water ? t.home.open : t.home.ask}
+            <span class="aside-text">: {topic.label}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  ul {
+    margin-top: 14px;
+    padding: 0;
+    border-bottom: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 500px) 260px 1fr;
+    gap: 4px 24px;
+    padding-block: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  a {
+    justify-self: start;
+    font: var(--body-strong);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .open {
+    color: var(--signal);
+  }
+
+  @media (max-width: 1100px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -88,3 +88,10 @@ export function shade(point: Pick<WardPoint, 'ratio' | 'band'> | undefined): Sha
   if (point.band === 'below') return point.ratio.value <= 0.5 ? 'below-strong' : 'below';
   return 'within';
 }
+
+/** The small map beside a list of wards. */
+export const SMALL = { x: 16, y: 16, width: 388, height: 468, size: { width: 420, height: 500 } };
+
+let small: Shape[] | undefined;
+/** Every ward on the small map. Worked out once, because hundreds of pages use it. */
+export const smallShapes = (wards: Wards): Shape[] => (small ??= shapes(wards, fit(wards, SMALL)));

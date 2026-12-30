@@ -1,0 +1,16 @@
+---
+import SearchField from '../components/SearchField.astro';
+import Page from '../layouts/Page.astro';
+import { MAP } from '../lib/site';
+import { t } from '../strings/en';
+---
+
+<Page title={t.notUnderstood.title} hidden>
+  <div class="wrap page stack">
+    <h1>{t.notUnderstood.title}</h1>
+    <p class="lead">{t.notUnderstood.lead}</p>
+    <SearchField />
+    <ul>{t.notUnderstood.tips.map((tip) => <li>{tip}</li>)}</ul>
+    <p><a href={MAP}>{t.outside.map}</a></p>
+  </div>
+</Page>

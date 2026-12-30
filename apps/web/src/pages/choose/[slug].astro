@@ -1,0 +1,48 @@
+---
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { suburbPage, wardCode, wardPage } from '../../lib/site';
+import { t } from '../../strings/en';
+
+export function getStaticPaths() {
+  const found = data.places();
+  const suburbs = new Map(found?.suburbs.map((s) => [s.place.place_id, s]));
+  return (found?.shared_names ?? []).map(({ name, slug, places }) => ({
+    params: { slug },
+    props: {
+      name: name.charAt(0).toUpperCase() + name.slice(1),
+      options: places.map((place) => {
+        const suburb = suburbs.get(place.place_id);
+        return {
+          name: place.name,
+          href: suburb ? suburbPage(suburb.slug) : wardPage(wardCode(place.place_id)),
+          wards: suburb?.wards.map((w) => w.name).join(', '),
+        };
+      }),
+    },
+  }));
+}
+
+interface Props {
+  name: string;
+  options: { name: string; href: string; wards?: string }[];
+}
+const { name, options } = Astro.props;
+---
+
+<Page title={t.choose.title(name)}>
+  <div class="wrap page stack">
+    <h1>{t.choose.title(name)}</h1>
+    <p class="lead">{t.choose.lead}</p>
+    <ul class="link-list" aria-label={t.choose.list}>
+      {
+        options.map((option) => (
+          <li>
+            <a href={option.href}>{option.name}</a>
+            {option.wards && <p class="small quiet">{t.choose.inWards(option.wards)}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>

@@ -1,0 +1,56 @@
+---
+import Button from '../../components/Button.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { API, MAP, WATER } from '../../lib/site';
+import type { Topic } from '../../lib/types';
+import { t } from '../../strings/en';
+
+export function getStaticPaths() {
+  return data
+    .topics()
+    .filter(({ topic }) => topic.topic_id !== WATER)
+    .map(({ topic, requests }) => ({
+      params: { topic: topic.topic_id.replaceAll('_', '-') },
+      props: { topic, requests },
+    }));
+}
+
+interface Props {
+  topic: Topic;
+  requests: number;
+}
+const { topic, requests } = Astro.props;
+const water = data.topics().find((x) => x.topic.topic_id === WATER);
+---
+
+<Page title={t.ask.title(topic.label)}>
+  <div class="wrap page stack">
+    <h1>{t.ask.title(topic.label)}</h1>
+    <p class="lead">{t.ask.lead}</p>
+    <form class="stack" action={`${API}/ask`} method="post" aria-labelledby="ask">
+      <h2 id="ask">{t.ask.formTitle}</h2>
+      <p>{t.ask.why} {requests > 0 && t.home.asked(requests)}</p>
+      <input type="hidden" name="topic_id" value={topic.topic_id} />
+      <p class="field">
+        <label for="place">{t.ask.place}</label>
+        <input id="place" name="place" maxlength="120" autocomplete="off" aria-describedby="privacy" />
+      </p>
+      <p id="privacy" class="small quiet">{t.ask.privacy}</p>
+      <p><Button type="submit">{t.ask.submit}</Button></p>
+    </form>
+    {
+      water && (
+        <>
+          <h2>{t.ask.meanwhile}</h2>
+          <ul class="link-list">
+            <li>
+              <a href={MAP}>{water.topic.label}</a>
+              <p class="small quiet">{t.topics[WATER]}</p>
+            </li>
+          </ul>
+        </>
+      )
+    }
+  </div>
+</Page>

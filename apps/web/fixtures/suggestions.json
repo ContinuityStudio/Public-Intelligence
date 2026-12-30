@@ -10,8 +10,10 @@
      "name": "Khayelitsha"
     },
     "wards": [
-     "Ward 87"
-    ]
+     "Ward 87",
+     "Ward 88"
+    ],
+    "path": "/suburb/khayelitsha/"
    },
    {
     "place": {
@@ -19,7 +21,8 @@
      "place_type": "ward",
      "name": "Ward 87"
     },
-    "wards": []
+    "wards": [],
+    "path": "/water/ward-87/"
    }
   ],
   "topics": [
@@ -28,14 +31,16 @@
      "topic_id": "water_and_sanitation",
      "label": "Water and sanitation"
     },
-    "covered": true
+    "covered": true,
+    "path": "/#map"
    },
    {
     "topic": {
      "topic_id": "municipal_spending",
      "label": "Municipal spending"
     },
-    "covered": false
+    "covered": false,
+    "path": "/ask/municipal-spending/"
    }
   ]
  }

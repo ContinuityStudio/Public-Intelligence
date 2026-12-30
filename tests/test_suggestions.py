@@ -48,7 +48,8 @@ def test_a_place_shows_its_type_and_wards(api):
     assert kommetjie["place"]["name"] == "Kommetjie" and kommetjie["place"]["place_type"] == "suburb"
     assert kommetjie["wards"] == ["Ward 61"]
     assert _get(api, "ward 61")["places"][0] == {
-        "place": {"place_id": "cct:ward:2026:061", "place_type": "ward", "name": "Ward 61"}, "wards": []}
+        "place": {"place_id": "cct:ward:2026:061", "place_type": "ward", "name": "Ward 61"}, "wards": [],
+        "path": "/water/ward-61/"}
 
 
 @pytest.mark.parametrize("typed", ["WARD61", "wyk 61", "61", "  ward  61 "])
@@ -63,7 +64,8 @@ def test_a_later_word_matches_but_the_middle_of_a_word_does_not(api):
 
 def test_topics_say_whether_they_are_covered(api):
     [water] = _get(api, "burst pi")["topics"]
-    assert water == {"topic": {"topic_id": "water_and_sanitation", "label": "Water and sanitation"}, "covered": True}
+    assert water == {"topic": {"topic_id": "water_and_sanitation", "label": "Water and sanitation"}, "covered": True,
+                     "path": "/#map"}
     assert _get(api, "electr")["topics"][0]["covered"] is False
 
 

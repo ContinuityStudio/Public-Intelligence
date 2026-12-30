@@ -1,4 +1,4 @@
-// Serves dist/ the way a web host does, with gzip, and counts the bytes it sends.
+// Serves dist/ the way a web host does, with gzip, and counts the bytes it sends for each visit.
 import { readFile, readdir } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
@@ -15,6 +15,20 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
+/** Answers like the real API, from the sample files. */
+async function api(url, response) {
+  const path = url.pathname.slice('/api'.length);
+  if (path === '/suggestions') {
+    const { data } = JSON.parse(await readFile(new URL('../fixtures/suggestions.json', import.meta.url), 'utf8'));
+    const typed = url.searchParams.get('q');
+    const empty = { places: [], topics: [] };
+    response.writeHead(200, { 'content-type': 'application/json' });
+    response.end(JSON.stringify(typed.startsWith('zz') ? empty : data));
+  } else if (path === '/find') response.writeHead(303, { location: '/water/ward-87/' }).end();
+  else if (path === '/ask') response.writeHead(303, { location: '/ask/thanks/' }).end();
+  else response.writeHead(404).end();
+}
+
 /** The address of every page in the build. */
 export async function pagePaths() {
   const files = await readdir(DIST, { recursive: true });
@@ -25,8 +39,10 @@ export async function pagePaths() {
 }
 
 export async function serve() {
-  let sent = 0;
+  const sent = new Map();
   const server = createServer(async (request, response) => {
+    const url = new URL(request.url, 'http://localhost');
+    if (url.pathname.startsWith('/api/')) return api(url, response);
     const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     const file = join(DIST, path.endsWith('/') ? `${path}index.html` : path);
     try {
@@ -36,12 +52,13 @@ export async function serve() {
         body = gzipSync(body);
         headers['content-encoding'] = 'gzip';
       }
-      sent += body.length;
+      const visit = request.headers['x-visit'];
+      sent.set(visit, (sent.get(visit) ?? 0) + body.length);
       response.writeHead(200, headers).end(body);
     } catch {
       response.writeHead(404).end();
     }
   });
   await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
-  return { url: `http://127.0.0.1:${server.address().port}`, sent: () => sent, close: () => server.close() };
+  return { url: `http://127.0.0.1:${server.address().port}`, sent: (visit) => sent.get(visit) ?? 0, close: () => server.close() };
 }
