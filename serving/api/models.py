@@ -48,12 +48,18 @@ class Finding(_Out):
 class IndicatorSummary(_Out):
     contract: str
     status: str
+    nature: Literal["measure", "proxy", "experimental"] = Field(
+        description="Show this next to the value. A proxy stands in for something we cannot measure."
+    )
     definition: str
 
 
 class IndicatorResponse(Finding):
     contract: str
     status: str
+    nature: Literal["measure", "proxy", "experimental"] = Field(
+        description="Show this next to the value. A proxy stands in for something we cannot measure."
+    )
     licence: str
     columns: dict[str, str] = Field(description="What each field of a row means.")
     total: int = Field(description="Rows that match, before `limit` and `offset`.")

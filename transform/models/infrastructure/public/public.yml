@@ -36,6 +36,11 @@ models:
                 values: [up, down, no_clear_change, too_few_reports]
       - name: suppressed
         data_tests: [not_null]
+      - name: confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [medium, low]
       - name: _transform_run_id
         data_tests: [not_null]
 
@@ -48,6 +53,11 @@ models:
     columns:
       - name: suppressed
         data_tests: [not_null]
+      - name: confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [medium, low]
       - name: _transform_run_id
         data_tests: [not_null]
 
@@ -60,5 +70,10 @@ models:
     columns:
       - name: suppressed
         data_tests: [not_null]
+      - name: confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [low]
       - name: _transform_run_id
         data_tests: [not_null]

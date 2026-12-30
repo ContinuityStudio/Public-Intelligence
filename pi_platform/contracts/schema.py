@@ -23,6 +23,8 @@ LogicalColumnType = Literal[
     "json",
 ]
 
+# What a reader is told next to every value. A proxy stands in for something we cannot measure.
+ContractNature = Literal["measure", "proxy", "experimental"]
 ContractStatus = Literal["draft", "published", "deprecated"]
 
 
@@ -53,6 +55,8 @@ class ContractSpec(BaseModel):
     boundary_set: str
     boundary_vintage: str
     period_grain: str
+    period_columns: tuple[str, str] | None = None  # a row's first and last date, when it is not `month`
+    nature: ContractNature = "measure"
     definition: str
     confidence_field: str
     licence: str
@@ -97,6 +101,8 @@ class ContractSpec(BaseModel):
             seen.add(col.name)
         if self.confidence_field not in seen:
             raise ValueError(f"confidence_field '{self.confidence_field}' must be listed in columns")
+        if missing := set(self.period_columns or ()) - seen:
+            raise ValueError(f"period_columns not listed in columns: {', '.join(sorted(missing))}")
         return self
 
     def column_map(self) -> dict[str, LogicalColumnType]:

@@ -13,6 +13,7 @@ select
     null_reason,
     is_provisional,
     status,
+    'low' as confidence,  -- experimental: the City has not explained the change in recorded completions
     _source_ids,
     _raw_paths,
     {{ transform_run_id() }} as _transform_run_id

@@ -76,7 +76,7 @@ class Store:
     # --- indicators -------------------------------------------------------------------------------
 
     def list_indicators(self) -> list[m.IndicatorSummary]:
-        return [m.IndicatorSummary(contract=k, status=s.status, definition=s.definition.strip())
+        return [m.IndicatorSummary(contract=k, status=s.status, nature=s.nature, definition=s.definition.strip())
                 for k, (_, s) in sorted(self.contracts.items())]
 
     def indicator(
@@ -94,14 +94,15 @@ class Store:
             if kind == "ward":
                 where.append(f"{AREA_COLUMN[spec.boundary_set]} = ?")
                 params.append(unit)
-        for op, bound in ((">=", start), ("<=", end)):
+        first_col, last_col = spec.period_columns or ("month", "month")
+        for test, bound in ((f"{last_col} >= ?", start), (f"{first_col} <= ?", end)):
             if bound is not None:
-                where.append(f"month {op} ?")
+                where.append(test)
                 params.append(bound)
         clause = " and ".join(where)
         first, last, total, source_ids, raw_paths, confidence = self.con.execute(
-            f"""select min(month), max(month), count(*), flatten(list(_source_ids)), flatten(list(_raw_paths)),
-                       list(distinct {spec.confidence_field})
+            f"""select min({first_col}), max({last_col}), count(*), flatten(list(_source_ids)),
+                       flatten(list(_raw_paths)), list(distinct {spec.confidence_field})
                 from {spec.table} where {clause}""", params,
         ).fetchone()
         if not total:
@@ -113,7 +114,7 @@ class Store:
         )
         question = yaml.safe_load((domains_dir() / pack / "question.yaml").read_text(encoding="utf-8"))
         return m.IndicatorResponse(
-            contract=contract, status=spec.status, licence=spec.licence,
+            contract=contract, status=spec.status, nature=spec.nature, licence=spec.licence,
             columns={c.name: c.description for c in spec.columns},
             total=total, rows=[dict(zip(columns, r, strict=True)) for r in cur.fetchall()],
             sources=self._sources(set(source_ids)),

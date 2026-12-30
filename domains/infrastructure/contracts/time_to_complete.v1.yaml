@@ -1,0 +1,29 @@
+# Published columns of pub.time_to_complete (INF-15). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: time_to_complete
+version: 1
+status: draft   # becomes published when the product's gates are signed
+nature: experimental
+table: pub.time_to_complete
+unit_of_analysis: ward
+boundary_set: cct_ward
+boundary_vintage: "2026"
+period_grain: month
+definition: >
+  Experimental. Share of water fault reports that the City recorded as closed within 1, 3 and 7
+  days, per 2026 ward and month. Fewer completions have been recorded since 2025 and the City has
+  not explained why, so do not read a drop as slower repairs. Dates have no time of day.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: ward_2026, type: str, nullable: false, description: "3-digit 2026 ward code from the report's location, or 'unknown'."}
+  - {name: month, type: date, nullable: false, description: First day of the month in which the reports were made.}
+  - {name: completion_recorded_share, type: double, description: Share of water fault reports with a recorded completion date.}
+  - {name: closed_within_1_day_share, type: double, description: Share recorded as closed within 1 day. Null when hidden or when too few completions are recorded.}
+  - {name: closed_within_3_days_share, type: double, description: Share recorded as closed within 3 days. Null when hidden or when too few completions are recorded.}
+  - {name: closed_within_7_days_share, type: double, description: Share recorded as closed within 7 days. Null when hidden or when too few completions are recorded.}
+  - {name: suppressed, type: bool, nullable: false, description: True when the shares are hidden because there were fewer than 5 reports.}
+  - {name: null_reason, type: str, description: "Why the shares are missing, for example too_few_completion_dates."}
+  - {name: is_provisional, type: bool, nullable: false, description: True until three months after the month ended.}
+  - {name: status, type: str, nullable: false, description: "Always experimental."}
+  - {name: confidence, type: str, nullable: false, description: "Always low, because the measure is experimental."}

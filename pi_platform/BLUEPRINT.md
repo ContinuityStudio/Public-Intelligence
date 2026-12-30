@@ -147,6 +147,30 @@ transform/
 | [AI-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/56) | Question agent over the graph (touchpoint F) | `python`, `ai` | L | AI-01, PLT-05, PLT-20 | Done |
 | [AI-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/58) | Source discovery (touchpoint H) | `python`, `ai` | M | SEED-05, PLT-21, AI-02 | Later |
 
+**Designed screens ([#93](https://github.com/ContinuityStudio/Public-Intelligence/issues/93)).** Added 30 Dec 2026. The screens are in Figma; each card links to its screen and holds its full checklist. The water cards are in [domains/infrastructure/BLUEPRINT.md](../domains/infrastructure/BLUEPRINT.md).
+
+| ID | Title | Skill | Size | Blocked by | Status |
+|---|---|---|---|---|---|
+| [PLT-24](https://github.com/ContinuityStudio/Public-Intelligence/issues/93) | Build the designed screens: frontend and backend (tracking) | — | — | — | Open |
+| [PLT-25](https://github.com/ContinuityStudio/Public-Intelligence/issues/94) | Response shapes and sample data for every screen | `python`, `frontend` | M | — | Open |
+| [PLT-26](https://github.com/ContinuityStudio/Public-Intelligence/issues/95) | Web app scaffold, design tokens and base components | `frontend` | L | — | Open |
+| [PLT-27](https://github.com/ContinuityStudio/Public-Intelligence/issues/96) | Ward boundaries for the web map | `python`, `geo` | M | — | Open |
+| [PLT-28](https://github.com/ContinuityStudio/Public-Intelligence/issues/100) | Connections API: the graph around a finding | `python` | M | PLT-25 | Open |
+| [PLT-29](https://github.com/ContinuityStudio/Public-Intelligence/issues/101) | Proof API: records, steps and history behind a claim | `python` | L | PLT-25 | Open |
+| [PLT-30](https://github.com/ContinuityStudio/Public-Intelligence/issues/102) | Suggestions API for the search field | `python` | M | PLT-25 | Open |
+| [PLT-31](https://github.com/ContinuityStudio/Public-Intelligence/issues/103) | Coverage and topic-request API | `python` | M | PLT-25 | Open |
+| [PLT-32](https://github.com/ContinuityStudio/Public-Intelligence/issues/106) | Timeline events: public projects and news near a finding | `python`, `data-research` | L | SEED-01, AI-05 | Later |
+| [PLT-33](https://github.com/ContinuityStudio/Public-Intelligence/issues/107) | Follow a question, and draft a request for a missing record | `python`, `legal-review` | L | PLT-31, INF-19 | Later |
+| [PLT-34](https://github.com/ContinuityStudio/Public-Intelligence/issues/108) | Ward map component | `frontend`, `geo` | M | PLT-26, PLT-27 | Open |
+| [PLT-35](https://github.com/ContinuityStudio/Public-Intelligence/issues/109) | Home page and search field | `frontend` | M | PLT-26, PLT-25, PLT-34 | Open |
+| [PLT-36](https://github.com/ContinuityStudio/Public-Intelligence/issues/110) | Result page: frame, headline finding and reading view | `frontend` | L | PLT-26, PLT-25 | Open |
+| [PLT-37](https://github.com/ContinuityStudio/Public-Intelligence/issues/113) | Explore: map, measures and time slider | `frontend`, `geo` | L | PLT-34, PLT-25 | Open |
+| [PLT-38](https://github.com/ContinuityStudio/Public-Intelligence/issues/114) | Connections: how a finding links to places, sources and institutions | `frontend` | L | PLT-26, PLT-25 | Open |
+| [PLT-39](https://github.com/ContinuityStudio/Public-Intelligence/issues/115) | Proof screen and mistake report | `frontend` | L | PLT-26, PLT-25 | Open |
+| [PLT-40](https://github.com/ContinuityStudio/Public-Intelligence/issues/116) | Screens for when there is no answer | `frontend` | M | PLT-36 | Open |
+| [PLT-41](https://github.com/ContinuityStudio/Public-Intelligence/issues/117) | Journalist view, ward comparison and A4 print page | `frontend` | M | PLT-36, #32 | Open |
+| [PLT-42](https://github.com/ContinuityStudio/Public-Intelligence/issues/118) | Method, source, corrections, coverage and about pages | `frontend`, `docs` | M | PLT-26 | Open |
+
 ### PLT-01: Boundary vintages and crosswalk
 
 - **Goal:** register MDB 2021 wards as a source, load them into `harm_geo_boundary` with
