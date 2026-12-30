@@ -6,8 +6,6 @@ layer is being edited, unlike offset paging.
 
 from __future__ import annotations
 
-import json
-import time
 from datetime import UTC, datetime
 from typing import Any
 
@@ -15,6 +13,7 @@ import httpx
 
 from pi_platform.config import user_agent
 from pi_platform.connectors.base import FetchResult, RawPart, RemoteResource
+from pi_platform.connectors.retry import get_with_retry
 from pi_platform.registry.schema import SourceSpec
 
 VERSION = "arcgis_rest@0.1.0"
@@ -106,17 +105,7 @@ class ArcGISRestConnector:
 
     # --- http -----------------------------------------------------------------------------
     def _get(self, url: str, params: dict[str, Any]) -> httpx.Response:
-        err: Exception | None = None
-        for attempt in range(self.retries):
-            try:
-                resp = self.client.get(url, params=params)
-                resp.raise_for_status()
-                return resp
-            except (httpx.HTTPError, json.JSONDecodeError) as e:  # noqa: PERF203
-                err = e
-                if attempt < self.retries - 1:
-                    time.sleep(self.backoff_s * (attempt + 1))
-        raise RuntimeError(f"GET {url} failed after {self.retries} attempts: {err}")
+        return get_with_retry(self.client, url, params, self.retries, self.backoff_s)
 
     def _get_json(self, url: str, params: dict[str, Any]) -> dict[str, Any]:
         return self._get(url, params).json()

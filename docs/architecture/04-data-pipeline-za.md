@@ -79,8 +79,8 @@ flowchart LR
 | Connector | Sources served | Trigger | Incremental key | Notes |
 |---|---|---|---|---|
 | `municipal_money` | Municipal Money cubes (income/expenditure v2, capital, cash flow, audit opinions, financial position) | Weekly poll; real change quarterly | Cube `financial_period` + `amount_type` | Use `/api/cubes/{cube}/facts` with drilldowns; page through results. Pin to `v2` cubes. |
-| `ocds` | eTenders | Daily 06:00 SAST | `date` on releases | Store release packages as-is; compile records in staged. |
-| `ckan` | vulekamali | Weekly | `metadata_modified` | Download resources; CKAN metadata stored in manifest. |
+| `ocds` | eTenders | Daily 06:00 SAST | `date` on releases | Store release packages as-is; keep every release in staged and compile records in harmonised. 31-day windows with a 7-day overlap. |
+| `ckan` | vulekamali | Weekly | None: full fetch, skipped when the bytes are unchanged | One resource per source, from the datastore or as a file; CKAN metadata stored in manifest. |
 | `arcgis_rest` | CCT Open Data Service layers (service requests, zoning, assets, building plans) | Daily (service requests), monthly (others) | `objectid` + edit date field | `resultOffset` paging; `f=geojson`; request `outSR=4326` and also store native SR. |
 | `file_drop` | Stats SA CSV/XLSX, DBE Master List (DataFirst), CPI average prices | Manual register + monthly check | File hash | Some DataFirst files need login → download manually into `inbox/` bucket; connector picks up. |
 | `geofile` | MDB boundaries, WorldPop GeoTIFF | Manual per release | Hash | Large; stored once per vintage. |

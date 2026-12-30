@@ -45,7 +45,7 @@ until Phase 3; graph and candidate tables start in DuckDB).
 | Piece | Where | Notes |
 |---|---|---|
 | Source registry | `pi_platform/registry/` | YAML entries, Pydantic schema. Unknown licence is rejected |
-| Connectors | `pi_platform/connectors/` | `arcgis_rest` (keyset paging, incremental watermark), `file_drop` |
+| Connectors | `pi_platform/connectors/` | `arcgis_rest` (keyset paging, incremental watermark), `ckan`, `ocds`, `file_drop` |
 | Raw zone | `pi_platform/storage/raw.py` | Exact bytes named by SHA-256, plus `manifest.json`. Any fsspec URL |
 | Staging | `pi_platform/staging/` | Rename, cast, lineage columns, Pandera check, quarantine on failure |
 | Harmonised models | `transform/models/harmonised/` | `harm_geo_boundary`, `harm_service_request` (dedup, ward from point, H3 res 8) |
@@ -125,7 +125,7 @@ transform/
 | [PLT-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/13) ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Done |
 | [PLT-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/14) | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Done |
 | [PLT-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/15) | `osm` connector (Geofabrik extracts, tag filters) | `python`, `geo` | M | — | Later |
-| [PLT-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/16) | `ckan` and `ocds` connectors | `python` | M each | — | Later |
+| [PLT-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/16) | `ckan` and `ocds` connectors | `python` | M each | — | Done |
 | [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
 | [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Done |
 | [PLT-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/19) ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Done |
@@ -260,6 +260,23 @@ transform/
 - **Goal:** marts may only expose columns declared for them. A product declares them in its
   contract. Undeclared columns fail CI.
 - **Done when:** a test mart with an extra column fails the check.
+
+### PLT-13: `ckan` and `ocds` connectors
+
+- **Goal:** fetch from CKAN portals and from Open Contracting Data Standard APIs.
+- **`ckan`:** `endpoint` is the portal's action API and `item_id` is the resource ID. Datastore resources
+  are read in pages. Other resources are downloaded as the file they are. The run stops if the row count
+  changes during the fetch. The dataset's licence on the portal goes into the manifest.
+- **`ocds`:** `endpoint` is the release list and `fetch.date_from` is the first day. Each run reads 31 days
+  and starts 7 days before the last window ended, so a long history takes several runs. Follows
+  `links.next`, on the same host only. A bounded fetch is written `2026-01-01..2026-01-31`.
+- **Staging:** one row per CKAN record, CSV row or OCDS release. Nested values stay as JSON text. Every
+  release is kept: picking the latest one per `ocid` belongs in the harmonised step.
+- **Checked live (30 Dec 2026):** `ckan` read 61,301 rows from a public portal. eTenders answered the first
+  two small pages, then HTTP 500 for larger ones, so `ocds` has not completed a real window yet.
+- **Not included:** no source is registered. XLSX files can be fetched but not staged.
+- **Done when:** tests on made-up responses cover paging, capped pages, changed counts, windows, a missing
+  `ocid` and a changed column.
 
 ### PLT-15 ⭐: Local MinIO
 
