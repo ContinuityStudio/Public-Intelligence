@@ -7,7 +7,8 @@ It is a statement of vision. Decisions live in `architecture/`.
 |---|---|
 | [`architecture/`](architecture/) | The whole system: architecture, shared data foundation, AI, governance, pipeline, roadmap |
 | [`products/`](products/) | Topic packs (formerly products): one folder per topic, each with `plan.md` and `research.md`. See [`products/README.md`](products/README.md) |
-| [`research/`](research/) | Research that spans products: South African data sources, source data profiles |
+| [`research/`](research/) | Research that spans products: South African data sources, source data profiles, the [guide for testing the name](research/name-test-guide.md) |
+| [`governance/`](governance/) | Policies of the initiative. The [independence policy](governance/independence.md) is a proposal and not in force |
 | [`tasks/`](tasks/) | The project board (`README.md`) and one document per board task, named by task ID |
 | [`templates/`](templates/) | Templates for new documents, such as product blueprints |
 | [`assets/`](assets/) | Images used by the documentation |
