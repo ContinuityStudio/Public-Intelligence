@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+from dataclasses import dataclass
 from pathlib import Path
 
 import httpx
@@ -11,6 +13,7 @@ from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
 from pi_platform.pipeline import fetch_source, stage_latest
 
 FIX = Path(__file__).parent / "fixtures" / "arcgis"
+DBT_DIR = Path(__file__).resolve().parent.parent / "transform"
 
 
 class FakeArcGIS:
@@ -82,3 +85,30 @@ def zones(tmp_path, monkeypatch):
     monkeypatch.setenv("PI_LAKE_DIR", str(lake))
     monkeypatch.setenv("PI_WAREHOUSE", str(wh))
     return {"raw": raw, "lake": lake, "warehouse": wh}
+
+
+@dataclass(frozen=True)
+class FixtureWarehouse:
+    path: Path
+    raw: Path
+
+    def copy(self, target: Path) -> Path:
+        """A private copy, for tests that write to the warehouse."""
+        return Path(shutil.copy(self.path, target))
+
+
+@pytest.fixture(scope="session")
+def fixture_warehouse(tmp_path_factory) -> FixtureWarehouse:
+    """Raw to marts on the fixtures, built once per test session. dbt runs its own data tests too."""
+    from dbt.cli.main import dbtRunner
+
+    root = tmp_path_factory.mktemp("fixture_warehouse")
+    with pytest.MonkeyPatch.context() as mp:
+        for key, name in (("PI_RAW_URL", "raw"), ("PI_LAKE_DIR", "lake"), ("PI_WAREHOUSE", "wh.duckdb")):
+            mp.setenv(key, str(root / name))
+        mp.setenv("PI_GIT_SHA", "test")
+        stage_fixture_sources()
+        mp.chdir(DBT_DIR)
+        res = dbtRunner().invoke(["build", "--profiles-dir", ".", "--target-path", str(root / "target")])
+        assert res.success, res.exception
+    return FixtureWarehouse(root / "wh.duckdb", root / "raw")

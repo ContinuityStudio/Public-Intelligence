@@ -12,6 +12,7 @@ from pi_platform.config import warehouse_path
 from pi_platform.contracts import check as contracts
 from pi_platform.gates import check as gates
 from pi_platform.gazetteer import store as gazetteer
+from pi_platform.graph import build as graph
 from pi_platform.methods import check as methods
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
@@ -44,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
     gz_look = gz_sub.add_parser("lookup", help="resolve typed text to place_ids; no match is never a guess")
     gz_look.add_argument("text")
     gz_look.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    gr = sub.add_parser("graph", help="build the knowledge graph from the registry, gazetteer, taxonomy and claims")
+    gr.add_argument("graph_cmd", choices=["build"])
+    gr.add_argument("--warehouse", help="path to DuckDB warehouse file")
     candidates_cli.add_parser(sub)
     args = p.parse_args(argv)
 
@@ -64,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
         return methods.run()
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
+    if args.cmd == "graph":
+        return _graph(args)
     if args.cmd == "candidates":
         return candidates_cli.run(args)
     if args.cmd == "gazetteer":
@@ -81,6 +87,23 @@ def main(argv: list[str] | None = None) -> int:
             return 0
     res = stage_latest(args.source_id)
     print(f"staged: {res.path or '(unchanged, skipped)'} rows={res.rows} run_id={res.run_id}")
+    return 0
+
+
+def _graph(args: argparse.Namespace) -> int:
+    import duckdb
+
+    db = args.warehouse or warehouse_path()
+    if not Path(db).is_file():
+        print(f"FAIL warehouse {db} not found; run the pipeline and dbt first", file=sys.stderr)
+        return 2
+    try:
+        with duckdb.connect(str(db)) as con:
+            nodes, edges = graph.build(con)
+    except (graph.GraphError, duckdb.Error) as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 2
+    print(f"ok  {nodes} node(s), {edges} edge(s)")
     return 0
 
 
