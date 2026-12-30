@@ -8,3 +8,4 @@ sources:
     tables:
       - name: cct_service_requests
       - name: cct_wards_2026
+      - name: cct_official_suburbs

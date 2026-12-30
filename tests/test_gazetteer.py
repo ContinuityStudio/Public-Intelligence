@@ -1,15 +1,11 @@
 from __future__ import annotations
 
-import os
-import shutil
 from pathlib import Path
 
 import duckdb
 import pytest
-from dbt.cli.main import dbtRunner
 
 from pi_platform import cli
-from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
 from pi_platform.gazetteer.store import (
     ALIAS_TABLE,
     GazetteerError,
@@ -20,7 +16,6 @@ from pi_platform.gazetteer.store import (
     lookup,
     normalise,
 )
-from pi_platform.pipeline import fetch_source, stage_latest
 
 DBT_DIR = Path(__file__).resolve().parent.parent / "transform"
 MUNI = "cct:municipality:cape_town"
@@ -227,33 +222,26 @@ def test_build_fails_on_broken_parent_chain(tmp_path):
 def test_repo_alias_file_is_valid_and_has_at_least_10_aliases():
     aliases = load_aliases()
     assert len(aliases) >= 10
-    assert {a.place_id for a in aliases} == {MUNI}  # suburbs wait for SEED-04
+    assert {a.place_id.rsplit(":", 1)[0] for a in aliases} == {"cct:municipality", "cct:suburb"}
 
 
 # --- end to end: fixtures -> dbt -> gazetteer -> lookup ------------------------------
 
 
-def test_fixture_wards_municipality_and_aliases_resolve(zones, fake_arcgis, monkeypatch, capsys):
-    conn = ArcGISRestConnector(client=fake_arcgis.client(), backoff_s=0)
-    for sid in ("cct_wards_2026", "cct_service_requests"):
-        fetch_source(sid, connector=conn)
-        stage_latest(sid)
-    monkeypatch.chdir(DBT_DIR)
-    os.environ["PI_GIT_SHA"] = "test"
-    res = dbtRunner().invoke(
-        ["build", "--profiles-dir", ".", "--target-path", str(zones["raw"].parent / "target"),
-         "--select", "+harm_gazetteer_place", "--indirect-selection", "cautious"]
-    )
-    assert res.success, res.exception
-
-    con = duckdb.connect(str(zones["warehouse"]))
+def test_fixture_wards_municipality_and_aliases_resolve(fixture_warehouse, tmp_path, capsys):
+    copy = fixture_warehouse.copy(tmp_path / "wh.duckdb")
+    con = duckdb.connect(str(copy))
     n = build(con)
     places = {r[0]: r for r in con.execute(
         "select place_id, place_type, parent_ids, source_ids from harm.harm_gazetteer_place").fetchall()}
-    assert set(places) == {MUNI, "cct:ward:2026:010", "cct:ward:2026:043", "cct:ward:2026:061", "cct:ward:2026:092"}
+    wards = {f"cct:ward:2026:{w}" for w in ("010", "043", "061", "092")}
+    assert {p for p, r in places.items() if r[1] != "suburb"} == {MUNI} | wards
+    assert sum(r[1] == "suburb" for r in places.values()) == 48
     for pid, (_, ptype, parents, sources) in places.items():
         assert sources, pid
-        assert parents == ([] if ptype == "municipality" else [MUNI]), pid
+        assert parents[-1:] == ([] if ptype == "municipality" else [MUNI]), pid
+        assert set(parents[:-1]) <= (wards if ptype == "suburb" else set()), pid
+    assert places["cct:suburb:5558235"][2] == ["cct:ward:2026:061", MUNI]  # Kommetjie
 
     # Ward numbers.
     for number in ("10", "43", "61", "92"):
@@ -263,15 +251,16 @@ def test_fixture_wards_municipality_and_aliases_resolve(zones, fake_arcgis, monk
     resolved = [a.alias for a in load_aliases() if [m.place_id for m in lookup(con, a.alias)] == [MUNI]]
     assert len(resolved) >= 10
     # Unknown text: no match.
-    assert lookup(con, "Khayelitsha") == []  # a suburb: waits for SEED-04
+    assert lookup(con, "Mitchells Plain") == []  # an area, not one official suburb
     assert lookup(con, "Ward 116") == []  # not in the fixture
-    assert n == 12 + 4 * 3
+    assert n == len(load_aliases()) + 4 * 3
+    # Suburbs, by official name and by alias. One name for several suburbs returns all of them.
+    assert [m.canonical_name for m in lookup(con, "khayelitsha")] == ["Khayelitsha"]
+    assert [m.canonical_name for m in lookup(con, "Camps Bay")] == ["Camps Bay / Bakoven"]
+    assert len(lookup(con, "Delft")) == 9
     con.execute("checkpoint")
     con.close()
 
-    # CLI, read-only, on a copy: dbt's in-process connection still holds the original.
-    copy = zones["raw"].parent / "copy.duckdb"
-    shutil.copy(zones["warehouse"], copy)
     assert cli.main(["gazetteer", "lookup", "Kaapstad", "--warehouse", str(copy)]) == 0
     assert MUNI in capsys.readouterr().out
     assert cli.main(["gazetteer", "lookup", "Atlantis Ward", "--warehouse", str(copy)]) == 1

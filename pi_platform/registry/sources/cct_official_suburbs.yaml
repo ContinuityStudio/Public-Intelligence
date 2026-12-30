@@ -1,0 +1,33 @@
+id: cct_official_suburbs
+title: City of Cape Town official suburbs (778 polygons)
+publisher: City of Cape Town
+connector: arcgis_rest
+endpoint: https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_5/FeatureServer/3
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+legal_basis: open data publication by the City
+cadence: not stated
+geography: polygon (suburb)
+temporal_grain: none
+personal_data: none
+sensitivity: public
+owner_domain: platform
+evidence_kind: verified
+fetch:
+  schedule: null
+  order_key: OBJECTID
+  format: geojson
+  out_sr: 4326
+  return_geometry: true
+staging:
+  columns:
+    OBJECTID: object_id
+    SL_OFC_SBRB_KEY: suburb_key
+    OFC_SBRB_NAME: suburb_name
+  types:
+    object_id: int
+    suburb_key: int
+  keep_geometry: true
+quality_notes: >
+  The authority for suburb names in the gazetteer (01 §5.6, SEED-04). Join on the key, never on the
+  name. Some well-known areas are not a suburb here, for example Mitchells Plain and Gugulethu.
+  Records were last edited between June 2025 and July 2026.

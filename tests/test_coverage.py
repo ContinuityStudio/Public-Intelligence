@@ -17,6 +17,7 @@ from pi_platform.graph.build import build as build_graph
 from pi_platform.registry.loader import load_registry
 
 WARD, CITY, WATER = "cct:ward:2026:061", "cct:municipality:cape_town", "water_and_sanitation"
+KOMMETJIE, SEA_POINT = "cct:suburb:5558235", "cct:suburb:5557999"
 
 
 @pytest.fixture
@@ -64,6 +65,15 @@ def missing(con, place=WARD, topic=WATER):
 def test_covered_when_every_condition_is_met(ready):
     assert missing(ready) == []
     assert missing(ready, CITY) == []
+    assert missing(ready, KOMMETJIE) == []  # lies in ward 61
+
+
+def test_a_suburb_needs_every_ward_it_lies_in(ready):
+    ready.execute("""update harm.harm_gazetteer_place
+        set parent_ids = ['cct:ward:2026:061', 'cct:ward:2026:010', 'cct:municipality:cape_town']
+        where place_id = ?""", [KOMMETJIE])
+    assert missing(ready, KOMMETJIE) == [store.NO_HISTORY]
+    assert store.NO_HISTORY in missing(ready, SEA_POINT)  # its ward is not in the fixture
 
 
 def test_history_is_needed(ready):
@@ -146,4 +156,4 @@ def test_cli(fixture_warehouse, tmp_path, capsys):
     path = fixture_warehouse.copy(tmp_path / "wh.duckdb")
     assert cli.main(["coverage", "--topic", WATER, "--warehouse", str(path)]) == 0
     out = capsys.readouterr().out
-    assert "0 of 5 topic and place pairs are covered" in out and store.NO_INDICATOR in out
+    assert "0 of 53 topic and place pairs are covered" in out and store.NO_INDICATOR in out

@@ -135,7 +135,10 @@ def check_all(
 
 def _missing(pack: dict[str, Any], topic: str, place: str, kind: str, unit: str, parents: set[str], links) -> list[str]:
     missing = []
-    if pack["months"].get(unit if kind == "ward" else "", 0) < MIN_MONTHS:
+    # A suburb has no figures of its own: every ward it lies in must qualify.
+    wards = sorted(p.rsplit(":", 1)[1] for p in parents if p.startswith("cct:ward:"))
+    units = {"ward": [unit], "suburb": wards}.get(kind, [""])
+    if not units or min(pack["months"].get(u, 0) for u in units) < MIN_MONTHS:
         missing.append(NO_HISTORY)
     sources = {dst for src, edge, dst in links if src == pack["node"] and edge == "DERIVED_FROM"}
     near = {f"Place:{p}" for p in parents | {place}}
@@ -145,7 +148,9 @@ def _missing(pack: dict[str, Any], topic: str, place: str, kind: str, unit: str,
     # A city has no claims of its own yet: the claims about its wards count.
     here = [
         c for c in pack["claims"]
-        if (at := (c["geography"] or {}).get("place_id")) == place or (kind == "municipality" and at)
+        if (at := (c["geography"] or {}).get("place_id")) == place
+        or (kind == "municipality" and at)
+        or (kind == "suburb" and at in parents)
     ]
     if not here:
         missing.append(NO_CLAIMS)

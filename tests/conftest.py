@@ -28,9 +28,9 @@ class FakeArcGIS:
         path = request.url.path
         params = dict(request.url.params)
         for key, (layer, rows) in self.layers.items():
-            if path.endswith(f"{key}/0") or path.endswith(f"{key}/6"):
+            if path.endswith(key):
                 return httpx.Response(200, json=layer)
-            if path.endswith(f"{key}/0/query") or path.endswith(f"{key}/6/query"):
+            if path.endswith(f"{key}/query"):
                 self.queries.append(params)
                 feats = rows["features"]
                 order = params["orderByFields"].split()[0]
@@ -55,8 +55,9 @@ class FakeArcGIS:
 
 def make_fake_arcgis() -> FakeArcGIS:
     return FakeArcGIS({
-        "schema_jan2023_iso/FeatureServer": ("sr_layer.json", "sr_rows.json"),
-        "ODP_SPLIT_5/FeatureServer": ("wards_layer.json", "wards_rows.geojson"),
+        "schema_jan2023_iso/FeatureServer/0": ("sr_layer.json", "sr_rows.json"),
+        "ODP_SPLIT_5/FeatureServer/6": ("wards_layer.json", "wards_rows.geojson"),
+        "ODP_SPLIT_5/FeatureServer/3": ("suburbs_layer.json", "suburbs_rows.geojson"),
     })
 
 
@@ -66,14 +67,14 @@ def fake_arcgis() -> FakeArcGIS:
 
 
 def stage_fixture_sources() -> None:
-    """Fetch and stage both fixture sources into the configured raw and lake zones.
+    """Fetch and stage every fixture source into the configured raw and lake zones.
 
     The end to end test points the zones at a tmp dir. CI leaves the defaults
     in place, then runs dbt build so data/warehouse.duckdb exists at the
     default path for the contract check.
     """
     conn = ArcGISRestConnector(client=make_fake_arcgis().client(), backoff_s=0)
-    for sid in ("cct_wards_2026", "cct_service_requests"):
+    for sid in ("cct_wards_2026", "cct_official_suburbs", "cct_service_requests"):
         fetch_source(sid, connector=conn)
         stage_latest(sid)
 

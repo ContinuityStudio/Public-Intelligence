@@ -48,3 +48,7 @@ source_coverage:
     topics: []
     place_id: cct:municipality:cape_town
     evidence: pi_platform/registry/sources/statssa_midyear_2025.yaml
+  - source_id: cct_official_suburbs
+    topics: []
+    place_id: cct:municipality:cape_town
+    evidence: pi_platform/registry/sources/cct_official_suburbs.yaml
