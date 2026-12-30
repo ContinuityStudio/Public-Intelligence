@@ -54,7 +54,8 @@ def test_indicator_carries_every_required_field(api):
 def test_every_public_table_is_served_with_its_nature(api):
     natures = {c["contract"]: c["nature"] for c in api.get("/indicators").json()}
     assert natures == {WATER: "measure", "water_fault_trend.v1": "measure", "reporting_intensity.v1": "proxy",
-                       "time_to_complete.v1": "experimental", "water_fault_expected.v1": "measure"}
+                       "time_to_complete.v1": "experimental", "water_fault_expected.v1": "measure",
+                       "water_fault_small_areas.v1": "measure"}
     for contract, nature in natures.items():
         body = api.get(f"/indicators/{contract}", params={"place_id": WARD}).json()
         assert REQUIRED <= set(body) and all(body[f] for f in REQUIRED), contract
@@ -64,6 +65,11 @@ def test_every_public_table_is_served_with_its_nature(api):
     trend = "/indicators/water_fault_trend.v1"
     assert api.get(trend, params={"start": "2026-01-01"}).json()["total"] > 0
     assert api.get(trend, params={"start": "2027-01-01"}).status_code == 404
+
+
+def test_a_ward_gets_every_small_area_that_touches_it(api):
+    rows = api.get("/indicators/water_fault_small_areas.v1", params={"place_id": WARD}).json()["rows"]
+    assert rows and all("061" in r["wards_2026"].split(",") for r in rows)
 
 
 def test_indicator_filters_and_pages(api):

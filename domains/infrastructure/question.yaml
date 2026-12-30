@@ -21,7 +21,7 @@ users: [residents, journalists, ward_committees, researchers]
 scope:
   area: City of Cape Town metropolitan municipality
   unit_primary: ward            # 116 wards (2021 delimitation). ~91% of water reports carry a ward.
-  unit_secondary: h3_res8       # Only months where >= 85% of reports have coordinates. Not in v1 headline.
+  unit_secondary: h3_res8       # See small_area_reports below. Not in v1 headline.
   period: monthly
   window: 2023-01 to latest settled month
   settled_after_months: 3       # Coordinates and completion dates are back-filled. Newer months are "provisional".
@@ -110,6 +110,17 @@ measures:
       together. A provisional month gets a range but is never marked. Only public counts are used, and
       a hidden count is taken as half of min_cell, so a range cannot reveal it.
     status: needs review by a water-services or statistics expert before it is shown
+  - id: small_area_reports
+    definition: Distinct notifications per group, per H3 resolution 8 cell (about 0.7 km2), per half-year.
+    min_located_share: 0.85      # citywide, per month; reports of months below this are left out
+    period: >
+      Fixed half-years (January to June, July to December) in which every month is settled. The periods
+      never overlap, so one release cannot be subtracted from the next to get the count of a single month.
+    rule: >
+      Counts from 1 to min_cell - 1 are hidden. More cells are hidden until no cell can be worked out from
+      the ward totals, even by someone who knows how each published cell splits over its wards. The
+      months of a ward are protected against the half-year totals in the same way.
+    status: needs a safety review before release   # the highest privacy risk in this topic
   - id: closed_within_days
     definition: Share of reports with CompletedDT within 1, 3 and 7 days of CreatedOnDT.
     resolution: days only (timestamps carry no time of day)
@@ -234,7 +245,8 @@ gates:
     status: pending
     risk_note: >
       Points can sit on a single home. Publish ward and H3 res-8 aggregates only, never points.
-      Suppress cells with fewer than 5 reports. No naming of staff or work centres.
+      Suppress cells with fewer than 5 reports. Small-area counts (small_area_reports, since 0.4.0) are
+      protected against the ward totals; a person still has to review them. No naming of staff or work centres.
   sustainability:
     status: pending
     maintenance_estimate_hours_per_month: 4

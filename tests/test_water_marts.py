@@ -26,6 +26,8 @@ def test_dbt_thresholds_match_question_yaml():
     dbt_vars = yaml.safe_load((DBT_DIR / "dbt_project.yml").read_text())["vars"]
     closed = next(m for m in QUESTION["measures"] if m["id"] == "closed_within_days")
     assert dbt_vars["settled_after_months"] == QUESTION["scope"]["settled_after_months"]
+    small = next(m for m in QUESTION["measures"] if m["id"] == "small_area_reports")
+    assert dbt_vars["min_located_share"] == small["min_located_share"]
     assert dbt_vars["min_completion_recorded_share"] == closed["min_completion_recorded_share"]
 
 

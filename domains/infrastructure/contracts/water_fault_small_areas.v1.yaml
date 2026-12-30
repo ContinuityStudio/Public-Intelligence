@@ -1,0 +1,32 @@
+# Published columns of pub.water_fault_small_areas (INF-17). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: water_fault_small_areas
+version: 1
+status: draft   # becomes published when the product's gates are signed, safety included
+nature: measure
+table: pub.water_fault_small_areas
+unit_of_analysis: h3_res8
+boundary_set: h3_res8
+boundary_vintage: "2026"   # of the wards that a cell touches; H3 cells do not change
+period_grain: half-year
+period_columns: [period_start, period_end]
+definition: >
+  Distinct service requests about water faults, as reported to the City of Cape Town, per small area
+  (H3 resolution 8, about 0.7 square kilometres), half-year and measure group. Reports are not outages.
+  Only months in which at least 85% of reports have a location are counted. Counts below 5 are hidden,
+  and more where the ward totals would give one away. No row means no reports.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: h3_r8, type: str, nullable: false, description: H3 cell at resolution 8.}
+  - {name: period_start, type: date, nullable: false, description: First day of the half-year.}
+  - {name: period_end, type: date, nullable: false, description: Last day of the half-year.}
+  - {name: measure_group, type: str, nullable: false, description: "supply_failure, network_leak, water_quality or informal_settlement_water."}
+  - {name: reports, type: bigint, description: Distinct reports in the whole cell. Null when hidden.}
+  - {name: suppressed, type: bool, nullable: false, description: True when the count is hidden.}
+  - {name: suppression_reason, type: str, description: "primary: the count is below 5. secondary: hidden so that a primary one cannot be worked out."}
+  - {name: wards_2026, type: str, nullable: false, description: "The 2026 wards that the cell touches, as codes with commas between them."}
+  - {name: crosses_ward_boundary, type: bool, nullable: false, description: "True when the cell touches more than one ward. Its reports then come from all of them."}
+  - {name: months_included, type: bigint, nullable: false, description: Months of the half-year in which enough reports have a location.}
+  - {name: located_share, type: double, nullable: false, description: Citywide share of water fault reports with a location in those months.}
+  - {name: confidence, type: str, nullable: false, description: "low when the count is hidden or months are missing, otherwise medium. Never high."}

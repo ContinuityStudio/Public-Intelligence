@@ -26,7 +26,8 @@ def test_dbt_min_cell_matches_question_yaml():
 def test_no_public_count_is_between_1_and_4(con):
     columns = con.execute("""select table_name, column_name from information_schema.columns
         where table_schema = 'pub' and column_name like 'reports%'""").fetchall()
-    assert {t for t, _ in columns} == {"water_fault_reports", "water_fault_trend", "reporting_intensity"}
+    assert {t for t, _ in columns} == {"water_fault_reports", "water_fault_trend", "reporting_intensity",
+                                       "water_fault_small_areas"}
     for table, column in columns:
         bad = con.execute(f"select count(*) from pub.{table} where {column} > 0 and {column} < 5").fetchone()[0]
         assert bad == 0, (table, column)
