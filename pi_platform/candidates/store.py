@@ -27,6 +27,7 @@ create table if not exists candidates.candidate_source (
     candidate_id    bigint primary key,
     url             varchar not null unique,
     publisher       varchar,
+    title           varchar,
     licence         varchar,
     first_found_at  timestamptz not null,
     last_seen_at    timestamptz not null,
@@ -57,6 +58,8 @@ create table if not exists candidates.candidate_status_history (
     changed_by   varchar not null,
     changed_at   timestamptz not null
 );
+-- A store made before titles were kept.
+alter table candidates.candidate_source add column if not exists title varchar;
 """
 
 # A rejected candidate can only come back through review, never straight to verified.
@@ -101,6 +104,7 @@ def add_candidate(
     *,
     ext: str = "html",
     http_status: int = 200,
+    title: str | None = None,
     publisher: str | None = None,
     licence: str | None = None,
     resolved_place: str | None = None,
@@ -133,9 +137,10 @@ def add_candidate(
         file = out.manifest["files"][0]
         con.execute(
             """insert into candidates.candidate_source
-                   (candidate_id, url, publisher, licence, first_found_at, last_seen_at, snapshot_path, snapshot_sha256)
-               values (?, ?, ?, ?, ?, ?, ?, ?)""",
-            [candidate_id, url, publisher, licence, now, now, file["path"], file["sha256"]],
+                   (candidate_id, url, title, publisher, licence, first_found_at, last_seen_at, snapshot_path,
+                    snapshot_sha256)
+               values (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [candidate_id, url, title, publisher, licence, now, now, file["path"], file["sha256"]],
         )
         _log(con, candidate_id, None, "candidate", None, "search", now)
     con.execute(
@@ -159,6 +164,12 @@ def list_candidates(con: duckdb.DuckDBPyConnection, status: str | None = None) -
            order by request_count desc, first_found_at, candidate_id""",
         [status, status],
     ))
+
+
+def acceptance(con: duckdb.DuckDBPyConnection) -> tuple[int, int]:
+    """How many candidates reviewers accepted, and how many they decided on."""
+    return con.execute("""select count(*) filter (status = 'verified'), count(*) from candidates.candidate_source
+                          where status in ('verified', 'rejected')""").fetchone()
 
 
 def start_review(con: duckdb.DuckDBPyConnection, candidate_id: int, reviewer: str) -> None:
@@ -208,7 +219,7 @@ def promote(
 def _draft(c: dict[str, Any], registry_id: str, publisher: str, licence: str) -> str:
     known = {
         "id": registry_id,
-        "title": "TODO",
+        "title": c["title"] or "TODO",
         "publisher": publisher,
         "connector": "TODO",
         "endpoint": c["url"],

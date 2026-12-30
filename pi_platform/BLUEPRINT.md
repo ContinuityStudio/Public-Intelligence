@@ -145,7 +145,7 @@ transform/
 | [AI-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/55) | Query interpretation (touchpoint G) | `python`, `ai` | M | AI-01, AI-03, PLT-17, PLT-18 | Done |
 | [AI-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/45) ⭐ | Gold set: Cape Town search queries | `data-research` | M | — | Done |
 | [AI-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/56) | Question agent over the graph (touchpoint F) | `python`, `ai` | L | AI-01, PLT-05, PLT-20 | Done |
-| [AI-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/58) | Source discovery (touchpoint H) | `python`, `ai` | M | SEED-05, PLT-21, AI-02 | Later |
+| [AI-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/58) | Source discovery (touchpoint H) | `python`, `ai` | M | SEED-05, PLT-21, AI-02 | Done |
 
 **Designed screens ([#93](https://github.com/ContinuityStudio/Public-Intelligence/issues/93)).** Added 30 Dec 2026. The screens are in Figma; each card links to its screen and holds its full checklist. The water cards are in [domains/infrastructure/BLUEPRINT.md](../domains/infrastructure/BLUEPRINT.md).
 

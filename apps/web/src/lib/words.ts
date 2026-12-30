@@ -1,5 +1,5 @@
 import { t } from '../strings/en';
-import type { Band, Cell } from './types';
+import type { Band, Candidate, Cell } from './types';
 
 const MONTH = new Intl.DateTimeFormat('en-ZA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const SHORT = new Intl.DateTimeFormat('en-ZA', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -18,6 +18,9 @@ export const times = (n: number): string => n.toFixed(1);
 export const count = (cell: Cell): string =>
   cell.state === 'shown' ? whole(cell.value) : cell.state === 'hidden' ? t.value.hidden : t.value.missing;
 export const ratio = (cell: Cell): string => (cell.state === 'shown' ? times(cell.value) : count(cell));
+
+/** The name of a source that nobody has checked. */
+export const candidateName = (c: Candidate): string => c.title || c.publisher || new URL(c.url).hostname;
 
 /** What a figure means, in words. */
 export function reading(cell: Cell, band: Band | null): string {

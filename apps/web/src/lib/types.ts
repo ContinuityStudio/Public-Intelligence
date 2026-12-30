@@ -173,6 +173,7 @@ export interface FigureProof extends ProofParts, Finding {
 export interface Candidate {
   candidate_id: number;
   url: string;
+  title: string | null;
   publisher: string | null;
   found_at: string;
   label: string;

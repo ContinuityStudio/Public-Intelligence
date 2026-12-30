@@ -9,7 +9,7 @@ defaults:
   max_requests_per_search: 5
   timeout_seconds: 15
   max_bytes: 5000000
-  obey_robots_txt: true             # an unreadable robots.txt counts as "not allowed"
+  obey_robots_txt: true             # its Crawl-delay too; an unreadable file counts as "not allowed", a missing one (404) as no rules
 
 domains:
   - {domain: capetown.gov.za, reason: City of Cape Town}
@@ -21,3 +21,10 @@ domains:
   - {domain: dws.gov.za, reason: Department of Water and Sanitation}
   - {domain: demarcation.org.za, reason: Municipal Demarcation Board}
   - {domain: gov.za, reason: National government sites and gazettes}
+
+# Data portals with a search of their own, so no search engine is needed. `{term}` is a topic word from
+# ai/discovery/discover.py, never the text that a person typed.
+catalogues:
+  - publisher: City of Cape Town
+    search: https://odp-cctegis.opendata.arcgis.com/api/search/v1/collections/dataset/items?q={term}&limit=20
+    page: https://odp-cctegis.opendata.arcgis.com/datasets/{id}

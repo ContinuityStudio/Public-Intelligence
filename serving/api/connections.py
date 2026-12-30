@@ -183,6 +183,7 @@ def connections(
            for i, text in enumerate(missing, 1)],
         links=links, left_out=len(kept) - len(nodes),
         limitations=list(dict.fromkeys([NOT_A_CAUSE, *(x for c in shown for x in c.limitations)])),
-        candidates=[m.Candidate(candidate_id=c["candidate_id"], url=c["url"], publisher=c["publisher"],
+        candidates=[m.Candidate(candidate_id=c["candidate_id"], url=c["url"], title=c["title"],
+                                publisher=c["publisher"],
                                 found_at=c["first_found_at"], status=c["status"]) for c in candidates],
     )

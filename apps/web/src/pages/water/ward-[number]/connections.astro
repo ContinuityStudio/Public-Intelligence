@@ -8,7 +8,7 @@ import Unverified from '../../../components/result/Unverified.astro';
 import Page from '../../../layouts/Page.astro';
 import * as data from '../../../lib/data';
 import { wardPage } from '../../../lib/site';
-import { shortMonth } from '../../../lib/words';
+import { candidateName, shortMonth } from '../../../lib/words';
 import { t } from '../../../strings/en';
 
 export const getStaticPaths = () =>
@@ -30,7 +30,7 @@ const checked = found?.nodes ?? [];
 const nodes = [
   ...checked,
   ...(found?.candidates ?? []).map((c) => ({
-    node_id: `Candidate:${c.candidate_id}`, node_type: 'Candidate', label: c.publisher ?? new URL(c.url).hostname,
+    node_id: `Candidate:${c.candidate_id}`, node_type: 'Candidate', label: candidateName(c),
     note: t.result.notVerified, column: 'place' as const, state: 'not_verified' as const,
   })),
 ];

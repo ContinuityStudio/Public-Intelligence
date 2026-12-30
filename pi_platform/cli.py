@@ -69,8 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     wc.add_argument("build", help="folder with the built site")
     cr = sub.add_parser("coverage-requests", help="count the requests that the API queued, then list them")
     cr.add_argument("--warehouse", help="path to DuckDB warehouse file")
-    ev = sub.add_parser("eval", help="score query interpretation against the gold set")
-    ev.add_argument("suite", choices=["search"])
+    ev = sub.add_parser("eval", help="score query interpretation or source discovery against its gold set")
+    ev.add_argument("suite", choices=["search", "discovery"])
     ev.add_argument("--mode", choices=["rules", "recorded", "live"], default="recorded",
                     help="live calls the Claude API and costs money")
     ev.add_argument("--record", action="store_true", help="with --mode live, save the responses for CI")
@@ -118,6 +118,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "gazetteer":
         return _gazetteer(args)
     if args.cmd == "eval":
+        if args.suite == "discovery":
+            from ai.evals.search import discovery
+
+            return discovery.main(str(args.warehouse or warehouse_path()))
         from ai.evals.search import run as search_eval  # loads the AI code only when asked
 
         return search_eval.main(

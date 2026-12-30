@@ -29,7 +29,7 @@ test('a topic that is not covered: what is missing, what is closest, unverified 
     assert.match(await plain(page.locator('[aria-labelledby="others"]')), /Municipal spending 3 people asked/);
     const found = page.locator('section.unverified');
     assert.equal(await found.locator('li').count(), data.candidates.length);
-    assert.match(await plain(found), /Not verified Sample publisher/);
+    assert.match(await plain(found), /Not verified Sample article/);
     // Water has figures. The other rows are dashed, so a gap is never drawn as a zero.
     const rows = await page.locator('.known li').evaluateAll((all) => all.map((li) => [li.innerText, li.querySelectorAll('.none').length, li.querySelectorAll('i').length]));
     for (const [text, none, cells] of rows) assert.equal(none, text.includes('Water') ? 0 : cells, text);
@@ -54,7 +54,7 @@ test('an unverified source says where it stands, and is never a finding', () =>
   use.on('/water/ward-87/', {}, async (page) => {
     await page.locator('section.unverified a[href^="/unverified/"]').click();
     const main = await plain(page.locator('main'));
-    assert.match(main, /Not verified Sample publisher.*Do not treat it as one of our findings/);
+    assert.match(main, /Not verified Sample article.*Do not treat it as one of our findings/);
     assert.match(await plain(page.locator('[aria-current="step"]')), /Waiting for a person/);
     await page.getByRole('link', { name: 'Back to the page' }).click();
     assert.equal(new URL(page.url()).pathname, '/water/ward-87/');

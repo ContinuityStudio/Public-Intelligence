@@ -55,7 +55,8 @@ def unverified_material(got: Evidence, summary: Summary | None, claim_ids: set[i
     found += [f"source {s}" for c in got.claims for e in c["evidence"] for s in e["source_ids"] if s not in registry]
     shown = [*(c["text"] for c in got.claims), *(n["label"] for n in got.nodes), summary.text if summary else ""]
     answer = " ".join(shown)
-    found += [c["url"] for c in got.candidates if c["url"] in answer or (c["publisher"] or "\0") in answer]
+    found += [c["url"] for c in got.candidates if c["url"] in answer or (c["publisher"] or "\0") in answer
+              or (c["title"] or "\0") in answer]
     if got.state in ("not_covered", "needs_place") and (got.claims or summary):
         found.append("an answer without covered evidence")
     return found

@@ -110,7 +110,8 @@ def search(
         limitations=list(dict.fromkeys(x for c in claims for x in c.limitations)),
         conflicts=[m.Conflict(conflict_id=f"{e['src_id']}|{e['dst_id']}", between=[e["src_id"], e["dst_id"]],
                               evidence=e["evidence"]) for e in evidence.conflicts],
-        candidates=[m.Candidate(candidate_id=c["candidate_id"], url=c["url"], publisher=c["publisher"],
+        candidates=[m.Candidate(candidate_id=c["candidate_id"], url=c["url"], title=c["title"],
+                                publisher=c["publisher"],
                                 found_at=c["first_found_at"], status=c["status"]) for c in evidence.candidates],
         path=m.GraphPath(
             nodes=[m.PathNode(node_id=n["node_id"], node_type=n["node_type"], label=n["label"])
