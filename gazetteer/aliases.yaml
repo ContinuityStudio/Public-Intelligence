@@ -156,3 +156,13 @@ aliases:
     alias: Houtbay
     alias_kind: spelling
     source: seen in the AI-03 gold set
+
+  - place_id: cct:suburb:5558100   # GUGULETU
+    alias: Gugulethu
+    alias_kind: spelling
+    source: common isiXhosa spelling; the City's layer writes Guguletu
+
+  - place_id: cct:suburb:5558144   # EERSTERIVIER
+    alias: Eerste River
+    alias_kind: language
+    source: English name

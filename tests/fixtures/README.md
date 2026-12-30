@@ -25,7 +25,7 @@ that cover 26 months, `WINF` codes and a provisional period:
 `arcgis/wards_layer.json` carries the ward layer's field list as published on 18 Dec 2026
 (`ODP_SPLIT_5/FeatureServer/6?f=json`), so the schema-change check (PLT-08) runs against it.
 
-On 30 Dec 2026 `arcgis/suburbs_rows.geojson` was added: 48 of the City's 778 official suburbs, mostly
+On 30 Dec 2026 `arcgis/suburbs_rows.geojson` was added: 50 of the City's 778 official suburbs, mostly
 the ones named in the AI-03 gold set. Query: `ODP_SPLIT_5/FeatureServer/3` with `outSR=4326`,
 `maxAllowableOffset=0.0002` and `geometryPrecision=5`, so the outlines are simplified. Only five of
 them lie in the four fixture wards. `arcgis/suburbs_layer.json` is the field list.

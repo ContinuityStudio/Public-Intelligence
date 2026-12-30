@@ -236,7 +236,7 @@ def test_fixture_wards_municipality_and_aliases_resolve(fixture_warehouse, tmp_p
         "select place_id, place_type, parent_ids, source_ids from harm.harm_gazetteer_place").fetchall()}
     wards = {f"cct:ward:2026:{w}" for w in ("010", "043", "061", "092")}
     assert {p for p, r in places.items() if r[1] != "suburb"} == {MUNI} | wards
-    assert sum(r[1] == "suburb" for r in places.values()) == 48
+    assert sum(r[1] == "suburb" for r in places.values()) == 50
     for pid, (_, ptype, parents, sources) in places.items():
         assert sources, pid
         assert parents[-1:] == ([] if ptype == "municipality" else [MUNI]), pid

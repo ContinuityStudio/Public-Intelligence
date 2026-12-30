@@ -17,7 +17,8 @@ overlap as (
         cast(s.suburb_key as varchar) as suburb_key,
         w.area_code as ward_code,
         w.vintage as ward_vintage,
-        st_area(st_intersection(s.geom, w.geom)) / st_area(s.geom) as area_share,
+        -- A suburb wholly inside a ward can come out as 1.0000000000000013.
+        least(1.0, st_area(st_intersection(s.geom, w.geom)) / st_area(s.geom)) as area_share,
         list_distinct([s._raw_path] || w._raw_paths) as _raw_paths
     from suburb s join ward w on st_intersects(s.geom, w.geom)
 )
