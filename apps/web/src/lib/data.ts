@@ -6,6 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { askPage, wardPage } from './site';
 import type { Areas, ClaimProof, Comparison, Connections, Coverage, Corrections, Explanations, FigureProof, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
@@ -98,6 +99,27 @@ export const figures = (): { code: string; group: string; found: FigureProof }[]
 export function connections(code: string): Connections | null {
   const found = read<Connections>(`connections-${code}`, 'connections');
   return found?.nodes.some((n) => n.node_type === 'Place' && n.node_id.endsWith(`:${code}`)) ? found : null;
+}
+
+/** What we say when a topic has no figures for a ward: the reason, what is closest, and unverified sources. */
+export function gap(topicId: string, code: string): Search | null {
+  const found = read<Search>(`gap-${topicId}-${code}`, 'search-not-covered');
+  const { places, topics } = found?.query ?? {};
+  return topics?.[0]?.topic_id === topicId && places?.[0]?.options[0]?.place_id.endsWith(`:${code}`) ? found : null;
+}
+
+/** Every source that was found and that nobody has checked, with a page to go back to. */
+export function unverified(): { candidate: Search['candidates'][number]; back: string }[] {
+  const all = new Map<number, { candidate: Search['candidates'][number]; back: string }>();
+  for (const { properties } of wards()?.features ?? []) {
+    const code = properties.ward_code;
+    const pages: [string, Search | null][] = [
+      [wardPage(code), search(code)],
+      ...topics().map(({ topic }): [string, Search | null] => [askPage(topic.topic_id, code), gap(topic.topic_id, code)]),
+    ];
+    for (const [back, found] of pages) for (const candidate of found?.candidates ?? []) if (!all.has(candidate.candidate_id)) all.set(candidate.candidate_id, { candidate, back });
+  }
+  return [...all.values()];
 }
 
 /** The small areas in and around one ward, for one kind of report. */

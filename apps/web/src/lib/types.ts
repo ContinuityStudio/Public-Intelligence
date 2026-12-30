@@ -157,7 +157,8 @@ export interface Candidate {
   label: string;
 }
 export interface Search {
-  query: { places: { options: Place[] }[] };
+  query: { places: { options: Place[] }[]; topics: Topic[] };
+  not_covered_yet: { reason: string; nearest: { topic_id: string; topic: string; place_id: string; place: string }[]; requests: number } | null;
   claims: Claim[];
   limitations: string[];
   conflicts: { conflict_id: string; between: string[] }[];

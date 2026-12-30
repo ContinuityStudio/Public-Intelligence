@@ -1,0 +1,46 @@
+---
+/** How many people asked for each topic that has no figures yet. */
+import * as data from '../lib/data';
+import { askPage, WATER } from '../lib/site';
+import { t } from '../strings/en';
+
+const asked = data
+  .topics()
+  .filter((x) => x.requests > 0 && x.topic.topic_id !== WATER)
+  .toSorted((a, b) => b.requests - a.requests || a.topic.label.localeCompare(b.topic.label));
+const most = asked[0]?.requests ?? 1;
+---
+
+{asked.length === 0 && <p>{t.ask.nobody}</p>}
+{
+  asked.length > 0 && (
+    <ul>
+      {asked.map(({ topic, requests }) => (
+        <li>
+          <a href={askPage(topic.topic_id)}>{topic.label}</a>
+          <i style={`width:${((100 * requests) / most).toFixed(1)}%`} />
+          <span class="small">{t.home.asked(requests)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  ul {
+    display: grid;
+    gap: 14px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 4px;
+  }
+
+  i {
+    height: 14px;
+    background: var(--ink-quiet);
+  }
+</style>

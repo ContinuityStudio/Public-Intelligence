@@ -1,5 +1,6 @@
 ---
 /** Sources that nobody has checked. They stay apart from the findings, inside a dashed line. */
+import { unverifiedPage } from '../../lib/site';
 import type { Candidate } from '../../lib/types';
 import { day } from '../../lib/words';
 import { t } from '../../strings/en';
@@ -22,6 +23,7 @@ const { candidates } = Astro.props;
             <Status unverified>{t.result.notVerified}</Status>
             <a href={c.url} rel="nofollow noopener">{c.publisher ?? new URL(c.url).hostname}</a>
             <span class="quiet">{t.result.foundOn(day(c.found_at))}</span>
+            <a class="small" href={unverifiedPage(c.candidate_id)}>{t.unverified.stands}<span class="aside-text">: {c.publisher ?? new URL(c.url).hostname}</span></a>
           </li>
         ))}
       </ul>

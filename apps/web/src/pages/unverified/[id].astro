@@ -1,0 +1,85 @@
+---
+/** One source that nobody has checked: what it is, and which steps are still to come. */
+import Status from '../../components/Status.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import type { Candidate } from '../../lib/types';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+
+export const getStaticPaths = () => data.unverified().map((x) => ({ params: { id: String(x.candidate.candidate_id) }, props: x }));
+
+interface Props {
+  candidate: Candidate;
+  back: string;
+}
+const { candidate, back } = Astro.props;
+const host = new URL(candidate.url).hostname;
+const name = candidate.publisher ?? host;
+---
+
+<Page title={t.unverified.title(name)} hidden>
+  <div class="wrap page stack">
+    <p><a href={back}>{t.unverified.back}</a></p>
+    <div class="two">
+      <div class="unverified stack">
+        <p><Status unverified>{t.result.notVerified}</Status></p>
+        <h1>{name}</h1>
+        <p class="quiet">{host}. {t.result.foundOn(day(candidate.found_at))}</p>
+        <p><strong>{t.unverified.warning}</strong></p>
+        <p><a href={candidate.url} rel="nofollow noopener">{t.unverified.open}</a></p>
+      </div>
+      <section aria-labelledby="stands">
+        <h2 id="stands">{t.unverified.stands}</h2>
+        <ol>
+          {
+            t.unverified.steps.map((step, i) => (
+              <li class:list={{ done: i < 2 }} aria-current={i === 1 ? 'step' : undefined}>
+                <strong>{step.label}</strong>
+                <span class="small">{i === 0 ? day(candidate.found_at) : step.note}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px 60px;
+    align-items: start;
+  }
+
+  .unverified {
+    padding: 24px;
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  ol {
+    display: grid;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-left: 14px;
+    border-left: 3px solid var(--rule);
+  }
+
+  .done {
+    border-color: var(--ink);
+  }
+
+  li span {
+    display: block;
+  }
+</style>

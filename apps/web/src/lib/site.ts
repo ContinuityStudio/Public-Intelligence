@@ -26,7 +26,9 @@ export const connectionsPage = (code: string): string => `${wardPage(code)}conne
 /** How to check a stored finding, and the monthly figures of one ward for one kind of report. */
 export const proofPage = (claimId: number): string => `/proof/${claimId}/`;
 export const figurePage = (code: string, group: string): string => `${wardPage(code)}proof/${group.replaceAll('_', '-')}/`;
-export const askPage = (topicId: string): string => `/ask/${topicId.replaceAll('_', '-')}/`;
+export const askPage = (topicId: string, code?: string): string =>
+  `/ask/${topicId.replaceAll('_', '-')}/${code ? `ward-${Number(code)}/` : ''}`;
+export const unverifiedPage = (id: number): string => `/unverified/${id}/`;
 export const suburbPage = (slug: string): string => `/suburb/${slug}/`;
 /** The one topic that has pages of its own so far. */
 export const WATER = 'water_and_sanitation';

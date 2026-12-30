@@ -1,0 +1,191 @@
+---
+/** A topic without figures, for the whole city or for one ward: what is missing, what is closest, what to do. */
+import Asked from '../../../components/Asked.astro';
+import RequestForm from '../../../components/RequestForm.astro';
+import Unverified from '../../../components/result/Unverified.astro';
+import SignalRow from '../../../components/SignalRow.astro';
+import Spark from '../../../components/Spark.astro';
+import Status from '../../../components/Status.astro';
+import Page from '../../../layouts/Page.astro';
+import * as data from '../../../lib/data';
+import { MAP, WATER, wardPage } from '../../../lib/site';
+import type { Topic } from '../../../lib/types';
+import { t } from '../../../strings/en';
+
+export function getStaticPaths() {
+  const places = [null, ...(data.wards()?.features ?? []).map(({ properties }) => ({ code: properties.ward_code, name: properties.name }))];
+  return data
+    .topics()
+    .filter(({ topic }) => topic.topic_id !== WATER)
+    .flatMap(({ topic, missing }) =>
+      places.map((place) => ({
+        params: { topic: topic.topic_id.replaceAll('_', '-'), ward: place ? `ward-${Number(place.code)}` : undefined },
+        props: { topic, missing, place },
+      })),
+    );
+}
+
+interface Props {
+  topic: Topic;
+  missing: string[];
+  place: { code: string; name: string } | null;
+}
+const { topic, missing, place } = Astro.props;
+const found = place && data.gap(topic.topic_id, place.code);
+const series = place && data.series(place.code);
+const signals = data.signals()?.signals.slice(0, 2) ?? [];
+const title = place ? t.ask.titleIn(topic.label, place.name) : t.ask.title(topic.label);
+const reasons = found?.not_covered_yet ? [found.not_covered_yet.reason] : missing;
+/** One cell for each month. Water is the only topic with figures so far. */
+const months = series?.series[0]?.months ?? [];
+const rows = data.topics().toSorted((a, b) => Number(b.topic.topic_id === WATER) - Number(a.topic.topic_id === WATER)).map(({ topic: row }) => ({
+  topic: row,
+  cells: months.map((_, i) => {
+    const cells = row.topic_id === WATER ? series!.series.map((s) => s.months[i]!.reports) : [];
+    if (cells.every((c) => c.state === 'missing')) return 'none';
+    return cells.some((c) => c.state === 'shown' && c.provisional) ? 'light' : 'full';
+  }),
+}));
+---
+
+<Page title={title} hidden={Boolean(place)}>
+  <div class="wrap page stack">
+    <div class="top">
+      <h1>{title}</h1>
+      <Status unverified>{t.ask.missing}</Status>
+    </div>
+    <p class="lead">{t.ask.lead}</p>
+    {reasons.length > 0 && <p>{t.ask.because(reasons.join('; '))}</p>}
+
+    <div class="two">
+      <div class="stack">
+        {
+          place && months.length > 0 && (
+            <section class="stack" aria-labelledby="know">
+              <h2 id="know">{t.ask.know(place.name)}</h2>
+              <p class="small quiet">{t.ask.knowKey}</p>
+              <ul class="known">
+                {rows.map((row) => (
+                  <li class:list={{ asked: row.topic.topic_id === topic.topic_id }}>
+                    <span class="small">{row.topic.label}</span>
+                    <span class="cells" role="img" aria-label={t.ask.months(row.topic.label, row.cells.filter((c) => c !== 'none').length, months.length)}>
+                      {row.cells.map((c) => <i class={c} />)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <section class="stack" aria-labelledby="see">
+          <h2 id="see">{t.ask.see}</h2>
+          <ul class="link-list">
+            {
+              place && series?.series.slice(0, 2).map((s) => (
+                <li class="line">
+                  <a href={`${wardPage(place.code)}?kind=${s.measure.measure_group}`}>{t.home.signal(s.measure.label, place.name)}</a>
+                  <Spark months={s.months} label={t.home.chart(s.measure.label, place.name)} />
+                </li>
+              ))
+            }
+            {place && !series && <li><a href={wardPage(place.code)}>{t.ward.title(place.name)}</a></li>}
+            <li>
+              <a href={MAP}>{t.ask.explore}</a>
+              <p class="small quiet">{t.ask.exploreNote}</p>
+            </li>
+          </ul>
+          {!place && signals.length > 0 && <ul class="signals">{signals.map((signal) => <SignalRow signal={signal} />)}</ul>}
+        </section>
+      </div>
+      <div class="stack">
+        <section class="stack" aria-labelledby="others">
+          <h2 id="others">{t.ask.others}</h2>
+          <Asked />
+        </section>
+        <section class="stack" aria-labelledby="ask">
+          <h2 id="ask">{t.ask.formTitle}</h2>
+          <p>{t.ask.why}</p>
+          <RequestForm topicId={topic.topic_id} place={place?.name} />
+        </section>
+      </div>
+    </div>
+    <Unverified candidates={found?.candidates ?? []} />
+  </div>
+</Page>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .top h1 {
+    flex: 1 1 280px;
+    max-width: 960px;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 40px 60px;
+    margin-top: 20px;
+  }
+
+  .known,
+  .signals {
+    padding: 0;
+    list-style: none;
+  }
+
+  .known li {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 4px 16px;
+    align-items: center;
+    padding: 10px;
+  }
+
+  .known .asked {
+    outline: 2px solid var(--signal);
+  }
+
+  .cells {
+    display: flex;
+    gap: 3px;
+  }
+
+  .cells i {
+    flex: 1;
+    height: 26px;
+    background: var(--ink);
+  }
+
+  .cells .light {
+    background: var(--rule);
+  }
+
+  .cells .none {
+    border: 1px dashed var(--ink-quiet);
+    background: none;
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .known li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

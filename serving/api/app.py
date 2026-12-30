@@ -289,9 +289,16 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     @app.get("/find", status_code=303, response_class=RedirectResponse)
     def find(
         request: Request, store: StoreDep, q: Annotated[str, Query(max_length=300)] = "",
+        topic_id: Annotated[str, Query(max_length=60)] = "", place: Annotated[str, Query(max_length=200)] = "",
     ) -> RedirectResponse:
-        """The search form of the website, for use without JavaScript. Sends the reader to a page."""
+        """The search form of the website, for use without JavaScript. Sends the reader to a page.
+
+        Give `q`, or pick a topic and type a place.
+        """
         places = _places(request)
+        if not q.strip():
+            label = next((t.label for t in request.app.state.topics if t.topic_id == topic_id), "")
+            q = " in ".join(x for x in (label, place.strip()) if x)
         path = places.answer(interpret(store.con, q, ai)) if q.strip() else NOT_UNDERSTOOD
         return _to_site(path)
 

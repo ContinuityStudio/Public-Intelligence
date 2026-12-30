@@ -203,7 +203,7 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
     gap = {**empty, "query": {**query, "text": "spending in Ward 87", "topics": [SPENDING]}, "state": "not_covered",
            "coverage": [{**row, "topic_id": SPENDING["topic_id"], "topic": SPENDING["label"], "covered": False,
                          "missing": ["no published ward-level indicator"]}],
-           "candidates": [], "not_covered_yet": {"reason": "no published ward-level indicator",
+           "candidates": [candidate], "not_covered_yet": {"reason": "no published ward-level indicator",
                                                  "nearest": [{**row, "covered": True, "missing": []}], "requests": 3}}
     w, reports, source, city = "Place:cct:ward:2026:087", "Indicator:sample", "Source:sample", "Institution:cct"
     versions = [
@@ -223,6 +223,16 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
     return {
         "search": ("SearchResponse", result),
         "search-not-covered": ("SearchResponse", gap),
+        "search-outside": ("SearchResponse", {
+            **gap, "coverage": [], "candidates": [],
+            "query": {**query, "text": "water in Durban", "places": [], "topics": [WATER],
+                      "unresolved_places": ["Durban"]},
+            "not_covered_yet": {"reason": "We cover the City of Cape Town only.", "nearest": [], "requests": 0}}),
+        "search-not-understood": ("SearchResponse", {
+            **gap, "state": "needs_place", "coverage": [], "candidates": [],
+            "query": {**query, "text": "why is everything broken here", "places": [], "topics": []},
+            "not_covered_yet": {"reason": "Add a Cape Town ward or suburb to this search.", "nearest": [],
+                                "requests": 0}}),
         "series": ("SeriesResponse", {**finding("One ward."), "place": WARD, "method_url": METHOD, "series": [
             {"measure": measure(g), "epistemic": "reported", "months": [point(g, i) for i in range(24)]}
             for g in range(4)]}),

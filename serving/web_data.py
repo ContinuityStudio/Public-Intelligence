@@ -21,6 +21,7 @@ from fastapi.testclient import TestClient
 
 from pi_platform.web_check import DRAFT_MARKER
 from serving.api.app import create_app
+from serving.api.places import WATER
 from serving.api.store import question
 
 MANIFEST = "build.json"
@@ -53,7 +54,8 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
         wards = out.save("wards", "/wards")
         out.save("places", "/places")
         signals = out.save("signals", "/signals")
-        out.save("coverage", "/coverage")
+        covered = out.save("coverage", "/coverage")
+        topics = [t["topic"] for t in covered["topics"] if t["topic"]["topic_id"] != WATER] if covered else []
         out.save("corrections", "/corrections")
         for group in question()["measure_group_labels"]:
             out.save(f"comparison-{group}", "/comparison", measure_group=group)
@@ -70,8 +72,10 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
             for group in question()["measure_group_labels"]:
                 out.save(f"areas-{code}-{group}", "/areas", place_id=ward["id"], measure_group=group)
                 out.save(f"figure-{code}-{group}", "/series/proof", place_id=ward["id"], measure_group=group)
-            out.save(f"connections-{code}", "/connections", place_id=ward["id"], topic_id="water_and_sanitation")
+            out.save(f"connections-{code}", "/connections", place_id=ward["id"], topic_id=WATER)
             found = out.save(f"search-{code}", "/search", q=f"water in {name}")
+            for topic in topics:
+                out.save(f"gap-{topic['topic_id']}-{code}", "/search", q=f"{topic['label']} in {name}")
             claims |= {c["claim_id"] for c in found["claims"]} if found else set()
         for claim in sorted(claims):
             out.save(f"proof-{claim}", f"/claims/{claim}/proof")

@@ -1,0 +1,31 @@
+---
+/** The web server shows this page when the API does not answer a search. See the README. */
+import Page from '../layouts/Page.astro';
+import * as data from '../lib/data';
+import { askPage, MAP, WATER, wardPage } from '../lib/site';
+import { t } from '../strings/en';
+---
+
+<Page title={t.noSearch.title} hidden>
+  <div class="wrap page stack">
+    <h1>{t.noSearch.title}</h1>
+    <p class="lead">{t.noSearch.lead}</p>
+    <ul class="link-list">
+      {data.topics().map(({ topic }) => <li><a href={topic.topic_id === WATER ? MAP : askPage(topic.topic_id)}>{topic.label}</a></li>)}
+    </ul>
+    <h2>{t.noSearch.wards}</h2>
+    <ul class="wards">
+      {(data.wards()?.features ?? []).map(({ properties }) => <li><a href={wardPage(properties.ward_code)}>{properties.name}</a></li>)}
+    </ul>
+  </div>
+</Page>
+
+<style>
+  .wards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+</style>

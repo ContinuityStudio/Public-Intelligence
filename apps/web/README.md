@@ -33,7 +33,23 @@ The pages are made from answers of the read-only API. `uv run pi web-data` runs 
 
 The pages are static, and the API answers under `/api/` on the same address. The web server must pass `/api/*` on to it and remove the prefix. Set `PI_API_URL` for the build if the API is elsewhere, and `PI_SITE_URL` for the API in that case.
 
-The search form is a plain form. `GET /api/find` reads the search and sends the reader to a page: a ward, a suburb with its wards, a choice between places with the same name, or a page that says what we do not have. With JavaScript the field also shows suggestions. The request form posts to `/api/ask` and asks for no name or contact details.
+The search form is a plain form. `GET /api/find` reads the search and sends the reader to a page: a ward, a suburb with its wards, a choice between places with the same name, or a page that says what we do not have. With JavaScript the field also shows suggestions. The request form posts to `/api/ask` and asks for no name or contact details. The mistake form posts to `/api/report`.
+
+When the API does not answer, the web server should show `/search-down/` for `/api/*` (for example with an error page for 502, 503 and 504). It links to every ward and topic, which do not need the API.
+
+## When there is no answer
+
+| Case | Page |
+|---|---|
+| A topic without figures | `/ask/<topic>/`, or `/ask/<topic>/ward-<n>/` when one ward was named |
+| A place that we do not know | `/outside/` |
+| A search that names no topic and no place | `/not-understood/` |
+| A source that nobody has checked | `/unverified/<id>/` |
+| The search does not work | `/search-down/` |
+
+## The proof of a finding
+
+`Proof.astro` shows one finding with its status, record counts, missing records, versions and rows. Stored findings have a page at `/proof/<id>/`, and monthly figures at `/water/ward-<n>/proof/<kind>/`. A link with `data-proof` opens the same part in a panel. The download is a CSV file at the same address, with source, dates and licence in every row.
 
 ## The result page
 
