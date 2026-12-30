@@ -74,6 +74,15 @@ class Store:
             raise NotFound(f"unknown place_id '{place_id}'")
         return row
 
+    def place(self, place_id: str) -> tuple[str, str]:
+        """(place type, name) of a known place."""
+        row = self.con.execute(
+            f"select place_type, canonical_name from {PLACE_TABLE} where place_id = ?", [place_id]
+        ).fetchone()
+        if row is None:
+            raise NotFound(f"unknown place_id '{place_id}'")
+        return row
+
     # --- indicators -------------------------------------------------------------------------------
 
     def list_indicators(self) -> list[m.IndicatorSummary]:
@@ -144,6 +153,13 @@ class Store:
             and (place_id is None or (c["geography"] or {}).get("place_id") == place_id)
         ]
         return m.ClaimsResponse(total=len(found), claims=[self._claim(c) for c in found[offset : offset + limit]])
+
+    def claim(self, claim_id: int) -> m.ClaimOut:
+        """One current claim. A draft one does not exist for the reader."""
+        found = self.claims(claim_ids=[claim_id]).claims
+        if not found:
+            raise NotFound(f"no current claim {claim_id}")
+        return found[0]
 
     def _claim(self, c: dict[str, Any]) -> m.ClaimOut:
         question = self.packs[c["domain"]]

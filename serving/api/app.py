@@ -28,6 +28,8 @@ from pi_platform.coverage.store import CoverageError, check_all
 from pi_platform.gazetteer.store import GazetteerError
 from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
 from serving.api import models as m
+from serving.api import screens
+from serving.api.connections import NotReady, connections
 from serving.api.search import search
 from serving.api.store import NotFound, Store, open_warehouse, queue_correction, queue_coverage_request
 
@@ -119,6 +121,23 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
             return search(store, q, lens, request.app.state.coverage, ai, summaries)
         except GazetteerError as exc:  # `pi gazetteer build` has not run on this warehouse
             raise HTTPException(503, "search is not ready on this server") from exc
+
+    @app.get("/connections")
+    def get_connections(
+        request: Request, store: StoreDep, claim_id: int | None = None, place_id: str | None = None,
+        topic_id: str | None = None, limit: Annotated[int, Query(ge=5, le=100)] = 40,
+    ) -> screens.ConnectionsResponse:
+        """What a finding is linked to. Give `claim_id`, or `place_id` and `topic_id`.
+
+        Every link has its evidence and says what it does not show. `left_out` counts what did not fit.
+        """
+        if (claim_id is None) == (place_id is None) or (place_id is None) != (topic_id is None):
+            raise HTTPException(422, "give claim_id, or place_id and topic_id")
+        try:
+            return connections(store, request.app.state.coverage, claim_id=claim_id, place_id=place_id,
+                               topic_id=topic_id, limit=limit)
+        except NotReady as exc:
+            raise HTTPException(503, "connections are not ready on this server") from exc
 
     @app.get("/wards", response_class=Response, responses={200: {"content": {"application/geo+json": {}}}})
     def get_wards(request: Request, store: StoreDep) -> Response:

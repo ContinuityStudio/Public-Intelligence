@@ -96,8 +96,8 @@ class CorrectionIn(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    about: Literal["claim", "indicator", "other"]
-    ref: str | None = Field(None, max_length=200, description="claim_id or contract the report is about")
+    about: Literal["claim", "indicator", "link", "other"]
+    ref: str | None = Field(None, max_length=300, description="claim_id, contract or link_id the report is about")
     message: str = Field(min_length=10, max_length=2000, description="What is wrong. Leave out personal details.")
 
 
