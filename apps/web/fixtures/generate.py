@@ -182,8 +182,8 @@ def node(nid: str, kind: str, label: str, note: str | None, column: str, state: 
 
 def link(src: str, dst: str, kind: str, words: str, why: str, not_shown: str) -> dict[str, Any]:
     return {"link_id": f"{src}|{kind}|{dst}", "src_id": src, "dst_id": dst, "link_type": kind, "in_words": words,
-            "why": why, "evidence": {"source_ids": ["cct_service_requests"]}, "does_not_show": not_shown,
-            "origin": "generated"}
+            "why": why, "evidence": {"source_ids": ["cct_service_requests"]}, "sources": [SOURCE],
+            "fetched": "2026-10-05T00:00:00Z", "does_not_show": not_shown, "origin": "generated"}
 
 
 def samples() -> dict[str, tuple[str, dict[str, Any]]]:

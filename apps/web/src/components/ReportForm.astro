@@ -1,0 +1,40 @@
+---
+/** Says that something is wrong. It names what it is about, and asks for no name or contact details. */
+import { API } from '../lib/site';
+import { t } from '../strings/en';
+import Button from './Button.astro';
+
+interface Props {
+  about: 'claim' | 'indicator' | 'link' | 'other';
+  /** What the report is about. The reader does not have to describe it. */
+  reference?: string;
+}
+const { about, reference } = Astro.props;
+---
+
+<form action={`${API}/report`} method="post">
+  <input type="hidden" name="about" value={about} />
+  {reference && <input type="hidden" name="ref" value={reference} />}
+  <p class="field">
+    <label>
+      {t.report.what}
+      <textarea name="message" rows="4" minlength="10" maxlength="2000" required></textarea>
+    </label>
+  </p>
+  <p class="small quiet">{t.report.privacy}</p>
+  <p><Button type="submit">{t.report.send}</Button></p>
+</form>
+
+<style>
+  form {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+  }
+
+  textarea {
+    display: block;
+    margin-top: 8px;
+    font: var(--body);
+  }
+</style>

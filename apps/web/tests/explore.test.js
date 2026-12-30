@@ -17,7 +17,7 @@ test('the address opens the same kind, month and ward', () =>
     assert.equal(await page.locator('input[name="kind"]:checked').inputValue(), 'network_leak');
     assert.equal(await page.locator('.card .name').innerText(), 'Ward 87');
     assert.match(await page.locator('.card .figure').innerText(), /^\d\.\dx/);
-    assert.equal(await page.locator('.card .answer a').getAttribute('href'), '/water/ward-87/?kind=network_leak');
+    assert.equal(await page.locator('.card .answer .button').getAttribute('href'), '/water/ward-87/?kind=network_leak');
     assert.deepEqual(query(page), { kind: 'network_leak', month: '2025-06', ward: '87' });
   }));
 

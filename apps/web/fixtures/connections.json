@@ -58,6 +58,17 @@
       "cct_service_requests"
      ]
     },
+    "sources": [
+     {
+      "source_id": "cct_service_requests",
+      "title": "Sample source",
+      "publisher": "City of Cape Town",
+      "url": "https://example.org/sample",
+      "licence": "sample",
+      "evidence_kind": "reported"
+     }
+    ],
+    "fetched": "2026-10-05T00:00:00Z",
     "does_not_show": "Faults that nobody reported.",
     "origin": "generated"
    },
@@ -73,6 +84,17 @@
       "cct_service_requests"
      ]
     },
+    "sources": [
+     {
+      "source_id": "cct_service_requests",
+      "title": "Sample source",
+      "publisher": "City of Cape Town",
+      "url": "https://example.org/sample",
+      "licence": "sample",
+      "evidence_kind": "reported"
+     }
+    ],
+    "fetched": "2026-10-05T00:00:00Z",
     "does_not_show": "That every record has the right ward.",
     "origin": "generated"
    },
@@ -88,6 +110,17 @@
       "cct_service_requests"
      ]
     },
+    "sources": [
+     {
+      "source_id": "cct_service_requests",
+      "title": "Sample source",
+      "publisher": "City of Cape Town",
+      "url": "https://example.org/sample",
+      "licence": "sample",
+      "evidence_kind": "reported"
+     }
+    ],
+    "fetched": "2026-10-05T00:00:00Z",
     "does_not_show": "That the department checked each record.",
     "origin": "generated"
    }

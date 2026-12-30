@@ -28,6 +28,8 @@ from pi_platform.registry.loader import load_registry
 from serving.api import models as m
 
 FETCH_TS = re.compile(r"/(\d{8}T\d{6}Z)/")
+SOURCE_FILE = re.compile(r"(\w+)/\d{8}T\d{6}Z/")
+RAW_PATHS = (("claims.claim_evidence", "raw_paths"), ("harm.harm_geo_boundary", "_raw_paths"))
 # How to find the rows of one ward, per boundary set. A small area can lie in more than one ward.
 WARD_ROWS = {"cct_ward": "ward_2026 = ?", "h3_res8": "list_contains(string_split(wards_2026, ','), ?)"}
 CONFIDENCE = ["low", "medium", "high"]
@@ -82,6 +84,20 @@ class Store:
     def _fetched(raw_paths: list[str]) -> datetime | None:
         stamps = [t.group(1) for p in raw_paths if (t := FETCH_TS.search(p))]
         return datetime.strptime(max(stamps), "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC) if stamps else None
+
+    def fetched_by_source(self) -> dict[str, datetime]:
+        """When the newest file of each source was fetched. A source whose files are not known is left out."""
+        have = {r[0] for r in self.con.execute(
+            "select table_schema || '.' || table_name from information_schema.tables").fetchall()}
+        newest: dict[str, datetime] = {}
+        for table, column in RAW_PATHS:
+            if table not in have:
+                continue
+            for (path,) in self.con.execute(f"select distinct unnest({column}) from {table}").fetchall():
+                found = SOURCE_FILE.search(path)
+                if found and (stamp := self._fetched([path])):
+                    newest[found[1]] = max(stamp, newest.get(found[1], stamp))
+        return newest
 
     def unit(self, place_id: str) -> tuple[str, str]:
         row = self.con.execute(

@@ -58,3 +58,20 @@ def test_the_request_form_keeps_the_topic_and_place_and_nothing_personal(site, t
     assert saved["topic_id"] == "electricity" and saved["query_text"] == "Electricity in Atlantis [number]"
     assert "Someone" not in json.dumps(saved)
     assert site.post("/ask", content="topic_id=nothing").status_code == 422
+
+
+def test_the_report_form_names_the_link_and_keeps_nothing_personal(site, tmp_path):
+    ref = "Source:cct_wards_2026|REPORTS_ON|Topic:water_and_sanitation"
+    form = {"about": "link", "ref": ref, "message": "  Wrong ward, write to me@example.org  ", "name": "Someone"}
+    response = site.post("/report", data=form)
+    assert response.status_code == 303 and response.headers["location"] == "/report/thanks/"
+    (saved,) = [json.loads(p.read_text()) for p in (tmp_path / "raw").rglob("*.json")]
+    assert (saved["about"], saved["ref"], saved["message"]) == ("link", ref, "Wrong ward, write to [email]")
+    assert "Someone" not in json.dumps(saved)
+
+
+@pytest.mark.parametrize("form", [
+    {"about": "link", "message": "short"}, {"about": "me", "message": "long enough text"},
+])  # fmt: skip
+def test_a_report_that_says_nothing_is_refused(site, form):
+    assert site.post("/report", data=form).status_code == 422

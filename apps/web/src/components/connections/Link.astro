@@ -1,0 +1,88 @@
+---
+/** One link in full. The list and the panel beside the diagram show this same part. */
+import type { Connections } from '../../lib/types';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+import ReportForm from '../ReportForm.astro';
+
+interface Props {
+  link: Connections['links'][number];
+  nodes: Map<string, Connections['nodes'][number]>;
+}
+const { link, nodes } = Astro.props;
+const ends = [nodes.get(link.src_id)!, nodes.get(link.dst_id)!];
+const finding = ends.find((n) => n.node_type === 'Claim');
+const checked = ends.every((n) => n.state === 'checked');
+---
+
+<article class:list={{ unverified: !checked }}>
+  <h2>{link.in_words}</h2>
+  <dl>
+    {finding && <div><dt>{t.connections.finding}</dt><dd>{finding.label}</dd></div>}
+    <div><dt>{t.connections.why}</dt><dd>{link.why}</dd></div>
+    <div><dt>{t.connections.by}</dt><dd>{t.connections.origin[link.origin]}</dd></div>
+    <div>
+      <dt>{t.connections.source}</dt>
+      {link.sources.length === 0 && <dd>{t.connections.noSource}</dd>}
+      {link.sources.map((s) => <dd><a href={s.url}>{s.title}</a></dd>)}
+    </div>
+    {
+      link.sources.length > 0 && (
+        <div>
+          <dt>{t.connections.date}</dt>
+          <dd>{link.fetched ? day(link.fetched) : t.connections.noDate}</dd>
+        </div>
+      )
+    }
+    <div><dt>{t.connections.notShown}</dt><dd>{link.does_not_show}</dd></div>
+    {!checked && <div><dt>{t.connections.state}</dt><dd>{t.result.notVerified}</dd></div>}
+  </dl>
+  <details data-no-print>
+    <summary>{t.connections.wrong}</summary>
+    <ReportForm about="link" reference={link.link_id} />
+  </details>
+</article>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .unverified {
+    padding: 16px;
+  }
+
+  h2 {
+    font: var(--title);
+    letter-spacing: var(--title-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  dl {
+    display: grid;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    color: var(--ink-quiet);
+    font: var(--small);
+  }
+
+  dd {
+    margin: 0;
+    font: var(--body-strong);
+    overflow-wrap: anywhere;
+  }
+
+  summary {
+    font: var(--body-strong);
+  }
+
+  details[open] summary {
+    margin-bottom: 14px;
+  }
+</style>

@@ -19,6 +19,7 @@ export const FOOTER_LINKS: Link[] = [{ href: REPOSITORY, label: t.footer.source 
 
 /** The page of one ward for a topic. */
 export const wardPage = (code: string): string => `/water/ward-${Number(code)}/`;
+export const connectionsPage = (code: string): string => `${wardPage(code)}connections/`;
 export const askPage = (topicId: string): string => `/ask/${topicId.replaceAll('_', '-')}/`;
 export const suburbPage = (slug: string): string => `/suburb/${slug}/`;
 /** The one topic that has pages of its own so far. */

@@ -26,6 +26,7 @@ async function api(url, response) {
     response.end(JSON.stringify(typed.startsWith('zz') ? empty : data));
   } else if (path === '/find') response.writeHead(303, { location: '/water/ward-87/' }).end();
   else if (path === '/ask') response.writeHead(303, { location: '/ask/thanks/' }).end();
+  else if (path === '/report') response.writeHead(303, { location: '/report/thanks/' }).end();
   else response.writeHead(404).end();
 }
 

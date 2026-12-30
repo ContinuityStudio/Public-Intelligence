@@ -9,7 +9,8 @@ import Filter from '../Filter.astro';
 interface Props {
   code: string;
   name: string;
-  view: View;
+  /** Left out on a page that has no reading views of its own. */
+  view?: View;
   /** False when there are no figures to filter. */
   filters: boolean;
 }
@@ -26,7 +27,7 @@ const { code, name, view, filters } = Astro.props;
           <kind-filter data-needs-script hidden>
             {groups().map(([id, label]) => (
               <span data-chosen={id} hidden>
-                <Filter label={label} href={viewPage(code, view.id)} />
+                <Filter label={label} href={viewPage(code, view?.id ?? 'resident')} />
               </span>
             ))}
             <details>
@@ -47,7 +48,7 @@ const { code, name, view, filters } = Astro.props;
       <span class="quiet">{t.views.label}</span>
       {
         VIEWS.map(({ id, label }) => (
-          <a href={viewPage(code, id)} aria-current={id === view.id ? 'page' : undefined} data-keeps-filter>
+          <a href={viewPage(code, id)} aria-current={id === view?.id ? 'page' : undefined} data-keeps-filter>
             {label}
           </a>
         ))

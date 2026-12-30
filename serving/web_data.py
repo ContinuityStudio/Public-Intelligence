@@ -68,6 +68,7 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
             out.save(f"intensity-{code}", "/indicators/reporting_intensity.v1", place_id=ward["id"], limit=1000)
             for group in question()["measure_group_labels"]:
                 out.save(f"areas-{code}-{group}", "/areas", place_id=ward["id"], measure_group=group)
+            out.save(f"connections-{code}", "/connections", place_id=ward["id"], topic_id="water_and_sanitation")
             out.save(f"search-{code}", "/search", q=f"water in {name}")
     manifest = {"mode": "preview" if preview else "public", "missing": out.missing,
                 "groups": question()["measure_group_labels"], **({"marker": DRAFT_MARKER} if preview else {})}

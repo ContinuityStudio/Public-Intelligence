@@ -1,0 +1,145 @@
+---
+/** The picture of the links. Everything in it is also in the list, so a screen reader skips the picture. */
+import { layout, WIDTH } from '../../lib/diagram';
+import type { Connections } from '../../lib/types';
+import { t } from '../../strings/en';
+
+interface Props {
+  nodes: Connections['nodes'];
+  links: Connections['links'];
+  /** The place that the page is about. */
+  place: string;
+}
+const { nodes, links, place } = Astro.props;
+const { boxes, lines, height } = layout(nodes, links);
+---
+
+<div class="diagram" aria-hidden="true">
+  <div class="heads small-strong">
+    {(['reports', 'place', 'records'] as const).map((c) => <p class={c}>{t.connections.columns[c]}</p>)}
+  </div>
+  <div class="drawing" style={`height:${height}px`}>
+    <svg viewBox={`0 0 ${WIDTH} ${height}`} width={WIDTH} height={height}>
+      {
+        lines.map((line, i) => (
+          <g data-line={i + 1}>
+            <path class="hit" d={line.d} />
+            <path class:list={['line', { dashed: !line.checked }]} d={line.d} />
+          </g>
+        ))
+      }
+    </svg>
+    {
+      boxes.map((b) => (
+        <div
+          class:list={['box', { unverified: b.state !== 'checked', main: b.node_id === place }]}
+          style={`left:${b.x}px;top:${b.y}px;width:${b.width}px;height:${b.height}px`}
+          title={b.label}
+        >
+          <strong>{b.label}</strong>
+          {b.note && <span>{b.note}</span>}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .diagram {
+    width: 860px;
+  }
+
+  .heads {
+    display: grid;
+    grid-template-columns: 220px 180px 204px;
+    column-gap: 110px;
+    margin-bottom: 28px;
+    color: var(--ink-quiet);
+    font: var(--small-strong);
+  }
+
+  .heads p {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ink-quiet);
+  }
+
+  .drawing {
+    position: relative;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  path {
+    fill: none;
+  }
+
+  .hit {
+    stroke: transparent;
+    stroke-width: 12;
+  }
+
+  :global([data-ready]) g {
+    cursor: pointer;
+  }
+
+  .line {
+    stroke: var(--ink);
+    stroke-width: 1.25;
+  }
+
+  .dashed {
+    stroke-dasharray: 5 4;
+  }
+
+  :global([data-ready]) g:hover .line {
+    stroke-width: 3;
+  }
+
+  g:global(.chosen) .line {
+    stroke: var(--signal);
+    stroke-width: 4;
+  }
+
+  .box {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 13px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .box.unverified {
+    border: 1.5px dashed var(--ink);
+  }
+
+  .box strong {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font: var(--small-strong);
+    line-height: 1.3;
+  }
+
+  .box span {
+    color: var(--ink-quiet);
+    font: var(--tiny);
+  }
+
+  .main,
+  .main span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .main strong {
+    font: var(--body-strong);
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+import Button from '../../components/Button.astro';
+import Page from '../../layouts/Page.astro';
+import { t } from '../../strings/en';
+---
+
+<Page title={t.report.thanks} hidden>
+  <div class="wrap page stack">
+    <h1>{t.report.thanks}</h1>
+    <p class="lead">{t.report.thanksLead}</p>
+    <p><Button href="/" kind="secondary">{t.ask.home}</Button></p>
+  </div>
+</Page>
