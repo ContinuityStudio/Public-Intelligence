@@ -431,6 +431,2580 @@
     "ChangedOnDT": 1788307200000,
     "CompletedDT": 1788307200000
    }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "OCEAN VIEW",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1020986859",
+    "Notification": 1020986859,
+    "Longitude": 18.348191661903986,
+    "Latitude": -34.149622556739295,
+    "ObjectId": 1898384,
+    "CreatedOnDT": 1719100800000,
+    "ChangedOnDT": 1719446400000,
+    "CompletedDT": 1721376914000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1021010164",
+    "Notification": 1021010164,
+    "Longitude": 18.579765348104093,
+    "Latitude": -34.075620785844954,
+    "ObjectId": 1879235,
+    "CreatedOnDT": 1719705600000,
+    "ChangedOnDT": 1721692800000,
+    "CompletedDT": 1721692800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1021007888",
+    "Notification": 1021007888,
+    "Longitude": 18.56752985955135,
+    "Latitude": -34.069455047359654,
+    "ObjectId": 1877050,
+    "CreatedOnDT": 1719532800000,
+    "ChangedOnDT": 1720767971000,
+    "CompletedDT": 1720767970000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1021011784",
+    "Notification": 1021011784,
+    "Longitude": 18.424496007439984,
+    "Latitude": -34.18165146882834,
+    "ObjectId": 1877609,
+    "CreatedOnDT": 1719705600000,
+    "ChangedOnDT": 1728432000000,
+    "CompletedDT": 1728432000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1021010839",
+    "Notification": 1021010839,
+    "Longitude": 18.42968016071266,
+    "Latitude": -34.196599055119364,
+    "ObjectId": 1877612,
+    "CreatedOnDT": 1719705600000,
+    "ChangedOnDT": 1728432000000,
+    "CompletedDT": 1728432000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN Informal Settlement",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021113156",
+    "Notification": 1021113156,
+    "Longitude": 18.55718533467099,
+    "Latitude": -34.08136377279643,
+    "ObjectId": 2008710,
+    "CreatedOnDT": 1721606400000,
+    "ChangedOnDT": 1724025600000,
+    "CompletedDT": 1724025600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021111140",
+    "Notification": 1021111140,
+    "Longitude": 18.56018611055409,
+    "Latitude": -34.081812835676274,
+    "ObjectId": 2011291,
+    "CreatedOnDT": 1721606400000,
+    "ChangedOnDT": 1723680000000,
+    "CompletedDT": 1723680000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1021119204",
+    "Notification": 1021119204,
+    "Longitude": 18.52699942741895,
+    "Latitude": -34.03476702735305,
+    "ObjectId": 1979749,
+    "CreatedOnDT": 1721779200000,
+    "ChangedOnDT": 1758287824000,
+    "CompletedDT": 1758287821000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1021032714",
+    "Notification": 1021032714,
+    "Longitude": 18.543120045247388,
+    "Latitude": -34.01724096709224,
+    "ObjectId": 1980702,
+    "CreatedOnDT": 1720137600000,
+    "ChangedOnDT": 1751414400000,
+    "CompletedDT": 1751414400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1021099984",
+    "Notification": 1021099984,
+    "Longitude": 18.54226073696549,
+    "Latitude": -34.04934916770144,
+    "ObjectId": 1981984,
+    "CreatedOnDT": 1721347200000,
+    "ChangedOnDT": 1750204800000,
+    "CompletedDT": 1750204800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water",
+    "Notification_type": "1021186105",
+    "Notification": 1021186105,
+    "Longitude": 18.32043498347158,
+    "Latitude": -34.148878255232155,
+    "ObjectId": 2211695,
+    "CreatedOnDT": 1723248000000,
+    "ChangedOnDT": 1723248000000,
+    "CompletedDT": 1723248000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1021267811",
+    "Notification": 1021267811,
+    "Longitude": 18.562856968090166,
+    "Latitude": -34.07625794837294,
+    "ObjectId": 2115477,
+    "CreatedOnDT": 1724889600000,
+    "ChangedOnDT": 1738108800000,
+    "CompletedDT": 1738108800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "PAROW EAST",
+    "Suburb_Clean": "PAROW EAST",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1021170173",
+    "Notification": 1021170173,
+    "Longitude": 18.60877177983362,
+    "Latitude": -33.90625739006227,
+    "ObjectId": 2109952,
+    "CreatedOnDT": 1722902400000,
+    "ChangedOnDT": 1755607872000,
+    "CompletedDT": 1755607871000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water: DM(Do not use)",
+    "Notification_type": "1021193479",
+    "Notification": 1021193479,
+    "Longitude": 18.531242026845508,
+    "Latitude": -34.00408799410949,
+    "ObjectId": 2110047,
+    "CreatedOnDT": 1723420800000,
+    "ChangedOnDT": 1753877186000,
+    "CompletedDT": 1753877184000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1021195335",
+    "Notification": 1021195335,
+    "Longitude": 18.528138069164655,
+    "Latitude": -34.036016076345724,
+    "ObjectId": 2110874,
+    "CreatedOnDT": 1723420800000,
+    "ChangedOnDT": 1750082106000,
+    "CompletedDT": 1750082105000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Killarney",
+    "Notification_type": "1021349527",
+    "Notification": 1021349527,
+    "Longitude": 18.60925911906492,
+    "Latitude": -33.92311330216169,
+    "ObjectId": 2254047,
+    "CreatedOnDT": 1726704000000,
+    "ChangedOnDT": 1727864690000,
+    "CompletedDT": 1727864688000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WAT: Run to Waste",
+    "Work_Center": "PH: Plumbing: Bishop Lavis",
+    "Notification_type": "1021360005",
+    "Notification": 1021360005,
+    "Longitude": 18.34666224345108,
+    "Latitude": -34.14820272217818,
+    "ObjectId": 2228712,
+    "CreatedOnDT": 1727049600000,
+    "ChangedOnDT": 1762765806000,
+    "CompletedDT": -9223372036855
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021373087",
+    "Notification": 1021373087,
+    "Longitude": 18.52709926713539,
+    "Latitude": -34.03513477933962,
+    "ObjectId": 2229271,
+    "CreatedOnDT": 1727308800000,
+    "ChangedOnDT": 1751017342000,
+    "CompletedDT": 1751017341000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1021379777",
+    "Notification": 1021379777,
+    "Longitude": 18.58077373182581,
+    "Latitude": -34.075008364216544,
+    "ObjectId": 2229293,
+    "CreatedOnDT": 1727568000000,
+    "ChangedOnDT": 1750945167000,
+    "CompletedDT": 1750945165000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1021446998",
+    "Notification": 1021446998,
+    "Longitude": 18.532856200077948,
+    "Latitude": -34.01572494604803,
+    "ObjectId": 2344863,
+    "CreatedOnDT": 1729123200000,
+    "ChangedOnDT": 1737719727000,
+    "CompletedDT": 1737719678000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "010",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Customer Relations",
+    "Notification_type": "1021389075",
+    "Notification": 1021389075,
+    "Longitude": 18.609055953390364,
+    "Latitude": -33.92226992904842,
+    "ObjectId": 2440593,
+    "CreatedOnDT": 1727740800000,
+    "ChangedOnDT": 1728037303000,
+    "CompletedDT": 1728037300000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1021395592",
+    "Notification": 1021395592,
+    "Longitude": 18.57987853908014,
+    "Latitude": -34.07648093976289,
+    "ObjectId": 2339663,
+    "CreatedOnDT": 1727913600000,
+    "ChangedOnDT": 1743144779000,
+    "CompletedDT": 1743144776000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Leak at Fire Hydrant",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021408911",
+    "Notification": 1021408911,
+    "Longitude": 18.530810580063967,
+    "Latitude": -34.046064396452635,
+    "ObjectId": 2333918,
+    "CreatedOnDT": 1728259200000,
+    "ChangedOnDT": 1761845416000,
+    "CompletedDT": 1761845415000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "010",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow: DM(Do not use)",
+    "Notification_type": "1021501393",
+    "Notification": 1021501393,
+    "Longitude": 18.60608453432816,
+    "Latitude": -33.91708091198695,
+    "ObjectId": 2335314,
+    "CreatedOnDT": 1730332800000,
+    "ChangedOnDT": 1754524800000,
+    "CompletedDT": 1745193600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Run to Waste",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1021449611",
+    "Notification": 1021449611,
+    "Longitude": 18.5283974802189,
+    "Latitude": -34.02954620769904,
+    "ObjectId": 2335331,
+    "CreatedOnDT": 1729123200000,
+    "ChangedOnDT": 1754576249000,
+    "CompletedDT": 1754576247000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021597043",
+    "Notification": 1021597043,
+    "Longitude": 18.574131645664263,
+    "Latitude": -34.07727100768668,
+    "ObjectId": 2456190,
+    "CreatedOnDT": 1732665600000,
+    "ChangedOnDT": 1737530245000,
+    "CompletedDT": 1737441508000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021573342",
+    "Notification": 1021573342,
+    "Longitude": 18.533538387637705,
+    "Latitude": -34.05087064152912,
+    "ObjectId": 2491549,
+    "CreatedOnDT": 1732060800000,
+    "ChangedOnDT": 1732267466000,
+    "CompletedDT": 1732267464000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "Ocean View",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-Muizenberg-Contractor",
+    "Notification_type": "1021549456",
+    "Notification": 1021549456,
+    "Longitude": 18.348115922979996,
+    "Latitude": -34.155237643718856,
+    "ObjectId": 2443742,
+    "CreatedOnDT": 1731542400000,
+    "ChangedOnDT": 1753193527000,
+    "CompletedDT": 1753193525000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021603729",
+    "Notification": 1021603729,
+    "Longitude": 18.55279458030849,
+    "Latitude": -34.076769403615465,
+    "ObjectId": 2443552,
+    "CreatedOnDT": 1732838400000,
+    "ChangedOnDT": 1755069062000,
+    "CompletedDT": 1755069060000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "Philippi",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Leak at Fire Hydrant",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021569169",
+    "Notification": 1021569169,
+    "Longitude": 18.537548807022272,
+    "Latitude": -34.039863518155265,
+    "ObjectId": 2444645,
+    "CreatedOnDT": 1731974400000,
+    "ChangedOnDT": 1761845665000,
+    "CompletedDT": 1761845664000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "010",
+    "Suburb": "Parow East",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Leak at Valve",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1021576487",
+    "Notification": 1021576487,
+    "Longitude": 18.60286443407421,
+    "Latitude": -33.90807035462877,
+    "ObjectId": 2444752,
+    "CreatedOnDT": 1732147200000,
+    "ChangedOnDT": 1757839031000,
+    "CompletedDT": 1757839030000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Faulty Meter",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1021641323",
+    "Notification": 1021641323,
+    "Longitude": 18.407911691831917,
+    "Latitude": -34.20368073562394,
+    "ObjectId": 2549714,
+    "CreatedOnDT": 1733788800000,
+    "ChangedOnDT": 1741035092000,
+    "CompletedDT": 1741035091000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021690418",
+    "Notification": 1021690418,
+    "Longitude": 18.408065580941457,
+    "Latitude": -34.20278223047147,
+    "ObjectId": 2559725,
+    "CreatedOnDT": 1735516800000,
+    "ChangedOnDT": 1736413273000,
+    "CompletedDT": 1736251197000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "Wavecrest",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Leak at Fire Hydrant",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021620313",
+    "Notification": 1021620313,
+    "Longitude": 18.551441831634317,
+    "Latitude": -34.072559204764715,
+    "ObjectId": 2541900,
+    "CreatedOnDT": 1733270400000,
+    "ChangedOnDT": 1753510814000,
+    "CompletedDT": 1753510812000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021687752",
+    "Notification": 1021687752,
+    "Longitude": 18.524859604082987,
+    "Latitude": -34.02724607999532,
+    "ObjectId": 2541939,
+    "CreatedOnDT": 1735430400000,
+    "ChangedOnDT": 1753265756000,
+    "CompletedDT": 1753265754000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Leak at Fire Hydrant",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1021605944",
+    "Notification": 1021605944,
+    "Longitude": 18.537610952114548,
+    "Latitude": -34.03953312004721,
+    "ObjectId": 2541941,
+    "CreatedOnDT": 1733011200000,
+    "ChangedOnDT": 1753184823000,
+    "CompletedDT": 1753184822000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "OCEAN VIEW",
+    "C3_Complaint_Type": "Illegal Dumping",
+    "Work_Center": "South Area Cleaning",
+    "Notification_type": "1021799539",
+    "Notification": 1021799539,
+    "Longitude": 18.35297651057509,
+    "Latitude": -34.15553495992903,
+    "ObjectId": 2621996,
+    "CreatedOnDT": 1738281600000,
+    "ChangedOnDT": 1738540800000,
+    "CompletedDT": 1738540800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WMM: No Water 20mm and below",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1021799693",
+    "Notification": 1021799693,
+    "Longitude": 18.580654283754185,
+    "Latitude": -34.07626950859445,
+    "ObjectId": 2621582,
+    "CreatedOnDT": 1738281600000,
+    "ChangedOnDT": 1739059200000,
+    "CompletedDT": 1739059200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WMM: No Water 20mm and below",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1021799542",
+    "Notification": 1021799542,
+    "Longitude": 18.5513262535852,
+    "Latitude": -34.075680595199394,
+    "ObjectId": 2621583,
+    "CreatedOnDT": 1738281600000,
+    "ChangedOnDT": 1739059200000,
+    "CompletedDT": 1739059200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "OCEAN VIEW",
+    "C3_Complaint_Type": "WMM: No Water 20mm and below",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1021799581",
+    "Notification": 1021799581,
+    "Longitude": 18.349146805630912,
+    "Latitude": -34.14891991575417,
+    "ObjectId": 2621690,
+    "CreatedOnDT": 1738281600000,
+    "ChangedOnDT": 1739059200000,
+    "CompletedDT": 1739059200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "Phillipi",
+    "Suburb_Clean": "WELTEVREDEN VALLEY",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021807160",
+    "Notification": 1021807160,
+    "Longitude": 18.578408922345933,
+    "Latitude": -34.03476335590813,
+    "ObjectId": 2649742,
+    "CreatedOnDT": 1738540800000,
+    "ChangedOnDT": 1743752958000,
+    "CompletedDT": 1743752955000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "043",
+    "Suburb": "Phillipi",
+    "Suburb_Clean": "WELTEVREDEN VALLEY",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021807910",
+    "Notification": 1021807910,
+    "Longitude": 18.57607137342896,
+    "Latitude": -34.03331745135972,
+    "ObjectId": 2649744,
+    "CreatedOnDT": 1738540800000,
+    "ChangedOnDT": 1743682745000,
+    "CompletedDT": 1743682743000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-Muizenberg-Contractor",
+    "Notification_type": "1021905956",
+    "Notification": 1021905956,
+    "Longitude": 18.405049567795636,
+    "Latitude": -34.18320491968969,
+    "ObjectId": 2624587,
+    "CreatedOnDT": 1740700800000,
+    "ChangedOnDT": 1741154554000,
+    "CompletedDT": 1741154554000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "061",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1021907602",
+    "Notification": 1021907602,
+    "Longitude": 18.457933699872385,
+    "Latitude": -34.21197510163676,
+    "ObjectId": 2624171,
+    "CreatedOnDT": 1740700800000,
+    "ChangedOnDT": 1746961187000,
+    "CompletedDT": 1746961186000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "010",
+    "Suburb": "PAROW INDUSTRIA",
+    "Suburb_Clean": "PAROW INDUSTRIA",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1021907434",
+    "Notification": 1021907434,
+    "Longitude": 18.605495860602392,
+    "Latitude": -33.93375853917983,
+    "ObjectId": 2624201,
+    "CreatedOnDT": 1740700800000,
+    "ChangedOnDT": 1742947200000,
+    "CompletedDT": 1742947200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "010",
+    "Suburb": "PAROW INDUSTRIA",
+    "Suburb_Clean": "PAROW INDUSTRIA",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1021905957",
+    "Notification": 1021905957,
+    "Longitude": 18.608408919917792,
+    "Latitude": -33.93061963581411,
+    "ObjectId": 2624207,
+    "CreatedOnDT": 1740700800000,
+    "ChangedOnDT": 1742990796000,
+    "CompletedDT": 1742990791000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021916393",
+    "Notification": 1021916393,
+    "Longitude": 18.53722782282329,
+    "Latitude": -34.00435923349923,
+    "ObjectId": 2657774,
+    "CreatedOnDT": 1740960000000,
+    "ChangedOnDT": 1743687168000,
+    "CompletedDT": 1743687164000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "Phillipi",
+    "Suburb_Clean": "WELTEVREDEN VALLEY",
+    "C3_Complaint_Type": "WINF: Missing Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1021915511",
+    "Notification": 1021915511,
+    "Longitude": 18.57932284574864,
+    "Latitude": -34.034781252858416,
+    "ObjectId": 2658847,
+    "CreatedOnDT": 1740960000000,
+    "ChangedOnDT": 1743687141000,
+    "CompletedDT": 1743687137000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "BEACONVALE",
+    "C3_Complaint_Type": "Damaged Bin - 240L",
+    "Work_Center": "Tierberg Collections",
+    "Notification_type": "1022020504",
+    "Notification": 1022020504,
+    "Longitude": 18.60358500930293,
+    "Latitude": -33.91600379680441,
+    "ObjectId": 2656763,
+    "CreatedOnDT": 1743379200000,
+    "ChangedOnDT": 1743897600000,
+    "CompletedDT": 1743897600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1022023474",
+    "Notification": 1022023474,
+    "Longitude": 18.580074471822197,
+    "Latitude": -34.07408484549317,
+    "ObjectId": 2656831,
+    "CreatedOnDT": 1743379200000,
+    "ChangedOnDT": 1743897600000,
+    "CompletedDT": 1743897600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "WAT: Leak at Valve",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022020682",
+    "Notification": 1022020682,
+    "Longitude": 18.43037291678621,
+    "Latitude": -34.165618605390804,
+    "ObjectId": 2657198,
+    "CreatedOnDT": 1743379200000,
+    "ChangedOnDT": 1743638400000,
+    "CompletedDT": 1743638400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "Glencairn",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022023438",
+    "Notification": 1022023438,
+    "Longitude": 18.427588791951056,
+    "Latitude": -34.15843248939552,
+    "ObjectId": 2657378,
+    "CreatedOnDT": 1743379200000,
+    "ChangedOnDT": 1746316800000,
+    "CompletedDT": 1746316800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "Standpipe Leak",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022107481",
+    "Notification": 1022107481,
+    "Longitude": 18.407123879721485,
+    "Latitude": -34.198803620062506,
+    "ObjectId": 2767761,
+    "CreatedOnDT": 1745452800000,
+    "ChangedOnDT": 1746554312000,
+    "CompletedDT": 1746515937000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022121704",
+    "Notification": 1022121704,
+    "Longitude": 18.407123879721485,
+    "Latitude": -34.198803620062506,
+    "ObjectId": 2777647,
+    "CreatedOnDT": 1745884800000,
+    "ChangedOnDT": 1746701676000,
+    "CompletedDT": 1746701675000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Energy",
+    "Notification_type": "1022102213",
+    "Notification": 1022102213,
+    "Longitude": 18.60485244010724,
+    "Latitude": -33.92433514442885,
+    "ObjectId": 2767721,
+    "CreatedOnDT": 1745366400000,
+    "ChangedOnDT": 1746539122000,
+    "CompletedDT": 1746539122000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1022124769",
+    "Notification": 1022124769,
+    "Longitude": 18.58118427179809,
+    "Latitude": -34.07777873414366,
+    "ObjectId": 2767763,
+    "CreatedOnDT": 1745971200000,
+    "ChangedOnDT": 1748822400000,
+    "CompletedDT": 1746403200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022097899",
+    "Notification": 1022097899,
+    "Longitude": 18.429637514167545,
+    "Latitude": -34.16923627779478,
+    "ObjectId": 2767775,
+    "CreatedOnDT": 1745280000000,
+    "ChangedOnDT": 1746517514000,
+    "CompletedDT": 1746517513000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "Ravensmead",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1022123945",
+    "Notification": 1022123945,
+    "Longitude": 18.60095584356369,
+    "Latitude": -33.923653771051534,
+    "ObjectId": 2767785,
+    "CreatedOnDT": 1745971200000,
+    "ChangedOnDT": 1748736000000,
+    "CompletedDT": 1748736000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022227892",
+    "Notification": 1022227892,
+    "Longitude": 18.537405997221956,
+    "Latitude": -34.0032852343616,
+    "ObjectId": 2872382,
+    "CreatedOnDT": 1748390400000,
+    "ChangedOnDT": 1748932090000,
+    "CompletedDT": 1748932088000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022228417",
+    "Notification": 1022228417,
+    "Longitude": 18.407123879721485,
+    "Latitude": -34.198803620062506,
+    "ObjectId": 2872587,
+    "CreatedOnDT": 1748390400000,
+    "ChangedOnDT": 1748935932000,
+    "CompletedDT": 1748935930000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Energy",
+    "Notification_type": "1022238548",
+    "Notification": 1022238548,
+    "Longitude": 18.602547664186844,
+    "Latitude": -33.92612343945642,
+    "ObjectId": 2866458,
+    "CreatedOnDT": 1748649600000,
+    "ChangedOnDT": 1749340800000,
+    "CompletedDT": 1749340800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022237260",
+    "Notification": 1022237260,
+    "Longitude": 18.458966776584106,
+    "Latitude": -34.21336647376433,
+    "ObjectId": 2866258,
+    "CreatedOnDT": 1748649600000,
+    "ChangedOnDT": 1750723200000,
+    "CompletedDT": 1750723200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1022154432",
+    "Notification": 1022154432,
+    "Longitude": 18.599415442591138,
+    "Latitude": -33.914234394238576,
+    "ObjectId": 2867411,
+    "CreatedOnDT": 1746662400000,
+    "ChangedOnDT": 1749122401000,
+    "CompletedDT": 1749122399000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022211564",
+    "Notification": 1022211564,
+    "Longitude": 18.323070341756264,
+    "Latitude": -34.147522554210845,
+    "ObjectId": 2867937,
+    "CreatedOnDT": 1748131200000,
+    "ChangedOnDT": 1749119480000,
+    "CompletedDT": 1749119478000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022252135",
+    "Notification": 1022252135,
+    "Longitude": 18.35802749950753,
+    "Latitude": -34.158621337760565,
+    "ObjectId": 3030383,
+    "CreatedOnDT": 1748908800000,
+    "ChangedOnDT": 1750324350000,
+    "CompletedDT": 1750324348000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022269269",
+    "Notification": 1022269269,
+    "Longitude": 18.52753417030154,
+    "Latitude": -34.02847455587461,
+    "ObjectId": 3047793,
+    "CreatedOnDT": 1749427200000,
+    "ChangedOnDT": 1749802111000,
+    "CompletedDT": 1749802108000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1022344694",
+    "Notification": 1022344694,
+    "Longitude": 18.54156683112617,
+    "Latitude": -34.0381172340995,
+    "ObjectId": 2977212,
+    "CreatedOnDT": 1751241600000,
+    "ChangedOnDT": 1752451200000,
+    "CompletedDT": 1752451200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WMM: No Water 20mm and below",
+    "Work_Center": "Tygerberg",
+    "Notification_type": "1022341248",
+    "Notification": 1022341248,
+    "Longitude": 18.605919149341563,
+    "Latitude": -33.92417964983582,
+    "ObjectId": 2978601,
+    "CreatedOnDT": 1751241600000,
+    "ChangedOnDT": 1751500800000,
+    "CompletedDT": 1751500800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1022342656",
+    "Notification": 1022342656,
+    "Longitude": 18.52873310038828,
+    "Latitude": -34.05047711876184,
+    "ObjectId": 2980300,
+    "CreatedOnDT": 1751241600000,
+    "ChangedOnDT": 1751328000000,
+    "CompletedDT": 1751328000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1022344826",
+    "Notification": 1022344826,
+    "Longitude": 18.58105556535097,
+    "Latitude": -34.072047767797656,
+    "ObjectId": 2980533,
+    "CreatedOnDT": 1751241600000,
+    "ChangedOnDT": 1751328000000,
+    "CompletedDT": 1751328000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022457149",
+    "Notification": 1022457149,
+    "Longitude": 18.537601784339884,
+    "Latitude": -34.00325119000603,
+    "ObjectId": 3080478,
+    "CreatedOnDT": 1753920000000,
+    "ChangedOnDT": 1755648000000,
+    "CompletedDT": 1761814631000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "Tap Defective",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022427915",
+    "Notification": 1022427915,
+    "Longitude": 18.408065580917704,
+    "Latitude": -34.20278223185046,
+    "ObjectId": 3081171,
+    "CreatedOnDT": 1753228800000,
+    "ChangedOnDT": 1754395343000,
+    "CompletedDT": 1754395342000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "Damaged Bin - 240L",
+    "Work_Center": "Two Oceans Operations - Cape Point",
+    "Notification_type": "1022450484",
+    "Notification": 1022450484,
+    "Longitude": 18.403148948615684,
+    "Latitude": -34.16071438725551,
+    "ObjectId": 3079327,
+    "CreatedOnDT": 1753833600000,
+    "ChangedOnDT": 1754374126000,
+    "CompletedDT": 1754374125000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "PAROW EAST",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1022454882",
+    "Notification": 1022454882,
+    "Longitude": 18.602829481089312,
+    "Latitude": -33.9080712835473,
+    "ObjectId": 3080226,
+    "CreatedOnDT": 1753920000000,
+    "ChangedOnDT": 1756166400000,
+    "CompletedDT": 1756166400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022454481",
+    "Notification": 1022454481,
+    "Longitude": 18.33367418395596,
+    "Latitude": -34.14388178289392,
+    "ObjectId": 3080400,
+    "CreatedOnDT": 1753920000000,
+    "ChangedOnDT": 1754438400000,
+    "CompletedDT": 1754265600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022397824",
+    "Notification": 1022397824,
+    "Longitude": 18.415359821403023,
+    "Latitude": -34.1671082277316,
+    "ObjectId": 3080968,
+    "CreatedOnDT": 1752451200000,
+    "ChangedOnDT": 1754582597000,
+    "CompletedDT": 1754384471000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022539298",
+    "Notification": 1022539298,
+    "Longitude": 18.53723369965597,
+    "Latitude": -34.00393779724586,
+    "ObjectId": 3187656,
+    "CreatedOnDT": 1755993600000,
+    "ChangedOnDT": 1756802898000,
+    "CompletedDT": 1756802896000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022479928",
+    "Notification": 1022479928,
+    "Longitude": 18.407123879721485,
+    "Latitude": -34.198803620062506,
+    "ObjectId": 3228035,
+    "CreatedOnDT": 1754524800000,
+    "ChangedOnDT": 1759222214000,
+    "CompletedDT": 1759221220000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1022560059",
+    "Notification": 1022560059,
+    "Longitude": 18.5692231910224,
+    "Latitude": -34.07516237862124,
+    "ObjectId": 3187650,
+    "CreatedOnDT": 1756512000000,
+    "ChangedOnDT": 1756818040000,
+    "CompletedDT": 1756818040000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "SIMON'S KLOOF",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Fish Hoek Sewer Depot Dispatch",
+    "Notification_type": "1022554599",
+    "Notification": 1022554599,
+    "Longitude": 18.43130772892475,
+    "Latitude": -34.198307880310814,
+    "ObjectId": 3188038,
+    "CreatedOnDT": 1756339200000,
+    "ChangedOnDT": 1756789220000,
+    "CompletedDT": 1756789217000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KEMPENVILLE",
+    "Suburb_Clean": "KEMPENVILLE",
+    "C3_Complaint_Type": "WAT: No Supply",
+    "Work_Center": "Tygerberg",
+    "Notification_type": "1022558282",
+    "Notification": 1022558282,
+    "Longitude": 18.63434529469002,
+    "Latitude": -33.901100564242135,
+    "ObjectId": 3188253,
+    "CreatedOnDT": 1756425600000,
+    "ChangedOnDT": 1756808329000,
+    "CompletedDT": 1756808328000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "PAROW EAST",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Quality Discoloration",
+    "Work_Center": "WSR- Tygerberg Regional Office",
+    "Notification_type": "1022540469",
+    "Notification": 1022540469,
+    "Longitude": 18.608129964506,
+    "Latitude": -33.9070733960021,
+    "ObjectId": 3188272,
+    "CreatedOnDT": 1755993600000,
+    "ChangedOnDT": 1756799134000,
+    "CompletedDT": 1756799133000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "Standpipe Leak",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022664242",
+    "Notification": 1022664242,
+    "Longitude": 18.538020769356923,
+    "Latitude": -34.003101670249656,
+    "ObjectId": 3285224,
+    "CreatedOnDT": 1759190400000,
+    "ChangedOnDT": 1759276800000,
+    "CompletedDT": 1759276800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "OCEAN VIEW",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-Muizenberg-Contractor",
+    "Notification_type": "1022664044",
+    "Notification": 1022664044,
+    "Longitude": 18.356193684635095,
+    "Latitude": -34.145669578338854,
+    "ObjectId": 3285203,
+    "CreatedOnDT": 1759190400000,
+    "ChangedOnDT": 1759276800000,
+    "CompletedDT": 1759276800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1022665604",
+    "Notification": 1022665604,
+    "Longitude": 18.60683314284821,
+    "Latitude": -33.913565333642254,
+    "ObjectId": 3284563,
+    "CreatedOnDT": 1759190400000,
+    "ChangedOnDT": 1761350400000,
+    "CompletedDT": 1761350400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "OCEAN VIEW",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022662214",
+    "Notification": 1022662214,
+    "Longitude": 18.35181608048218,
+    "Latitude": -34.1475877088422,
+    "ObjectId": 3284804,
+    "CreatedOnDT": 1759190400000,
+    "ChangedOnDT": 1760486400000,
+    "CompletedDT": 1760486400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "PAROW INDUSTRIA",
+    "Suburb_Clean": "PAROW INDUSTRIA",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1022664626",
+    "Notification": 1022664626,
+    "Longitude": 18.612758187710803,
+    "Latitude": -33.92268992018475,
+    "ObjectId": 3286239,
+    "CreatedOnDT": 1759190400000,
+    "ChangedOnDT": 1759276800000,
+    "CompletedDT": 1763449305000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022738718",
+    "Notification": 1022738718,
+    "Longitude": 18.5284561954149,
+    "Latitude": -34.04957784834354,
+    "ObjectId": 3302163,
+    "CreatedOnDT": 1761177600000,
+    "ChangedOnDT": 1761816455000,
+    "CompletedDT": 1761816453000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022754300",
+    "Notification": 1022754300,
+    "Longitude": 18.537891548961717,
+    "Latitude": -34.00325098970379,
+    "ObjectId": 3303434,
+    "CreatedOnDT": 1761609600000,
+    "ChangedOnDT": 1762765722000,
+    "CompletedDT": 1762765649000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KEMPENVILLE",
+    "Suburb_Clean": "KEMPENVILLE",
+    "C3_Complaint_Type": "Damaged Bin - 240L",
+    "Work_Center": "Tierberg Collections",
+    "Notification_type": "1022762102",
+    "Notification": 1022762102,
+    "Longitude": 18.63398743440236,
+    "Latitude": -33.90050681473044,
+    "ObjectId": 3289534,
+    "CreatedOnDT": 1761782400000,
+    "ChangedOnDT": 1762346088000,
+    "CompletedDT": 1762346087000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "BELLVILLE CBD",
+    "Suburb_Clean": "BELLVILLE CBD",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Blomtuin South Water Depot Despatch",
+    "Notification_type": "1022719879",
+    "Notification": 1022719879,
+    "Longitude": 18.63048364988039,
+    "Latitude": -33.90381014197498,
+    "ObjectId": 3289476,
+    "CreatedOnDT": 1760659200000,
+    "ChangedOnDT": 1765732584000,
+    "CompletedDT": 1765732583000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KEMPENVILLE",
+    "Suburb_Clean": "BELLVILLE CBD",
+    "C3_Complaint_Type": "WAT: Run to Waste",
+    "Work_Center": "Blomtuin South Water Depot Despatch",
+    "Notification_type": "1022747341",
+    "Notification": 1022747341,
+    "Longitude": 18.63253646510241,
+    "Latitude": -33.90347470039182,
+    "ObjectId": 3289536,
+    "CreatedOnDT": 1761436800000,
+    "ChangedOnDT": 1765007408000,
+    "CompletedDT": 1765007406000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "OAKDALE",
+    "Suburb_Clean": "BELLVILLE CBD",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Blomtuin South Water Depot Despatch",
+    "Notification_type": "1022765699",
+    "Notification": 1022765699,
+    "Longitude": 18.631035220461644,
+    "Latitude": -33.89972055183822,
+    "ObjectId": 3289694,
+    "CreatedOnDT": 1761868800000,
+    "ChangedOnDT": 1764201600000,
+    "CompletedDT": 1764201600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022853855",
+    "Notification": 1022853855,
+    "Longitude": 18.53782106354004,
+    "Latitude": -34.00352691314283,
+    "ObjectId": 3398781,
+    "CreatedOnDT": 1764115200000,
+    "ChangedOnDT": 1764592735000,
+    "CompletedDT": 1764592733000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1022852847",
+    "Notification": 1022852847,
+    "Longitude": 18.57238278077531,
+    "Latitude": -34.0762019692413,
+    "ObjectId": 3400104,
+    "CreatedOnDT": 1764115200000,
+    "ChangedOnDT": 1765791463000,
+    "CompletedDT": 1765791462000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1022861084",
+    "Notification": 1022861084,
+    "Longitude": 18.58819421279371,
+    "Latitude": -34.07678685977736,
+    "ObjectId": 3387396,
+    "CreatedOnDT": 1764460800000,
+    "ChangedOnDT": 1764633600000,
+    "CompletedDT": 1764633600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1022864769",
+    "Notification": 1022864769,
+    "Longitude": 18.605914338915177,
+    "Latitude": -33.91603080807852,
+    "ObjectId": 3386633,
+    "CreatedOnDT": 1764460800000,
+    "ChangedOnDT": 1765670400000,
+    "CompletedDT": 1765670400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "WELCOME GLEN",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022864652",
+    "Notification": 1022864652,
+    "Longitude": 18.40539413416804,
+    "Latitude": -34.15853504434328,
+    "ObjectId": 3387107,
+    "CreatedOnDT": 1764460800000,
+    "ChangedOnDT": 1764979200000,
+    "CompletedDT": 1764979200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "WAT: No Supply",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022862594",
+    "Notification": 1022862594,
+    "Longitude": 18.33256442908176,
+    "Latitude": -34.14500300501645,
+    "ObjectId": 3387110,
+    "CreatedOnDT": 1764460800000,
+    "ChangedOnDT": 1764979200000,
+    "CompletedDT": 1764979200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "No Power",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1022945407",
+    "Notification": 1022945407,
+    "Longitude": 18.53080222065275,
+    "Latitude": -34.04145559341596,
+    "ObjectId": 3481786,
+    "CreatedOnDT": 1767139200000,
+    "ChangedOnDT": 1769558400000,
+    "CompletedDT": 1769558400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Hillstar Water Depot Dispatch 2 P/M",
+    "Notification_type": "1022944448",
+    "Notification": 1022944448,
+    "Longitude": 18.536748148324936,
+    "Latitude": -34.0062178755518,
+    "ObjectId": 3481753,
+    "CreatedOnDT": 1767139200000,
+    "ChangedOnDT": 1770249600000,
+    "CompletedDT": 1770249600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022944818",
+    "Notification": 1022944818,
+    "Longitude": 18.322438076847565,
+    "Latitude": -34.14683885314299,
+    "ObjectId": 3482749,
+    "CreatedOnDT": 1767139200000,
+    "ChangedOnDT": 1768435200000,
+    "CompletedDT": 1768435200000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "GLENCAIRN",
+    "C3_Complaint_Type": "WAT: Run to Waste",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1022914822",
+    "Notification": 1022914822,
+    "Longitude": 18.404099587901506,
+    "Latitude": -34.15732100124566,
+    "ObjectId": 3483704,
+    "CreatedOnDT": 1765843200000,
+    "ChangedOnDT": 1768827415000,
+    "CompletedDT": 1768827376000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "Illegal Dumping",
+    "Work_Center": "South Area Cleaning",
+    "Notification_type": "1023494623",
+    "Notification": 1023494623,
+    "Longitude": 18.548116625942463,
+    "Latitude": -34.07318399554133,
+    "ObjectId": 3560971,
+    "CreatedOnDT": 1767571200000,
+    "ChangedOnDT": 1785888000000,
+    "CompletedDT": 1785888000000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1022949609",
+    "Notification": 1022949609,
+    "Longitude": 18.547195522789472,
+    "Latitude": -34.07698172294525,
+    "ObjectId": 3559799,
+    "CreatedOnDT": 1767312000000,
+    "ChangedOnDT": 1770904110000,
+    "CompletedDT": 1770904106000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WAT: Run to Waste",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1023045198",
+    "Notification": 1023045198,
+    "Longitude": 18.60539184406997,
+    "Latitude": -33.92489975319492,
+    "ObjectId": 3560017,
+    "CreatedOnDT": 1769731200000,
+    "ChangedOnDT": 1772522055000,
+    "CompletedDT": 1772522054000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1022948523",
+    "Notification": 1022948523,
+    "Longitude": 18.42288003189456,
+    "Latitude": -34.184951726743044,
+    "ObjectId": 3560156,
+    "CreatedOnDT": 1767312000000,
+    "ChangedOnDT": 1770900410000,
+    "CompletedDT": 1770900410000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1023131221",
+    "Notification": 1023131221,
+    "Longitude": 18.407123879753,
+    "Latitude": -34.19880362275275,
+    "ObjectId": 3673597,
+    "CreatedOnDT": 1771804800000,
+    "ChangedOnDT": 1772784122000,
+    "CompletedDT": 1772784120000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1023127997",
+    "Notification": 1023127997,
+    "Longitude": 18.408065580941447,
+    "Latitude": -34.20278223047139,
+    "ObjectId": 3688791,
+    "CreatedOnDT": 1771718400000,
+    "ChangedOnDT": 1772084406000,
+    "CompletedDT": 1772084403000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "Illegal Dumping",
+    "Work_Center": "Area Cleaning Contract Management",
+    "Notification_type": "1023141540",
+    "Notification": 1023141540,
+    "Longitude": 18.60433762567059,
+    "Latitude": -33.929458794556936,
+    "ObjectId": 3659121,
+    "CreatedOnDT": 1771977600000,
+    "ChangedOnDT": 1774345952000,
+    "CompletedDT": 1774345950000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "WAT: Leak at Valve",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1023499647",
+    "Notification": 1023499647,
+    "Longitude": 18.33004561560369,
+    "Latitude": -34.14254623603118,
+    "ObjectId": 3660431,
+    "CreatedOnDT": 1770249600000,
+    "ChangedOnDT": 1783209600000,
+    "CompletedDT": 1783209600000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1023150379",
+    "Notification": 1023150379,
+    "Longitude": 18.606463091474943,
+    "Latitude": -33.91385832839796,
+    "ObjectId": 3660551,
+    "CreatedOnDT": 1772236800000,
+    "ChangedOnDT": 1775347200000,
+    "CompletedDT": 1775650970000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1023150450",
+    "Notification": 1023150450,
+    "Longitude": 18.60657097553713,
+    "Latitude": -33.91389606894453,
+    "ObjectId": 3660575,
+    "CreatedOnDT": 1772236800000,
+    "ChangedOnDT": 1774828800000,
+    "CompletedDT": 1774828800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1023256865",
+    "Notification": 1023256865,
+    "Longitude": 18.4087419788478,
+    "Latitude": -34.20622758945956,
+    "ObjectId": 3764349,
+    "CreatedOnDT": 1774828800000,
+    "ChangedOnDT": 1775559768000,
+    "CompletedDT": 1775549090000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "CAPE FARMS - DISTRICT H",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1023256830",
+    "Notification": 1023256830,
+    "Longitude": 18.408065580941447,
+    "Latitude": -34.20278223047139,
+    "ObjectId": 3764358,
+    "CreatedOnDT": 1774828800000,
+    "ChangedOnDT": 1775559446000,
+    "CompletedDT": 1775549137000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "Damaged Bin - 240L",
+    "Work_Center": "Tierberg Collections",
+    "Notification_type": "1023503236",
+    "Notification": 1023503236,
+    "Longitude": 18.602049062296345,
+    "Latitude": -33.92719043910192,
+    "ObjectId": 3760531,
+    "CreatedOnDT": 1772668800000,
+    "ChangedOnDT": 1793836800000,
+    "CompletedDT": 1793836800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WAT: Leak in Road/Pavement/Undergr",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1023504131",
+    "Notification": 1023504131,
+    "Longitude": 18.34843594594099,
+    "Latitude": -34.15643777620191,
+    "ObjectId": 3760795,
+    "CreatedOnDT": 1772668800000,
+    "ChangedOnDT": 1791158400000,
+    "CompletedDT": 1791158400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Hillstar Water Depot Dispatch 3 DM",
+    "Notification_type": "1023504502",
+    "Notification": 1023504502,
+    "Longitude": 18.546922721865663,
+    "Latitude": -34.038398702655336,
+    "ObjectId": 3761088,
+    "CreatedOnDT": 1772668800000,
+    "ChangedOnDT": 1782137912000,
+    "CompletedDT": 1782137911000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Customer Relations",
+    "Notification_type": "1023262127",
+    "Notification": 1023262127,
+    "Longitude": 18.426636853193845,
+    "Latitude": -34.196059261802354,
+    "ObjectId": 3761138,
+    "CreatedOnDT": 1774915200000,
+    "ChangedOnDT": 1775606400000,
+    "CompletedDT": 1775606400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "OCEAN VIEW",
+    "Suburb_Clean": "CAPE FARMS - DISTRICT H",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "PH: Plumbing: OceanView",
+    "Notification_type": "1023318358",
+    "Notification": 1023318358,
+    "Longitude": 18.3468128643945,
+    "Latitude": -34.15001078083391,
+    "ObjectId": 3925058,
+    "CreatedOnDT": 1776556800000,
+    "ChangedOnDT": 1787211515000,
+    "CompletedDT": 1787211514000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1023301323",
+    "Notification": 1023301323,
+    "Longitude": 18.572382780793923,
+    "Latitude": -34.076201971789025,
+    "ObjectId": 3928013,
+    "CreatedOnDT": 1776124800000,
+    "ChangedOnDT": 1776416999000,
+    "CompletedDT": 1776409115000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1023508250",
+    "Notification": 1023508250,
+    "Longitude": 18.560617490403622,
+    "Latitude": -34.07345787960422,
+    "ObjectId": 3869938,
+    "CreatedOnDT": 1775347200000,
+    "ChangedOnDT": 1781184971000,
+    "CompletedDT": 1781184971000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "OAKDALE",
+    "Suburb_Clean": "KEMPENVILLE",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Tygerberg",
+    "Notification_type": "1023509259",
+    "Notification": 1023509259,
+    "Longitude": 18.64068026597606,
+    "Latitude": -33.90022758235006,
+    "ObjectId": 3869975,
+    "CreatedOnDT": 1775347200000,
+    "ChangedOnDT": 1793836800000,
+    "CompletedDT": 1793836800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1023509093",
+    "Notification": 1023509093,
+    "Longitude": 18.573239967413816,
+    "Latitude": -34.07054139963335,
+    "ObjectId": 3870091,
+    "CreatedOnDT": 1775347200000,
+    "ChangedOnDT": 1791158400000,
+    "CompletedDT": 1791158400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "AVONDALE - PAROW",
+    "Suburb_Clean": "PAROW EAST",
+    "C3_Complaint_Type": "WMM: No Water Below 40mm",
+    "Work_Center": "Tygerberg",
+    "Notification_type": "1023509770",
+    "Notification": 1023509770,
+    "Longitude": 18.597576928217936,
+    "Latitude": -33.90546066817046,
+    "ObjectId": 3870344,
+    "CreatedOnDT": 1775347200000,
+    "ChangedOnDT": 1788566400000,
+    "CompletedDT": 1788566400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "PAROW INDUSTRIA",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Killarney",
+    "Notification_type": "1023527921",
+    "Notification": 1023527921,
+    "Longitude": 18.607720731089817,
+    "Latitude": -33.928513874477986,
+    "ObjectId": 3971142,
+    "CreatedOnDT": 1778371200000,
+    "ChangedOnDT": 1793836800000,
+    "CompletedDT": 1781507194000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water",
+    "Notification_type": "1023536197",
+    "Notification": 1023536197,
+    "Longitude": 18.536760107683808,
+    "Latitude": -34.004282385158966,
+    "ObjectId": 3971790,
+    "CreatedOnDT": 1778457600000,
+    "ChangedOnDT": 1793836800000,
+    "CompletedDT": 1783491403000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "Damaged Bin - 240L",
+    "Work_Center": "Two Oceans Operations - Cape Point",
+    "Notification_type": "1023529503",
+    "Notification": 1023529503,
+    "Longitude": 18.321552532270363,
+    "Latitude": -34.14640958398948,
+    "ObjectId": 3968211,
+    "CreatedOnDT": 1778371200000,
+    "ChangedOnDT": 1793836800000,
+    "CompletedDT": 1793836800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "KOMMETJIE",
+    "Suburb_Clean": "KOMMETJIE",
+    "C3_Complaint_Type": "WAT: Burst Pipe",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1023534164",
+    "Notification": 1023534164,
+    "Longitude": 18.339372413295475,
+    "Latitude": -34.14147684165442,
+    "ObjectId": 3967971,
+    "CreatedOnDT": 1778457600000,
+    "ChangedOnDT": 1781300873000,
+    "CompletedDT": 1781300872000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "GLENCAIRN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Depot Dispatch Kendal Water",
+    "Notification_type": "1023534633",
+    "Notification": 1023534633,
+    "Longitude": 18.42774428001776,
+    "Latitude": -34.17418286450761,
+    "ObjectId": 3968144,
+    "CreatedOnDT": 1778457600000,
+    "ChangedOnDT": 1781281305000,
+    "CompletedDT": 1781281304000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "WAT: No Water 40mm and Above",
+    "Work_Center": "Cape Town / SPM",
+    "Notification_type": "1023534460",
+    "Notification": 1023534460,
+    "Longitude": 18.42547761540866,
+    "Latitude": -34.19361786979937,
+    "ObjectId": 3968158,
+    "CreatedOnDT": 1778457600000,
+    "ChangedOnDT": 1783082457000,
+    "CompletedDT": 1783082454000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "PAROW INDUSTRIA",
+    "C3_Complaint_Type": "WINF: Pipe Burst",
+    "Work_Center": "Informal Settlement - Water - Killarney",
+    "Notification_type": "1023581507",
+    "Notification": 1023581507,
+    "Longitude": 18.60883997829744,
+    "Latitude": -33.92867865784595,
+    "ObjectId": 4130369,
+    "CreatedOnDT": 1782259200000,
+    "ChangedOnDT": 1782901891000,
+    "CompletedDT": 1782901889000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water - Hillstar",
+    "Notification_type": "1023581491",
+    "Notification": 1023581491,
+    "Longitude": 18.53628732579316,
+    "Latitude": -34.033990845476765,
+    "ObjectId": 4135367,
+    "CreatedOnDT": 1782259200000,
+    "ChangedOnDT": 1782728872000,
+    "CompletedDT": 1782728871000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "Street Lights - Single Light Out",
+    "Work_Center": "Electricity - FLR-M'Plain-Contractor",
+    "Notification_type": "1023600774",
+    "Notification": 1023600774,
+    "Longitude": 18.54438804025149,
+    "Latitude": -34.01495560279283,
+    "ObjectId": 4112777,
+    "CreatedOnDT": 1782777600000,
+    "ChangedOnDT": 1783814400000,
+    "CompletedDT": 1783814400000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1023515746",
+    "Notification": 1023515746,
+    "Longitude": 18.547892345473752,
+    "Latitude": -34.016613829740564,
+    "ObjectId": 4111890,
+    "CreatedOnDT": 1780617600000,
+    "ChangedOnDT": 1781165045000,
+    "CompletedDT": 1781165044000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "STRANDFONTEIN",
+    "Suburb_Clean": "STRANDFONTEIN",
+    "C3_Complaint_Type": "WAT: Low Pressure",
+    "Work_Center": "Hillstar Water Depot Dispatch 1 FLR",
+    "Notification_type": "1023517232",
+    "Notification": 1023517232,
+    "Longitude": 18.55737666578411,
+    "Latitude": -34.076330550162325,
+    "ObjectId": 4112143,
+    "CreatedOnDT": 1780617600000,
+    "ChangedOnDT": 1780983740000,
+    "CompletedDT": 1780983738000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KEMPENVILLE",
+    "Suburb_Clean": "KEMPENVILLE",
+    "C3_Complaint_Type": "WAT: No Supply",
+    "Work_Center": "Blomtuin South Water Depot Despatch",
+    "Notification_type": "1023515391",
+    "Notification": 1023515391,
+    "Longitude": 18.63784572415613,
+    "Latitude": -33.90044515886744,
+    "ObjectId": 4112178,
+    "CreatedOnDT": 1780617600000,
+    "ChangedOnDT": 1780987472000,
+    "CompletedDT": 1780987471000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 17",
+    "Ward": "43",
+    "Suburb": "PHILIPPI",
+    "Suburb_Clean": "PHILIPPI",
+    "C3_Complaint_Type": "WINF: Leak at Standpipe",
+    "Work_Center": "Informal Settlement - Water",
+    "Notification_type": "1023701743",
+    "Notification": 1023701743,
+    "Longitude": 18.537574774701024,
+    "Latitude": -34.03933954047831,
+    "ObjectId": 4205931,
+    "CreatedOnDT": 1785196800000,
+    "ChangedOnDT": 1785392417000,
+    "CompletedDT": 1785392415000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "RAVENSMEAD",
+    "C3_Complaint_Type": "WINF: Faulty Tap",
+    "Work_Center": "Informal Settlement - Water",
+    "Notification_type": "1023660518",
+    "Notification": 1023660518,
+    "Longitude": 18.60121495064376,
+    "Latitude": -33.923163349426154,
+    "ObjectId": 4240181,
+    "CreatedOnDT": 1784160000000,
+    "ChangedOnDT": 1784639724000,
+    "CompletedDT": 1784639720000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 19",
+    "Ward": "61",
+    "Suburb": "SIMON'S TOWN",
+    "Suburb_Clean": "SIMON'S TOWN",
+    "C3_Complaint_Type": "Illegal Dumping",
+    "Work_Center": "South Area Cleaning",
+    "Notification_type": "1023711983",
+    "Notification": 1023711983,
+    "Longitude": 18.44002674162737,
+    "Latitude": -34.19750635900591,
+    "ObjectId": 4195489,
+    "CreatedOnDT": 1785456000000,
+    "ChangedOnDT": 1788346433000,
+    "CompletedDT": 1788346432000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "RAVENSMEAD",
+    "Suburb_Clean": "PAROW INDUSTRIA",
+    "C3_Complaint_Type": "WAT: Broken Leading",
+    "Work_Center": "Parow Water Dispatch",
+    "Notification_type": "1023711942",
+    "Notification": 1023711942,
+    "Longitude": 18.602705245462715,
+    "Latitude": -33.93190980848594,
+    "ObjectId": 4194598,
+    "CreatedOnDT": 1785456000000,
+    "ChangedOnDT": 1785628800000,
+    "CompletedDT": 1785628800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "BELLVILLE CBD",
+    "Suburb_Clean": "BELLVILLE CBD",
+    "C3_Complaint_Type": "WAT: No Supply",
+    "Work_Center": "Blomtuin South Water Depot Despatch",
+    "Notification_type": "1023710334",
+    "Notification": 1023710334,
+    "Longitude": 18.62784293944549,
+    "Latitude": -33.90233998445291,
+    "ObjectId": 4194600,
+    "CreatedOnDT": 1785456000000,
+    "ChangedOnDT": 1785628800000,
+    "CompletedDT": 1785628800000
+   }
+  },
+  {
+   "attributes": {
+    "Sub_Council": "Sub-Council 6",
+    "Ward": "10",
+    "Suburb": "KLIPKOP",
+    "Suburb_Clean": "KLIPKOP",
+    "C3_Complaint_Type": "WAT: No Water 40mm and Above",
+    "Work_Center": "WSR- Tygerberg Regional Office",
+    "Notification_type": "1023711980",
+    "Notification": 1023711980,
+    "Longitude": 18.60696450156516,
+    "Latitude": -33.912940350849865,
+    "ObjectId": 4194602,
+    "CreatedOnDT": 1785456000000,
+    "ChangedOnDT": 1785628800000,
+    "CompletedDT": 1785628800000
+   }
   }
  ]
 }

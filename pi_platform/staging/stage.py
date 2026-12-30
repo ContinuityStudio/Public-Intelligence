@@ -61,12 +61,18 @@ def _tidy_text(series: pd.Series) -> tuple[pd.Series, int]:
     return s.mask(mask), int(mask.sum())
 
 
+# Publishers that build a layer with pandas can leak its "no date" value (the smallest 64-bit
+# integer, in nanoseconds) as a real date in 1677. It means "missing".
+NAT_AS_MS = -9223372036855
+
+
 def _cast(df: pd.DataFrame, types: dict[str, str]) -> pd.DataFrame:
     for col, typ in types.items():
         if col not in df:
             continue
         if typ == "datetime_ms":
-            df[col] = pd.to_datetime(pd.to_numeric(df[col], errors="coerce"), unit="ms", utc=True)
+            num = pd.to_numeric(df[col], errors="coerce")
+            df[col] = pd.to_datetime(num.mask(num == NAT_AS_MS), unit="ms", utc=True)
             df[col] = df[col].astype("datetime64[ns, UTC]")
         elif typ == "int":
             num = pd.to_numeric(df[col], errors="coerce")
