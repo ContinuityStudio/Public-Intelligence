@@ -126,18 +126,12 @@ This is the highest-risk use. Design:
 
 Assembles the result for every search, after G has resolved the query. It retrieves by walking the knowledge graph (GraphRAG, `01` §5.8) from the resolved Place and Topic nodes, then reads values from marts and claims.
 
-- Tools exposed to the model (read-only):
-  - `walk_graph(start_nodes, edge_types, max_depth)` — returns nodes, edges and their evidence
-  - `list_indicators(topic)` — returns indicator contracts
-  - `query_metric(metric, dims, filters)` — runs against a semantic layer (dbt metrics / Cube), not free SQL
-  - `get_claims(filters)` — returns claims with epistemic status
-  - `get_source(source_id)` — returns registry metadata, licence, coverage
-  - `get_candidates(place, topic)` — returns candidate sources, always labelled unverified
+- **Code reads the evidence, the model only writes (decided 30 December 2026, AI-04).** Once G has resolved a query, its places, topics, period and intent fix what to read, so no model chooses tools. The same query always gives the same claims, and text on a web page cannot change them. The reads are `check_coverage`, `get_claims`, `get_candidates` and `walk_graph` (`ai/agent/assemble.py`). Open questions that need several steps can bring model-chosen tools back later, behind the same evals.
+- The model sees the claims and nothing else: not the candidates, not their pages, not the query. Its summary is optional, and without one the claims are shown as they are.
 - Every answer returns: the tool calls made, the graph path, the result tables, and source IDs. The UI shows them as the evidence chain.
-- Any prose follows the same rules as E: every sentence cites a claim, and numbers must match the cited claim. Candidate sources are listed, never summarised into the answer.
+- Any prose follows the same rules as E (`ai/narrative/validate.py`): every sentence cites exactly one claim, and its numbers must be in that claim. A draft that breaks a rule goes back at most twice; then no summary is shown. The label reads *machine-drafted, not reviewed by an editor*. Candidate sources are listed, never summarised into the answer.
 - When the walk finds no claim that meets the coverage bar (`03` §6.1), the result is the *not covered yet* page (`03` §6.2), not a generated answer.
 - No access to suppressed or non-public tiers.
-- Use the Tool Runner from the Anthropic SDK with `strict: true` tools; `tool_choice` `auto` (forced tool choice is rejected on `claude-opus-5-5`).
 - Refusal handling: check `stop_reason` before reading content; configure server-side fallbacks.
 
 ### G. Query interpretation
@@ -173,7 +167,7 @@ Runs when G resolves a query but the graph has no verified evidence for it, or o
 | C Classification | `claude-opus-5-5` | low | Batch |
 | D ER notes | `claude-opus-5-5` | low | Sync |
 | E Narrative | `claude-opus-5-5` | high | Sync, streaming |
-| F Agent | `claude-opus-5-5` | medium | Streaming, tool use |
+| F Agent | `claude-opus-5-5` | medium | Sync, no tools |
 | G Query interpretation | `claude-opus-5-5` | low | Sync, structured outputs |
 | H Source discovery | `claude-opus-5-5` | low | Sync, tool use |
 
@@ -196,7 +190,7 @@ All calls through one wrapper `ai/client.py` that logs: model, prompt version, i
 | A | 50–200 hand-labelled pages per document type | Field-level precision/recall, quote verification rate | No regression > 2 pts |
 | C | 300+ labelled items per taxonomy | Top-1 accuracy, calibration of `confidence` | No regression > 2 pts |
 | E | 30+ claim sets with reference violations | Validator pass rate, causal-language violations (must be 0), unsupported numbers (must be 0) | Hard gate |
-| F | 50+ questions with expected tool calls, graph paths and answers | Answer correctness, source citation rate, unverified material in answers (must be 0) | Hard gate on unverified material; no regression otherwise |
+| F | 50+ questions with the expected state and claims (`ai/evals/search/answers.yaml`) | Answer correctness, source citation rate, unverified material in answers (must be 0) | Hard gate on unverified material; no regression otherwise |
 | G | 200+ Cape Town queries with expected place, topic, period and intent, including misspellings and other languages | Resolution accuracy, wrongly resolved places (must be near 0; unresolved is acceptable) | No regression > 2 pts |
 | H | 50+ queries with known relevant and irrelevant sources | Share of candidates a reviewer accepts, off-allowlist fetches (must be 0) | Hard gate on allowlist |
 

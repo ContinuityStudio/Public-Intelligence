@@ -2,58 +2,15 @@
 
 from __future__ import annotations
 
-import shutil
-
-import duckdb
 import pytest
-import yaml
 
 from pi_platform import cli
-from pi_platform.claims.observations import build as build_claims
-from pi_platform.config import domains_dir
 from pi_platform.coverage import store
 from pi_platform.coverage.store import CoverageError, check_all, clean_query, log_request, request_counts
 from pi_platform.graph.build import build as build_graph
-from pi_platform.registry.loader import load_registry
 
 WARD, CITY, WATER = "cct:ward:2026:061", "cct:municipality:cape_town", "water_and_sanitation"
 KOMMETJIE, SEA_POINT = "cct:suburb:5558235", "cct:suburb:5557999"
-
-
-@pytest.fixture
-def con(fixture_warehouse, tmp_path):
-    with duckdb.connect(str(fixture_warehouse.copy(tmp_path / "wh.duckdb"))) as c:
-        yield c
-
-
-@pytest.fixture
-def pack(tmp_path, monkeypatch):
-    """A copy of the topic packs in which the contract is published and every gate is signed."""
-    root = tmp_path / "domains"
-    shutil.copytree(domains_dir(), root)
-    contract = root / "infrastructure/contracts/water_fault_reports.v1.yaml"
-    contract.write_text(contract.read_text().replace("status: draft", "status: published"))
-    question = root / "infrastructure/question.yaml"
-    doc = yaml.safe_load(question.read_text())
-    for gate in doc["gates"].values():
-        gate["status"] = "pass"
-    doc["gates"]["data"]["signed_by"] = doc["gates"]["method"]["domain_reviewer"] = "test"
-    question.write_text(yaml.safe_dump(doc))
-    monkeypatch.setenv("PI_DOMAINS_DIR", str(root))
-    return root / "infrastructure"
-
-
-@pytest.fixture
-def ready(con, pack):
-    """Everything in place for ward 61: a year of visible months, claims and the graph."""
-    con.execute("""insert into pub.water_fault_reports by name
-        select * exclude (m) replace (
-            cast(m as date) as month, false as is_provisional, false as suppressed, 9 as reports)
-        from (select * from pub.water_fault_reports where ward_2026 = '061' limit 1),
-             generate_series(date '2023-01-01', date '2023-12-01', interval 1 month) t(m)""")
-    build_claims(con, "infrastructure", "t", list(load_registry()))
-    build_graph(con)
-    return con
 
 
 def missing(con, place=WARD, topic=WATER):
