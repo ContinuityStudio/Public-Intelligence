@@ -3,9 +3,9 @@
 # Data facts below come from docs/research/cct-service-requests-profile.md (profiled 6 Dec 2026).
 
 id: infrastructure.water_faults.cct
-version: 0.1.0
+version: 0.2.0
 status: draft
-updated: 2026-12-06
+updated: 2026-12-30
 
 question: >
   How often do residents in each City of Cape Town ward report water supply
@@ -36,7 +36,7 @@ source:
   fields_not_used: [Notification_type]   # free text, inconsistent; C3_Complaint_Type is the coded field
   companion_spatial_layer: service_requests_2023_01_02_spatial   # date fields named differently (Created_On_Date, Completed_Date)
 
-# Which complaint codes count. Grouped, never summed into one score.
+# Which complaint codes count. Four groups, shown side by side, never summed into one score.
 measures_groups:
   supply_failure:
     - "WMM: No Water Below 40mm"
@@ -54,6 +54,29 @@ measures_groups:
   water_quality:
     - "WAT: Quality Discoloration"
     - "WAT: Quality Taste"
+  # Shared taps and standpipes in informal settlements. Shown separately, never merged.
+  # Codes checked against the live layer on 2026-12-30 (distinct C3_Complaint_Type where the
+  # value starts with "WINF" or contains "tandpipe" or "Tap", counted by Work_Center).
+  # The last four are older codes that the City's informal settlement water teams also handle.
+  # Stolen shared taps count, unlike stolen meters: residents lose their water point.
+  informal_settlement_water:
+    - "WINF: Pipe Burst"
+    - "WINF: Leak at Main"
+    - "WINF: Leak at Standpipe"
+    - "WINF: Faulty Tap"
+    - "WINF: Missing Tap"
+    - "WINF: Stolen Tap"
+    - "WINF: Faulty Water Trough"
+    - "Standpipe Leak"
+    - "Tap Defective"
+    - "Tap Missing"
+    - "Tap Stolen"
+  informal_settlement_excluded_note: >
+    Two codes look like informal-settlement faults but are not. "Water Standpipes" is a billing
+    queue (over 99% handled by billing and accounts teams). "Taps Leaking: Inside / Outside" is
+    plumbing inside council rental homes (handled by public housing plumbing teams). Also excluded:
+    WINF requests to install, move or remove equipment, WINF meter faults, showers and fire
+    hydrants, and the retired code "(DO NOT USE) WAT: Standpipe Complaint".
   excluded_note: >
     Meter faults, theft, missing covers, re-instatement follow-ups and admin
     requests (shut-off, locate meter) are excluded: they are not service
@@ -69,6 +92,17 @@ measures:
     definition: Share of reports with CompletedDT within 1, 3 and 7 days of CreatedOnDT.
     resolution: days only (timestamps carry no time of day)
     status: experimental   # completion recording fell from ~97% (2023) to ~80% (2025/26); cause unknown
+  - id: reporting_intensity
+    definition: >
+      Distinct notifications per ward, per month, per 1,000 residents, for all C3 complaint types
+      that are not water, sanitation or electricity infrastructure (for example refuse, street
+      lights, billing).
+    denominator: ward population (same source as reports_per_1000)
+    exclusions: Complaint-type prefixes held in a dbt seed (INF-04), not in code.
+    label: proxy
+    use: >
+      Shown next to the water rate on every ward view, never alone. It separates a ward that
+      reports a lot in general from a ward that reports a lot about water.
 
 cleaning_rules:
   - Deduplicate on Notification; keep the row with the latest ChangedOnDT. (~6% of rows repeat an ID.)
@@ -85,10 +119,12 @@ claims_not_allowed:
   - Any statement that a ward had more outages. Reports are not outages.
   - Any cause (age of pipes, neglect, politics) unless written or approved by a human reviewer.
   - Any ranking or score of communities.
+  - Any claim that a ward with few reports has reliable water.
   - Any reading of the completion-rate drop as a fall in performance until the City explains it.
 
 caveats_shown_with_every_view:
   - Reports measure what people reported, not every fault. Some areas report less (cost, trust, access).
+  - Low report counts may mean under-reporting, not good service. Compare with the reporting-intensity proxy.
   - Last 3 months are provisional; the City adds coordinates and completion dates later.
   - Times are recorded as dates only.
 
@@ -103,7 +139,10 @@ gates:
     signed_by: ""
   method:
     status: pending
-    evidence: "Complaint-code grouping and settled-month rule need review by a water-services expert."
+    evidence: >
+      Complaint-code grouping and settled-month rule need review by a water-services expert.
+      The informal-settlement group and the reporting-intensity proxy are in the spec since 0.2.0,
+      pending that review.
     domain_reviewer: ""
   value:
     status: pending
@@ -124,5 +163,6 @@ open_decisions:
   - Ward vintage. Reported wards mix 2021 (116) and 2026 (118) delimitations; 32% of points disagree with their reported ward in a Sep 2026 sample. Register 2021 boundaries and find the switch date, or use point-derived wards only.
   - Ward population source: Stats SA Census 2022 ward tables vs WorldPop grid aggregated to wards.
   - Settled-after window: 3 months is a first guess from the profile; confirm with 12 more months of history.
-  - Include meter leaks as a fourth group?
+  - Include meter leaks as a fifth group?
+  - Source for an official City informal-settlements boundary layer (only third-party copies found).
   - Who is the water-services reviewer for the method gate?
