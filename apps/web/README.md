@@ -71,6 +71,10 @@ The trend chart (`TrendChart.astro`, with its geometry in `src/lib/trend.ts`) an
 
 `Quote.astro` gives the headline and each finding as a line with its period, status, source and address. Every reading view has it, and it starts open for journalists. On paper the colours in `tokens.css` become grey, and the last line has the page address and the date.
 
+## Methods, sources, corrections and coverage
+
+`src/lib/methods.ts` makes `/methods/<topic pack>/` from `domains/<topic pack>/methods.md`. Edit that file, never the page. A new topic pack with a `methods.md` gets its own page. `/sources/<id>/` comes from the source registry (`GET /sources`), and its limits come from the "Source bias" section of the method. `/corrections/` lists `GET /corrections`, and `/coverage/` lists `GET /coverage`.
+
 ## The ward map
 
 `src/components/WardMap.astro` draws the wards as SVG at build time, without a map library and without tiles. Colour is only for wards outside their own expected range. A small ward can have twice its usual reports by chance, so the ratio alone gives no colour. Hidden counts, missing baselines and provisional months have a pattern. The tints pass the colour-blindness check at the values in `tokens.css`.

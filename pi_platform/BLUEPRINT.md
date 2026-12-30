@@ -119,7 +119,7 @@ transform/
 | [PLT-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/7) | Privacy filter: small-cell suppression | `python`, `dbt` | M | — | Done |
 | [PLT-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/8) | Claims store v1 | `python` | L | — | Done |
 | [PLT-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/9) | Read-only API: indicators, claims, corrections | `python` | L | PLT-03, PLT-05 | Done |
-| [PLT-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/10) | Web shell: static, light, printable | `frontend` | L | PLT-06 | Open |
+| [PLT-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/10) | Web shell: static, light, printable | `frontend` | L | PLT-06 | Done |
 | [PLT-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/11) ⭐ | Schema-change alert for ArcGIS sources | `python` | S | — | Done |
 | [PLT-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/12) ⭐ | Licence allowlist at publish time | `python` | S | — | Done |
 | [PLT-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/13) ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Done |
@@ -169,7 +169,7 @@ transform/
 | [PLT-39](https://github.com/ContinuityStudio/Public-Intelligence/issues/115) | Proof screen and mistake report | `frontend` | L | PLT-26, PLT-25 | Done |
 | [PLT-40](https://github.com/ContinuityStudio/Public-Intelligence/issues/116) | Screens for when there is no answer | `frontend` | M | PLT-36 | Done |
 | [PLT-41](https://github.com/ContinuityStudio/Public-Intelligence/issues/117) | Journalist view, ward comparison and A4 print page | `frontend` | M | PLT-36, #32 | Done |
-| [PLT-42](https://github.com/ContinuityStudio/Public-Intelligence/issues/118) | Method, source, corrections, coverage and about pages | `frontend`, `docs` | M | PLT-26 | Open |
+| [PLT-42](https://github.com/ContinuityStudio/Public-Intelligence/issues/118) | Method, source, corrections, coverage and about pages | `frontend`, `docs` | M | PLT-26 | Done |
 
 ### PLT-01: Boundary vintages and crosswalk
 

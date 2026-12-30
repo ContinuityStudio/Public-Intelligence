@@ -1,0 +1,111 @@
+---
+/** One page for each source of the registry. */
+import '../../styles/written.css';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { biasOf } from '../../lib/methods';
+import type { SourceDetail } from '../../lib/types';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+
+export const getStaticPaths = () =>
+  data.sources().map((source) => ({ params: { id: source.source_id.replaceAll('_', '-') }, props: { source } }));
+
+interface Props {
+  source: SourceDetail;
+}
+const { source } = Astro.props;
+const bias = await biasOf(source.source_id);
+const facts: [string, string][] = [
+  [t.sources.publisher, source.publisher],
+  [t.sources.licence, `${source.licence}. ${t.sources.licenceStatus[source.licence_status]}`],
+  [t.sources.fetched, source.fetched ? day(source.fetched) : t.sources.notFetched],
+  [t.sources.updated, source.updated],
+  [t.sources.kind, t.sources.kinds[source.evidence_kind] ?? source.evidence_kind],
+  [t.sources.detail, t.sources.detailIs(source.geography, source.time_detail)],
+  [t.sources.fields, source.fields.length ? source.fields.map((f) => f.replaceAll('_', ' ')).join(', ') : t.sources.wholeFile],
+  [t.sources.privacy, t.sources.personal[source.personal_data]],
+];
+---
+
+<Page title={source.title}>
+  <div class="wrap page stack">
+    <h1>{source.title}</h1>
+    <div class="columns">
+      <dl>{facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+      <div class="box">
+        <h2>{t.sources.usedBy}</h2>
+        {bias.length === 0 && <p>{t.sources.names}</p>}
+        <ul>{bias.map((b) => <li><a href={b.href}>{b.title}</a></li>)}</ul>
+        <p><a href={source.url}>{t.sources.open}</a></p>
+      </div>
+    </div>
+    <h2>{t.sources.limits}</h2>
+    {bias.length === 0 && <p>{t.sources.noBias}</p>}
+    {bias.map((b) => <div class="written" set:html={b.html} />)}
+    {
+      (source.notes || source.licence_note) && (
+        <details>
+          <summary>{t.sources.notes}</summary>
+          {source.notes && <p class="small">{source.notes}</p>}
+          {source.licence_note && <p class="small">{t.sources.licence}: {source.licence_note}</p>}
+        </details>
+      )
+    }
+  </div>
+</Page>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px 60px;
+    align-items: start;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding-block: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  dt {
+    font: var(--body-strong);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .box {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    background: var(--wash);
+  }
+
+  .box ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  details p {
+    max-width: 720px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 900px) {
+    .columns,
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

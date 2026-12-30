@@ -1,0 +1,18 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "MethodsResponse",
+ "data": {
+  "methods": [
+   {
+    "pack": "infrastructure",
+    "version": "0.0.0-sample",
+    "updated": "2026-10-05",
+    "status": "draft",
+    "reviewed_by": null,
+    "sources": [
+     "cct_service_requests"
+    ]
+   }
+  ]
+ }
+}

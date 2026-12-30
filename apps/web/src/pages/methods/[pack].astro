@@ -1,0 +1,86 @@
+---
+/** One method page for each topic pack with a methods.md. */
+import '../../styles/written.css';
+import Button from '../../components/Button.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { type Method, methods } from '../../lib/methods';
+import { REPOSITORY } from '../../lib/site';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+
+export const getStaticPaths = async () => (await methods()).map((method) => ({ params: { pack: method.pack }, props: { method } }));
+
+interface Props {
+  method: Method;
+}
+const { method } = Astro.props;
+const version = data.methodVersion(method.pack);
+---
+
+<Page title={method.title}>
+  <div class="wrap page stack">
+    <h1>{method.title}</h1>
+    {
+      version && (
+        <p class="quiet">
+          {t.methods.version(version.version, day(version.updated))}.{' '}
+          {version.reviewed_by ? t.methods.reviewed(version.reviewed_by) : t.methods.notReviewed}.
+        </p>
+      )
+    }
+    <div class="columns">
+      <nav aria-labelledby="contents">
+        <h2 id="contents">{t.methods.onThisPage}</h2>
+        <ul>{method.headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+      <div class="stack">
+        <div class="written" set:html={method.html} />
+        <p class="row" data-no-print>
+          <Button href={method.file} kind="secondary">{t.methods.file}</Button>
+          <Button href={REPOSITORY} kind="secondary">{t.methods.code}</Button>
+        </p>
+      </div>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px 60px;
+  }
+
+  nav h2 {
+    font: var(--body-strong);
+    letter-spacing: 0;
+  }
+
+  nav ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0;
+    list-style: none;
+    font: var(--small);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media print {
+    .columns {
+      display: block;
+    }
+  }
+</style>

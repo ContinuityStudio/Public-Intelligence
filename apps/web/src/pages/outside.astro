@@ -21,6 +21,7 @@ const example = signal ?? (ward && { place_id: ward.id, name: ward.properties.na
     <ul>{t.outside.tips.map((tip) => <li>{tip}</li>)}</ul>
     <SearchField />
     <p><a href={MAP}>{t.outside.map}</a></p>
+    <p><a href="/coverage/">{t.coverage.title}</a></p>
     <h2>{t.outside.ask}</h2>
     <p>{t.outside.askLead}</p>
     <RequestForm placeLabel={t.ask.placeOutside} />

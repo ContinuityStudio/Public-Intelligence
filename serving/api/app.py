@@ -33,8 +33,8 @@ from pi_platform.gazetteer.store import GazetteerError
 from pi_platform.gazetteer.suggest import build_index
 from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
 from pi_platform.taxonomy.schema import load_taxonomy
+from serving.api import about, screens
 from serving.api import models as m
-from serving.api import screens
 from serving.api.comparison import area, comparison, ward_months
 from serving.api.connections import NotReady, connections
 from serving.api.coverage import coverage
@@ -163,6 +163,16 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     def get_corrections(store: StoreDep, limit: Limit = 100, offset: Offset = 0) -> screens.CorrectionsResponse:
         """Published corrections, newest first. Reports from readers are not listed here."""
         return corrections(store, limit, offset)
+
+    @app.get("/sources")
+    def get_sources(store: StoreDep) -> screens.SourcesResponse:
+        """Every source in the registry: who publishes it, its licence, what we read, and when we fetched it."""
+        return about.sources(store)
+
+    @app.get("/methods")
+    def get_methods() -> screens.MethodsResponse:
+        """The method of each topic: its version, and who reviewed it. The text is in the topic's methods.md."""
+        return about.methods()
 
     @app.get("/search")
     def get_search(

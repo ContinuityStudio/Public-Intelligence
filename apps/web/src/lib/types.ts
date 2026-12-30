@@ -100,6 +100,27 @@ export interface Coverage {
   topics: { topic: Topic; covered_places: number; places: number; missing: string[]; requests: number }[];
   rows: { topic_id: string; topic: string; place_id: string; place: string; covered: boolean; missing: string[] }[];
 }
+/** A source of the registry, with what we read from it. */
+export interface SourceDetail extends Source {
+  licence_status: 'allowed' | 'permission_granted' | 'permission_pending' | 'not_reviewed';
+  licence_note: string;
+  legal_basis: string;
+  updated: string;
+  geography: string;
+  time_detail: string;
+  personal_data: 'none' | 'indirect' | 'yes';
+  fields: string[];
+  notes: string;
+  fetched: string | null;
+}
+export interface MethodVersion {
+  pack: string;
+  version: string;
+  updated: string;
+  status: string;
+  reviewed_by: string | null;
+  sources: string[];
+}
 export interface Corrections {
   total: number;
   corrections: { corrected_at: string; claim_id: number; was: string; now: string; reason: string }[];

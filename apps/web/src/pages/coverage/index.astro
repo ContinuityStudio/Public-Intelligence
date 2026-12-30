@@ -1,0 +1,79 @@
+---
+/** What is covered, what is not, and why. The list comes from GET /coverage. */
+import RequestForm from '../../components/RequestForm.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { askPage, MAP, WATER } from '../../lib/site';
+import { t } from '../../strings/en';
+
+const topics = data.topics().toSorted((a, b) => b.covered_places - a.covered_places || b.requests - a.requests || a.topic.label.localeCompare(b.topic.label));
+---
+
+<Page title={t.coverage.title} description={t.coverage.lead}>
+  <div class="wrap page stack">
+    <h1>{t.coverage.title}</h1>
+    <p class="lead">{t.coverage.lead}</p>
+    {topics.length === 0 && <p>{t.coverage.none}</p>}
+    {
+      topics.length > 0 && (
+        <div class="scroll" tabindex="0" role="region" aria-label={t.coverage.title}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t.coverage.topic}</th>
+                <th scope="col">{t.coverage.about}</th>
+                <th scope="col">{t.coverage.status}</th>
+                <th scope="col">{t.coverage.requests}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topics.map(({ topic, covered_places, places, missing, requests }) => (
+                <tr>
+                  <th scope="row">
+                    {topic.topic_id === WATER ? topic.label : <a href={askPage(topic.topic_id)}>{topic.label}</a>}
+                  </th>
+                  <td>{t.topics[topic.topic_id]}</td>
+                  <td>
+                    <strong>{covered_places > 0 ? t.coverage.covered(covered_places, places) : t.coverage.notYet}</strong>
+                    {missing.length > 0 && <p>{t.coverage.why(missing.join('; '))}</p>}
+                    {topic.topic_id === WATER && covered_places > 0 && <p><a href={MAP}>{t.coverage.see}</a></p>}
+                  </td>
+                  <td>{requests}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <h2>{t.coverage.checks}</h2>
+    <ul class="boxes">{t.coverage.five.map((c) => <li><strong>{c.name}</strong><span>{c.means}</span></li>)}</ul>
+    <p>{t.coverage.signed}</p>
+    <h2>{t.coverage.never}</h2>
+    <ul>{t.coverage.nevers.map((text) => <li>{text}</li>)}</ul>
+    {
+      topics.length > 0 && (
+        <>
+          <h2 id="ask">{t.coverage.ask}</h2>
+          <p>{t.ask.why}</p>
+          <RequestForm />
+        </>
+      )
+    }
+  </div>
+</Page>
+
+<style>
+  .scroll {
+    max-height: none;
+  }
+
+  table {
+    width: 100%;
+    min-width: 700px;
+  }
+
+  td:nth-child(3) {
+    width: 40%;
+  }
+</style>

@@ -29,7 +29,7 @@ CARE = [
 GROUPS = [("supply_failure", "No water or low pressure"), ("network_leak", "Leaks"),
           ("water_quality", "Water quality"), ("informal_settlement_water", "Shared taps")]
 YEAR = {"start": "2025-07-01", "end": "2026-06-30"}
-METHOD = "https://example.org/method"
+METHOD = "https://github.com/ContinuityStudio/Public-Intelligence/blob/main/domains/infrastructure/methods.md"
 
 
 def shown(value: float, provisional: bool = False) -> dict[str, Any]:
@@ -306,6 +306,18 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
         "corrections": ("CorrectionsResponse", {"total": 1, "corrections": [
             {"corrected_at": versions[0]["created_at"], "claim_id": 1, "was": versions[1]["text"],
              "now": versions[0]["text"], "reason": versions[0]["reason"]}]}),
+        "sources": ("SourcesResponse", {"sources": [
+            {**SOURCE, "licence_status": "allowed", "licence_note": "Sample note.", "legal_basis": "sample",
+             "updated": "daily", "geography": "ward", "time_detail": "day", "personal_data": "indirect",
+             "fields": ["SampleField", "Ward"], "notes": "Sample note: dates only.",
+             "fetched": "2026-10-05T00:00:00Z"},
+            {**SOURCE, "source_id": "cct_official_suburbs", "title": "Sample source of names", "licence":
+             "sample terms", "licence_status": "permission_pending", "licence_note": "", "legal_basis": "sample",
+             "updated": "not stated", "geography": "suburb", "time_detail": "none", "personal_data": "none",
+             "fields": [], "notes": "", "fetched": None}]}),
+        "methods": ("MethodsResponse", {"methods": [
+            {"pack": "infrastructure", "version": "0.0.0-sample", "updated": "2026-10-05", "status": "draft",
+             "reviewed_by": None, "sources": ["cct_service_requests"]}]}),
         "signals": ("SignalsResponse", {
             "rule": "Sample rule: three settled months in a row outside the expected range.", "note": None,
             "sources": ["City of Cape Town service requests"], "limitations": CARE, "signals": [
