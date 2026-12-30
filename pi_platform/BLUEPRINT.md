@@ -139,7 +139,7 @@ transform/
 | [PLT-19](https://github.com/ContinuityStudio/Public-Intelligence/issues/51) | Knowledge graph v0: schema and builder | `python`, `dbt` | L | PLT-17, PLT-18 | Done |
 | [PLT-20](https://github.com/ContinuityStudio/Public-Intelligence/issues/53) | Graph walk | `python` | M | PLT-19 | Done |
 | [PLT-21](https://github.com/ContinuityStudio/Public-Intelligence/issues/48) | Candidate source store and review CLI | `python` | M | — | Done |
-| [PLT-22](https://github.com/ContinuityStudio/Public-Intelligence/issues/54) | Coverage check and coverage requests | `python` | M | PLT-05, PLT-18, PLT-19 | Open |
+| [PLT-22](https://github.com/ContinuityStudio/Public-Intelligence/issues/54) | Coverage check and coverage requests | `python` | M | PLT-05, PLT-18, PLT-19 | Done |
 | [PLT-23](https://github.com/ContinuityStudio/Public-Intelligence/issues/57) | Search API and audience-lens parity | `python` | L | PLT-06, PLT-20, PLT-22, AI-02 | Open |
 | [AI-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/44) | ai/client.py wrapper with call log | `python` | M | — | Open |
 | [AI-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/55) | Query interpretation (touchpoint G) | `python`, `ai` | M | AI-01, AI-03, PLT-17, PLT-18 | Open |

@@ -9,8 +9,10 @@ from pathlib import Path
 
 from pi_platform import doctor
 from pi_platform.candidates import cli as candidates_cli
+from pi_platform.claims import observations
 from pi_platform.config import warehouse_path
 from pi_platform.contracts import check as contracts
+from pi_platform.coverage import store as coverage
 from pi_platform.gates import check as gates
 from pi_platform.gazetteer import store as gazetteer
 from pi_platform.graph import build as graph
@@ -50,6 +52,15 @@ def main(argv: list[str] | None = None) -> int:
     gr = sub.add_parser("graph", help="build the knowledge graph from the registry, gazetteer, taxonomy and claims")
     gr.add_argument("graph_cmd", choices=["build"])
     gr.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    cl = sub.add_parser("claims", help="create observation claims from the public tables")
+    cl.add_argument("claims_cmd", choices=["build"])
+    cl.add_argument("domain", help="topic pack, for example infrastructure")
+    cl.add_argument("--release", required=True, help="release tag stored on every new claim")
+    cl.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    cov = sub.add_parser("coverage", help="which topic and place pairs meet the coverage bar, and what is missing")
+    cov.add_argument("--place", help="only this place_id")
+    cov.add_argument("--topic", help="only this topic_id")
+    cov.add_argument("--warehouse", help="path to DuckDB warehouse file")
     candidates_cli.add_parser(sub)
     args = p.parse_args(argv)
 
@@ -74,6 +85,10 @@ def main(argv: list[str] | None = None) -> int:
         return taxonomy.run()
     if args.cmd == "graph":
         return _graph(args)
+    if args.cmd == "claims":
+        return _claims(args)
+    if args.cmd == "coverage":
+        return _coverage(args)
     if args.cmd == "candidates":
         return candidates_cli.run(args)
     if args.cmd == "gazetteer":
@@ -108,6 +123,48 @@ def _graph(args: argparse.Namespace) -> int:
         print(f"FAIL {exc}", file=sys.stderr)
         return 2
     print(f"ok  {nodes} node(s), {edges} edge(s)")
+    return 0
+
+
+def _claims(args: argparse.Namespace) -> int:
+    import duckdb
+
+    db = args.warehouse or warehouse_path()
+    if not Path(db).is_file():
+        print(f"FAIL warehouse {db} not found; run the pipeline and dbt first", file=sys.stderr)
+        return 2
+    try:
+        with duckdb.connect(str(db)) as con:
+            done = observations.build(con, args.domain, args.release, list(load_registry()))
+    except (ValueError, OSError, duckdb.Error) as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 2
+    print("ok  " + ", ".join(f"{n} {what}" for what, n in done.items()))
+    return 0
+
+
+def _coverage(args: argparse.Namespace) -> int:
+    import duckdb
+
+    db = args.warehouse or warehouse_path()
+    if not Path(db).is_file():
+        print(f"FAIL warehouse {db} not found; run the pipeline and dbt first", file=sys.stderr)
+        return 2
+    try:
+        with duckdb.connect(str(db), read_only=True) as con:
+            results = coverage.check_all(con, place_id=args.place, topic_id=args.topic)
+    except (coverage.CoverageError, duckdb.Error) as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 2
+    for r in results:
+        print(f"{'covered' if r.covered else 'gap':8} {r.topic_id:24} {r.place_id}")
+    reasons: dict[str, int] = {}
+    for r in results:
+        for m in r.missing:
+            reasons[m] = reasons.get(m, 0) + 1
+    print(f"{sum(r.covered for r in results)} of {len(results)} topic and place pairs are covered")
+    for reason, n in sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"  {n:5} {reason}")
     return 0
 
 
