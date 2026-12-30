@@ -192,6 +192,7 @@ class ExploreMap extends HTMLElement {
     this.one('.says').textContent = this.words[MARKS[marks[at]!] ?? 'missing']!;
     this.one<HTMLAnchorElement>('.answer a').href = `${link.href.baseVal}?kind=${this.kind}`;
     this.one<HTMLAnchorElement>('.linked').href = `${link.href.baseVal}connections/`;
+    this.one<HTMLAnchorElement>('.compare').href = `/compare/?wards=${Number(ward)}&kind=${this.kind}`;
     this.one<HTMLAnchorElement>('.how').href = `${link.href.baseVal}proof/${this.kind.replaceAll('_', '-')}/`;
 
     const top = Math.max(2, ...ratios.map((r) => r ?? 0));

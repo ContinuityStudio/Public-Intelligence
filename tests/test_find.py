@@ -31,7 +31,8 @@ def site(fixture_warehouse, tmp_path, monkeypatch):
     ("electricity", "/ask/electricity/"),
     ("electricity in ward 10 and ward 61", "/ask/electricity/"),
     ("water in Durban", "/outside/"),
-    ("ward 10 and ward 61", "/not-understood/"),
+    ("water in ward 61 and ward 10", "/compare/?wards=10,61"),
+    ("ward 61 and Kommetjie", "/not-understood/"),
     ("qwerty", "/not-understood/"),
     ("", "/not-understood/"),
 ])  # fmt: skip

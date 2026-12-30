@@ -14,7 +14,10 @@ export interface Link {
 }
 
 /** Add a link here when its page exists. The site test fails on a link to a page that is not built. */
-export const HEADER_LINKS: Link[] = [{ href: '/explore/', label: t.nav.explore }];
+export const HEADER_LINKS: Link[] = [
+  { href: '/explore/', label: t.nav.explore },
+  { href: '/compare/', label: t.nav.compare },
+];
 export const FOOTER_LINKS: Link[] = [
   { href: '/report/', label: t.report.title },
   { href: REPOSITORY, label: t.footer.source },
@@ -33,5 +36,6 @@ export const suburbPage = (slug: string): string => `/suburb/${slug}/`;
 /** The one topic that has pages of its own so far. */
 export const WATER = 'water_and_sanitation';
 export const MAP = '/explore/';
+export const comparePage = (code: string): string => `/compare/?wards=${Number(code)}`;
 /** The three-digit code of a ward, from its place_id. */
 export const wardCode = (placeId: string): string => placeId.split(':').at(-1)!;

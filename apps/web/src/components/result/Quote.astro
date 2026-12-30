@@ -1,0 +1,143 @@
+---
+/**
+ * The figures of the page as lines to quote. Each line carries its period, status and source, so that they
+ * stay together when somebody copies it. Every reading view has this part. It starts open for journalists.
+ */
+import * as data from '../../lib/data';
+import type { Headline } from '../../lib/headline';
+import { figurePage, proofPage } from '../../lib/site';
+import type { Claim, Series } from '../../lib/types';
+import { day, month } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  code: string;
+  main: Headline;
+  found: Series;
+  claims: Claim[];
+  open: boolean;
+}
+const { code, main, found, claims, open } = Astro.props;
+const span = (start: string, end: string) => (start === end ? month(start) : t.home.span(month(start), month(end)));
+const publishers = (list: { publisher: string }[]) => [...new Set(list.map((s) => s.publisher))].join(', ');
+const at = (path: string) => new URL(path, Astro.site).href;
+const page = data.figure(code, main.group) ? figurePage(code, main.group) : Astro.url.pathname;
+const lines = [
+  {
+    text: main.text, page, period: span(main.period.start, main.period.end), status: main.status,
+    from: publishers(found.sources), fetched: found.dates.fetched, download: data.figure(code, main.group) ? `${page.slice(0, -1)}.csv` : null,
+  },
+  ...claims.map((c) => {
+    const proof = data.proof(c.claim_id);
+    const own = proof ? proofPage(c.claim_id) : Astro.url.pathname;
+    return {
+      text: c.text, page: own, period: span(c.dates.start, c.dates.end), status: c.epistemic,
+      from: publishers(c.sources), fetched: c.dates.fetched, download: proof?.rows.length ? `${own.slice(0, -1)}.csv` : null,
+    };
+  }),
+].map((line) => ({
+  ...line,
+  cite: [
+    ...(data.MODE === 'public' ? [] : [t.quote.draft]),
+    t.quote.cite(t.status[line.status], line.period, line.from, line.fetched && day(line.fetched)),
+    `${t.siteName}, ${at(line.page)}`,
+  ].join(' '),
+}));
+const files = data.groups().filter(([group]) => data.figure(code, group));
+---
+
+<section aria-labelledby="quote" data-no-print>
+  <h2 id="quote">{t.quote.title}</h2>
+  <details open={open}>
+    <summary>{t.quote.show}</summary>
+    <ul class="lines">
+      {
+        lines.map((line) => (
+          <li>
+            <blockquote>{line.text}</blockquote>
+            <p class="small quiet">{line.cite}</p>
+            <p class="actions">
+              <copy-line data-needs-script hidden data-text={`“${line.text}” ${line.cite}`} data-done={t.quote.copied}>
+                <button type="button">{t.quote.copy}</button>
+                <span role="status" class="small" />
+              </copy-line>
+              {line.download && <a href={line.download} download>{t.quote.csv}</a>}
+              {line.page !== Astro.url.pathname && <a href={line.page} data-proof>{t.result.how}</a>}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      files.length > 0 && (
+        <>
+          <p class="small">{t.quote.files}</p>
+          <ul class="files small">
+            {files.map(([group, label]) => (
+              <li><a href={`${figurePage(code, group).slice(0, -1)}.csv`} download>{label}</a></li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </details>
+</section>
+
+<script>
+  import '../../scripts/copy-line';
+</script>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .lines {
+    margin-block: 14px 24px;
+  }
+
+  .lines li {
+    display: grid;
+    gap: 8px;
+    padding-block: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  blockquote {
+    max-width: 860px;
+    margin: 0;
+    font: var(--lead);
+  }
+
+  .lines p {
+    overflow-wrap: anywhere;
+  }
+
+  .actions,
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+  }
+
+  button {
+    padding: 8px 14px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font: var(--body-strong);
+    cursor: pointer;
+  }
+
+  .files {
+    margin-top: 8px;
+  }
+</style>

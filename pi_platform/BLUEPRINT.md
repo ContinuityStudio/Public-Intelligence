@@ -168,7 +168,7 @@ transform/
 | [PLT-38](https://github.com/ContinuityStudio/Public-Intelligence/issues/114) | Connections: how a finding links to places, sources and institutions | `frontend` | L | PLT-26, PLT-25 | Done |
 | [PLT-39](https://github.com/ContinuityStudio/Public-Intelligence/issues/115) | Proof screen and mistake report | `frontend` | L | PLT-26, PLT-25 | Done |
 | [PLT-40](https://github.com/ContinuityStudio/Public-Intelligence/issues/116) | Screens for when there is no answer | `frontend` | M | PLT-36 | Done |
-| [PLT-41](https://github.com/ContinuityStudio/Public-Intelligence/issues/117) | Journalist view, ward comparison and A4 print page | `frontend` | M | PLT-36, #32 | Open |
+| [PLT-41](https://github.com/ContinuityStudio/Public-Intelligence/issues/117) | Journalist view, ward comparison and A4 print page | `frontend` | M | PLT-36, #32 | Done |
 | [PLT-42](https://github.com/ContinuityStudio/Public-Intelligence/issues/118) | Method, source, corrections, coverage and about pages | `frontend`, `docs` | M | PLT-26 | Open |
 
 ### PLT-01: Boundary vintages and crosswalk

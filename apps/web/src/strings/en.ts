@@ -13,7 +13,7 @@ export const en = {
     preview: 'Draft for review. These figures have not been checked by a reviewer. Do not quote them.',
   },
 
-  nav: { explore: 'Explore', label: 'Main', language: 'English', languageLabel: 'Language:' },
+  nav: { explore: 'Explore', compare: 'Compare wards', label: 'Main', language: 'English', languageLabel: 'Language:' },
   footer: { label: 'About this site', source: 'Source code' },
 
   search: {
@@ -314,6 +314,45 @@ export const en = {
     noProjects: 'We have no record of City projects in this ward yet',
     order: 'Order in time is not proof of cause.',
   },
+
+  quote: {
+    title: 'Lines to quote',
+    show: 'Show the lines, with period, status and source',
+    draft: 'Draft figures. Do not quote.',
+    cite: (status: string, period: string, from: string, fetched: string | null) =>
+      `${status}. Period: ${period}. Source: ${from}${fetched ? `, fetched on ${fetched}` : ''}.`,
+    copy: 'Copy with source',
+    copied: 'Copied',
+    csv: 'Download the figures (CSV)',
+    files: 'Every month as a file (CSV):',
+  },
+
+  compare: {
+    title: 'Compare wards',
+    lead: 'Choose wards and see each one against its own expected level.',
+    add: 'Add a ward',
+    addButton: 'Add',
+    most: 'Up to six wards. Without a choice, every ward is shown.',
+    chosen: 'Chosen wards',
+    remove: 'Remove',
+    note: 'Wards are in number order. This is not a ranking, and no ward is best or worst.',
+    ward: 'Ward',
+    reports: 'Reports',
+    expected: 'Expected',
+    times: 'Times expected',
+    range: 'Likely range',
+    means: 'What it means',
+    between: (low: string, high: string) => `Likely between ${low}x and ${high}x`,
+    how: 'How to read this',
+    reads: [
+      'The thin line marks 1x: as many reports as expected for that ward.',
+      'The bar is the likely range. A ward with few reports has a long bar, because small numbers change more by chance.',
+      'Two wards whose bars overlap may not differ at all.',
+      'A ward outside the expected range is worth a question. The figure does not say why.',
+    ],
+  },
+
+  print: { from: 'From:', on: 'Printed on:', made: 'Page made on:' },
 
   proof: {
     title: 'How we know',

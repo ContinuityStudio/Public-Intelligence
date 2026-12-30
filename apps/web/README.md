@@ -63,6 +63,14 @@ The trend chart (`TrendChart.astro`, with its geometry in `src/lib/trend.ts`) an
 
 `src/pages/explore/index.astro` draws every ward for the latest settled month. `src/scripts/explore-map.ts` changes the kind of report, the month and the ward, and keeps them in the address: `/explore/?kind=network_leak&month=2026-06&ward=87`. The figures come from `GET /ward-months` and are saved as one JSON file for each kind, loaded when a reader chooses it. `src/lib/shade.ts` decides the strength of a colour. It is the same in every month.
 
+## Comparing wards
+
+`/compare/?wards=12,87&kind=network_leak` shows up to six chosen wards. They stay in number order, so the page is never a ranking. Without JavaScript it shows every ward. A search that names two wards or more leads here.
+
+## Lines to quote and print
+
+`Quote.astro` gives the headline and each finding as a line with its period, status, source and address. Every reading view has it, and it starts open for journalists. On paper the colours in `tokens.css` become grey, and the last line has the page address and the date.
+
 ## The ward map
 
 `src/components/WardMap.astro` draws the wards as SVG at build time, without a map library and without tiles. Colour is only for wards outside their own expected range. A small ward can have twice its usual reports by chance, so the ratio alone gives no colour. Hidden counts, missing baselines and provisional months have a pattern. The tints pass the colour-blindness check at the values in `tokens.css`.

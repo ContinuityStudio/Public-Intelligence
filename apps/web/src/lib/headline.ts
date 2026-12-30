@@ -1,6 +1,6 @@
 /** The main finding of a ward, in one sentence. It is made from figures only, and never states a cause. */
 import { t } from '../strings/en';
-import type { Epistemic, MonthPoint, Series, Signals } from './types';
+import type { Epistemic, MonthPoint, Period, Series, Signals } from './types';
 import { month, times, whole } from './words';
 
 export interface Headline {
@@ -9,6 +9,8 @@ export interface Headline {
   note: string;
   /** The kind of report that the page leads with. */
   group: string;
+  /** The months that the sentence and the note are about. */
+  period: Period;
 }
 
 const settled = (points: MonthPoint[]): MonthPoint[] =>
@@ -20,6 +22,11 @@ function total(points: MonthPoint[]): string {
   const shown = cells.flatMap((c) => (c.state === 'shown' ? [c.value] : []));
   return t.result.total(whole(shown.reduce((a, b) => a + b, 0)), cells.length, shown.length < cells.length);
 }
+
+const year = (points: MonthPoint[]): Period => {
+  const months = settled(points).slice(-12);
+  return { start: months[0]?.month ?? points[0]!.month, end: (months.at(-1) ?? points.at(-1)!).month };
+};
 
 /**
  * A ward has a main finding only when the platform's own rule says that a kind of report stands out.
@@ -36,7 +43,7 @@ export function headline(found: Series, signals: Signals | null): Headline | nul
       return line && last ? [{ signal, line, last, far: last.ratio.state === 'shown' ? Math.abs(Math.log(last.ratio.value)) : 0 }] : [];
     })
     .toSorted((a, b) => b.far - a.far);
-  if (!main) return { text: t.result.quiet(name), status: 'reported', note: t.result.quietNote, group: found.series[0]!.measure.measure_group };
+  if (!main) return { text: t.result.quiet(name), status: 'reported', note: t.result.quietNote, group: found.series[0]!.measure.measure_group, period: year(found.series[0]!.months) };
   const { signal, line, last } = main;
   const what = t.result.reports(signal.measure.measure_group, signal.measure.label);
   return {
@@ -47,5 +54,6 @@ export function headline(found: Series, signals: Signals | null): Headline | nul
     status: signal.epistemic,
     note: total(line.months),
     group: signal.measure.measure_group,
+    period: { start: last.month, end: last.month },
   };
 }

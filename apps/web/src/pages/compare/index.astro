@@ -1,0 +1,237 @@
+---
+/**
+ * The wards that a reader chooses, side by side. Wards stay in number order, whatever the figures are, so
+ * this is never a ranking. Without JavaScript the tables show every ward.
+ */
+import Button from '../../components/Button.astro';
+import ReadWithCare from '../../components/ReadWithCare.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { wardCode, wardPage } from '../../lib/site';
+import type { Comparison } from '../../lib/types';
+import { count, month, ratio, reading } from '../../lib/words';
+import { t } from '../../strings/en';
+
+const kinds = data.groups().flatMap(([id, label]) => {
+  const found = data.comparison(id);
+  return found ? [{ id, label, found }] : [];
+});
+const wards = (kinds[0]?.found.wards ?? []).map((w) => ({ number: Number(wardCode(w.place.place_id)), name: w.place.name }));
+const sources = [...new Map(kinds.flatMap((k) => k.found.sources).map((s) => [s.source_id, s])).values()];
+const limitations = [...new Set(kinds.flatMap((k) => k.found.limitations))];
+/** One scale for all rows of a table. A range that goes past the end is cut there. */
+function scale(found: Comparison) {
+  const top = Math.max(2, Math.ceil(Math.max(...found.wards.map((w) => (w.ratio.state === 'shown' ? w.ratio.value : 0)))));
+  return { top, x: (v: number) => +((100 * Math.min(v, top)) / top).toFixed(1) };
+}
+---
+
+<Page title={t.compare.title} description={t.compare.lead}>
+  <div class="wrap page stack">
+    <h1>{t.compare.title}</h1>
+    <p class="lead">{t.compare.lead}</p>
+    {kinds.length === 0 && <p>{t.map.notPublished}</p>}
+    {
+      kinds.length > 0 && (
+        <ward-compare data-remove={t.compare.remove} data-most="6">
+          <div class="controls" data-needs-script hidden data-no-print>
+            <fieldset>
+              <legend>{t.explore.kind}</legend>
+              {kinds.map((k, i) => (
+                <label><input type="radio" name="kind" value={k.id} checked={i === 0} /> {k.label}</label>
+              ))}
+            </fieldset>
+            <form class="field">
+              <label for="add">{t.compare.add}</label>
+              <div class="row">
+                <select id="add">{wards.map((w) => <option value={w.number}>{w.name}</option>)}</select>
+                <Button type="submit">{t.compare.addButton}</Button>
+              </div>
+              <span class="small quiet">{t.compare.most}</span>
+            </form>
+          </div>
+          <ul class="chosen" aria-label={t.compare.chosen} data-no-print />
+          <p class="small quiet">{t.compare.note}</p>
+          {kinds.map(({ id, label, found }) => {
+            const { top, x } = scale(found);
+            return (
+              <div class="kind" data-table={id}>
+                <h2 id={`t-${id}`}>{label}, {month(found.period.end)}</h2>
+                <div class="scroll" tabindex="0" role="region" aria-labelledby={`t-${id}`}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t.compare.ward}</th>
+                        <th scope="col">{t.compare.reports}</th>
+                        <th scope="col">{t.compare.expected}</th>
+                        <th scope="col">{t.compare.times}</th>
+                        <th scope="col" class="wide">
+                          {t.compare.range}
+                          <span class="ends" aria-hidden="true"><i>0</i><i style={`left:${x(1)}%`}>1x</i><i style="left:100%">{top}x</i></span>
+                        </th>
+                        <th scope="col">{t.compare.means}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {found.wards.map((w) => {
+                        const shown = w.ratio.state === 'shown' ? w.ratio.value : null;
+                        return (
+                          <tr data-ward={Number(wardCode(w.place.place_id))}>
+                            <th scope="row"><a href={wardPage(wardCode(w.place.place_id))}>{w.place.name}</a></th>
+                            <td>{count(w.reports)}</td>
+                            <td>{w.expected ?? t.value.missing}</td>
+                            <td>{ratio(w.ratio)}</td>
+                            <td class="wide">
+                              {shown === null ? (
+                                <span class="unverified none">{count(w.ratio)}</span>
+                              ) : (
+                                <span class:list={['bar', w.band]}>
+                                  <i class="one" style={`left:${x(1)}%`} />
+                                  {w.low !== null && w.high !== null && <i class="range" style={`left:${x(w.low)}%;width:${(x(w.high) - x(w.low)).toFixed(1)}%`} />}
+                                  <i class="dot" style={`left:${x(shown)}%`} />
+                                  <span class="aside-text">{w.low !== null && w.high !== null && t.compare.between(w.low.toFixed(1), w.high.toFixed(1))}</span>
+                                </span>
+                              )}
+                            </td>
+                            <td>{reading(w.ratio, w.band)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })}
+        </ward-compare>
+      )
+    }
+    <section>
+      <h2>{t.compare.how}</h2>
+      <ul>{t.compare.reads.map((text) => <li>{text}</li>)}</ul>
+    </section>
+    <ReadWithCare notes={limitations.length ? limitations : undefined} />
+    <p class="small">{sources.map((s) => `${s.title}. ${t.result.published(s.publisher, s.licence)}`).join(' ')}</p>
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/ward-compare';
+</script>
+
+<style>
+  ward-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 60px;
+  }
+
+  fieldset {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0 0 6px;
+    font: var(--body-strong);
+  }
+
+  .row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .chosen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chosen :global(button) {
+    padding: 8px 12px;
+    border: 1px solid var(--ink);
+    background: var(--wash);
+    font: var(--body-strong);
+    cursor: pointer;
+  }
+
+  .chosen:empty {
+    display: none;
+  }
+
+  .kind h2,
+  section h2 {
+    margin-bottom: 14px;
+  }
+
+  .wide {
+    width: 34%;
+    min-width: 200px;
+  }
+
+  .bar,
+  .ends {
+    position: relative;
+    display: block;
+    height: 20px;
+    margin-right: 24px;
+    --mark: var(--ink);
+  }
+
+  .above {
+    --mark: var(--signal);
+  }
+
+  .below {
+    --mark: var(--contrast);
+  }
+
+  .bar i,
+  .ends i {
+    position: absolute;
+    font-style: normal;
+  }
+
+  .ends i {
+    transform: translateX(-50%);
+    color: var(--ink-quiet);
+    font: var(--tiny);
+  }
+
+  .one {
+    top: -8px;
+    bottom: -8px;
+    border-left: 1px solid var(--ink-quiet);
+  }
+
+  .range {
+    top: 9px;
+    border-top: 3px solid var(--mark);
+  }
+
+  .dot {
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--mark);
+  }
+
+  .none {
+    padding: 2px 10px;
+    font: var(--small);
+  }
+</style>
