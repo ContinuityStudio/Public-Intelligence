@@ -1,0 +1,40 @@
+# Published columns of pub.water_fault_trend (INF-15). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: water_fault_trend
+version: 1
+status: draft   # becomes published when the product's gates are signed
+nature: measure
+table: pub.water_fault_trend
+unit_of_analysis: ward
+boundary_set: cct_ward
+boundary_vintage: "2026"
+period_grain: 12 months
+period_columns: [before_from, after_to]
+definition: >
+  Water fault reports per 1,000 residents in the latest 12 settled months against the 12 months
+  before, per 2026 ward and measure group, with 90% intervals. It shows a change in what people
+  reported, not in outages. Counts below 5 are hidden.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: ward_2026, type: str, nullable: false, description: "3-digit 2026 ward code from the report's location, or 'unknown'."}
+  - {name: measure_group, type: str, nullable: false, description: "supply_failure, network_leak, water_quality or informal_settlement_water."}
+  - {name: before_from, type: date, nullable: false, description: "First month of the earlier 12 months."}
+  - {name: before_to, type: date, nullable: false, description: "Last month of the earlier 12 months, by its first day."}
+  - {name: after_from, type: date, nullable: false, description: "First month of the latest 12 settled months."}
+  - {name: after_to, type: date, nullable: false, description: "Last month of the latest 12 settled months, by its first day."}
+  - {name: reports_before, type: bigint, description: Distinct reports in the earlier 12 months. Null when hidden.}
+  - {name: reports_after, type: bigint, description: Distinct reports in the latest 12 months. Null when hidden.}
+  - {name: population, type: double, description: "Estimated residents in 2026: WorldPop scaled to the Stats SA city total."}
+  - {name: per_1000_before, type: double, description: "Reports per 1,000 residents in the earlier 12 months. Null when hidden."}
+  - {name: per_1000_before_low, type: double, description: Low end of the 90% interval for that rate.}
+  - {name: per_1000_before_high, type: double, description: High end of the 90% interval for that rate.}
+  - {name: per_1000_after, type: double, description: "Reports per 1,000 residents in the latest 12 months. Null when hidden."}
+  - {name: per_1000_after_low, type: double, description: Low end of the 90% interval for that rate.}
+  - {name: per_1000_after_high, type: double, description: High end of the 90% interval for that rate.}
+  - {name: change_pct, type: double, description: Change in the rate in percent. Null when either count is hidden.}
+  - {name: direction, type: str, nullable: false, description: "up, down, no_clear_change or too_few_reports. up and down only when the change is larger than chance and holds after adjusting for reports without a known ward."}
+  - {name: known_ward_share_before, type: double, description: Citywide share of reports with a known ward in the earlier 12 months.}
+  - {name: known_ward_share_after, type: double, description: Citywide share of reports with a known ward in the latest 12 months.}
+  - {name: suppressed, type: bool, nullable: false, description: True when a count is hidden.}
+  - {name: confidence, type: str, nullable: false, description: "low when a count is hidden or there are too few reports, otherwise medium. Never high."}

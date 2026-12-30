@@ -51,6 +51,21 @@ def test_indicator_carries_every_required_field(api):
     assert all(r["reports"] is None or r["reports"] >= 5 or r["reports"] == 0 for r in body["rows"])
 
 
+def test_every_public_table_is_served_with_its_nature(api):
+    natures = {c["contract"]: c["nature"] for c in api.get("/indicators").json()}
+    assert natures == {WATER: "measure", "water_fault_trend.v1": "measure", "reporting_intensity.v1": "proxy",
+                       "time_to_complete.v1": "experimental"}
+    for contract, nature in natures.items():
+        body = api.get(f"/indicators/{contract}", params={"place_id": WARD}).json()
+        assert REQUIRED <= set(body) and all(body[f] for f in REQUIRED), contract
+        assert body["rows"] and body["status"] == "draft" and body["nature"] == nature
+        if nature != "measure":
+            assert body["definitions"][0].lower().startswith(nature)
+    trend = "/indicators/water_fault_trend.v1"
+    assert api.get(trend, params={"start": "2026-01-01"}).json()["total"] > 0
+    assert api.get(trend, params={"start": "2027-01-01"}).status_code == 404
+
+
 def test_indicator_filters_and_pages(api):
     everything = api.get(f"/indicators/{WATER}").json()
     page = api.get(f"/indicators/{WATER}", params={"limit": 2, "offset": 1}).json()

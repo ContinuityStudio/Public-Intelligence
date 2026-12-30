@@ -1,0 +1,27 @@
+# Published columns of pub.reporting_intensity (INF-15). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: reporting_intensity
+version: 1
+status: draft   # becomes published when the product's gates are signed
+nature: proxy
+table: pub.reporting_intensity
+unit_of_analysis: ward
+boundary_set: cct_ward
+boundary_vintage: "2026"
+period_grain: month
+definition: >
+  Proxy. How much a ward reports to the City about everything except water, sanitation and
+  electricity faults, per 1,000 residents and month. Read it next to the water rate, never alone: a ward that reports little about everything
+  may be under-reporting water faults too. It does not measure trust, access or service quality.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: ward_2026, type: str, nullable: false, description: "3-digit 2026 ward code from the report's location, or 'unknown'."}
+  - {name: month, type: date, nullable: false, description: First day of the month in which the reports were made.}
+  - {name: reports, type: bigint, description: Distinct reports. Null when hidden.}
+  - {name: per_1000, type: double, description: "Reports per 1,000 residents. Null when hidden, or when the ward is unknown."}
+  - {name: population, type: double, description: "Estimated residents in 2026: WorldPop scaled to the Stats SA city total. Null when the ward is unknown."}
+  - {name: suppressed, type: bool, nullable: false, description: True when the count is hidden.}
+  - {name: label, type: str, nullable: false, description: "Always proxy: it stands in for something we cannot measure."}
+  - {name: is_provisional, type: bool, nullable: false, description: True until three months after the month ended.}
+  - {name: confidence, type: str, nullable: false, description: "low for provisional months and for the unknown ward, otherwise medium. Never high."}

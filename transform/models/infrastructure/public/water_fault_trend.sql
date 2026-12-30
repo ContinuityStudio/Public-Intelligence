@@ -27,6 +27,7 @@ select
     known_ward_share_before,
     known_ward_share_after,
     small_before or small_after as suppressed,
+    case when small_before or small_after or direction = 'too_few_reports' then 'low' else 'medium' end as confidence,
     l._source_ids,
     l._raw_paths,
     {{ transform_run_id() }} as _transform_run_id

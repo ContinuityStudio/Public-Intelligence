@@ -8,6 +8,7 @@ select
     {{ is_small('reports') }} as suppressed,
     label,
     is_provisional,
+    case when is_provisional or ward_2026 = 'unknown' then 'low' else 'medium' end as confidence,
     _source_ids,
     _raw_paths,
     {{ transform_run_id() }} as _transform_run_id
