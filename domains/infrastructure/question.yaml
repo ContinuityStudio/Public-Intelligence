@@ -58,6 +58,7 @@ measures_groups:
   # Codes checked against the live layer on 2026-12-30 (distinct C3_Complaint_Type where the
   # value starts with "WINF" or contains "tandpipe" or "Tap", counted by Work_Center).
   # The last four are older codes that the City's informal settlement water teams also handle.
+  # Stolen shared taps count, unlike stolen meters: residents lose their water point.
   informal_settlement_water:
     - "WINF: Pipe Burst"
     - "WINF: Leak at Main"
