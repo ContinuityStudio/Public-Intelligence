@@ -86,3 +86,14 @@ def test_trend_adds_up_to_the_monthly_counts(con):
     monthly = con.execute("""select sum(reports) from infra.m_water_fault_reports
         where ward_2026 <> 'unknown' and month between '2024-06-01' and '2026-05-01'""").fetchone()[0]
     assert total == monthly > 0
+
+
+def test_expected_range_covers_every_ward_month_and_marks_nothing_in_sparse_wards(con):
+    """The fixture has few reports per ward, so it shows the reasons and no range."""
+    rows = con.execute("""select count(*), count(range_expected), count(band), bool_and(no_band_reason is not null)
+        from pub.water_fault_expected""").fetchone()
+    assert rows[0] > 0 and rows[1:] == (0, 0, True)
+    missing = con.execute("""select count(*) from pub.water_fault_reports r
+        anti join pub.water_fault_expected e using (ward_2026, month, measure_group)
+        where r.ward_2026 <> 'unknown'""").fetchone()[0]
+    assert missing == 0

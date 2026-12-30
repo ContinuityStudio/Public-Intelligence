@@ -1,0 +1,28 @@
+# Published columns of pub.water_fault_expected (INF-16). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: water_fault_expected
+version: 1
+status: draft   # becomes published when the product's gates are signed
+nature: measure
+table: pub.water_fault_expected
+unit_of_analysis: ward
+boundary_set: cct_ward
+boundary_vintage: "2026"
+period_grain: month
+definition: >
+  How many water fault reports would be normal for a 2026 ward, month and measure group, given the
+  usual level of the ward, the season and the share of reports with a known ward. A month outside the
+  range had unusual reporting. That is not proof of an outage, and it says nothing about the cause.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: ward_2026, type: str, nullable: false, description: 3-digit 2026 ward code from the report's location.}
+  - {name: month, type: date, nullable: false, description: First day of the month.}
+  - {name: measure_group, type: str, nullable: false, description: "supply_failure, network_leak, water_quality or informal_settlement_water."}
+  - {name: range_low, type: double, description: Low end of the 99% prediction interval. Null when there is no range.}
+  - {name: range_expected, type: double, description: Number of reports expected for this ward in this month. Null when there is no range.}
+  - {name: range_high, type: double, description: High end of the 99% prediction interval. Null when there is no range.}
+  - {name: band, type: str, description: "above, within or below the range. Null when the month is not compared."}
+  - {name: no_band_reason, type: str, description: "Why the month is not compared: too_few_reports, not_enough_history, provisional or hidden_count."}
+  - {name: is_provisional, type: bool, nullable: false, description: True for months that the City still updates.}
+  - {name: confidence, type: str, nullable: false, description: "low when the month is not compared, otherwise medium. Never high."}
