@@ -133,6 +133,22 @@ These credentials are for local use only. The ports are bound to your own machin
 
 </details>
 
+<details>
+<summary><b>Run the API</b></summary>
+
+<br>
+
+The API serves the warehouse read-only. Build the warehouse first, then:
+
+```bash
+PI_API_PREVIEW=1 uv run uvicorn serving.api.app:create_app --factory
+```
+
+Open <http://localhost:8000/docs>. `PI_API_PREVIEW=1` also shows drafts, which have not passed their
+gates. Never set it on a public server.
+
+</details>
+
 ## Architecture
 
 The platform is built in layers. Each layer is rebuildable from the one before it, so any published

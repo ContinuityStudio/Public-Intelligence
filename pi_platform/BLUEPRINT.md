@@ -118,7 +118,7 @@ transform/
 | [PLT-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/6) | Indicator contract schema and `pi contract-check` | `python` | M | — | Done |
 | [PLT-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/7) | Privacy filter: small-cell suppression | `python`, `dbt` | M | — | Done |
 | [PLT-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/8) | Claims store v1 | `python` | L | — | Done |
-| [PLT-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/9) | Read-only API: indicators, claims, corrections | `python` | L | PLT-03, PLT-05 | Open |
+| [PLT-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/9) | Read-only API: indicators, claims, corrections | `python` | L | PLT-03, PLT-05 | Done |
 | [PLT-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/10) | Web shell: static, light, printable | `frontend` | L | PLT-06 | Open |
 | [PLT-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/11) ⭐ | Schema-change alert for ArcGIS sources | `python` | S | — | Done |
 | [PLT-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/12) ⭐ | Licence allowlist at publish time | `python` | S | — | Done |
