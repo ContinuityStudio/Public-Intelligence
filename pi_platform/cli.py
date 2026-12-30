@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from pi_platform import doctor
 from pi_platform.candidates import cli as candidates_cli
 from pi_platform.config import warehouse_path
 from pi_platform.contracts import check as contracts
@@ -23,6 +24,7 @@ from pi_platform.validation.fields import SchemaChanged
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="pi")
     sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("doctor", help="check your setup: Python, dependencies, dbt, DuckDB extensions, fixtures")
     sub.add_parser("registry-check", help="validate every source registry entry")
     for name in ("fetch", "run"):
         s = sub.add_parser(name, help=f"{name} one source" + (" then stage it" if name == "run" else ""))
@@ -51,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
     candidates_cli.add_parser(sub)
     args = p.parse_args(argv)
 
+    if args.cmd == "doctor":
+        return doctor.run()
     if args.cmd == "registry-check":
         reg = load_registry()
         for sid, spec in reg.items():
