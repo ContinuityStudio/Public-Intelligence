@@ -166,6 +166,7 @@ class Candidate(_Out):
 
     candidate_id: int
     url: str
+    title: str | None
     publisher: str | None
     found_at: datetime
     status: Literal["candidate", "in_review"]

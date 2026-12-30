@@ -194,7 +194,8 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
     view = {"lens": "citizen", "label": "Concerned citizen", "wording": "plain", "open_sections": ["claims"],
             "section_order": ["summary", "claims", "limitations", "conflicts", "sources", "path", "candidates"],
             "always_open": ["limitations"]}
-    candidate = {"candidate_id": 1, "url": "https://example.org/sample-article", "publisher": "Sample publisher",
+    candidate = {"candidate_id": 1, "url": "https://example.org/sample-article", "title": "Sample article",
+                 "publisher": "Sample publisher",
                  "found_at": "2026-06-01T00:00:00Z", "status": "candidate", "label": "found, not yet verified"}
     empty = {"claims": [], "limitations": [], "conflicts": [], "path": {"nodes": [], "edges": []}, "steps": [],
              "summary": None, "presentation": view}

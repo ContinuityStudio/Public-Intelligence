@@ -91,8 +91,12 @@ def open_candidates(con, topics: list[str], places: list[str]) -> list[dict[str,
     """Sources found by earlier searches for the same topic and place. Never the snapshot or the query text."""
     if not has_table(con, "candidates", "candidate_source"):
         return []
+    # The API only reads, so it may meet a store from before titles were kept.
+    titled = con.execute("""select count(*) from information_schema.columns where table_schema = 'candidates'
+                            and table_name = 'candidate_source' and column_name = 'title'""").fetchone()[0]
     cur = con.execute(
-        """select candidate_id, url, publisher, status, first_found_at from candidates.candidate_source s
+        f"""select candidate_id, url, {'title' if titled else 'null as title'}, publisher, status, first_found_at
+           from candidates.candidate_source s
            where list_contains(?::varchar[], status) and exists (
                select 1 from candidates.candidate_query q where q.candidate_id = s.candidate_id
                  and list_contains(?::varchar[], q.resolved_topic)

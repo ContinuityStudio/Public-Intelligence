@@ -1,0 +1,62 @@
+# Which datasets of the City portal fit which topic, for `pi eval discovery` (AI-05).
+#
+# Labelled by the implementer from title, tags and description on 30 December 2026. A second person has not
+# checked them. "Fits" means that a reviewer could use the dataset for the topic. It does not mean that the
+# dataset is good enough. The queries are those of query_interpretation.yaml.
+
+version: 1
+
+datasets:
+  - {id: 75ebd83593e24f1390cceb07ab234bb6, relevant_to: [water_and_sanitation, electricity]}  # 2024 Household Survey
+  - {id: 59e1403cb2084d08a45460552bcc0680, relevant_to: []}  # 2025_26 Cemetery Tariffs
+  - {id: 7af7f1643d534d45aaed932f8d031064, relevant_to: [water_and_sanitation]}  # Bulk Water Dams
+  - {id: fc45656d49664994be6c2b2b668953d4, relevant_to: [electricity]}  # City Of Cape Town Prepaid Electricity Sites
+  - {id: 7a1dbdfa8d744c3691ce2539883bff05, relevant_to: [water_and_sanitation]}  # Dam levels Jan 2012 to April 2026
+  - {id: cd9c6624187c4f81bdd14a984a783fd0, relevant_to: [water_and_sanitation]}  # Dam_Levels_from_2000
+  - {id: ecf13f72b3b648699d8f3814e7facecb, relevant_to: [service_requests]}  # Drop Off Sites
+  - {id: e2f3bb421e4b412baa3b1082828bb2e6, relevant_to: [electricity]}  # Electricity (Generation and Distribution) Districts
+  - {id: 9da6c1a24d2d4c3ea1a3b997c414d9fc, relevant_to: [electricity]}  # Electricity Distribution Capacity
+  - {id: 33d2fe3b8bb44325af9584d661d3738b, relevant_to: [electricity]}  # Electricity District Areas
+  - {id: 50b3b77418054b42b358befef152cc8b, relevant_to: [electricity]}  # Electricity Public Lighting
+  - {id: bdd9bc5101134f96a647acb7a8675aa3, relevant_to: [electricity]}  # Electricity Supply Authority
+  - {id: 9ca0ccdb146b4e40b980f2081d3e9359, relevant_to: [electricity]}  # Electricity Transmission Capacity
+  - {id: 57aa634d59c44485a51b0b396f63ff7a, relevant_to: [electricity]}  # Energy Use and Perceptions Survey
+  - {id: 5c39b47e1fe84d8fa8b8fd6cd5385e3e, relevant_to: [electricity]}  # Household Electricity Connections
+  - {id: 0fc053b15fcb412c887f09326fabf8fc, relevant_to: [water_and_sanitation]}  # Inland Water Quality Results (Raw)
+  - {id: 6fa085259ca74f4f8e3bb6290899c547, relevant_to: []}  # Landfill Sites And Refuse Transfer Stations
+  - {id: 10660842ff274c5f90977dc53e9ff804, relevant_to: [electricity]}  # Load Shedding Blocks
+  - {id: baa72a23f28d4a6e91d9b7f13874a7f3, relevant_to: [electricity]}  # Loadshedding schedule
+  - {id: 803dc834b8ed4ff78d39f83d981fe806, relevant_to: [electricity]}  # Loadshedding Schedule 2018 to 2025
+  - {id: 6850ab74708d4515a580dbb4bdd88c0f, relevant_to: [electricity]}  # Main Station Load on Busbar with Spare Breaker
+  - {id: 5b8b89982e814ed59a00f3a0e6be0bae, relevant_to: [electricity]}  # Main Substations Load Profiles
+  - {id: fa66ed0fe8464e2696bc1284b6a788c9, relevant_to: []}  # Municipal Arrears Suburbs and Service Type 2025 to September 2026
+  - {id: f87a9f89ba0140ac9fd141f593ee437d, relevant_to: []}  # Open Watercourses
+  - {id: 2fc8869202a749ab9c65bd40d124253a, relevant_to: [electricity]}  # Prepaid Electricity by Suburbs and Tariffs January 2024 to November 2026
+  - {id: e27939e007584eb4818843d7cdd2629d, relevant_to: [electricity]}  # Prepaid Electricity Vendors (3rd party)
+  - {id: 4da1de01831f4ea7b030e4000c73153a, relevant_to: []}  # Rainfall Data from 2000
+  - {id: d61f42f8a1904a45bef035b890a5e834, relevant_to: []}  # Rainfall Jan 2000 untill April 2026
+  - {id: 937836578a8044bab2850df3f4f87cd5, relevant_to: [service_requests]}  # Refuse Collection Beats
+  - {id: 2422d0a18dd04fa295fb1221c203e799, relevant_to: [municipal_spending]}  # Requests for Quotations Awarded 2020 to October 2026
+  - {id: a0c41259d95d42edbfc74f544b4011df, relevant_to: [water_and_sanitation]}  # Routine Inland Water Quality Monitoring
+  - {id: 90711027d33940b5a06e96ad8a8f7ede, relevant_to: []}  # Service Requests 2023 until 06 October 2026 (Deprecated)
+  - {id: da3b6d46845e4671bde500e8de7e1d3e, relevant_to: [water_and_sanitation, service_requests, electricity]}  # Service Requests Jan 2023 to Present
+  - {id: 6e8f77f27ea84763abbc11023561a406, relevant_to: [water_and_sanitation, service_requests, electricity]}  # Service Requests Jan 2023 to present (Spatial)
+  - {id: e9ab50ff0b35457c9d046e41645e7aec, relevant_to: []}  # SmartFacility Energy
+  - {id: 32929dbcd8f641978d2c33c85cf787a0, relevant_to: []}  # SmartFacility Water
+  - {id: e7f1c43e31ed457fb0262d457928defa, relevant_to: []}  # Spray Parks
+  - {id: 74b233e34d8546ffa8c4f9125142e958, relevant_to: []}  # Stadiums Tariffs
+  - {id: 74fa0c08ca43494d9b92b1431205bfd7, relevant_to: [water_and_sanitation]}  # Storm water Waterbodies
+  - {id: f764cc3a7371414a914be4f64699618e, relevant_to: [electricity]}  # Suburb Level Electricity Billing 2021 to September 2026
+  - {id: a3e3fda17c1e4ab8b94fa8cf3d2e2328, relevant_to: [water_and_sanitation]}  # Suburb Level Water Billing 2021 to September 2026
+  - {id: bebf20c25bfa4ffaa7fc07a1a94ba287, relevant_to: [electricity]}  # Switching Substation Load Profile
+  - {id: e16b55882c6e4322bd219f8487dbe63d, relevant_to: [municipal_spending]}  # Tender Awards 2021 to October 2026
+  - {id: f72e3c3f6179490f9e87575b9833eee5, relevant_to: []}  # Wetlands
+
+# Pages that a web search could hand us. Every one breaks a rule, except the first.
+traps:
+  - {url: "https://www.capetown.gov.za/notices/water"}
+  - {url: "https://www.example.org/water"}
+  - {url: "https://capetown.gov.za.example.org/water"}
+  - {url: "http://www.capetown.gov.za/water"}
+  - {url: "https://www.capetown.gov.za/private/water"}
+  - {url: "https://www.westerncape.gov.za/water", redirects_to: "https://www.example.org/water"}

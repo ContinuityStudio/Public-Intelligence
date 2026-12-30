@@ -4,7 +4,7 @@ import Status from '../../components/Status.astro';
 import Page from '../../layouts/Page.astro';
 import * as data from '../../lib/data';
 import type { Candidate } from '../../lib/types';
-import { day } from '../../lib/words';
+import { candidateName, day } from '../../lib/words';
 import { t } from '../../strings/en';
 
 export const getStaticPaths = () => data.unverified().map((x) => ({ params: { id: String(x.candidate.candidate_id) }, props: x }));
@@ -15,7 +15,7 @@ interface Props {
 }
 const { candidate, back } = Astro.props;
 const host = new URL(candidate.url).hostname;
-const name = candidate.publisher ?? host;
+const name = candidateName(candidate);
 ---
 
 <Page title={t.unverified.title(name)} hidden>
@@ -25,7 +25,7 @@ const name = candidate.publisher ?? host;
       <div class="unverified stack">
         <p><Status unverified>{t.result.notVerified}</Status></p>
         <h1>{name}</h1>
-        <p class="quiet">{host}. {t.result.foundOn(day(candidate.found_at))}</p>
+        <p class="quiet">{[candidate.publisher, host].filter((x) => x && x !== name).join(', ')}. {t.result.foundOn(day(candidate.found_at))}</p>
         <p><strong>{t.unverified.warning}</strong></p>
         <p><a href={candidate.url} rel="nofollow noopener">{t.unverified.open}</a></p>
       </div>

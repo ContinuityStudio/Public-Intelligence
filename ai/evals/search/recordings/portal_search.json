@@ -1,0 +1,1548 @@
+{
+ "origin": "live",
+ "recorded_on": "2026-12-30",
+ "source": "https://odp-cctegis.opendata.arcgis.com",
+ "note": "Search answers of the City portal, cut to the fields that the code reads. \"service requests\" is missing, because the portal did not answer it in time on three tries.",
+ "answers": {
+  "water": [
+   {
+    "id": "0fc053b15fcb412c887f09326fabf8fc",
+    "properties": {
+     "title": "Inland Water Quality Results (Raw)",
+     "tags": [
+      "basic services and infrastructure",
+      "water",
+      "water quality"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_12/FeatureServer/12",
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "a3e3fda17c1e4ab8b94fa8cf3d2e2328",
+    "properties": {
+     "title": "Suburb Level Water Billing 2021 to September 2026",
+     "tags": [
+      "bill",
+      "billing",
+      "tariff",
+      "Tariffs",
+      "urban analytics",
+      "urban analysis",
+      "neighborhood",
+      "suburb",
+      "Official Suburbs",
+      "amount",
+      "billing class",
+      "quantity",
+      "accounts",
+      "account",
+      "consumption",
+      "billed amount",
+      "customers",
+      "clients",
+      "business partner",
+      "commercial",
+      "domestic",
+      "Electricity Billing 2021 to 2026",
+      "Basic services and infrastructure",
+      "water demand",
+      "Water consumption",
+      "Rainfall Data from 2000",
+      "Dam Levels from 2012",
+      "Municipal Arrears Suburbs and Service Type 2025 to 2026",
+      "Suburb Level Electricity Billing 2021 to March 2026",
+      "Municipal_Arrears_Suburbs_and_Service_Type_2025_to_Mar2026",
+      "Municipal_Arrears_Suburbs_and_Service_Type_2025_to_Mar2026"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Suburb_Level_Water_Billing_2021_to_March_2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "a0c41259d95d42edbfc74f544b4011df",
+    "properties": {
+     "title": "Routine Inland Water Quality Monitoring",
+     "tags": [
+      "Basic services and infrastructure",
+      "water quality",
+      "sample result",
+      "the Water and Sanitation Portfolio Committee",
+      "monthly water quality report",
+      "Escherichia coli (E.coli)",
+      "Routine Inland Water Quality Monitoring"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_12/FeatureServer/1",
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' style='color:rgb(0, 94, 149); text-decoration:underline; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:17px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; text-align:start; text-indent:0px; text-transform:none; word-spacing:0px; background-color:rgb(255, 255, 255);' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "74fa0c08ca43494d9b92b1431205bfd7",
+    "properties": {
+     "title": "Storm water Waterbodies",
+     "tags": [
+      "Stormwater Waterbodies",
+      "stormwater",
+      "waterbodies",
+      "Biota",
+      "natural resources & the environment",
+      "environmental resource management",
+      "water bodies"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_3/FeatureServer/16",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "32929dbcd8f641978d2c33c85cf787a0",
+    "properties": {
+     "title": "SmartFacility Water",
+     "tags": [
+      "Water",
+      "basic services and infrastructure",
+      "SmartFacility"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_10/FeatureServer/14",
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "7af7f1643d534d45aaed932f8d031064",
+    "properties": {
+     "title": "Bulk Water Dams",
+     "tags": [
+      "Bulk Water Dams",
+      "basic services and infrastructure",
+      "water"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_7/FeatureServer/22",
+     "licenseInfo": "<div><br /></div><div><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></div>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "4da1de01831f4ea7b030e4000c73153a",
+    "properties": {
+     "title": "Rainfall Data from 2000",
+     "tags": [
+      "basic services and infrastructure",
+      "Rainfall",
+      "water",
+      "Annual Rainfall",
+      "Monthly Rainfall",
+      "rain gauge",
+      "Rainfall collected",
+      "Weekly Rainfall",
+      "WTP Rainfall",
+      "Water Billing 2021 to 2026"
+     ],
+     "url": null,
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "CSV"
+    }
+   },
+   {
+    "id": "cd9c6624187c4f81bdd14a984a783fd0",
+    "properties": {
+     "title": "Dam_Levels_from_2000",
+     "tags": [
+      "water",
+      "rain",
+      "consumption",
+      "drought",
+      "Rainfall",
+      "2000",
+      "2026",
+      "urban analysis",
+      "urban analytics",
+      "basic services and infrastructure",
+      "Public Service Infrastructure National Roads",
+      "water supply",
+      "data analysis",
+      "statistics"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Dam_Levels_from_2000/FeatureServer",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "fa66ed0fe8464e2696bc1284b6a788c9",
+    "properties": {
+     "title": "Municipal Arrears Suburbs and Service Type 2025 to September 2026",
+     "tags": [
+      "finance",
+      "municipal",
+      "arrears",
+      "Municipal Arrears",
+      "API",
+      "programmatic access",
+      "machine readable",
+      "2024",
+      "2025",
+      "urban analytics",
+      "analysis",
+      "2000",
+      "urban analysis",
+      "Municipal Arrears for Subcouncils",
+      "Water Billing 2021 to 2026",
+      "Electricity Billing 2021 to 2026",
+      "Suburb Level Water Billing 2021 to March 2026",
+      "Suburb Level Electricity Billing 2021 to March 2026"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Municipal_Arrears_Suburbs_and_Service_Type_2025_to_Mar2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "7a1dbdfa8d744c3691ce2539883bff05",
+    "properties": {
+     "title": "Dam levels Jan 2012 to April 2026",
+     "tags": [
+      "basic services and infrastructure",
+      "Environment",
+      "dam",
+      "levels",
+      "dam levels",
+      "water",
+      "Water Billing 2021 to 2026",
+      "Rainfall",
+      "water demand",
+      "demand",
+      "consumption",
+      "water consumption"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_13/FeatureServer/13",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "6e8f77f27ea84763abbc11023561a406",
+    "properties": {
+     "title": "Service Requests Jan 2023 to present (Spatial)",
+     "tags": [
+      "issues",
+      "statistics",
+      "urban analytics",
+      "urban analysis",
+      "complaints",
+      "queries",
+      "potholes",
+      "pothole",
+      "flood",
+      "stormwater",
+      "animal",
+      "tree",
+      "dog",
+      "cat",
+      "bin",
+      "electricity",
+      "road",
+      "street",
+      "fire",
+      "water",
+      "dumping",
+      "illegal",
+      "dirt",
+      "dirty",
+      "c3",
+      "sap",
+      "notifications",
+      "open data",
+      "service requests",
+      "automated",
+      "C3 Notifications",
+      "C3 Complaints",
+      "City of Cape Town",
+      "CoCT",
+      "cctgis",
+      "c3_pipeline",
+      "deduplicated",
+      "cleaned",
+      "municipal services",
+      "service delivery",
+      "refuse",
+      "sanitation",
+      "roads",
+      "parks",
+      "health",
+      "law enforcement",
+      "customer relations",
+      "2023",
+      "work center",
+      "suburb",
+      "ward",
+      "sub-council",
+      "2024",
+      "2025",
+      "2026",
+      "Jan 2023 to Present",
+      "arcgis online",
+      "governance",
+      "pipeline output",
+      "no duplicates",
+      "verified"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/service_requests_2023_01_02_spatial/FeatureServer",
+     "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; word-spacing:0px;'>https://www.capetown.gov.za/General/Terms-of-use-open-data</span></span></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "75ebd83593e24f1390cceb07ab234bb6",
+    "properties": {
+     "title": "2024 Household Survey",
+     "tags": [
+      "2025",
+      "sample result",
+      "Questionnaire",
+      "survey",
+      "sample",
+      "sample size",
+      "Suburb",
+      "household",
+      "classification",
+      "Energy",
+      "household head",
+      "children",
+      "age",
+      "race",
+      "gender",
+      "water",
+      "appliances",
+      "electricity",
+      "transport",
+      "building",
+      "house",
+      "structure",
+      "internet",
+      "mobile phone",
+      "Demographics",
+      "Population Estimates 2025 (Suburb Level)"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/2024_Household_Survey/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "f764cc3a7371414a914be4f64699618e",
+    "properties": {
+     "title": "Suburb Level Electricity Billing 2021 to September 2026",
+     "tags": [
+      "Electricity Billing",
+      "bill",
+      "billing",
+      "electricity",
+      "tariff",
+      "Tariffs",
+      "urban analytics",
+      "urban analysis",
+      "neighborhood",
+      "suburb",
+      "Official Suburbs",
+      "amount",
+      "kilowatt",
+      "kiolwatt hour",
+      "billing class",
+      "quantity",
+      "accounts",
+      "account",
+      "consumption",
+      "Electricity consumption (kWh)",
+      "billed amount",
+      "customers",
+      "clients",
+      "business partner",
+      "commercial",
+      "domestic",
+      "unmetered",
+      "metered",
+      "not assigned",
+      "industrial",
+      "charge",
+      "charges",
+      "departmental",
+      "Water Billing 2021 to 2026",
+      "Basic services and infrastructure",
+      "Municipal Arrears Suburbs and Service Type 2025 to 2026",
+      "Suburb Level Water Billing 2021 to March 2026"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Suburb_Level_Electricity_Billing_2021_to_March_2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "57aa634d59c44485a51b0b396f63ff7a",
+    "properties": {
+     "title": "Energy Use and Perceptions Survey",
+     "tags": [
+      "Energy used for cooking",
+      "heating",
+      "lighting",
+      "Suburb",
+      "Income",
+      "Demographics",
+      "Water heating",
+      "Cooling",
+      "Electronic device charging",
+      "Energy appliances",
+      "demography and statistics",
+      "urban analytics",
+      "urban analysis"
+     ],
+     "url": null,
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "CSV"
+    }
+   },
+   {
+    "id": "90711027d33940b5a06e96ad8a8f7ede",
+    "properties": {
+     "title": "Service Requests 2023 until  06 October 2026 (Deprecated)",
+     "tags": [
+      "statistics",
+      "urban analytics",
+      "urban analysis",
+      "issues",
+      "complaints",
+      "queries",
+      "potholes",
+      "pothole",
+      "stormwater",
+      "flood",
+      "tree",
+      "animal",
+      "dog",
+      "cat",
+      "bin",
+      "road",
+      "street",
+      "electricity",
+      "water",
+      "fire",
+      "dumping",
+      "illegal",
+      "dirt",
+      "dirty"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Service_Requests_2023_until_20_May_2026/FeatureServer",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>https://www.capetown.gov.za/General/Terms-of-use-open-data</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "da3b6d46845e4671bde500e8de7e1d3e",
+    "properties": {
+     "title": "Service Requests Jan 2023 to Present",
+     "tags": [
+      "Service Requests",
+      "C3",
+      "C3 Notifications",
+      "C3 Complaints",
+      "City of Cape Town",
+      "CoCT",
+      "cctgis",
+      "c3_pipeline",
+      "deduplicated",
+      "cleaned",
+      "notifications",
+      "service delivery",
+      "complaints",
+      "municipal services",
+      "water",
+      "electricity",
+      "sanitation",
+      "roads",
+      "refuse",
+      "parks",
+      "health",
+      "law enforcement",
+      "customer relations",
+      "work center",
+      "suburb",
+      "ward",
+      "sub-council",
+      "2023",
+      "2024",
+      "2025",
+      "2026",
+      "Jan 2023 to Present",
+      "arcgis online",
+      "open data",
+      "governance",
+      "pipeline output",
+      "verified",
+      "no duplicates",
+      "issues",
+      "queries",
+      "statistics",
+      "urban analytics",
+      "urban analysis",
+      "potholes",
+      "pothole",
+      "flood",
+      "animal",
+      "stormwater",
+      "dog",
+      "tree",
+      "cat",
+      "bin",
+      "fire",
+      "road",
+      "street",
+      "dumping",
+      "illegal",
+      "dirt",
+      "dirty",
+      "automated",
+      "sap"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/schema_jan2023_iso/FeatureServer",
+     "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; word-spacing:0px;'>https://www.capetown.gov.za/General/Terms-of-use-open-data</span></span></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "d61f42f8a1904a45bef035b890a5e834",
+    "properties": {
+     "title": "Rainfall  Jan 2000 untill April 2026",
+     "tags": [
+      "basic services and infrastructure",
+      "Rainfall",
+      "Annual Rainfall",
+      "water",
+      "Monthly Rainfall",
+      "rain gauge",
+      "Rainfall collected",
+      "Weekly Rainfall",
+      "WTP Rainfall",
+      "Water Billing 2021 t"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_13/FeatureServer/14",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "f72e3c3f6179490f9e87575b9833eee5",
+    "properties": {
+     "title": "Wetlands",
+     "tags": [
+      "Wetlands",
+      "inland waters",
+      "Biodiversity network",
+      "Biota",
+      "natural resources & the environment",
+      "environmental resource management"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_3/FeatureServer/15",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p style='background:white;'><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "f87a9f89ba0140ac9fd141f593ee437d",
+    "properties": {
+     "title": "Open Watercourses",
+     "tags": [
+      "Open Watercourse",
+      "natural resources & the environment",
+      "Biota",
+      "Environment",
+      "environmental resource management",
+      "stormwater",
+      "owc"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_3/FeatureServer/8",
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "e7f1c43e31ed457fb0262d457928defa",
+    "properties": {
+     "title": "Spray Parks",
+     "tags": [
+      "community services",
+      "spray park",
+      "City of Cape Town"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_13/FeatureServer/8",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   }
+  ],
+  "electricity": [
+   {
+    "id": "f764cc3a7371414a914be4f64699618e",
+    "properties": {
+     "title": "Suburb Level Electricity Billing 2021 to September 2026",
+     "tags": [
+      "Electricity Billing",
+      "bill",
+      "billing",
+      "electricity",
+      "tariff",
+      "Tariffs",
+      "urban analytics",
+      "urban analysis",
+      "neighborhood",
+      "suburb",
+      "Official Suburbs",
+      "amount",
+      "kilowatt",
+      "kiolwatt hour",
+      "billing class",
+      "quantity",
+      "accounts",
+      "account",
+      "consumption",
+      "Electricity consumption (kWh)",
+      "billed amount",
+      "customers",
+      "clients",
+      "business partner",
+      "commercial",
+      "domestic",
+      "unmetered",
+      "metered",
+      "not assigned",
+      "industrial",
+      "charge",
+      "charges",
+      "departmental",
+      "Water Billing 2021 to 2026",
+      "Basic services and infrastructure",
+      "Municipal Arrears Suburbs and Service Type 2025 to 2026",
+      "Suburb Level Water Billing 2021 to March 2026"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Suburb_Level_Electricity_Billing_2021_to_March_2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "5c39b47e1fe84d8fa8b8fd6cd5385e3e",
+    "properties": {
+     "title": "Household Electricity Connections",
+     "tags": [
+      "basic services and infrastructure",
+      "household",
+      "electricity",
+      "connections"
+     ],
+     "url": null,
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "CSV"
+    }
+   },
+   {
+    "id": "2fc8869202a749ab9c65bd40d124253a",
+    "properties": {
+     "title": "Prepaid Electricity by Suburbs and Tariffs January 2024 to November 2026",
+     "tags": [
+      "basic services and infrastructure",
+      "Communications and Utilities",
+      "electricity",
+      "prepaid",
+      "suburbs",
+      "urban analysis",
+      "urban analytics",
+      "City Of Cape Town Prepaid Electricity Sites",
+      "Prepaid Electricity Vendors (3rd party)"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Prepaid_Electricity_by_Suburbs_and_Tariffs_January_2024_to_February_2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "33d2fe3b8bb44325af9584d661d3738b",
+    "properties": {
+     "title": "Electricity District Areas",
+     "tags": [
+      "Electricity District Areas",
+      "electricity",
+      "Electricity Service Region",
+      "basic services and infrastructure"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/2",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br />&nbsp;</p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "9da6c1a24d2d4c3ea1a3b997c414d9fc",
+    "properties": {
+     "title": "Electricity Distribution Capacity",
+     "tags": [
+      "Basic services and infrastructure",
+      "Electricity Distribution",
+      "electricity capacity",
+      "The voltage level",
+      "spare breakers",
+      "network capacity",
+      "Switching Substation Load Profile",
+      "Main Substations Load Profiles"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_12/FeatureServer/37",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br />&nbsp;</p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "e2f3bb421e4b412baa3b1082828bb2e6",
+    "properties": {
+     "title": "Electricity (Generation and Distribution) Districts",
+     "tags": [
+      "Electricity Generation and Distribution Districts",
+      "electricity",
+      "Electricity Service Region",
+      "Communications and Utilities",
+      "basic services and infrastructure"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/0",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p style='margin:0cm 0cm 8pt;'><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "bdd9bc5101134f96a647acb7a8675aa3",
+    "properties": {
+     "title": "Electricity Supply Authority",
+     "tags": [
+      "Electricity Supply Authority",
+      "basic services and infrastructure",
+      "Communications and Utilities",
+      "supply",
+      "electricity"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/3",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p style='margin: 0cm 0cm 8pt;'><span style='color: rgb(76, 76, 76); line-height: 107%; font-family: &quot;Avenir Next&quot;; font-size: 10pt; mso-bidi-font-family: Arial; mso-ansi-language: EN-ZA;'>Whilst every effort is made to ensure the accuracy of information,</span><span style='color: rgb(76, 76, 76); line-height: 107%; font-family: &quot;Arial&quot;,sans-serif; font-size: 10pt; mso-ansi-language: EN-ZA;'> the Information and Knowledge\nManagement Department and the City of Cape Town make no warranties as to the\ncorrectness of the information supplied.<br />\n<br />\nThe information provided on the website is provided by the respective custodian\ndepartments, are of general nature only and does not constitute professional\nadvice. Persons relying on this information do so entirely at their own risk.<br />\n<br />\nThe City of Cape Town will not be liable for any claims whatsoever, whether for\ndamages or otherwise, directly or indirectly, attributable to the use of and/or\nreliance on information or links provided on this website.<br />\n<br />\nAccess and use of this website constitutes acceptance of these terms and\nconditions of use and is furthermore subject to the City of Cape Town’s\nDisclaimer Notice/s.</span></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "9ca0ccdb146b4e40b980f2081d3e9359",
+    "properties": {
+     "title": "Electricity Transmission Capacity",
+     "tags": [
+      "Basic services and infrastructure",
+      "switching station",
+      "Electricity",
+      "Transmission",
+      "capacity",
+      "Commercial operation",
+      "kiloVolt.",
+      "spare breakers",
+      "network capacity",
+      "Main Substations Load Profiles",
+      "Switching Substation Load Profile",
+      "Electricity Distribution Capacity"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_12/FeatureServer/36",
+     "licenseInfo": "<p><a target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br />&nbsp;</p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "5b8b89982e814ed59a00f3a0e6be0bae",
+    "properties": {
+     "title": "Main Substations Load Profiles",
+     "tags": [
+      "Electricity Load Profile",
+      "Switching Substation Load Profile",
+      "profile",
+      "electricity",
+      "Load profile",
+      "2020",
+      "urban analytics",
+      "urban analysis",
+      "2022",
+      "2023",
+      "2024",
+      "load",
+      "statistics",
+      "basic services and infrastructure",
+      "electrical demand",
+      "electrical load",
+      "electrical capacity",
+      "MVA",
+      "AMPS",
+      "intake points",
+      "Electricity Distribution Capacity",
+      "Electricity Transmission Capacity"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Main_Substations_Load_Profiles/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:17px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "baa72a23f28d4a6e91d9b7f13874a7f3",
+    "properties": {
+     "title": "Loadshedding schedule",
+     "tags": [
+      "basic services and infrastructure",
+      "Communications and Utilities",
+      "electricity",
+      "loadshedding"
+     ],
+     "url": null,
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "CSV"
+    }
+   },
+   {
+    "id": "fc45656d49664994be6c2b2b668953d4",
+    "properties": {
+     "title": "City Of Cape Town Prepaid Electricity Sites",
+     "tags": [
+      "Prepaid Electricity by Suburbs and Tariffs January 2024 to February 2026",
+      "vendor",
+      "site",
+      "buy",
+      "electricity",
+      "prepaid",
+      "energy",
+      "urban analysis",
+      "urban analytics",
+      "Prepaid Electricity Vendors (3rd party)"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/City_Of_Cape_Town_Prepaid_Electricity_Sites/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "e27939e007584eb4818843d7cdd2629d",
+    "properties": {
+     "title": "Prepaid Electricity Vendors (3rd party)",
+     "tags": [
+      "Prepaid Electricity by Suburbs and Tariffs January 2024 to February 2026",
+      "vendor",
+      "site",
+      "buy",
+      "electricity",
+      "prepaid",
+      "energy",
+      "urban analysis",
+      "urban analytics",
+      "City Of Cape Town Prepaid Electricity Sites"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Prepaid_Electricity_Vendors_(3rd_party)/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "50b3b77418054b42b358befef152cc8b",
+    "properties": {
+     "title": "Electricity Public Lighting",
+     "tags": [
+      "Electricity Public Lighting",
+      "basic services and infrastructure",
+      "electricity",
+      "Communications and Utilities"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/1",
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "bebf20c25bfa4ffaa7fc07a1a94ba287",
+    "properties": {
+     "title": "Switching Substation Load Profile",
+     "tags": [
+      "Electricity Load Profile",
+      "profile",
+      "electricity",
+      "Load profile",
+      "2020",
+      "urban analytics",
+      "urban analysis",
+      "2022",
+      "2023",
+      "2024",
+      "load",
+      "statistics",
+      "basic services and infrastructure",
+      "electrical demand",
+      "electrical load",
+      "electrical capacity",
+      "MVA",
+      "AMPS",
+      "intake points",
+      "Switching Substation Load Profile",
+      "Main Substations Load Profiles",
+      "Electricity Distribution Capacity",
+      "Electricity Transmission Capacity"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Switching_Substation_Load_Profile/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:17px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "fa66ed0fe8464e2696bc1284b6a788c9",
+    "properties": {
+     "title": "Municipal Arrears Suburbs and Service Type 2025 to September 2026",
+     "tags": [
+      "finance",
+      "municipal",
+      "arrears",
+      "Municipal Arrears",
+      "API",
+      "programmatic access",
+      "machine readable",
+      "2024",
+      "2025",
+      "urban analytics",
+      "analysis",
+      "2000",
+      "urban analysis",
+      "Municipal Arrears for Subcouncils",
+      "Water Billing 2021 to 2026",
+      "Electricity Billing 2021 to 2026",
+      "Suburb Level Water Billing 2021 to March 2026",
+      "Suburb Level Electricity Billing 2021 to March 2026"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Municipal_Arrears_Suburbs_and_Service_Type_2025_to_Mar2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "e9ab50ff0b35457c9d046e41645e7aec",
+    "properties": {
+     "title": "SmartFacility Energy",
+     "tags": [
+      "Energy",
+      "electricity",
+      "basic services and infrastructure",
+      "SmartFacility"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_10/FeatureServer/12",
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "6850ab74708d4515a580dbb4bdd88c0f",
+    "properties": {
+     "title": "Main Station  Load on Busbar with Spare Breaker",
+     "tags": [
+      "Electricity Load Profile",
+      "profile",
+      "electricity",
+      "Load profile",
+      "2020",
+      "urban analytics",
+      "urban analysis",
+      "2022",
+      "2023",
+      "2024",
+      "load",
+      "statistics",
+      "basic services and infrastructure",
+      "electrical demand",
+      "electrical load",
+      "electrical capacity",
+      "MVA",
+      "AMPS",
+      "intake points",
+      "Switching Substation Load Profile",
+      "Main Substations Load Profiles"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Main_Station_Load_on_Busbar_with_Spare_Breaker/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "6e8f77f27ea84763abbc11023561a406",
+    "properties": {
+     "title": "Service Requests Jan 2023 to present (Spatial)",
+     "tags": [
+      "issues",
+      "statistics",
+      "urban analytics",
+      "urban analysis",
+      "complaints",
+      "queries",
+      "potholes",
+      "pothole",
+      "flood",
+      "stormwater",
+      "animal",
+      "tree",
+      "dog",
+      "cat",
+      "bin",
+      "electricity",
+      "road",
+      "street",
+      "fire",
+      "water",
+      "dumping",
+      "illegal",
+      "dirt",
+      "dirty",
+      "c3",
+      "sap",
+      "notifications",
+      "open data",
+      "service requests",
+      "automated",
+      "C3 Notifications",
+      "C3 Complaints",
+      "City of Cape Town",
+      "CoCT",
+      "cctgis",
+      "c3_pipeline",
+      "deduplicated",
+      "cleaned",
+      "municipal services",
+      "service delivery",
+      "refuse",
+      "sanitation",
+      "roads",
+      "parks",
+      "health",
+      "law enforcement",
+      "customer relations",
+      "2023",
+      "work center",
+      "suburb",
+      "ward",
+      "sub-council",
+      "2024",
+      "2025",
+      "2026",
+      "Jan 2023 to Present",
+      "arcgis online",
+      "governance",
+      "pipeline output",
+      "no duplicates",
+      "verified"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/service_requests_2023_01_02_spatial/FeatureServer",
+     "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; word-spacing:0px;'>https://www.capetown.gov.za/General/Terms-of-use-open-data</span></span></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "75ebd83593e24f1390cceb07ab234bb6",
+    "properties": {
+     "title": "2024 Household Survey",
+     "tags": [
+      "2025",
+      "sample result",
+      "Questionnaire",
+      "survey",
+      "sample",
+      "sample size",
+      "Suburb",
+      "household",
+      "classification",
+      "Energy",
+      "household head",
+      "children",
+      "age",
+      "race",
+      "gender",
+      "water",
+      "appliances",
+      "electricity",
+      "transport",
+      "building",
+      "house",
+      "structure",
+      "internet",
+      "mobile phone",
+      "Demographics",
+      "Population Estimates 2025 (Suburb Level)"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/2024_Household_Survey/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "a3e3fda17c1e4ab8b94fa8cf3d2e2328",
+    "properties": {
+     "title": "Suburb Level Water Billing 2021 to September 2026",
+     "tags": [
+      "bill",
+      "billing",
+      "tariff",
+      "Tariffs",
+      "urban analytics",
+      "urban analysis",
+      "neighborhood",
+      "suburb",
+      "Official Suburbs",
+      "amount",
+      "billing class",
+      "quantity",
+      "accounts",
+      "account",
+      "consumption",
+      "billed amount",
+      "customers",
+      "clients",
+      "business partner",
+      "commercial",
+      "domestic",
+      "Electricity Billing 2021 to 2026",
+      "Basic services and infrastructure",
+      "water demand",
+      "Water consumption",
+      "Rainfall Data from 2000",
+      "Dam Levels from 2012",
+      "Municipal Arrears Suburbs and Service Type 2025 to 2026",
+      "Suburb Level Electricity Billing 2021 to March 2026",
+      "Municipal_Arrears_Suburbs_and_Service_Type_2025_to_Mar2026",
+      "Municipal_Arrears_Suburbs_and_Service_Type_2025_to_Mar2026"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Suburb_Level_Water_Billing_2021_to_March_2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   }
+  ],
+  "load shedding": [
+   {
+    "id": "bebf20c25bfa4ffaa7fc07a1a94ba287",
+    "properties": {
+     "title": "Switching Substation Load Profile",
+     "tags": [
+      "Electricity Load Profile",
+      "profile",
+      "electricity",
+      "Load profile",
+      "2020",
+      "urban analytics",
+      "urban analysis",
+      "2022",
+      "2023",
+      "2024",
+      "load",
+      "statistics",
+      "basic services and infrastructure",
+      "electrical demand",
+      "electrical load",
+      "electrical capacity",
+      "MVA",
+      "AMPS",
+      "intake points",
+      "Switching Substation Load Profile",
+      "Main Substations Load Profiles",
+      "Electricity Distribution Capacity",
+      "Electricity Transmission Capacity"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Switching_Substation_Load_Profile/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:17px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "803dc834b8ed4ff78d39f83d981fe806",
+    "properties": {
+     "title": "Loadshedding Schedule 2018 to 2025",
+     "tags": [
+      "electricity load-shedding schedule",
+      "electricity",
+      "load-shedding schedule",
+      "loadshedding",
+      "duration",
+      "area",
+      "time",
+      "location",
+      "stage",
+      "power",
+      "suburb",
+      "power outage",
+      "urban analytics",
+      "urban analysis",
+      "no power",
+      "Load Shedding Blocks"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/LoadShed_gdb/FeatureServer",
+     "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; word-spacing:0px;'>https://www.capetown.gov.za/General/Terms-of-use-open-data</span></span></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "10660842ff274c5f90977dc53e9ff804",
+    "properties": {
+     "title": "Load Shedding Blocks",
+     "tags": [
+      "Loadshedding Blocks",
+      "basic services and infrastructure",
+      "electricity",
+      "Loadshedding Schedule 2018 to 2025"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_7/FeatureServer/13",
+     "licenseInfo": "<br /><div><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></div>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "baa72a23f28d4a6e91d9b7f13874a7f3",
+    "properties": {
+     "title": "Loadshedding schedule",
+     "tags": [
+      "basic services and infrastructure",
+      "Communications and Utilities",
+      "electricity",
+      "loadshedding"
+     ],
+     "url": null,
+     "licenseInfo": "<a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a>",
+     "type": "CSV"
+    }
+   }
+  ],
+  "refuse": [
+   {
+    "id": "937836578a8044bab2850df3f4f87cd5",
+    "properties": {
+     "title": "Refuse Collection Beats",
+     "tags": [
+      "Refuse Collection Beats",
+      "solid waste",
+      "basic services and infrastructure",
+      "Environment"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/9",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p style='background:white;'><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "6fa085259ca74f4f8e3bb6290899c547",
+    "properties": {
+     "title": "Landfill Sites And Refuse Transfer Stations",
+     "tags": [
+      "Landfill Sites And Refuse Transfer Stations",
+      "solid waste",
+      "basic services and infrastructure",
+      "landfill sites"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/4",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p style='background:white;'><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "6e8f77f27ea84763abbc11023561a406",
+    "properties": {
+     "title": "Service Requests Jan 2023 to present (Spatial)",
+     "tags": [
+      "issues",
+      "statistics",
+      "urban analytics",
+      "urban analysis",
+      "complaints",
+      "queries",
+      "potholes",
+      "pothole",
+      "flood",
+      "stormwater",
+      "animal",
+      "tree",
+      "dog",
+      "cat",
+      "bin",
+      "electricity",
+      "road",
+      "street",
+      "fire",
+      "water",
+      "dumping",
+      "illegal",
+      "dirt",
+      "dirty",
+      "c3",
+      "sap",
+      "notifications",
+      "open data",
+      "service requests",
+      "automated",
+      "C3 Notifications",
+      "C3 Complaints",
+      "City of Cape Town",
+      "CoCT",
+      "cctgis",
+      "c3_pipeline",
+      "deduplicated",
+      "cleaned",
+      "municipal services",
+      "service delivery",
+      "refuse",
+      "sanitation",
+      "roads",
+      "parks",
+      "health",
+      "law enforcement",
+      "customer relations",
+      "2023",
+      "work center",
+      "suburb",
+      "ward",
+      "sub-council",
+      "2024",
+      "2025",
+      "2026",
+      "Jan 2023 to Present",
+      "arcgis online",
+      "governance",
+      "pipeline output",
+      "no duplicates",
+      "verified"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/service_requests_2023_01_02_spatial/FeatureServer",
+     "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; word-spacing:0px;'>https://www.capetown.gov.za/General/Terms-of-use-open-data</span></span></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "da3b6d46845e4671bde500e8de7e1d3e",
+    "properties": {
+     "title": "Service Requests Jan 2023 to Present",
+     "tags": [
+      "Service Requests",
+      "C3",
+      "C3 Notifications",
+      "C3 Complaints",
+      "City of Cape Town",
+      "CoCT",
+      "cctgis",
+      "c3_pipeline",
+      "deduplicated",
+      "cleaned",
+      "notifications",
+      "service delivery",
+      "complaints",
+      "municipal services",
+      "water",
+      "electricity",
+      "sanitation",
+      "roads",
+      "refuse",
+      "parks",
+      "health",
+      "law enforcement",
+      "customer relations",
+      "work center",
+      "suburb",
+      "ward",
+      "sub-council",
+      "2023",
+      "2024",
+      "2025",
+      "2026",
+      "Jan 2023 to Present",
+      "arcgis online",
+      "open data",
+      "governance",
+      "pipeline output",
+      "verified",
+      "no duplicates",
+      "issues",
+      "queries",
+      "statistics",
+      "urban analytics",
+      "urban analysis",
+      "potholes",
+      "pothole",
+      "flood",
+      "animal",
+      "stormwater",
+      "dog",
+      "tree",
+      "cat",
+      "bin",
+      "fire",
+      "road",
+      "street",
+      "dumping",
+      "illegal",
+      "dirt",
+      "dirty",
+      "automated",
+      "sap"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/schema_jan2023_iso/FeatureServer",
+     "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; word-spacing:0px;'>https://www.capetown.gov.za/General/Terms-of-use-open-data</span></span></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "74b233e34d8546ffa8c4f9125142e958",
+    "properties": {
+     "title": "Stadiums Tariffs",
+     "tags": [
+      "2024",
+      "2025",
+      "2026",
+      "community",
+      "Recreation & Parks",
+      "Cape Town Marketing",
+      "Films",
+      "Permit",
+      "Events",
+      "Trading Kiosks",
+      "finance",
+      "community services",
+      "filming",
+      "Stadiums"
+     ],
+     "url": null,
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of use</a></p>",
+     "type": "CSV"
+    }
+   },
+   {
+    "id": "ecf13f72b3b648699d8f3814e7facecb",
+    "properties": {
+     "title": "Drop Off Sites",
+     "tags": [
+      "Drop Offs",
+      "basic services and infrastructure",
+      "solid waste",
+      "Environment",
+      "drop",
+      "off"
+     ],
+     "url": "https://esapqa.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_1/FeatureServer/6",
+     "licenseInfo": "<font color='#000000' size='3'>\n\n</font><p style='margin:0cm 0cm 8pt;'><a href='https://www.capetown.gov.za/General/Terms-of-use-open-data' target='_blank' rel='nofollow ugc noopener noreferrer'>Terms of Use</a><br /></p><font color='#000000' size='3'>\n\n</font>",
+     "type": "Feature Service"
+    }
+   }
+  ],
+  "tender": [
+   {
+    "id": "e16b55882c6e4322bd219f8487dbe63d",
+    "properties": {
+     "title": "Tender Awards 2021 to October 2026",
+     "tags": [
+      "contract",
+      "vendor",
+      "contract value",
+      "tender",
+      "tender award",
+      "tender value",
+      "finance",
+      "procurement",
+      "Requests for quotations awarded 2020 to 2026",
+      "requests",
+      "quotations",
+      "awarded",
+      "Requests for quotations awarded",
+      "deal",
+      "deals",
+      "contracts",
+      "employment",
+      "opportunity",
+      "urban analysis",
+      "urban analytics",
+      "supply chain",
+      "vendors",
+      "suppliers",
+      "supplier",
+      "business",
+      "businesses",
+      "service",
+      "services",
+      "products",
+      "product",
+      "provider",
+      "providers",
+      "rfq",
+      "RFQs"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Tender_Awards_2021_to_2026/FeatureServer",
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'>Terms of Use</a></p>",
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "2422d0a18dd04fa295fb1221c203e799",
+    "properties": {
+     "title": "Requests for Quotations Awarded 2020 to October 2026",
+     "tags": [
+      "tender",
+      "award",
+      "supply",
+      "supplies",
+      "goods",
+      "services",
+      "goods and services",
+      "contract",
+      "Finance",
+      "supply chain",
+      "request",
+      "requests",
+      "quote",
+      "quotation",
+      "deal",
+      "urban analysis",
+      "rfq"
+     ],
+     "url": "https://services6.arcgis.com/nyYfO9SxHU2ChQd9/arcgis/rest/services/Requests_for_Quotations_Awarded_2020_to_April_2026/FeatureServer",
+     "licenseInfo": null,
+     "type": "Feature Service"
+    }
+   },
+   {
+    "id": "59e1403cb2084d08a45460552bcc0680",
+    "properties": {
+     "title": "2025_26 Cemetery Tariffs",
+     "tags": [
+      "Approved Budgets",
+      "Budgets",
+      "finance",
+      "Tariffs",
+      "2025",
+      "rate",
+      "Sports and Recreation",
+      "community services",
+      "Tariff",
+      "cemeteries",
+      "crematoria",
+      "Monumental Grave",
+      "Berm Grave",
+      "Public Grave",
+      "Cremation",
+      "Mausoleum",
+      "Memorial Tree",
+      "Ash Burial Plots",
+      "Memorial Garden /Precinct",
+      "Destitute",
+      "Memorial Works Permit-",
+      "Heroes Grave",
+      "cemetery",
+      "grave",
+      "funeral"
+     ],
+     "url": null,
+     "licenseInfo": "<p><a style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(0, 97, 155); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-height:1.5; text-align:start; text-decoration:none; text-indent:0px; text-transform:none; word-spacing:0px;' target='_blank' href='https://www.capetown.gov.za/General/Terms-of-use-open-data' rel='nofollow ugc noopener noreferrer'><u>Terms of Use</u></a></p>",
+     "type": "CSV"
+    }
+   }
+  ]
+ }
+}

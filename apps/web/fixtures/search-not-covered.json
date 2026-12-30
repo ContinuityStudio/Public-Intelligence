@@ -76,6 +76,7 @@
    {
     "candidate_id": 1,
     "url": "https://example.org/sample-article",
+    "title": "Sample article",
     "publisher": "Sample publisher",
     "found_at": "2026-06-01T00:00:00Z",
     "status": "candidate",

@@ -79,7 +79,7 @@ def test_eval_set(world, tmp_path):
 def test_candidates_stay_apart_from_the_answer(world, tmp_path):
     got = _ask(world, "water in Ward 61")
     assert [c["url"] for c in got.candidates] == [URL]
-    assert set(got.candidates[0]) == {"candidate_id", "url", "publisher", "status", "first_found_at"}
+    assert set(got.candidates[0]) == {"candidate_id", "url", "title", "publisher", "status", "first_found_at"}
     writer = Writer(_echo)
     summary = summarise(got.claims, _ai(writer, tmp_path))
     for text in (str(got.claims), str(got.nodes), str(got.edges), summary.text, str(writer.calls)):

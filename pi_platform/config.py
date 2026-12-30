@@ -40,6 +40,11 @@ def licences_path() -> Path:
     return Path(_path("PI_LICENCES", REPO_ROOT / "pi_platform" / "registry" / "licences.yaml"))
 
 
+def allowlist_path() -> Path:
+    """Domains that source discovery may ask, and how often."""
+    return Path(_path("PI_ALLOWLIST", REPO_ROOT / "pi_platform" / "candidates" / "allowlist.yaml"))
+
+
 def domains_dir() -> Path:
     return Path(_path("PI_DOMAINS_DIR", REPO_ROOT / "domains"))
 

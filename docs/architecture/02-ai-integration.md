@@ -155,7 +155,10 @@ Runs when G resolves a query but the graph has no verified evidence for it, or o
   - Public pages only. No logins, forms, paywalls or CAPTCHAs. If a site's terms forbid automated access, remove it from the allowlist.
   - Keep one snapshot of each page in the raw zone, for reviewers only.
   - Before verification, users see the link, title, publisher, date found and an excerpt of up to 300 characters. No numbers from the page appear in an answer.
-- For each result: URL, publisher, a short excerpt, and a snapshot written to object storage. The record goes to the candidate source store (`01` §1.1).
+- For each result: URL, title, publisher, and a snapshot written to object storage. The record goes to the candidate source store (`01` §1.1).
+- **It runs as a command, not inside a search (decided 30 December 2026, AI-05).** `pi candidates find "electricity in Khayelitsha"`, or `--requested 10` for the gaps that most people asked for. The City's portal asks for 60 seconds between requests, so a reader cannot wait for it, and the public API stays read-only.
+- **Portals first, the model second.** Data portals have a search of their own, listed under `catalogues` in the allowlist. `--web` adds the model's web search, limited to the same domains. We fetch every page ourselves under the rules above, and nothing that the model writes is used.
+- Only the names of the topic and the place leave our system, never the text that a person typed.
 - The model may say why a candidate looks relevant. It may not extract numbers from it into the answer, and it may not merge it with verified evidence.
 
 ## 4. Model configuration
@@ -199,6 +202,8 @@ Prompt or model changes are PRs; the eval suite runs on every PR touching `ai/`.
 - `--mode rules` scores the keyword interpreter, which is also the fallback when the model is off or a call fails. It is the baseline.
 - `--mode recorded` replays saved responses and is what CI runs. The first recordings are written by hand to test the code path, so scores on them say nothing about the model.
 - `--mode live --record` calls the model and saves real responses. Run it before G goes public and after every prompt or model change.
+
+Source discovery (H) runs with `pi eval discovery`. It replays recorded portal answers for the queries of the G gold set, adds pages that the rules forbid, and fails on one request off the allowlist. The labels in `ai/evals/search/discovery.yaml` say which datasets fit which topic. `pi candidates list` shows the share that real reviewers accepted.
 
 ## 7. What AI is not used for
 
