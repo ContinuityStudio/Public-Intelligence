@@ -162,3 +162,10 @@ models:
     columns:
       - name: month
         data_tests: [unique, not_null]
+
+  - name: m_water_fault_signal
+    description: Wards and measure groups with unusual reporting in the latest settled months (INF-18).
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, measure_group]

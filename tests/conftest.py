@@ -8,6 +8,8 @@ from pathlib import Path
 
 import duckdb
 import httpx
+import numpy as np
+import pandas as pd
 import pytest
 import yaml
 
@@ -17,6 +19,8 @@ from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
 from pi_platform.graph.build import build as build_graph
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
+from pi_platform.stats.expected_range import Rule, expected_table
+from pi_platform.stats.signals import standing_out
 
 FIX = Path(__file__).parent / "fixtures" / "arcgis"
 DBT_DIR = Path(__file__).resolve().parent.parent / "transform"
@@ -166,3 +170,53 @@ def pack(tmp_path, monkeypatch):
 def ready(con, pack):
     cover_ward_61(con)
     return con
+
+
+BUSY_WARDS = ("010", "043", "061", "092")
+
+
+def busy_city(con: duckdb.DuckDBPyConnection) -> None:
+    """Replaces the public monthly counts with four years of made-up ones, enough for expected ranges.
+
+    Ward 061 has three times its usual supply failures in the latest two settled months, and ward 092 has
+    almost no leaks. Everything else is chance and season.
+    """
+    rng = np.random.default_rng(2)
+    months = pd.date_range("2022-10-01", periods=48, freq="MS")
+    base = {"supply_failure": 40, "network_leak": 60, "water_quality": 2, "informal_settlement_water": 12}
+    rows = []
+    for ward in BUSY_WARDS:
+        for group, level in base.items():
+            season = 1 + 0.3 * np.cos(2 * np.pi * (months.month.to_numpy() - 7) / 12)
+            counts = rng.poisson(level * season)
+            if (ward, group) == ("061", "supply_failure"):
+                counts[43:45] = 3 * counts[43:45].max()
+            if (ward, group) == ("092", "network_leak"):
+                counts[43:45] = 0
+            rows += [(ward, m, group, int(n), t >= 45) for t, (m, n) in enumerate(zip(months, counts, strict=True))
+                     if n > 0]
+    frame = pd.DataFrame(rows, columns=["ward_2026", "month", "measure_group", "reports", "is_provisional"])
+    frame["suppressed"] = frame["reports"] < 5
+    frame.loc[frame["suppressed"], "reports"] = None
+    con.register("busy", frame)
+    con.execute("""create temp table lineage as select _source_ids, _raw_paths, _transform_run_id, population
+        from pub.water_fault_reports where ward_2026 <> 'unknown' limit 1""")
+    con.execute("delete from pub.water_fault_reports")
+    con.execute("""insert into pub.water_fault_reports by name
+        select b.* replace (cast(month as date) as month, cast(reports as bigint) as reports),
+               if(suppressed, 'primary', null) as suppression_reason, reports * 1000 / population as per_1000,
+               if(is_provisional, 'low', 'medium') as confidence, l.* from busy b, lineage l""")
+    spec = yaml.safe_load((domains_dir() / "infrastructure" / "question.yaml").read_text(encoding="utf-8"))
+    rule = next(m for m in spec["measures"] if m["id"] == "expected_range")
+    expected = expected_table(con.execute("from pub.water_fault_reports").df(), Rule(
+        rule["interval_level"], rule["window_months"], rule["min_history_months"], rule["min_expected"]), 5)
+    con.register("expected", expected)
+    con.execute("delete from pub.water_fault_expected")
+    con.execute("""insert into pub.water_fault_expected by name
+        select e.* replace (cast(month as date) as month), if(band is null, 'low', 'medium') as confidence,
+               l.* exclude (population) from expected e, lineage l""")
+    con.register("signals", standing_out(expected, spec["signals"]["min_months"]))
+    con.execute("delete from pub.water_fault_signals")
+    con.execute("""insert into pub.water_fault_signals by name
+        select s.* replace (cast(since as date) as since, cast(until as date) as until), 'medium' as confidence,
+               l.* exclude (population) from signals s, lineage l""")

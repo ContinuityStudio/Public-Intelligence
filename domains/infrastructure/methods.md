@@ -73,6 +73,8 @@ The month that we test is not part of its own usual level or season.
 
 The result is an expected number with a low end and a high end. A normal month falls between them about 99 times out of 100. There are many wards and months, so a few normal months will still fall outside. We say that a month had **more or fewer reports than expected**. We do not say that there was an outage, and we do not say why.
 
+The home page lists a ward only when its latest two settled months were both above, or both below, the range. One month is not enough, because chance alone puts a few wards outside the range every month. The list is in ward order and shows falls as well as rises.
+
 We show no range when a ward has fewer than 5 reports in a normal month, or when there are fewer than 24 other settled months to learn from. We never mark a provisional month, because its number will still change. We also never mark a month whose count is hidden.
 
 We work out the range only from counts that are already public. For a hidden count we use 2.5, whatever the real number is. So nobody can use a range to find a hidden count.
