@@ -7,7 +7,7 @@
 import { t } from '../strings/en';
 import { wardPage } from './site';
 
-export type Block = 'trend' | 'care' | 'charts' | 'explain' | 'timeline' | 'findings' | 'sources' | 'unverified';
+export type Block = 'trend' | 'care' | 'charts' | 'explain' | 'timeline' | 'findings' | 'quote' | 'sources' | 'unverified';
 export type ViewId = 'resident' | 'journalist' | 'councillor' | 'researcher';
 
 export interface View {
@@ -22,19 +22,19 @@ export interface View {
 
 const ORDER: Record<ViewId, Pick<View, 'blocks' | 'open'>> = {
   resident: {
-    blocks: ['trend', 'care', 'charts', 'explain', 'timeline', 'findings', 'sources', 'unverified'],
+    blocks: ['trend', 'care', 'charts', 'explain', 'timeline', 'findings', 'quote', 'sources', 'unverified'],
     open: [],
   },
   journalist: {
-    blocks: ['findings', 'sources', 'care', 'trend', 'charts', 'explain', 'timeline', 'unverified'],
-    open: ['findings', 'sources'],
+    blocks: ['quote', 'sources', 'care', 'findings', 'trend', 'charts', 'explain', 'timeline', 'unverified'],
+    open: ['quote', 'findings', 'sources'],
   },
   councillor: {
-    blocks: ['charts', 'care', 'trend', 'explain', 'timeline', 'findings', 'sources', 'unverified'],
+    blocks: ['charts', 'care', 'trend', 'explain', 'timeline', 'findings', 'quote', 'sources', 'unverified'],
     open: [],
   },
   researcher: {
-    blocks: ['sources', 'care', 'trend', 'findings', 'charts', 'explain', 'timeline', 'unverified'],
+    blocks: ['sources', 'care', 'trend', 'findings', 'charts', 'explain', 'timeline', 'quote', 'unverified'],
     open: ['findings', 'sources'],
   },
 };

@@ -71,7 +71,10 @@ class Places:
         if q.unresolved_places:
             return OUTSIDE
         if len(q.places) > 1:
-            return NOT_UNDERSTOOD
+            named = [p.options[0] for p in q.places if len(p.options) == 1 and p.options[0].place_type == "ward"]
+            if len(named) < len(q.places):
+                return NOT_UNDERSTOOD  # a suburb can be in several wards, so the reader has to choose
+            return f"/compare/?wards={','.join(str(n) for n in sorted({int(self.units[p.place_id]) for p in named}))}"
         if q.places:
             options = q.places[0].options
             if len(options) == 1:

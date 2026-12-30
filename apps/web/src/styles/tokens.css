@@ -48,3 +48,14 @@
     --gap: 24px;
   }
 }
+
+/* Paper is black and white. Lines differ by weight and name, and dots by their place on the scale. */
+@media print {
+  :root {
+    --signal: #000000;
+    --contrast: #6b6b6b;
+    --signal-soft: #9a9a9a;
+    --contrast-soft: #c4c4c4;
+    --sea-ink: #3d3d3d;
+  }
+}

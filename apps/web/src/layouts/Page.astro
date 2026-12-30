@@ -3,6 +3,7 @@ import latin from '@fontsource-variable/overpass/files/overpass-latin-wght-norma
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { MARKER } from '../lib/data';
+import { day } from '../lib/words';
 import { t } from '../strings/en';
 import '../styles/tokens.css';
 import '../styles/fonts.css';
@@ -35,10 +36,31 @@ const full = title === t.siteName ? title : `${title} | ${t.siteName}`;
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
+    <p class="printed" aria-hidden="true">
+      <span>{t.print.from} <b data-address>{new URL(Astro.url.pathname, Astro.site).href}</b></span>
+      <span data-date={t.print.on}>{t.print.made} {day(new Date().toISOString())}</span>
+    </p>
+    <script>
+      import '../scripts/printed';
+    </script>
   </body>
 </html>
 
 <style>
+  .printed {
+    display: none;
+  }
+
+  @media print {
+    .printed {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 24px;
+      margin-top: 8px;
+      font: var(--small);
+    }
+  }
+
   .skip {
     position: absolute;
     left: var(--gutter);

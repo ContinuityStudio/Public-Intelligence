@@ -3,6 +3,7 @@
  * Every ward against its own expected level, in ward order from top to bottom. It is not a ranking: a dot
  * far to the right with a long line through it may be chance.
  */
+import { comparePage } from '../../lib/site';
 import type { Comparison } from '../../lib/types';
 import { month, times } from '../../lib/words';
 import { t } from '../../strings/en';
@@ -67,6 +68,7 @@ const id = `against-${measure.measure_group}`;
   </svg>}
   <p class="small">{words}</p>
   {dots.length > 0 && <p class="small quiet">{rest}</p>}
+  <p class="small" data-no-print><a href={`${comparePage(code)}&kind=${measure.measure_group}`}>{t.compare.title}</a></p>
 </section>
 
 <style>

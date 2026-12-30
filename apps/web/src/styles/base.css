@@ -233,6 +233,10 @@ summary {
     -webkit-print-color-adjust: exact;
   }
 
+  header img {
+    filter: grayscale(1);
+  }
+
   nav,
   details,
   body > footer,
