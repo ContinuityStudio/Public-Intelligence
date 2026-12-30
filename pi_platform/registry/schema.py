@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -20,6 +21,7 @@ class FetchSpec(BaseModel):
     out_sr: int | None = None
     page_size: int | None = None
     return_geometry: bool = False
+    date_from: date | None = Field(None, description="First day to fetch. Needed by ocds.")
 
 
 class StagingSpec(BaseModel):
@@ -36,7 +38,7 @@ class SourceSpec(BaseModel):
     id: str
     title: str
     publisher: str
-    connector: Literal["arcgis_rest", "file_drop"]
+    connector: Literal["arcgis_rest", "ckan", "file_drop", "ocds"]
     endpoint: str
     item_id: str | None = None
     licence: str

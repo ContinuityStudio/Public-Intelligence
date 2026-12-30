@@ -6,6 +6,8 @@ Failures: {lake}/quarantine/{source_id}/release={fetch_ts}/report.json, and the 
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 import unicodedata
@@ -17,6 +19,7 @@ import pandas as pd
 import pandera.errors as pa_errors
 
 from pi_platform.config import lake_url
+from pi_platform.connectors.ckan import decode_csv
 from pi_platform.provenance.runs import TransformRun
 from pi_platform.registry.schema import SourceSpec
 from pi_platform.validation.schemas import SCHEMAS
@@ -42,8 +45,25 @@ def snake(name: str) -> str:
     return re.sub(r"[^0-9a-zA-Z]+", "_", name).strip("_").lower()
 
 
+def _flat(value: Any) -> Any:
+    """Nested values stay whole, as JSON text. Taking them apart is a later step."""
+    return json.dumps(value, ensure_ascii=False) if isinstance(value, dict | list) else value
+
+
 def _records(part_bytes: bytes, ext: str, keep_geometry: bool) -> list[dict[str, Any]]:
+    if ext == "csv":
+        rows = list(csv.DictReader(io.StringIO(decode_csv(part_bytes))))
+        for n, row in enumerate(rows, 1):
+            if None in row:
+                raise StagingFailed(f"row {n} of the CSV has more values than the header")
+        return rows
+    if ext not in {"json", "geojson"}:
+        raise StagingFailed(f"staging cannot read .{ext} files")
     payload = json.loads(part_bytes)
+    if isinstance(payload.get("releases"), list):  # OCDS release package
+        return [{k: _flat(v) for k, v in release.items()} for release in payload["releases"]]
+    if isinstance(payload.get("result"), dict):  # CKAN datastore page
+        return [{k: _flat(v) for k, v in rec.items()} for rec in payload["result"].get("records", [])]
     rows = []
     for feat in payload.get("features", []):
         row = dict(feat.get("attributes") or feat.get("properties") or {})
