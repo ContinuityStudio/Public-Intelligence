@@ -23,13 +23,16 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
 
 from ai.client import AIClient
-from pi_platform.config import warehouse_path
+from pi_platform.config import taxonomy_path, warehouse_path
 from pi_platform.coverage.store import CoverageError, check_all
 from pi_platform.gazetteer.store import GazetteerError
+from pi_platform.gazetteer.suggest import build_index
 from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
+from pi_platform.taxonomy.schema import load_taxonomy
 from serving.api import models as m
 from serving.api import screens
 from serving.api.connections import NotReady, connections
+from serving.api.privacy import clean_access_log
 from serving.api.proof import corrections, one_claim, proof
 from serving.api.search import search
 from serving.api.store import NotFound, Store, open_warehouse, queue_correction, queue_coverage_request
@@ -61,6 +64,12 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         # The warehouse is read-only here, so coverage cannot change while the server runs.
         app.state.coverage = check_all(app.state.con)
         app.state.wards = None
+        app.state.topics = load_taxonomy(taxonomy_path()).topics
+        try:
+            app.state.suggest = build_index(app.state.con, app.state.topics)
+        except GazetteerError:  # `pi gazetteer build` has not run; the endpoint then answers 503
+            app.state.suggest = None
+        clean_access_log()
         yield
         app.state.con.close()
 
@@ -171,6 +180,29 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
             request.app.state.wards = json.dumps(shapes, separators=(",", ":"), ensure_ascii=False).encode()
         return Response(request.app.state.wards, media_type="application/geo+json",
                         headers={"Cache-Control": WARDS_CACHE})
+
+    @app.get("/suggestions")
+    def get_suggestions(
+        request: Request, response: Response, q: Annotated[str, Query(min_length=1, max_length=100)],
+        limit: Annotated[int, Query(ge=1, le=20)] = 8,
+    ) -> screens.SuggestionsResponse:
+        """Wards, suburbs and topics that match what was typed so far. Uses no AI and keeps nothing.
+
+        `limit` counts places and topics apart. The wards tell places with the same name apart.
+        """
+        index = request.app.state.suggest
+        if index is None:
+            raise HTTPException(503, "suggestions are not ready on this server")
+        response.headers["Cache-Control"] = "no-store"
+        covered = {r.topic_id for r in request.app.state.coverage if r.covered}
+        labels = {t.topic_id: t.label for t in request.app.state.topics}
+        return screens.SuggestionsResponse(
+            places=[screens.PlaceSuggestion(
+                place=m.PlaceRef(place_id=p.place_id, place_type=p.place_type, name=p.name), wards=list(p.wards),
+            ) for p in index.find_places(q, limit)],
+            topics=[screens.TopicSuggestion(topic=m.TopicRef(topic_id=t, label=labels[t]), covered=t in covered)
+                    for t in index.find_topics(q, limit)],
+        )
 
     @app.post("/coverage-requests", status_code=202)
     def post_coverage_request(store: StoreDep, body: m.CoverageRequestIn) -> m.CoverageRequestOut:
