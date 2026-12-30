@@ -2,25 +2,13 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import duckdb
-from conftest import stage_fixture_sources
-from dbt.cli.main import dbtRunner
-
-DBT_DIR = Path(__file__).resolve().parent.parent / "transform"
 
 
-def test_raw_to_harmonised_with_lineage(zones, monkeypatch):
-    stage_fixture_sources()
-
-    monkeypatch.chdir(DBT_DIR)
-    os.environ["PI_GIT_SHA"] = "test"
-    res = dbtRunner().invoke(["build", "--profiles-dir", ".", "--target-path", str(zones["raw"].parent / "target")])
-    assert res.success, res.exception
-
-    con = duckdb.connect(str(zones["warehouse"]))
+def test_raw_to_harmonised_with_lineage(fixture_warehouse):
+    con = duckdb.connect(str(fixture_warehouse.path))
     one = lambda q: con.execute(q).fetchone()  # noqa: E731
 
     n_rows, n_ids = one("select count(*), count(distinct notification_id) from harm.harm_service_request")
@@ -49,3 +37,4 @@ def test_raw_to_harmonised_with_lineage(zones, monkeypatch):
     assert staged_run in run_ids
     raw_path = one("select any_value(_raw_paths[1]) from harm.harm_service_request")[0]
     assert Path(raw_path).exists()
+    con.close()

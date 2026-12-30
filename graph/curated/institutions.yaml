@@ -1,0 +1,33 @@
+# Curated institutions, their responsibilities and what each source covers (PLT-19, 01 §5.8).
+# Reviewed by pull request. Public bodies only, never private individuals.
+# Every link needs `evidence`: a public reference that a reader can check.
+#
+# publisher_names  exact `publisher` texts in the source registry that mean this institution
+# responsible_for  topic_ids from taxonomy/topics.yaml
+
+version: 1
+
+institutions:
+  - id: city_of_cape_town
+    label: City of Cape Town
+    publisher_names: [City of Cape Town]
+    responsible_for:
+      - topic_id: water_and_sanitation
+        evidence: "Constitution of the Republic of South Africa, 1996, Schedule 4 Part B: water and sanitation services"
+      - topic_id: electricity
+        evidence: "Constitution of the Republic of South Africa, 1996, Schedule 4 Part B: electricity and gas reticulation"
+      - topic_id: service_requests
+        evidence: "City of Cape Town open data portal: publishes its C3 service requests"
+      - topic_id: municipal_spending
+        evidence: "Municipal Finance Management Act 56 of 2003: a municipality approves and reports on its budget"
+
+# Which topics and place a registered source reports on.
+source_coverage:
+  - source_id: cct_service_requests
+    topics: [water_and_sanitation, electricity, service_requests]
+    place_id: cct:municipality:cape_town
+    evidence: docs/research/cct-service-requests-profile.md
+  - source_id: cct_wards_2026
+    topics: []
+    place_id: cct:municipality:cape_town
+    evidence: pi_platform/registry/sources/cct_wards_2026.yaml

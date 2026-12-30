@@ -3,14 +3,11 @@
 from __future__ import annotations
 
 import csv
-import os
 from datetime import date
 
 import duckdb
 import pytest
 import yaml
-from conftest import stage_fixture_sources
-from dbt.cli.main import dbtRunner
 
 from pi_platform.config import REPO_ROOT
 
@@ -32,20 +29,9 @@ def test_dbt_thresholds_match_question_yaml():
     assert dbt_vars["min_completion_recorded_share"] == closed["min_completion_recorded_share"]
 
 
-@pytest.fixture(scope="module")
-def con(tmp_path_factory):
-    """Fixture warehouse, built once for this file. dbt runs its own data tests in the same build."""
-    root = tmp_path_factory.mktemp("water")
-    env = {"PI_RAW_URL": root / "raw", "PI_LAKE_DIR": root / "lake", "PI_WAREHOUSE": root / "wh.duckdb"}
-    with pytest.MonkeyPatch.context() as mp:
-        for key, value in env.items():
-            mp.setenv(key, str(value))
-        stage_fixture_sources()
-        mp.chdir(DBT_DIR)
-        os.environ["PI_GIT_SHA"] = "test"
-        res = dbtRunner().invoke(["build", "--profiles-dir", ".", "--target-path", str(root / "target")])
-        assert res.success, res.exception
-    with duckdb.connect(str(root / "wh.duckdb")) as c:
+@pytest.fixture
+def con(fixture_warehouse):
+    with duckdb.connect(str(fixture_warehouse.path)) as c:
         yield c
 
 

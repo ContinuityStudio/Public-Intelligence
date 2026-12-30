@@ -4,9 +4,11 @@
 from pathlib import Path
 
 import dagster as dg
-from dagster_dbt import DagsterDbtTranslator, DbtCliResource, DbtProject, dbt_assets
+import duckdb
+from dagster_dbt import DagsterDbtTranslator, DbtCliResource, DbtProject, dbt_assets, get_asset_key_for_model
 
-from pi_platform.config import REPO_ROOT
+from pi_platform.config import REPO_ROOT, warehouse_path
+from pi_platform.graph.build import build as build_graph
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
 from pi_platform.registry.schema import SourceSpec
@@ -54,6 +56,14 @@ def harmonised_dbt(context: dg.AssetExecutionContext, dbt: DbtCliResource):
     yield from dbt.cli(["build"], context=context).stream()
 
 
+@dg.asset(deps=[get_asset_key_for_model([harmonised_dbt], "harm_gazetteer_place")], group_name="graph",
+          description="Knowledge graph: nodes and edges with evidence (01 §5.8)")
+def knowledge_graph() -> dg.MaterializeResult:
+    with duckdb.connect(warehouse_path()) as con:
+        nodes, edges = build_graph(con)
+    return dg.MaterializeResult(metadata={"nodes": nodes, "edges": edges})
+
+
 registry = load_registry()
 source_assets = [a for spec in registry.values() for a in _source_assets(spec)]
 
@@ -68,7 +78,7 @@ for spec in registry.values():
                                                 execution_timezone="UTC"))
 
 defs = dg.Definitions(
-    assets=[*source_assets, harmonised_dbt],
+    assets=[*source_assets, harmonised_dbt, knowledge_graph],
     schedules=schedules,
     resources={"dbt": DbtCliResource(project_dir=str(DBT_DIR), profiles_dir=str(Path(DBT_DIR)))},
 )
