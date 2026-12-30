@@ -9,7 +9,7 @@ import pytest
 from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import get_source
-from pi_platform.staging.stage import StagingFailed
+from pi_platform.staging.stage import NAT_AS_MS, StagingFailed, _cast
 
 
 def _conn(fake):
@@ -62,6 +62,12 @@ def test_staging_types_lineage_and_tidy(zones, fake_arcgis):
         assert df[col].notna().all()
     assert (df["_staged_run_id"] == res.run_id).all()
     assert "notification_type_text" in df and "Notification" not in df
+
+
+def test_leaked_no_date_marker_is_read_as_missing():
+    df = _cast(pd.DataFrame({"d": [NAT_AS_MS, None, 1788220800000]}), {"d": "datetime_ms"})
+    assert df["d"].isna().tolist() == [True, True, False]
+    assert str(df["d"].dtype) == "datetime64[ns, UTC]"
 
 
 def test_bad_coordinates_quarantine_the_release(zones, fake_arcgis):
