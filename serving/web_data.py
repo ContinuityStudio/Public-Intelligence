@@ -74,6 +74,7 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
             for group in question()["measure_group_labels"]:
                 out.save(f"areas-{code}-{group}", "/areas", place_id=ward["id"], measure_group=group)
                 out.save(f"figure-{code}-{group}", "/series/proof", place_id=ward["id"], measure_group=group)
+            out.save(f"events-{code}", "/events", place_id=ward["id"], topic_id=WATER)
             out.save(f"connections-{code}", "/connections", place_id=ward["id"], topic_id=WATER)
             found = out.save(f"search-{code}", "/search", q=f"water in {name}")
             for topic in topics:

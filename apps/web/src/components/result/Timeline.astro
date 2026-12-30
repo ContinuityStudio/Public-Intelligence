@@ -1,17 +1,19 @@
 ---
 /**
- * Counts by month, one row for each kind, with the records we lack and the sources nobody has checked.
+ * Counts by month, one row for each kind, with announced City work, the records we lack and the sources
+ * nobody has checked. It never says that an event changed the counts.
  * A dashed line always means missing or unverified.
  */
-import type { Candidate, Series } from '../../lib/types';
+import type { Candidate, Events, Series } from '../../lib/types';
 import { count, day, month, shortMonth, whole } from '../../lib/words';
 import { t } from '../../strings/en';
 
 interface Props {
   found: Series;
   candidates: Candidate[];
+  events: Events | null;
 }
-const { found, candidates } = Astro.props;
+const { found, candidates, events } = Astro.props;
 const months = found.series[0]!.months.map((m) => m.month);
 const slot = 100 / months.length;
 const rows = found.series.map(({ measure, months: all }) => {
@@ -23,10 +25,21 @@ const at = (iso: string) => {
   const i = months.findIndex((m) => m.slice(0, 7) === iso.slice(0, 7));
   return i < 0 ? null : +((i + 0.5) * slot).toFixed(2);
 };
-const dots = candidates.flatMap((c) => {
-  const x = at(c.found_at);
-  return x === null ? [] : [{ x, label: `${c.publisher ?? new URL(c.url).hostname}, ${day(c.found_at)}` }];
-});
+const inside = <E extends { start: string }>(list: E[]) =>
+  list.flatMap((e) => {
+    const x = at(e.start);
+    return x === null ? [] : [{ ...e, x }];
+  });
+const work = inside(events?.events ?? []);
+const unchecked = inside(events?.candidates ?? []);
+const days = (e: { start: string; end: string | null }) => t.result.eventDays(day(e.start), e.end && day(e.end));
+const dots = [
+  ...candidates.flatMap((c) => {
+    const x = at(c.found_at);
+    return x === null ? [] : [{ x, label: `${c.publisher ?? new URL(c.url).hostname}, ${day(c.found_at)}` }];
+  }),
+  ...unchecked.map((e) => ({ x: e.x, label: `${e.headline}, ${days(e)}` })),
+];
 ---
 
 <section aria-labelledby="timeline" data-no-print>
@@ -62,7 +75,21 @@ const dots = candidates.flatMap((c) => {
     }
     <div class="row">
       <p><strong>{t.result.projects}</strong></p>
-      <div class="line"><span class="unverified small">{t.result.noRecord}</span></div>
+      <div class="line">
+        {!events && <span class="unverified small">{t.result.noRecord}</span>}
+        {events && work.length === 0 && <span class="small quiet">{t.result.eventsNone}</span>}
+        {
+          work.length > 0 && (
+            <ul class="work">
+              {work.map((e) => (
+                <li style={`left:${e.x}%`} title={`${e.headline}, ${days(e)}`}>
+                  <span class="aside-text">{`${e.headline}, ${days(e)}`}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
     </div>
     <div class="row">
       <p>
@@ -92,6 +119,30 @@ const dots = candidates.flatMap((c) => {
       </span>
     </p>
   </div>
+  {
+    events && (
+      <details>
+        <summary>{`${t.result.eventList} (${work.length + unchecked.length})`}</summary>
+        <p>{events.note}</p>
+        <ul class="list">
+          {work.map((e) => (
+            <li>
+              <a href={e.url} rel="noopener">{e.headline}</a>
+              <span class="small quiet">{`${days(e)}. ${t.result.eventBy(e.publisher)}.`}</span>
+            </li>
+          ))}
+          {unchecked.map((e) => (
+            <li>
+              <span class="unverified small">{t.result.notVerified}</span>
+              <a href={e.url} rel="nofollow noopener">{e.headline}</a>
+              <span class="small quiet">{`${days(e)}. ${e.publisher}.`}</span>
+            </li>
+          ))}
+        </ul>
+        {events.limitations.map((text) => <p class="small quiet">{text}</p>)}
+      </details>
+    )
+  }
 </section>
 
 <style>
@@ -170,7 +221,7 @@ const dots = candidates.flatMap((c) => {
     list-style: none;
   }
 
-  li {
+  .line li {
     position: absolute;
     top: 12px;
     width: 16px;
@@ -178,6 +229,26 @@ const dots = candidates.flatMap((c) => {
     margin-left: -8px;
     border: 1.5px dashed var(--ink);
     border-radius: 50%;
+  }
+
+  .work li {
+    border-style: solid;
+    background: var(--ink);
+  }
+
+  details {
+    max-width: 760px;
+  }
+
+  details > * + * {
+    margin-top: 10px;
+  }
+
+  .list li {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    padding-block: 8px;
   }
 
   .ends {

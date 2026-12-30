@@ -29,6 +29,8 @@ jobs:
         run: uv run pi methods-check
       - name: Topic taxonomy
         run: uv run pi taxonomy-check
+      - name: Dated events
+        run: uv run pi events-check
       - name: dbt manifest (target/ is not committed)
         working-directory: transform
         run: uv run dbt parse --profiles-dir .

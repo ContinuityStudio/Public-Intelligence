@@ -190,6 +190,7 @@ No gate is a fail. Water v1 is feasible. Electricity v1 is not, for now (blind s
 6. **Hold electricity** until there is a partner or source for Eskom-area faults. When built, mask Eskom areas using the City's Supply Authority layer [5] and never compare City and Eskom areas.
 7. **Keep Blue/Green/No Drop as context cards** (provincial and system level), not as a ward measure.
 8. **Treat the licence as a release blocker** until the City confirms reuse and attribution in writing.
+9. **Use the City's planned-maintenance notices as dated events.** The City posts them about once a week, with the area and the hours, for example [24 to 29 January 2026](https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/). They are text pages, not a dataset (checked 30 December 2026).
 
 **Open questions**
 

@@ -69,7 +69,7 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
         if (block === 'trend') return found && <Trend found={found} main={group} intensity={data.intensity(code)} />;
         if (block === 'charts') return found && <Charts found={found} code={code} main={group} />;
         if (block === 'explain') return checks && <Explanations found={checks} />;
-        if (block === 'timeline') return found && <Timeline found={found} candidates={evidence?.candidates ?? []} />;
+        if (block === 'timeline') return found && <Timeline found={found} candidates={evidence?.candidates ?? []} events={data.events(code)} />;
         if (block === 'findings') return evidence && <Findings claims={evidence.claims} conflicts={evidence.conflicts} open={open(block)} />;
         if (block === 'quote') return found && main && <Quote code={code} main={main} found={found} claims={evidence?.claims ?? []} open={open(block)} />;
         if (block === 'sources') return found && <Sources found={found} claims={evidence?.claims ?? []} open={open(block)} />;
