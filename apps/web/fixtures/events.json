@@ -1,0 +1,78 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "EventsResponse",
+ "data": {
+  "place": {
+   "place_id": "cct:ward:2026:087",
+   "place_type": "ward",
+   "name": "Ward 87"
+  },
+  "note": "Sample note: close in time does not mean related.",
+  "limitations": [
+   "Sample limitation: this list is not a full record."
+  ],
+  "events": [
+   {
+    "event_id": "sample-1",
+    "start": "2026-03-10",
+    "end": null,
+    "kind": "planned_work",
+    "headline": "Sample notice: planned water shut-off",
+    "publisher": "Sample publisher",
+    "url": "https://example.org/sample-event-1",
+    "place": {
+     "place_id": "cct:ward:2026:087",
+     "place_type": "ward",
+     "name": "Ward 87"
+    },
+    "topic": {
+     "topic_id": "water_and_sanitation",
+     "label": "Water and sanitation"
+    },
+    "epistemic": "reported",
+    "checked_on": "2026-10-05"
+   },
+   {
+    "event_id": "sample-2",
+    "start": "2025-08-04",
+    "end": "2025-08-06",
+    "kind": "planned_work",
+    "headline": "Sample notice: pipe replacement",
+    "publisher": "Sample publisher",
+    "url": "https://example.org/sample-event-2",
+    "place": {
+     "place_id": "cct:ward:2026:087",
+     "place_type": "ward",
+     "name": "Ward 87"
+    },
+    "topic": {
+     "topic_id": "water_and_sanitation",
+     "label": "Water and sanitation"
+    },
+    "epistemic": "reported",
+    "checked_on": "2026-10-05"
+   }
+  ],
+  "candidates": [
+   {
+    "event_id": "sample-3",
+    "start": "2026-02-02",
+    "end": null,
+    "kind": "planned_work",
+    "headline": "Sample report that nobody has checked",
+    "publisher": "Sample publisher",
+    "url": "https://example.org/sample-event-3",
+    "place": {
+     "place_id": "cct:ward:2026:087",
+     "place_type": "ward",
+     "name": "Ward 87"
+    },
+    "topic": {
+     "topic_id": "water_and_sanitation",
+     "label": "Water and sanitation"
+    },
+    "label": "found, not yet verified"
+   }
+  ]
+ }
+}

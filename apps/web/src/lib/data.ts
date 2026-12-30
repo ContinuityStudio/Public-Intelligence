@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { askPage, wardPage } from './site';
-import type { Areas, ClaimProof, Comparison, Connections, Coverage, Corrections, Explanations, FigureProof, Intensity, MethodVersion, Places, Search, Series, Signals, SourceDetail, WardMonths, Wards } from './types';
+import type { Areas, ClaimProof, Comparison, Connections, Coverage, Corrections, Events, Explanations, FigureProof, Intensity, MethodVersion, Places, Search, Series, Signals, SourceDetail, WardMonths, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -73,6 +73,12 @@ export function search(code: string): Search | null {
   const found = read<Search>(`search-${code}`, 'search');
   const ward = found?.query.places[0]?.options[0]?.place_id;
   return ward?.endsWith(`:${code}`) ? found : null;
+}
+
+/** City works and news about water near one ward. */
+export function events(code: string): Events | null {
+  const found = read<Events>(`events-${code}`, 'events');
+  return found?.place.place_id.endsWith(`:${code}`) ? found : null;
 }
 
 /** How to check one stored finding. */

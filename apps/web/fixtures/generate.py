@@ -186,6 +186,12 @@ def link(src: str, dst: str, kind: str, words: str, why: str, not_shown: str) ->
             "fetched": "2026-10-05T00:00:00Z", "does_not_show": not_shown, "origin": "generated"}
 
 
+def event(n: int, start: str, end: str | None, headline: str) -> dict[str, Any]:
+    return {"event_id": f"sample-{n}", "start": start, "end": end, "kind": "planned_work", "headline": headline,
+            "publisher": "Sample publisher", "url": f"https://example.org/sample-event-{n}", "place": WARD,
+            "topic": WATER}
+
+
 def samples() -> dict[str, tuple[str, dict[str, Any]]]:
     place = {"typed": "Ward 87", "corrected_to": None, "options": [WARD]}
     row = {"topic_id": WATER["topic_id"], "topic": WATER["label"], "place_id": WARD["place_id"], "place": "Ward 87"}
@@ -257,6 +263,15 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
             "features": [ward_shape(n) for n in range(1, 119)]}),
         "area": ("AreaResponse", {**finding("In and around one ward."), "place": WARD, "measure": measure(0),
                                   "period": YEAR, "located_share": 0.91, "cells": cells()}),
+        "events": ("EventsResponse", {
+            "place": WARD, "note": "Sample note: close in time does not mean related.",
+            "limitations": ["Sample limitation: this list is not a full record."],
+            "events": [event(1, "2026-03-10", None, "Sample notice: planned water shut-off")
+                       | {"epistemic": "reported", "checked_on": "2026-10-05"},
+                       event(2, "2025-08-04", "2025-08-06", "Sample notice: pipe replacement")
+                       | {"epistemic": "reported", "checked_on": "2026-10-05"}],
+            "candidates": [event(3, "2026-02-02", None, "Sample report that nobody has checked")
+                           | {"label": "found, not yet verified"}]}),
         "explanations": ("ExplanationResponse", {
             **finding("One ward."), "place": WARD, "measure": measure(0), "period": YEAR, "reviewed_by": None,
             "checks": [

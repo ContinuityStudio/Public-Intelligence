@@ -198,6 +198,38 @@ class ExplanationResponse(Finding):
     reviewed_by: str | None = Field(description="Null until a person has approved the rules and the wording.")
 
 
+# --- events --------------------------------------------------------------------------------------------
+
+
+class _Event(_Out):
+    event_id: str
+    start: date
+    end: date | None = Field(description="Null when the event is on one day.")
+    kind: Literal["planned_work", "news"]
+    headline: str = Field(description="In our own words. It never states a cause or an effect.")
+    publisher: str
+    url: str
+    place: PlaceRef = Field(description="Where the event is. It can be a suburb inside or across the ward.")
+    topic: TopicRef
+
+
+class EventOut(_Event):
+    epistemic: Literal["reported"] = Field(description="The publisher announced it. That it took place is not checked.")
+    checked_on: date = Field(description="When the date and the place were compared with the linked page.")
+
+
+class EventCandidate(_Event):
+    label: str = Field(description="Show this with the event. Nobody has checked it.")
+
+
+class EventsResponse(_Out):
+    place: PlaceRef
+    events: list[EventOut] = Field(description="Oldest first. Events are not findings and not evidence for one.")
+    candidates: list[EventCandidate] = Field(description="Unverified events. Never mix them with `events`.")
+    note: str = Field(description="Show this with every list of events.")
+    limitations: list[str]
+
+
 # --- connections --------------------------------------------------------------------------------------
 
 

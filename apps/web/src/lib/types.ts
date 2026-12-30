@@ -187,6 +187,24 @@ export interface Search {
   candidates: Candidate[];
 }
 
+/** Something that was announced near a place. It is not a finding, and not evidence for one. */
+export interface PlaceEvent {
+  event_id: string;
+  start: string;
+  end: string | null;
+  headline: string;
+  publisher: string;
+  url: string;
+  place: Place;
+}
+export interface Events {
+  place: Place;
+  events: PlaceEvent[];
+  candidates: (PlaceEvent & { label: string })[];
+  note: string;
+  limitations: string[];
+}
+
 /** What the findings about a place are linked to. Every link has its proof. */
 export interface Connections {
   title: string;

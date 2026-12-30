@@ -13,6 +13,7 @@ from pi_platform.claims import observations
 from pi_platform.config import warehouse_path
 from pi_platform.contracts import check as contracts
 from pi_platform.coverage import store as coverage
+from pi_platform.events import store as events
 from pi_platform.gates import check as gates
 from pi_platform.gazetteer import store as gazetteer
 from pi_platform.graph import build as graph
@@ -67,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
     wd.add_argument("--preview", action="store_true", help="also export drafts; such a build cannot be published")
     wc = sub.add_parser("web-check", help="fail if a website build contains sample data or drafts")
     wc.add_argument("build", help="folder with the built site")
+    evc = sub.add_parser("events-check", help="validate the dated events of every topic pack")
+    evc.add_argument("--warehouse", help="also compare every place with the gazetteer in this DuckDB file")
     cr = sub.add_parser("coverage-requests", help="count the requests that the API queued, then list them")
     cr.add_argument("--warehouse", help="path to DuckDB warehouse file")
     ev = sub.add_parser("eval", help="score query interpretation or source discovery against its gold set")
@@ -99,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
         return methods.run()
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
+    if args.cmd == "events-check":
+        return events.run(args.warehouse)
     if args.cmd == "graph":
         return _graph(args)
     if args.cmd == "claims":

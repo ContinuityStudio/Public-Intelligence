@@ -38,6 +38,7 @@ from serving.api import models as m
 from serving.api.comparison import area, comparison, ward_months
 from serving.api.connections import NotReady, connections
 from serving.api.coverage import coverage
+from serving.api.events import events
 from serving.api.explanations import explanations
 from serving.api.limits import RateLimit
 from serving.api.places import NOT_UNDERSTOOD, Places, request_text, topic_path
@@ -224,6 +225,17 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     def get_areas(store: StoreDep, place_id: str, measure_group: str) -> screens.AreaResponse:
         """Reports per small area in and around one ward, for the newest half year."""
         return area(store, place_id, measure_group)
+
+    @app.get("/events")
+    def get_events(
+        store: StoreDep, place_id: str, topic_id: str | None = None, start: date | None = None,
+        end: date | None = None,
+    ) -> screens.EventsResponse:
+        """City works and news near a place, by date. `candidates` are events that nobody has checked.
+
+        Events are not findings. Nothing here says that an event changed the number of reports.
+        """
+        return events(store, place_id, topic_id, start, end)
 
     @app.get("/explanations")
     def get_explanations(store: StoreDep, place_id: str, measure_group: str) -> screens.ExplanationResponse:

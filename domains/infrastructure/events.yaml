@@ -1,0 +1,202 @@
+# Dated events shown on the timeline next to the reports (PLT-32). Checked by `pi events-check`.
+#
+# Rules:
+# - Only a headline in our own words, a date, a place, the publisher and a link. No text from the page.
+# - The headline says what was announced. It never says that an event changed the number of reports.
+# - `status: verified` means that the page was opened, and its date and place compared, on `checked_on`. It does not mean that the work took place. Anything else is `candidate`.
+# - `place_id` is a gazetteer key and `place_name` its official name, so a wrong key is found.
+#
+# This is a hand-collected list, not a full record. The three notices below were read on 30 December 2026.
+# The City publishes many more. Left out, because the place is not one official suburb: Mitchells Plain,
+# Eureka Estate, Sarepta and the areas of the pressure tests.
+
+events:
+  - id: 2026-01-27-maitland-water
+    start: 2026-01-27
+    place_id: cct:suburb:5558003
+    place_name: Maitland
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Maitland, to move a valve"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-01-27-wynberg-water
+    start: 2026-01-27
+    place_id: cct:suburb:5558217
+    place_name: Wynberg
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Wynberg, to connect new pipes"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-01-27-strand-water
+    start: 2026-01-27
+    place_id: cct:suburb:22092377
+    place_name: Strand
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Strand, to install valves"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-01-28-rondebosch-water
+    start: 2026-01-28
+    place_id: cct:suburb:5558079
+    place_name: Rondebosch
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Rondebosch, for a pipe replacement project"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-01-29-gardens-water
+    start: 2026-01-29
+    place_id: cct:suburb:5558038
+    place_name: Gardens
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in Gardens, to install a temporary pipe"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-01-29-oranjezicht-water
+    start: 2026-01-29
+    place_id: cct:suburb:5558053
+    place_name: Oranjezicht
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in Oranjezicht, to install a temporary pipe"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-24-to-29-january-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-02-03-noordhoek-water
+    start: 2026-02-03
+    place_id: cct:suburb:5558228
+    place_name: Noordhoek
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Noordhoek, to connect a bulk water meter"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-3-to-11-february-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-02-03-wynberg-water
+    start: 2026-02-03
+    end: 2026-02-06
+    place_id: cct:suburb:5558217
+    place_name: Wynberg
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-offs in part of Wynberg, to connect new pipes"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-3-to-11-february-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-02-04-rondebosch-water
+    start: 2026-02-04
+    place_id: cct:suburb:5558079
+    place_name: Rondebosch
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Rondebosch, to install a bypass"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-3-to-11-february-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-02-04-tamboerskloof-water
+    start: 2026-02-04
+    place_id: cct:suburb:5558030
+    place_name: Tamboerskloof
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Tamboerskloof, to replace a fire hydrant"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-3-to-11-february-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-02-10-hanover-park-water
+    start: 2026-02-10
+    place_id: cct:suburb:5558141
+    place_name: Hanover Park
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Hanover Park, to connect a new pipe"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-3-to-11-february-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-02-10-lansdowne-water
+    start: 2026-02-10
+    place_id: cct:suburb:5558215
+    place_name: Lansdowne
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Lansdowne, to connect a new pipe"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-3-to-11-february-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-04-29-kommetjie-water
+    start: 2026-04-29
+    place_id: cct:suburb:5558235
+    place_name: Kommetjie
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Kommetjie, for pipe connections"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-28-to-30-april-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-04-29-noordhoek-water
+    start: 2026-04-29
+    place_id: cct:suburb:5558228
+    place_name: Noordhoek
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Noordhoek, to connect a new water main"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-28-to-30-april-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-04-29-oranjezicht-water
+    start: 2026-04-29
+    place_id: cct:suburb:5558053
+    place_name: Oranjezicht
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Oranjezicht, for two pipe replacement projects"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-28-to-30-april-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-04-29-hout-bay-water
+    start: 2026-04-29
+    end: 2026-04-30
+    place_id: cct:suburb:5558220
+    place_name: Hout Bay
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-offs in part of Hout Bay, for work on the main supply"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-28-to-30-april-2026/
+    status: verified
+    checked_on: 2026-12-30
+  - id: 2026-04-30-constantia-water
+    start: 2026-04-30
+    place_id: cct:suburb:5558437
+    place_name: Constantia
+    topic_id: water_and_sanitation
+    kind: planned_work
+    headline: "Planned water shut-off in part of Constantia, to connect a new pipe"
+    publisher: City of Cape Town
+    url: https://www.capetown.gov.za/media-and-news/planned-water-supply-maintenance-for-28-to-30-april-2026/
+    status: verified
+    checked_on: 2026-12-30

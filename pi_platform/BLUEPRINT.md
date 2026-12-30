@@ -159,7 +159,7 @@ transform/
 | [PLT-29](https://github.com/ContinuityStudio/Public-Intelligence/issues/101) | Proof API: records, steps and history behind a claim | `python` | L | PLT-25 | Done |
 | [PLT-30](https://github.com/ContinuityStudio/Public-Intelligence/issues/102) | Suggestions API for the search field | `python` | M | PLT-25 | Done |
 | [PLT-31](https://github.com/ContinuityStudio/Public-Intelligence/issues/103) | Coverage and topic-request API | `python` | M | PLT-25 | Done |
-| [PLT-32](https://github.com/ContinuityStudio/Public-Intelligence/issues/106) | Timeline events: public projects and news near a finding | `python`, `data-research` | L | SEED-01, AI-05 | Later |
+| [PLT-32](https://github.com/ContinuityStudio/Public-Intelligence/issues/106) | Timeline events: public projects and news near a finding | `python`, `data-research` | L | SEED-01, AI-05 | Done |
 | [PLT-33](https://github.com/ContinuityStudio/Public-Intelligence/issues/107) | Follow a question, and draft a request for a missing record | `python`, `legal-review` | L | PLT-31, INF-19 | Later |
 | [PLT-34](https://github.com/ContinuityStudio/Public-Intelligence/issues/108) | Ward map component | `frontend`, `geo` | M | PLT-26, PLT-27 | Done |
 | [PLT-35](https://github.com/ContinuityStudio/Public-Intelligence/issues/109) | Home page and search field | `frontend` | M | PLT-26, PLT-25, PLT-34 | Done |
@@ -383,6 +383,21 @@ transform/
 - **Touches:** `ai/discovery/`, `ai/evals/search/`, tests.
 - **Done when:** Evals report reviewer acceptance rate, and the hard gate holds: off-allowlist fetches are 0. Every candidate has a snapshot and the query that found it.
 - **Blocked by:** SEED-05, PLT-21, AI-02.
+
+### PLT-32: Timeline events
+
+- **Goal:** show dated City works and news next to the monthly counts, without saying that one caused the other.
+- **Where:** `domains/<pack>/events.yaml`, reviewed by pull request and checked by `pi events-check`. With
+  `--warehouse` it also compares every place with the gazetteer. `GET /events` returns the events near a place.
+- **Kept:** a headline in our own words, dates, place, publisher and link. Other fields are refused, so text
+  from a page cannot be stored. A headline that states a cause or an effect is refused.
+- **Status:** `verified` events are *reported*: the publisher announced them, and nobody checked that the work
+  took place. Everything else is returned under `candidates`. Events are never evidence for a claim.
+- **No harmonised table:** the list is small and hand-collected, so the API reads the file. Move it to a table
+  when a source delivers events as data.
+- **Not included:** automatic collection from the City's notices. They are text pages, and their licence is
+  not settled for more than a fact and a link.
+- **Done when:** tests cover the rules above, the split between events and candidates, and the wards of a suburb.
 
 ## 6. Rules for platform code
 

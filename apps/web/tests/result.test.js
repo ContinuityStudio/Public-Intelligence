@@ -7,6 +7,7 @@ import { useSite } from './browser.js';
 const use = useSite();
 const WARD = '/water/ward-87/';
 const VIEWS = [WARD, `${WARD}journalist/`, `${WARD}councillor/`, `${WARD}researcher/`];
+const { data: near } = JSON.parse(await readFile(new URL('../fixtures/events.json', import.meta.url), 'utf8'));
 const { data: sample } = JSON.parse(await readFile(new URL('../fixtures/search.json', import.meta.url), 'utf8'));
 
 /** Everything that a reading view must not change. Closed details count: the text is on the page. */
@@ -173,15 +174,32 @@ test('each explanation has a question, a finding, a verdict and a method, and no
     assert.doesNotMatch(text, /draft a request|follow this question/i);
   }));
 
+test('announced City work is dated and linked, apart from what nobody has checked, and never called a cause', () =>
+  use.on(WARD, {}, async (page) => {
+    const part = page.locator('section[aria-labelledby="timeline"]');
+    const work = part.locator('.work li');
+    assert.equal(await work.count(), near.events.length);
+    assert.equal(await work.first().evaluate((el) => getComputedStyle(el).borderTopStyle), 'solid');
+    await part.locator('summary').click();
+    const list = part.locator('.list li');
+    assert.equal(await list.count(), near.events.length + near.candidates.length);
+    for (const [i, event] of [...near.events, ...near.candidates].entries()) {
+      assert.equal(await list.nth(i).locator('a').getAttribute('href'), event.url);
+      assert.equal(await list.nth(i).locator('.unverified').count(), i < near.events.length ? 0 : 1);
+    }
+    const text = await part.innerText();
+    assert.ok(text.includes(near.note) && text.includes(near.limitations[0]));
+    assert.doesNotMatch(text, /because of|caused by|due to|led to|resulted in/i);
+  }));
+
 test('the timeline marks what is unverified or missing with a dashed line', () =>
   use.on(WARD, {}, async (page) => {
     const part = page.locator('section[aria-labelledby="timeline"]');
     assert.match(await part.innerText(), /close in time are not necessarily related/);
-    const dots = part.locator('li');
-    assert.equal(await dots.count(), sample.candidates.length);
+    const dots = part.locator('.line ul:not(.work) li');
+    assert.equal(await dots.count(), sample.candidates.length + near.candidates.length);
     assert.equal(await dots.first().evaluate((el) => getComputedStyle(el).borderTopStyle), 'dashed');
     assert.match(await dots.first().innerText(), /Not verified/);
-    assert.equal(await part.locator('.unverified').innerText(), 'No record yet');
     assert.ok((await part.locator('rect.provisional').count()) > 0);
     assert.notEqual(await part.locator('rect.none').first().evaluate((el) => getComputedStyle(el).strokeDasharray), 'none');
   }));
