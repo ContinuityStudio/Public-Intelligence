@@ -20,7 +20,7 @@ UP_ONLY = {"LOCATED_IN"}
 @dataclass
 class WalkResult:
     nodes: list[dict[str, Any]]  # each with `depth`, the number of steps from a start node
-    edges: list[dict[str, Any]]  # each with its `evidence`
+    edges: list[dict[str, Any]]  # each with its `evidence` and `origin`
 
     def ids(self, node_type: str) -> list[str]:
         return [n["node_id"] for n in self.nodes if n["node_type"] == node_type]
@@ -48,15 +48,15 @@ def walk_graph(
         raise GraphError(f"start nodes not in the graph: {', '.join(missing)}")
 
     steps: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
-    for src, dst, kind, evidence in con.execute(
-        """select src_id, dst_id, edge_type, evidence from graph.graph_edge
+    for src, dst, kind, evidence, origin in con.execute(
+        """select src_id, dst_id, edge_type, evidence, origin from graph.graph_edge
            where list_contains(?::varchar[], edge_type) order by src_id, edge_type, dst_id""",
         [kinds],
     ).fetchall():
         proof = json.loads(evidence) if evidence else None
         if not has_evidence(proof):
             continue
-        edge = {"src_id": src, "edge_type": kind, "dst_id": dst, "evidence": proof}
+        edge = {"src_id": src, "edge_type": kind, "dst_id": dst, "evidence": proof, "origin": origin}
         steps[src].append((dst, edge))
         if kind not in UP_ONLY:
             steps[dst].append((src, edge))

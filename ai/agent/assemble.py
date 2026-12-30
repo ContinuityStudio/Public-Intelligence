@@ -59,7 +59,7 @@ class Evidence:
         return [e for e in self.edges if e["edge_type"] == "CONTRADICTS"]
 
 
-def _has(con: duckdb.DuckDBPyConnection, schema: str, table: str) -> bool:
+def has_table(con: duckdb.DuckDBPyConnection, schema: str, table: str) -> bool:
     return bool(con.execute(
         "select count(*) from information_schema.tables where table_schema = ? and table_name = ?", [schema, table]
     ).fetchone()[0])
@@ -87,9 +87,9 @@ def _claims_for(claims: list[dict[str, Any]], domains: set[str], area: set[str] 
     return [c for c in claims if fits(c)]
 
 
-def _candidates(con, topics: list[str], places: list[str]) -> list[dict[str, Any]]:
+def open_candidates(con, topics: list[str], places: list[str]) -> list[dict[str, Any]]:
     """Sources found by earlier searches for the same topic and place. Never the snapshot or the query text."""
-    if not _has(con, "candidates", "candidate_source"):
+    if not has_table(con, "candidates", "candidate_source"):
         return []
     cur = con.execute(
         """select candidate_id, url, publisher, status, first_found_at from candidates.candidate_source s
@@ -106,7 +106,7 @@ def _candidates(con, topics: list[str], places: list[str]) -> list[dict[str, Any
 
 def _path(con, places: list[str], topics: list[str], claims: list[dict]) -> tuple[list[dict], list[dict]]:
     """The part of the graph that links the asked places and topics to the claims shown, and nothing else."""
-    if not claims or not _has(con, "graph", "graph_node"):
+    if not claims or not has_table(con, "graph", "graph_node"):
         return [], []
     ids = {f"Claim:{c['claim_id']}" for c in claims}
     asked = {f"Place:{p}" for p in places} | {f"Topic:{t}" for t in topics}
@@ -164,7 +164,7 @@ def assemble(
     out = Evidence("not_covered", coverage=pairs)
     out.steps.append(Step("check_coverage", {"topics": topics, "places": places}, len(pairs)))
 
-    everything = get_claims(con) if _has(con, "claims", "claim") else []
+    everything = get_claims(con) if has_table(con, "claims", "claim") else []
     areas = _areas(con, places)
     # A claim belongs to a topic when the topic has an indicator in the claim's topic pack.
     packs = {t: {i.indicator_contract.split("/")[0] for i in taxonomy.topic_indicators if i.topic_id == t}
@@ -181,7 +181,7 @@ def assemble(
     out.steps.append(Step(
         "get_claims", {"topics": topics, "places": places, "period": query.period or "latest"}, len(out.claims)))
 
-    out.candidates = _candidates(con, topics, places)
+    out.candidates = open_candidates(con, topics, places)
     out.steps.append(Step("get_candidates", {"topics": topics, "places": places}, len(out.candidates)))
 
     if out.claims:
