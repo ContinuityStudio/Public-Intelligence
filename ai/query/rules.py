@@ -13,7 +13,7 @@ import duckdb
 
 from ai.query.resolve import topic_terms
 from ai.query.schema import Proposal, ProposedPeriod, ProposedTerm
-from pi_platform.gazetteer.store import ALIAS_TABLE, PLACE_TABLE, normalise
+from pi_platform.gazetteer.store import ALIAS_TABLE, PLACE_TABLE, GazetteerError, normalise
 from pi_platform.taxonomy.schema import Taxonomy
 
 MONTHS = {name.casefold(): i for i, name in enumerate(calendar.month_name) if name} | {
@@ -56,7 +56,10 @@ def _is_name(word: str) -> bool:
 
 def _places(con: duckdb.DuckDBPyConnection, words: list[str], topic_words: set[int]) -> list[str]:
     known = {normalise(r[0]) for r in con.execute(f"select canonical_name from {PLACE_TABLE}").fetchall()}
-    known |= {r[0] for r in con.execute(f"select alias_norm from {ALIAS_TABLE}").fetchall()}
+    try:
+        known |= {r[0] for r in con.execute(f"select alias_norm from {ALIAS_TABLE}").fetchall()}
+    except duckdb.CatalogException as exc:
+        raise GazetteerError("alias table missing; run `pi gazetteer build` first") from exc
     # isiXhosa locative: eLanga is 'in Langa'.
     words = [w[1:] if len(w) > 2 and w[0] == "e" and w[1].isupper() else w for w in words]
     taken = {i for a, b in _spans(words, known, normalise) for i in range(a, b)}

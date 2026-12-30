@@ -6,14 +6,16 @@ the result doubles as a list of what to build next.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any
 
 import duckdb
+import fsspec
 
 from pi_platform.claims.store import derive_epistemic, get_claims
-from pi_platform.config import domains_dir, taxonomy_path
+from pi_platform.config import domains_dir, raw_url, taxonomy_path
 from pi_platform.contracts.schema import ContractSpec, validate_contract_yaml
 from pi_platform.gates.check import check_file
 from pi_platform.gazetteer.store import PLACE_TABLE
@@ -39,6 +41,7 @@ create table if not exists coverage.coverage_request (
     asked_at   timestamptz not null default now(),
     notify     boolean not null default false
 );
+create table if not exists coverage.imported_request (request_id varchar primary key);
 """
 
 # Things people paste into a search box that identify a person.
@@ -49,6 +52,7 @@ STREET_ADDRESS = re.compile(
     re.IGNORECASE,
 )
 MAX_QUERY = 200
+REQUEST_FOLDER = "coverage_requests"  # where the API queues requests, next to the raw zone
 
 
 class CoverageError(ValueError):
@@ -170,19 +174,10 @@ def clean_query(text: str) -> str:
     return " ".join(text.split())[:MAX_QUERY]
 
 
-def log_request(
-    con: duckdb.DuckDBPyConnection,
-    query_text: str,
-    place_id: str | None = None,
-    topic_id: str | None = None,
-    notify: bool = False,
-) -> None:
-    """Records that someone asked for something we do not cover. Never stores who asked.
-
-    There is no field for contact details: `notify` only says that someone wants to hear back, and
-    their details belong in a separate store. Names cannot be detected, so `query_text` is for
-    maintainers only. Publish `request_counts`, never the text.
-    """
+def check_request(
+    con: duckdb.DuckDBPyConnection, query_text: str, place_id: str | None, topic_id: str | None
+) -> str:
+    """The cleaned query text, or an error when it is empty or names an unknown place or topic."""
     text = clean_query(query_text)
     if not text:
         raise CoverageError("query_text is empty")
@@ -192,11 +187,57 @@ def log_request(
         f"select count(*) from {PLACE_TABLE} where place_id = ?", [place_id]
     ).fetchone()[0]:
         raise CoverageError(f"unknown place_id '{place_id}'")
+    return text
+
+
+def log_request(
+    con: duckdb.DuckDBPyConnection,
+    query_text: str,
+    place_id: str | None = None,
+    topic_id: str | None = None,
+    notify: bool = False,
+    asked_at: str | None = None,
+) -> None:
+    """Records that someone asked for something we do not cover. Never stores who asked.
+
+    There is no field for contact details: `notify` only says that someone wants to hear back, and
+    their details belong in a separate store. Names cannot be detected, so `query_text` is for
+    maintainers only. Publish `request_counts`, never the text.
+    """
+    text = check_request(con, query_text, place_id, topic_id)
     con.execute(DDL)
     con.execute(
-        "insert into coverage.coverage_request (place_id, topic_id, query_text, notify) values (?, ?, ?, ?)",
-        [place_id, topic_id, text, notify],
+        """insert into coverage.coverage_request (place_id, topic_id, query_text, notify, asked_at)
+           values (?, ?, ?, ?, coalesce(cast(? as timestamptz), now()))""",
+        [place_id, topic_id, text, notify, asked_at],
     )
+
+
+def import_requests(con: duckdb.DuckDBPyConnection, root: str | None = None) -> tuple[int, list[str]]:
+    """Counts the requests that the API queued as files. Each file counts once, and none is changed.
+
+    Returns how many were added and which files could not be read. One bad file never stops the rest.
+    """
+    con.execute(DDL)
+    fs, folder = fsspec.core.url_to_fs(f"{(root or raw_url()).rstrip('/')}/{REQUEST_FOLDER}")
+    done = {r[0] for r in con.execute("select request_id from coverage.imported_request").fetchall()}
+    added, bad = 0, []
+    for path in sorted(fs.glob(f"{folder}/*.json")):
+        name = path.rsplit("/", 1)[-1].removesuffix(".json")
+        if name in done:
+            continue
+        con.execute("begin")
+        try:
+            with fs.open(path, encoding="utf-8", mode="r") as fh:
+                r = json.load(fh)
+            log_request(con, r["query_text"], r["place_id"], r["topic_id"], asked_at=r["asked_at"])
+            con.execute("insert into coverage.imported_request values (?)", [name])
+            con.execute("commit")
+            added += 1
+        except (ValueError, KeyError, TypeError, duckdb.Error) as exc:
+            con.execute("rollback")
+            bad.append(f"{name}: {exc}")
+    return added, bad
 
 
 def request_counts(con: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
