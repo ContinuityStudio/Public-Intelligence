@@ -81,6 +81,20 @@ We work out the range only from counts that are already public. For a hidden cou
 
 This method still has to be reviewed by an expert.
 
+## What could go with an unusual change
+
+When a ward stands out, we run the same fixed checks each time. Each one compares the change with something else that could have moved in the same months:
+
+- Did people in the ward report more, or less, of everything?
+- Did the same thing happen in the rest of the city?
+- Is the change in one small part of the ward?
+- Did many people report the same fault?
+- Did the City record locations differently?
+
+For each check, we work out how much of the change goes along with it. If it is at least half, we say that it **fits the data**. If it is at most a fifth, we say that it **does not fit the data**. In between, or when there is too little data, we say that we **cannot tell**. If we hold no record at all, we say so, and we name the record that is needed. For example, we have no record of pipe work yet.
+
+These checks do not find causes. Two things that move together can still have nothing to do with each other. More than one check can fit, and the real reason may be something that we do not test. Code applies the rules, not AI. We will not show these checks until an expert has approved the rules and the wording.
+
 ## How long the City takes to close reports
 
 We measure the share of reports closed within 1, 3 and 7 days. The data has dates but no time of day, so we count whole days.

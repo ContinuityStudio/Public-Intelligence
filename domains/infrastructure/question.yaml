@@ -100,6 +100,62 @@ signals:
     for one kind of report. The list is in ward order. It is not a ranking. It shows unusual reporting,
     and does not prove an outage or a cause.
 
+# "What could explain it?" on the result page (INF-19): fixed checks for a ward that stands out.
+# Each check compares the change with something else that could have moved in the same months. `share` is
+# how much of the change goes along with it. Code turns the share into a verdict. No model takes part.
+# The texts below may say that things moved together. They may never state a cause.
+explanations:
+  reviewed_by: ""              # a water-services or statistics expert. Empty: never shown in public
+  thresholds:
+    supported_at: 0.5          # at least half of the change goes along with it
+    not_supported_at: 0.2      # at most a fifth does; in between, we cannot tell
+    min_change: 10             # reports; a smaller change is not split up
+  verdict_labels:
+    supported: Fits the data
+    not_supported: Does not fit the data
+    cannot_tell: Cannot tell
+    missing: No record yet
+  checks:
+    - id: general_reporting
+      question: Did people in this ward report more, or less, of everything?
+      input: Requests from the ward that are not about water, sanitation or electricity, against their own expected level.
+      compared_with: Other requests from this ward
+      supported: "Other requests from this ward were {change} their usual level. They moved together with these reports."
+      not_supported: "Other requests from this ward were {change} their usual level. They did not move with these reports."
+      cannot_tell: Other requests moved only a little with these reports, or there are too few of them to compare.
+    - id: citywide
+      question: Did the same thing happen in the rest of the city?
+      input: The same kind of report in all other wards together, against its own expected level.
+      compared_with: Rest of the city
+      supported: "In the rest of the city, these reports were {change} their usual level. The ward moved together with the city."
+      not_supported: "In the rest of the city, these reports were {change} their usual level. The ward did not move with the city."
+      cannot_tell: The city moved only partly with this ward, or there is too little history to compare.
+    - id: one_small_area
+      question: Is the change in one small part of the ward?
+      input: Reports per small area (about 0.7 square kilometres) in the half-year, against the same half-year one year before.
+      compared_with: null
+      supported: "One small area holds {share}% of the change."
+      not_supported: "The change is spread out. No small area holds more than {share}% of it."
+      cannot_tell: The change is only partly in one small area, or the small-area counts for these months are not ready.
+    - id: repeats
+      question: Did many people report the same fault?
+      input: Reports with the same ward, day and kind as another report, against their usual share.
+      compared_with: Repeated reports
+      supported: "Reports that repeat another one (same ward, day and kind) make up {share}% of the change."
+      not_supported: "Reports that repeat another one (same ward, day and kind) make up only {share}% of the change."
+      cannot_tell: Repeated reports make up part of the change, or the change is too small to split up.
+    - id: location_recording
+      question: Did the City record locations differently?
+      input: The citywide share of these reports with a known ward, against the other settled months.
+      compared_with: Reports with a known ward, in percent
+      supported: "The share of reports with a known ward moved by {points} percentage points, which shifts every ward's count."
+      not_supported: "The share of reports with a known ward moved by only {points} percentage points."
+      cannot_tell: The share of reports with a known ward moved enough to matter, but it is not most of the change.
+    - id: municipal_spending
+      question: Was there pipe work or other spending in the ward?
+      needed: The City's record of water projects and repairs per ward, with dates (SEED-01)
+      missing: We hold no record of this yet, so we cannot test it.
+
 measures:
   - id: reports_per_1000
     definition: Distinct notifications per group, per ward, per month, per 1,000 residents.
@@ -264,7 +320,8 @@ gates:
     evidence: >
       Complaint-code grouping and settled-month rule need review by a water-services expert.
       The informal-settlement group and the reporting-intensity proxy are in the spec since 0.2.0,
-      pending that review. The expected range for a month (expected_range, since 0.4.0) also needs it.
+      pending that review. The expected range for a month (expected_range) and the checks under
+      explanations, both since 0.4.0, also need it.
     domain_reviewer: ""
   value:
     status: pending

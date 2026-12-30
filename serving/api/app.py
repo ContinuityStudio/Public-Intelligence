@@ -33,6 +33,7 @@ from serving.api import models as m
 from serving.api import screens
 from serving.api.connections import NotReady, connections
 from serving.api.coverage import coverage
+from serving.api.explanations import explanations
 from serving.api.limits import RateLimit
 from serving.api.privacy import clean_access_log
 from serving.api.proof import corrections, one_claim, proof
@@ -169,6 +170,14 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     def get_signals(store: StoreDep) -> screens.SignalsResponse:
         """Wards with unusual reporting now, in ward order. Not a ranking. `rule` says how they are chosen."""
         return signals(store)
+
+    @app.get("/explanations")
+    def get_explanations(store: StoreDep, place_id: str, measure_group: str) -> screens.ExplanationResponse:
+        """What fixed checks say about a ward that stands out. They never state a cause.
+
+        404 when the ward does not stand out, and in public until an expert has approved the rules.
+        """
+        return explanations(store, place_id, measure_group)
 
     @app.get("/connections")
     def get_connections(

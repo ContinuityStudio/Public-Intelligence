@@ -20,6 +20,7 @@ from pi_platform.graph.build import build as build_graph
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
 from pi_platform.stats.expected_range import Rule, expected_table
+from pi_platform.stats.explain import Thresholds, explain
 from pi_platform.stats.signals import standing_out
 
 FIX = Path(__file__).parent / "fixtures" / "arcgis"
@@ -207,16 +208,28 @@ def busy_city(con: duckdb.DuckDBPyConnection) -> None:
                if(suppressed, 'primary', null) as suppression_reason, reports * 1000 / population as per_1000,
                if(is_provisional, 'low', 'medium') as confidence, l.* from busy b, lineage l""")
     spec = yaml.safe_load((domains_dir() / "infrastructure" / "question.yaml").read_text(encoding="utf-8"))
-    rule = next(m for m in spec["measures"] if m["id"] == "expected_range")
-    expected = expected_table(con.execute("from pub.water_fault_reports").df(), Rule(
-        rule["interval_level"], rule["window_months"], rule["min_history_months"], rule["min_expected"]), 5)
+    found = next(m for m in spec["measures"] if m["id"] == "expected_range")
+    rule = Rule(found["interval_level"], found["window_months"], found["min_history_months"], found["min_expected"])
+    reports = con.execute("from pub.water_fault_reports").df()
+    expected = expected_table(reports, rule, 5)
     con.register("expected", expected)
     con.execute("delete from pub.water_fault_expected")
     con.execute("""insert into pub.water_fault_expected by name
         select e.* replace (cast(month as date) as month), if(band is null, 'low', 'medium') as confidence,
                l.* exclude (population) from expected e, lineage l""")
-    con.register("signals", standing_out(expected, spec["signals"]["min_months"]))
+    signals = standing_out(expected, spec["signals"]["min_months"])
+    con.register("signals", signals)
     con.execute("delete from pub.water_fault_signals")
     con.execute("""insert into pub.water_fault_signals by name
         select s.* replace (cast(since as date) as since, cast(until as date) as until), 'medium' as confidence,
                l.* exclude (population) from signals s, lineage l""")
+    checks = spec["explanations"]
+    con.register("checks", explain(
+        signals, expected, reports, con.execute("from pub.reporting_intensity").df(),
+        con.execute("from pub.water_fault_small_areas").df(), rule, Thresholds(**checks["thresholds"]), 5,
+        [c["id"] for c in checks["checks"] if "needed" in c]))
+    con.execute("delete from pub.water_fault_checks")
+    con.execute("""insert into pub.water_fault_checks by name
+        select c.* replace (cast(since as date) as since, cast(until as date) as until,
+                            nullif(share, 'nan') as share, nullif(change_pct, 'nan') as change_pct),
+               'low' as confidence, l.* exclude (population) from checks c, lineage l""")
