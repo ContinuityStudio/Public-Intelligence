@@ -20,7 +20,7 @@ import yaml
 from pi_platform.claims.store import get_claims
 from pi_platform.config import domains_dir, raw_url
 from pi_platform.contracts.schema import ContractSpec, load_contracts
-from pi_platform.coverage.store import EMAIL, LONG_NUMBER
+from pi_platform.coverage.store import EMAIL, LONG_NUMBER, REQUEST_FOLDER, check_request, clean_query
 from pi_platform.gates.check import check_file
 from pi_platform.gazetteer.store import PLACE_TABLE
 from pi_platform.registry.loader import load_registry
@@ -163,15 +163,35 @@ class Store:
         )
 
 
-def queue_correction(body: m.CorrectionIn, root: str | None = None) -> m.CorrectionOut:
-    """Writes one JSON file to the review queue. Nothing else changes until a person acts on it."""
-    cid = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
-    message = LONG_NUMBER.sub("[number]", EMAIL.sub("[email]", body.message))
-    record = {"correction_id": cid, "status": "queued", "about": body.about, "ref": body.ref, "message": message}
-    path = f"{(root or raw_url()).rstrip('/')}/corrections/{cid}.json"
+def _queue(folder: str, record: dict[str, Any], root: str | None) -> None:
+    path = f"{(root or raw_url()).rstrip('/')}/{folder}/{record['id']}.json"
     with fsspec.open(path, "w", encoding="utf-8", auto_mkdir=True) as fh:
         json.dump(record, fh, ensure_ascii=False, indent=2)
+
+
+def _new_id() -> str:
+    return f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
+
+
+def queue_correction(body: m.CorrectionIn, root: str | None = None) -> m.CorrectionOut:
+    """Writes one JSON file to the review queue. Nothing else changes until a person acts on it."""
+    cid = _new_id()
+    message = LONG_NUMBER.sub("[number]", EMAIL.sub("[email]", body.message))
+    _queue("corrections", {"id": cid, "status": "queued", "about": body.about, "ref": body.ref, "message": message},
+           root)
     return m.CorrectionOut(correction_id=cid, note="A person will review this. Nothing changes until then.")
+
+
+def queue_coverage_request(
+    con: duckdb.DuckDBPyConnection, body: m.CoverageRequestIn, root: str | None = None
+) -> m.CoverageRequestOut:
+    """Writes one JSON file. `pi coverage-requests` counts it at the next build: this API never writes to the
+    warehouse."""
+    check_request(con, body.query, body.place_id, body.topic_id)
+    rid = _new_id()
+    _queue(REQUEST_FOLDER, {"id": rid, "query_text": clean_query(body.query), "place_id": body.place_id,
+                            "topic_id": body.topic_id, "asked_at": datetime.now(UTC).isoformat()}, root)
+    return m.CoverageRequestOut(request_id=rid, note="Thank you. The most requested gaps are filled first.")
 
 
 def open_warehouse(path: str | Path) -> duckdb.DuckDBPyConnection:

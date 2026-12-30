@@ -4,6 +4,10 @@
 
 PI_WAREHOUSE names the DuckDB file. PI_API_PREVIEW=1 also shows drafts that have not passed their
 gates; never set it on a public server. The docs are at /docs.
+
+PI_SEARCH_AI=1 lets a model interpret searches, and PI_SEARCH_SUMMARY=1 also lets it write summaries.
+Both cost money per search, need Claude API credentials and need a rate limit in front of the server.
+Without them, keyword rules interpret searches and no summary is written.
 """
 
 from __future__ import annotations
@@ -16,9 +20,13 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 
+from ai.client import AIClient
 from pi_platform.config import warehouse_path
+from pi_platform.coverage.store import CoverageError, check_all
+from pi_platform.gazetteer.store import GazetteerError
 from serving.api import models as m
-from serving.api.store import NotFound, Store, open_warehouse, queue_correction
+from serving.api.search import search
+from serving.api.store import NotFound, Store, open_warehouse, queue_correction, queue_coverage_request
 
 MAX_BODY = 10_000
 
@@ -39,10 +47,12 @@ Limit = Annotated[int, Query(ge=1, le=5000)]
 Offset = Annotated[int, Query(ge=0)]
 
 
-def create_app(warehouse: str | None = None, preview: bool | None = None) -> FastAPI:
+def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AIClient | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.con = open_warehouse(warehouse or warehouse_path())
+        # The warehouse is read-only here, so coverage cannot change while the server runs.
+        app.state.coverage = check_all(app.state.con)
         yield
         app.state.con.close()
 
@@ -53,6 +63,9 @@ def create_app(warehouse: str | None = None, preview: bool | None = None) -> Fas
         "coverage, definitions, limitations and confidence.",
         lifespan=lifespan,
     )
+    summaries = os.environ.get("PI_SEARCH_SUMMARY") == "1"
+    if ai is None and (summaries or os.environ.get("PI_SEARCH_AI") == "1"):
+        ai = AIClient()
     app.state.preview = os.environ.get("PI_API_PREVIEW") == "1" if preview is None else preview
 
     @app.middleware("http")
@@ -84,6 +97,29 @@ def create_app(warehouse: str | None = None, preview: bool | None = None) -> Fas
     ) -> m.ClaimsResponse:
         """Current claims. A corrected claim replaces the one it supersedes."""
         return store.claims(place_id, domain, limit=limit, offset=offset)
+
+    @app.get("/search")
+    def get_search(
+        request: Request, store: StoreDep, q: Annotated[str, Query(min_length=2, max_length=300)],
+        lens: m.Lens = "citizen",
+    ) -> m.SearchResponse:
+        """What we know about a place and a topic, for example `water leaks in Ward 61`.
+
+        `claims` are verified findings. `candidates` are sources nobody has checked: show them apart.
+        `lens` changes `presentation` only. When nothing is covered, `not_covered_yet` says why.
+        """
+        try:
+            return search(store, q, lens, request.app.state.coverage, ai, summaries)
+        except GazetteerError as exc:  # `pi gazetteer build` has not run on this warehouse
+            raise HTTPException(503, "search is not ready on this server") from exc
+
+    @app.post("/coverage-requests", status_code=202)
+    def post_coverage_request(store: StoreDep, body: m.CoverageRequestIn) -> m.CoverageRequestOut:
+        """Asks us to cover something. Only the search, the place and the topic are kept, never who asked."""
+        try:
+            return queue_coverage_request(store.con, body)
+        except CoverageError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     @app.post("/corrections", status_code=202)
     def post_correction(body: m.CorrectionIn) -> m.CorrectionOut:

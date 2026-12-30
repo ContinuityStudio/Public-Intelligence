@@ -61,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
     cov.add_argument("--place", help="only this place_id")
     cov.add_argument("--topic", help="only this topic_id")
     cov.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    cr = sub.add_parser("coverage-requests", help="count the requests that the API queued, then list them")
+    cr.add_argument("--warehouse", help="path to DuckDB warehouse file")
     ev = sub.add_parser("eval", help="score query interpretation against the gold set")
     ev.add_argument("suite", choices=["search"])
     ev.add_argument("--mode", choices=["rules", "recorded", "live"], default="recorded",
@@ -97,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
         return _claims(args)
     if args.cmd == "coverage":
         return _coverage(args)
+    if args.cmd == "coverage-requests":
+        return _coverage_requests(args)
     if args.cmd == "candidates":
         return candidates_cli.run(args)
     if args.cmd == "gazetteer":
@@ -180,6 +184,24 @@ def _coverage(args: argparse.Namespace) -> int:
     for reason, n in sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0])):
         print(f"  {n:5} {reason}")
     return 0
+
+
+def _coverage_requests(args: argparse.Namespace) -> int:
+    import duckdb
+
+    db = args.warehouse or warehouse_path()
+    if not Path(db).is_file():
+        print(f"FAIL warehouse {db} not found; run the pipeline and dbt first", file=sys.stderr)
+        return 2
+    with duckdb.connect(str(db)) as con:
+        added, bad = coverage.import_requests(con)
+        counts = coverage.request_counts(con)
+    print(f"{added} new request(s)")
+    for c in counts:
+        print(f"{c['requests']:5}  {c['topic_id'] or '-':24} {c['place_id'] or '-'}")
+    for problem in bad:
+        print(f"FAIL {problem}", file=sys.stderr)
+    return 1 if bad else 0
 
 
 def _gazetteer(args: argparse.Namespace) -> int:

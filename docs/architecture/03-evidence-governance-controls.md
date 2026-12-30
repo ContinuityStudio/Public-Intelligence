@@ -169,7 +169,7 @@ create table coverage_request (
 );
 ```
 
-Request counts per place × topic are published. They become an evidence-based roadmap of what to build next.
+The API never writes to the warehouse: `POST /coverage-requests` queues a file, and `pi coverage-requests` counts the queued files at the next build. There is no "notify me" yet, because nothing stores contact details. Request counts per place × topic are published. They become an evidence-based roadmap of what to build next.
 
 ## 7. Unverified sources
 

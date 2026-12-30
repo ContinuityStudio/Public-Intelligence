@@ -107,4 +107,5 @@ def test_bad_corrections_are_rejected(api, body, status):
 
 def test_nothing_else_can_be_written(api):
     paths = api.get("/openapi.json").json()["paths"]
-    assert {(p, method) for p, ops in paths.items() for method in ops if method != "get"} == {("/corrections", "post")}
+    assert {(p, method) for p, ops in paths.items() for method in ops if method != "get"} == {
+        ("/corrections", "post"), ("/coverage-requests", "post")}
