@@ -40,7 +40,10 @@ def files(tmp_path):
     with osmium.SimpleWriter(str(roads)) as w:
         for i in range(51):
             w.add_node(Node(id=i + 1, location=(18.5 + i * STEP, LAT)))
+            w.add_node(Node(id=i + 101, location=(18.5 + i * STEP, LAT + STEP)))
         w.add_way(Way(id=1, nodes=list(range(1, 52)), tags={"highway": "residential", "name": "Test Road"}))
+        for i in range(51):  # side streets, because R5 leaves out road networks with fewer than 40 junctions
+            w.add_way(Way(id=i + 2, nodes=[i + 1, i + 101], tags={"highway": "residential"}))
     with zipfile.ZipFile(feed, "w") as z:
         for name, text in FEED.items():
             z.writestr(name, text)
