@@ -114,31 +114,31 @@ transform/
 | ID | Title | Skill | Size | Blocked by | Status |
 |---|---|---|---|---|---|
 | [PLT-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/4) | 2021 ward boundaries and a 2021 → 2026 crosswalk | `geo`, `dbt` | M | — | Open |
-| [PLT-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/5) | Population per ward and H3 cell from WorldPop | `geo`, `python` | L | Decision: denominator source | Open |
-| [PLT-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/6) | Indicator contract schema and `pi contract-check` | `python` | M | — | Open |
-| [PLT-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/7) | Privacy filter: small-cell suppression | `python`, `dbt` | M | — | Open |
-| [PLT-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/8) | Claims store v1 | `python` | L | — | Open |
+| [PLT-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/5) | Population per ward and H3 cell from WorldPop | `geo`, `python` | L | Decision: denominator source | Done |
+| [PLT-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/6) | Indicator contract schema and `pi contract-check` | `python` | M | — | Done |
+| [PLT-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/7) | Privacy filter: small-cell suppression | `python`, `dbt` | M | — | Done |
+| [PLT-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/8) | Claims store v1 | `python` | L | — | Done |
 | [PLT-06](https://github.com/ContinuityStudio/Public-Intelligence/issues/9) | Read-only API: indicators, claims, corrections | `python` | L | PLT-03, PLT-05 | Open |
 | [PLT-07](https://github.com/ContinuityStudio/Public-Intelligence/issues/10) | Web shell: static, light, printable | `frontend` | L | PLT-06 | Open |
-| [PLT-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/11) ⭐ | Schema-change alert for ArcGIS sources | `python` | S | — | Open |
-| [PLT-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/12) ⭐ | Licence allowlist at publish time | `python` | S | — | Open |
-| [PLT-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/13) ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Open |
-| [PLT-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/14) | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Open |
+| [PLT-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/11) ⭐ | Schema-change alert for ArcGIS sources | `python` | S | — | Done |
+| [PLT-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/12) ⭐ | Licence allowlist at publish time | `python` | S | — | Done |
+| [PLT-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/13) ⭐ | `methods.md` lint: one source-bias section per source | `python` | S | — | Done |
+| [PLT-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/14) | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Done |
 | [PLT-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/15) | `osm` connector (Geofabrik extracts, tag filters) | `python`, `geo` | M | — | Later |
 | [PLT-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/16) | `ckan` and `ocds` connectors | `python` | M each | — | Later |
 | [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
-| [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Open |
-| [PLT-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/19) ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Open |
+| [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Done |
+| [PLT-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/19) ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Done |
 
 **Search and AI (Phase 1 coverage seed, [#39](https://github.com/ContinuityStudio/Public-Intelligence/issues/39)).** Added 19 Dec 2026 for the search-first direction (`00` §1.1). Decision and topic cards (SEED-xx) are in the roadmap, Phase 1.4.
 
 | ID | Title | Skill | Size | Blocked by | Status |
 |---|---|---|---|---|---|
-| [PLT-17](https://github.com/ContinuityStudio/Public-Intelligence/issues/46) | Gazetteer v0: wards, suburbs and aliases | `geo`, `python` | M | SEED-04 (suburbs only) | Open |
-| [PLT-18](https://github.com/ContinuityStudio/Public-Intelligence/issues/47) | Topic taxonomy v0 | `python` | M | — | Open |
-| [PLT-19](https://github.com/ContinuityStudio/Public-Intelligence/issues/51) | Knowledge graph v0: schema and builder | `python`, `dbt` | L | PLT-17, PLT-18 | Open |
-| [PLT-20](https://github.com/ContinuityStudio/Public-Intelligence/issues/53) | Graph walk | `python` | M | PLT-19 | Open |
-| [PLT-21](https://github.com/ContinuityStudio/Public-Intelligence/issues/48) | Candidate source store and review CLI | `python` | M | — | Open |
+| [PLT-17](https://github.com/ContinuityStudio/Public-Intelligence/issues/46) | Gazetteer v0: wards, suburbs and aliases | `geo`, `python` | M | SEED-04 (suburbs only) | Done |
+| [PLT-18](https://github.com/ContinuityStudio/Public-Intelligence/issues/47) | Topic taxonomy v0 | `python` | M | — | Done |
+| [PLT-19](https://github.com/ContinuityStudio/Public-Intelligence/issues/51) | Knowledge graph v0: schema and builder | `python`, `dbt` | L | PLT-17, PLT-18 | Done |
+| [PLT-20](https://github.com/ContinuityStudio/Public-Intelligence/issues/53) | Graph walk | `python` | M | PLT-19 | Done |
+| [PLT-21](https://github.com/ContinuityStudio/Public-Intelligence/issues/48) | Candidate source store and review CLI | `python` | M | — | Done |
 | [PLT-22](https://github.com/ContinuityStudio/Public-Intelligence/issues/54) | Coverage check and coverage requests | `python` | M | PLT-05, PLT-18, PLT-19 | Open |
 | [PLT-23](https://github.com/ContinuityStudio/Public-Intelligence/issues/57) | Search API and audience-lens parity | `python` | L | PLT-06, PLT-20, PLT-22, AI-02 | Open |
 | [AI-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/44) | ai/client.py wrapper with call log | `python` | M | — | Open |

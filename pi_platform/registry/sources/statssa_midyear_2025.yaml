@@ -1,0 +1,19 @@
+id: statssa_midyear_2025
+title: Stats SA mid-year population estimates 2025, City of Cape Town total
+publisher: Statistics South Africa
+connector: file_drop
+endpoint: https://www.statssa.gov.za/?page_id=1854&PPN=P0302
+licence: Stats SA terms of use (https://www.statssa.gov.za)
+legal_basis: official statistics publication
+cadence: yearly
+geography: district and metro
+temporal_grain: year
+personal_data: none
+sensitivity: public
+owner_domain: platform
+evidence_kind: estimate
+fetch:
+  schedule: null
+quality_notes: >
+  The Cape Town total is derived: the Western Cape estimate (7,627,688) times the published share
+  of Cape Town (66.0%). It is higher than Census 2022 (4,772,846), whose undercount is debated.

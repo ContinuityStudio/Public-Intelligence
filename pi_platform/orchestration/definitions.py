@@ -65,7 +65,13 @@ def knowledge_graph() -> dg.MaterializeResult:
 
 
 registry = load_registry()
-source_assets = [a for spec in registry.values() for a in _source_assets(spec)]
+# A file source with no staging columns feeds a script (e.g. pi_platform.geo.population), not the pipeline.
+source_assets = [
+    a
+    for spec in registry.values()
+    if spec.connector != "file_drop" or spec.staging.columns
+    for a in _source_assets(spec)
+]
 
 schedules = []
 for spec in registry.values():

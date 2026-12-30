@@ -65,3 +65,28 @@ models:
         data_tests: [not_null]
       - name: _raw_paths
         data_tests: [not_null]
+
+  - name: harm_geo_population
+    description: >
+      Estimated people per 2026 ward and per H3 res 8 cell (PLT-02). WorldPop 100 m cells, scaled to
+      the Stats SA total for Cape Town. An estimate, not a census count.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [area_type, area_code, year]
+    columns:
+      - name: area_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [cct_ward, h3_res8]
+      - name: area_code
+        data_tests: [not_null]
+      - name: population
+        data_tests: [not_null, non_negative]
+      - name: method
+        data_tests: [not_null]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]

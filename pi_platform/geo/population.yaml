@@ -1,0 +1,12 @@
+# Inputs of the population seed (PLT-02). The decision is recorded in
+# domains/infrastructure/question.yaml, under population_source.
+year: 2026
+ward_vintage: "2026"
+h3_resolution: 8
+city_total: 5034274
+city_total_note: >
+  Stats SA mid-year population estimates 2025: Western Cape 7,627,688, of which 66.0% live in the
+  City of Cape Town. Derived from a share rounded to 0.1 point, so it is exact to about 4,000
+  people. The total is for mid-2025; the spread over the city is WorldPop's for 2026.
+method: worldpop_r2025a_100m_cell_centre_scaled_to_statssa_2025
+source_ids: [worldpop_zaf_100m_2026, statssa_midyear_2025]

@@ -1,6 +1,6 @@
 version: 2
 
-# Internal marts: exact counts. Public tables with small counts hidden come from INF-08.
+# Internal marts: exact counts, never served. The public tables are in public/.
 models:
   - name: int_water_fault_report
     description: Service requests that count as water faults, with measure group and ward.
@@ -22,6 +22,9 @@ models:
         data_tests: [not_null]
       - name: reports
         data_tests: [not_null, non_negative]
+      - name: per_1000
+        description: Reports per 1,000 residents. Null when the ward or its population is unknown.
+        data_tests: [non_negative]
       - name: is_provisional
         data_tests: [not_null]
       - name: measure_group
@@ -52,6 +55,9 @@ models:
         data_tests: [not_null]
       - name: reports
         data_tests: [not_null, non_negative]
+      - name: per_1000
+        description: Reports per 1,000 residents. Null when the ward or its population is unknown.
+        data_tests: [non_negative]
       - name: is_provisional
         data_tests: [not_null]
       - name: label
@@ -101,3 +107,17 @@ models:
         data_tests: [not_null]
       - name: _transform_run_id
         data_tests: [not_null]
+
+  - name: m_water_fault_trend
+    description: Last 12 settled months against the 12 before, per ward and measure group, with exact counts (INF-06).
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, measure_group]
+
+  - name: int_hidden_water_fault_cell
+    description: Ward, month and measure group combinations whose count is hidden in public tables (INF-08).
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month, measure_group]

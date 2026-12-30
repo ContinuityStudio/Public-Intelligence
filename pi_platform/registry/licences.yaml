@@ -13,6 +13,9 @@ licences:
     note: >
       The City's terms name no standard licence. Written confirmation of reuse and of the
       attribution wording is still needed (docs/products/05-infrastructure/research.md §1).
+  - licence: Stats SA terms of use (https://www.statssa.gov.za)
+    status: permission_pending
+    note: Nobody has reviewed the terms yet. Only the Cape Town population total is used.
   - licence: CC BY 4.0
     status: allowed
     note: Attribution required.

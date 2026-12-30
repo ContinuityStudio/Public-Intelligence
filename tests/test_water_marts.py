@@ -81,3 +81,20 @@ def test_completion_shares_are_null_with_a_reason_when_dates_are_missing(con):
             assert (d1, d3, d7, reason) == (None, None, None, "too_few_completion_dates")
         else:
             assert reason is None and d1 <= d3 <= d7
+
+
+def test_rate_per_1000_matches_a_hand_worked_example(con):
+    """INF-05: the rate is reports / residents x 1,000. An unknown ward has a null rate, not zero."""
+    with (DBT_DIR / "seeds" / "geo_population.csv").open() as fh:
+        people = {r["area_code"]: float(r["population"]) for r in csv.DictReader(fh) if r["area_type"] == "cct_ward"}
+    known = set()
+    for mart in ("m_water_fault_reports", "m_reporting_intensity"):
+        rows = con.execute(f"select ward_2026, reports, per_1000, _source_ids from infra.{mart}").fetchall()
+        for ward, reports, rate, sources in rows:
+            known.add(ward != "unknown")
+            if ward == "unknown":
+                assert rate is None and "worldpop_zaf_100m_2026" not in sources
+            else:
+                assert rate == pytest.approx(reports * 1000 / people[ward])
+                assert "worldpop_zaf_100m_2026" in sources
+    assert known == {True, False}
