@@ -56,11 +56,12 @@ def test_every_public_table_is_served_with_its_nature(api):
     assert natures == {WATER: "measure", "water_fault_trend.v1": "measure", "reporting_intensity.v1": "proxy",
                        "time_to_complete.v1": "experimental", "water_fault_expected.v1": "measure",
                        "water_fault_small_areas.v1": "measure", "water_fault_steps.v1": "measure",
-                       "water_fault_signals.v1": "measure"}
+                       "water_fault_signals.v1": "measure",
+                       "water_fault_checks.v1": "experimental"}
     assert api.get("/indicators/water_fault_steps.v1", params={"place_id": WARD}).status_code == 404  # whole city
-    # Nothing stands out in the sparse fixture, so that table is empty.
-    assert api.get("/indicators/water_fault_signals.v1").status_code == 404
-    del natures["water_fault_signals.v1"]
+    for empty in ("water_fault_signals.v1", "water_fault_checks.v1"):  # nothing stands out in the sparse fixture
+        assert api.get(f"/indicators/{empty}").status_code == 404
+        del natures[empty]
     for contract, nature in natures.items():
         where = {} if contract == "water_fault_steps.v1" else {"place_id": WARD}
         body = api.get(f"/indicators/{contract}", params=where).json()

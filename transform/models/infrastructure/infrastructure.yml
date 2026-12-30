@@ -169,3 +169,10 @@ models:
       - dbt_utils_free_unique_combo:
           arguments:
             columns: [ward_2026, measure_group]
+
+  - name: m_water_fault_check
+    description: Verdict of every fixed check for every ward that stands out (INF-19).
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, measure_group, check_id]

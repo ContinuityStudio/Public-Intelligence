@@ -151,3 +151,17 @@ models:
           - accepted_values:
               arguments:
                 values: [above, below]
+
+  - name: water_fault_checks
+    description: Public and experimental. What fixed checks say about each ward that stands out. Never a cause.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, measure_group, check_id]
+    columns:
+      - name: verdict
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [supported, not_supported, cannot_tell, missing]
