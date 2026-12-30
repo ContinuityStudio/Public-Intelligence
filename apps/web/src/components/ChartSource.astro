@@ -9,7 +9,7 @@ interface Props {
 const { source, method, download } = Astro.props;
 ---
 
-<p>
+<p data-no-print>
   <span class="quiet">{source}</span>
   {method && <a href={method}>{t.chart.method}</a>}
   {download && <a href={download}>{t.chart.download}</a>}

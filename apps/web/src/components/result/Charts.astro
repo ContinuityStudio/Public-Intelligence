@@ -1,0 +1,38 @@
+---
+/** The charts beside each other. Each one has room for its own kind of report. */
+import * as data from '../../lib/data';
+import Against from './Against.astro';
+
+interface Props {
+  code: string;
+  main: string;
+}
+const { code, main } = Astro.props;
+const found = data.groups().flatMap(([id]) => data.comparison(id) ?? []);
+---
+
+{
+  found.length > 0 && (
+    <div class="charts">
+      <div>
+        {found.map((c) => (
+          <div data-kinds={c.measure.measure_group === main ? 'all' : c.measure.measure_group} hidden={c.measure.measure_group !== main}>
+            <Against comparison={c} code={code} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 48px;
+  }
+
+  .charts > div {
+    max-width: 480px;
+  }
+</style>

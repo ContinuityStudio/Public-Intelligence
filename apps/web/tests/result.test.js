@@ -67,21 +67,50 @@ test('unverified sources are apart from the findings and labelled', () =>
 test('a filter is in the address and stays when the view changes', () =>
   use.on(WARD, {}, async (page) => {
     const kinds = () => page.locator('thead th:not([hidden])').count();
-    assert.equal(await kinds(), 5);
+    assert.equal(await kinds(), 9);
     await page.getByText('Add a filter').click();
     await page.getByRole('link', { name: 'Only: Leaks' }).click();
     await page.waitForURL('**/ward-87/?kind=network_leak');
-    assert.equal(await kinds(), 2);
+    assert.equal(await kinds(), 3);
     await page.getByRole('link', { name: 'Researcher' }).click();
     await page.waitForURL('**/researcher/?kind=network_leak');
-    assert.equal(await kinds(), 2);
+    assert.equal(await kinds(), 3);
     assert.equal(await page.locator('section[aria-labelledby="care"] li:visible').count(), 4);
     await page.getByRole('link', { name: /Leaks/ }).click();
     await page.waitForURL('**/ward-87/researcher/');
-    assert.equal(await kinds(), 5);
+    assert.equal(await kinds(), 9);
   }));
 
 test('an unknown filter in the address changes nothing', () =>
   use.on(`${WARD}?kind=nonsense`, {}, async (page) => {
     assert.equal(await page.locator('[data-kind][hidden]').count(), 0);
   }));
+
+test('a filter shows the chart of that kind alone', () =>
+  use.on(`${WARD}?kind=network_leak`, {}, async (page) => {
+    const charts = page.locator('section[aria-labelledby="trend"] [data-kinds]:visible');
+    assert.equal(await charts.count(), 1);
+    assert.deepEqual(await charts.locator('li').allInnerTexts(), ['Leaks']);
+  }));
+
+test('the charts say in words what they show, and hidden months are never a zero', () =>
+  use.on(WARD, { javaScriptEnabled: false }, async (page) => {
+    const labels = await page.locator('main svg[role="img"]:visible').evaluateAll((all) => all.map((el) => el.getAttribute('aria-label')));
+    assert.ok(labels.length >= 2 && labels.every((label) => label.length > 40));
+    assert.match(labels.join(' '), /Ward 87: 1\.8x expected, likely between/);
+    assert.match(await page.locator('main').innerText(), /Provisional/);
+    const cells = await page.locator('main td').allTextContents();
+    assert.ok(cells.includes('Hidden') && cells.includes('No figure'));
+  }));
+
+test('every view prints on one A4 page, with every caveat', async () => {
+  for (const path of VIEWS) {
+    await use.on(path, {}, async (page) => {
+      const pdf = await page.pdf({ preferCSSPageSize: true });
+      assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length, 1, path);
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('section[aria-labelledby="care"] li:visible').count(), 4);
+      assert.ok(await page.locator('.answer .status').isVisible());
+    });
+  }
+});

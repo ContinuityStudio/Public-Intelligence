@@ -1,0 +1,146 @@
+---
+/**
+ * Every ward against its own expected level, in ward order from top to bottom. It is not a ranking: a dot
+ * far to the right with a long line through it may be chance.
+ */
+import type { Comparison } from '../../lib/types';
+import { month, times } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  comparison: Comparison;
+  code: string;
+}
+const { comparison, code } = Astro.props;
+const { wards, measure, period } = comparison;
+const [WIDTH, HEIGHT, TOP, BOTTOM, SIDE] = [400, 360, 30, 34, 8];
+const own = wards.find((w) => w.place.place_id.endsWith(`:${code}`));
+const dots = wards.flatMap((w, i) =>
+  w.ratio.state === 'shown' ? [{ i, value: w.ratio.value, low: w.low, high: w.high, own: w === own, band: w.band }] : [],
+);
+const mine = dots.find((d) => d.own);
+const top = Math.max(2, Math.ceil(2 * Math.max(...dots.map((d) => d.value), mine?.high ?? 0)) / 2);
+const step = top > 6 ? Math.ceil(top / 5) : top > 3 ? 1 : 0.5;
+const round = (n: number) => +n.toFixed(1);
+const x = (v: number) => round(SIDE + (Math.min(v, top) * (WIDTH - 2 * SIDE)) / top);
+const y = (i: number) => round(TOP + 8 + (i * (HEIGHT - TOP - BOTTOM - 16)) / Math.max(1, wards.length - 1));
+const ranges = dots.flatMap((d) => (d.low === null || d.high === null ? [] : [`M${x(d.low)} ${y(d.i)}H${x(d.high)}`])).join('');
+const grey = dots.filter((d) => !d.own).map((d) => `M${x(d.value)} ${y(d.i)}h0`).join('');
+
+const words = own
+  ? own.ratio.state === 'shown'
+    ? t.result.own(own.place.name, times(own.ratio.value), times(own.low ?? own.ratio.value), times(own.high ?? own.ratio.value))
+    : t.result.noDot(own.place.name, own.ratio.reason)
+  : '';
+const count = (band: string) => wards.filter((w) => w.band === band).length;
+const rest = t.result.others(count('above'), count('below'), wards.length - dots.length);
+const id = `against-${measure.measure_group}`;
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}>{t.result.against}</h2>
+  <p class="small quiet">{measure.label}. {dots.length ? t.result.againstNote(dots.length, month(period.end)) : t.result.noDots}</p>
+  {dots.length > 0 && <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={t.result.againstLabel(measure.label, `${words} ${rest}`)}>
+    <path class="expected" d={`M${x(1)} ${TOP}V${HEIGHT - BOTTOM}`}></path>
+    <text x={x(1)} y={TOP - 10} text-anchor="middle">{t.map.expectedNumber}</text>
+    <path class="ranges" d={ranges}></path>
+    <path class="dots" d={grey}></path>
+    <path class="axis" d={`M${SIDE} ${HEIGHT - BOTTOM}H${WIDTH - SIDE}`}></path>
+    {
+      Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step).map((v) => (
+        <text x={x(v)} y={HEIGHT - BOTTOM + 20} text-anchor={v === 0 ? 'start' : v === top ? 'end' : 'middle'}>
+          {v === 0 ? '0' : `${v}x`}
+        </text>
+      ))
+    }
+    {
+      mine && (
+        <g class={mine.band ?? 'within'}>
+          <path class="own" d={`M${x(mine.low ?? mine.value)} ${y(mine.i)}H${x(mine.high ?? mine.value)}`} />
+          <circle cx={x(mine.value)} cy={y(mine.i)} r="8" />
+          <text class="name" x={x(mine.value)} y={y(mine.i) + (y(mine.i) < TOP + 40 ? 26 : -15)} text-anchor={mine.value > top * 0.85 ? 'end' : mine.value < top * 0.1 ? 'start' : 'middle'}>
+            {own!.place.name}
+          </text>
+        </g>
+      )
+    }
+  </svg>}
+  <p class="small">{words}</p>
+  {dots.length > 0 && <p class="small quiet">{rest}</p>}
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: 8px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    --mark: var(--ink);
+  }
+
+  text {
+    fill: var(--ink-quiet);
+    font: var(--small);
+  }
+
+  .name {
+    fill: var(--ink);
+    font: var(--body-strong);
+    stroke: var(--paper);
+    stroke-width: 4;
+    paint-order: stroke;
+  }
+
+  .axis {
+    stroke: var(--ink);
+  }
+
+  .expected {
+    stroke: var(--ink);
+    stroke-dasharray: 2 4;
+  }
+
+  .ranges {
+    stroke: var(--rule);
+    stroke-opacity: 0.7;
+  }
+
+  .dots {
+    stroke: var(--ink-quiet);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-opacity: 0.6;
+  }
+
+  .above {
+    --mark: var(--signal);
+  }
+
+  .below {
+    --mark: var(--contrast);
+  }
+
+  .own {
+    stroke: var(--mark);
+    stroke-width: 3;
+  }
+
+  circle {
+    fill: var(--mark);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  @media print {
+    section {
+      gap: 4px;
+    }
+
+    svg {
+      max-height: 180px;
+    }
+  }
+</style>

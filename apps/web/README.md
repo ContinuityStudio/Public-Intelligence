@@ -41,6 +41,8 @@ The search form is a plain form. `GET /api/find` reads the search and sends the 
 
 The headline comes from `src/lib/headline.ts`. It names a kind of report only when `GET /signals` lists it for the ward, and it always shows a status. `?kind=network_leak` shows one kind of report. It hides the parts of the page that carry `data-kind` for another kind. Caveats and sources never carry it.
 
+The trend chart (`TrendChart.astro`, with its geometry in `src/lib/trend.ts`) and the ward comparison (`Against.astro`) are SVG, drawn at build time. A part with `data-kinds="network_leak"` appears only when that kind is chosen. The page prints on one A4 page, and a test checks this for every reading view.
+
 ## The ward map
 
 `src/components/WardMap.astro` draws the wards as SVG at build time, without a map library and without tiles. Colour is only for wards outside their own expected range. A small ward can have twice its usual reports by chance, so the ratio alone gives no colour. Hidden counts, missing baselines and provisional months have a pattern. The tints pass the colour-blindness check at the values in `tokens.css`.

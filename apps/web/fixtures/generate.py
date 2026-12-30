@@ -206,6 +206,11 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
         "series": ("SeriesResponse", {**finding("One ward."), "place": WARD, "method_url": METHOD, "series": [
             {"measure": measure(g), "epistemic": "reported", "months": [point(g, i) for i in range(24)]}
             for g in range(4)]}),
+        "intensity": ("IndicatorResponse", {
+            **finding("One ward."), "contract": "reporting_intensity.v1", "status": "sample", "nature": "proxy",
+            "licence": "sample", "columns": {"per_1000": "Reports per 1,000 residents."}, "total": 24,
+            "rows": [{"ward_2026": "087", "month": month(i), "reports": 210, "per_1000": 5.2, "suppressed": False,
+                      "is_provisional": i >= 21} for i in range(24)]}),
         "comparison": ("ComparisonResponse", {
             **finding("All 118 wards."), "measure": measure(0), "period": YEAR,
             "wards": [{"place": {"place_id": f"cct:ward:2026:{n:03d}", "place_type": "ward", "name": f"Ward {n}"},

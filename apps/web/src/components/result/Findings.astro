@@ -102,4 +102,10 @@ const kind = (claim: Claim) => (claim.values.group === undefined ? undefined : S
   .unverified {
     padding: 16px;
   }
+
+  @media print {
+    li {
+      padding-block: 4px;
+    }
+  }
 </style>

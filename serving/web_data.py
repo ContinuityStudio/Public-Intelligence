@@ -60,6 +60,7 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
         for ward in wards["features"] if wards else []:
             code, name = ward["properties"]["ward_code"], ward["properties"]["name"]
             out.save(f"series-{code}", "/series", place_id=ward["id"])
+            out.save(f"intensity-{code}", "/indicators/reporting_intensity.v1", place_id=ward["id"], limit=1000)
             out.save(f"search-{code}", "/search", q=f"water in {name}")
     manifest = {"mode": "preview" if preview else "public", "missing": out.missing,
                 "groups": question()["measure_group_labels"], **({"marker": DRAFT_MARKER} if preview else {})}
