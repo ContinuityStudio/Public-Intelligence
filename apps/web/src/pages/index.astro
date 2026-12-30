@@ -1,0 +1,29 @@
+---
+import ReadWithCare from '../components/ReadWithCare.astro';
+import SearchField from '../components/SearchField.astro';
+import Page from '../layouts/Page.astro';
+import { t } from '../strings/en';
+---
+
+<Page title={t.siteName}>
+  <div class="wrap">
+    <div class="intro stack">
+      <h1>{t.home.title}</h1>
+      <p class="lead">{t.home.lead}</p>
+      <SearchField />
+    </div>
+    <ReadWithCare />
+  </div>
+</Page>
+
+<style>
+  .intro {
+    max-width: 760px;
+    padding-block: 72px;
+  }
+
+  h1 {
+    font: var(--display);
+    letter-spacing: var(--display-spacing);
+  }
+</style>

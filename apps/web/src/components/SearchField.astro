@@ -1,0 +1,61 @@
+---
+import { SEARCH_ACTION } from '../lib/site';
+import { t } from '../strings/en';
+
+interface Props {
+  id?: string;
+  value?: string;
+}
+const { id = 'q', value } = Astro.props;
+---
+
+<form role="search" action={SEARCH_ACTION} method="get">
+  <label class="aside-text" for={id}>{t.search.label}</label>
+  <input
+    id={id}
+    name="q"
+    type="search"
+    value={value}
+    placeholder={t.search.placeholder}
+    maxlength="300"
+    autocomplete="off"
+    required
+  />
+  <button type="submit">{t.search.submit}</button>
+</form>
+
+<style>
+  form {
+    display: flex;
+    max-width: 500px;
+    border: 2px solid var(--ink);
+  }
+
+  input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 0;
+    background: var(--paper);
+    appearance: none;
+  }
+
+  input::placeholder {
+    color: var(--ink-quiet);
+    opacity: 1;
+  }
+
+  button {
+    padding: 16px 24px;
+    border: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font: var(--body-strong);
+    cursor: pointer;
+  }
+
+  button:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import Button from '../components/Button.astro';
+import ChartSource from '../components/ChartSource.astro';
+import Filter from '../components/Filter.astro';
+import ReadWithCare from '../components/ReadWithCare.astro';
+import SearchField from '../components/SearchField.astro';
+import Status from '../components/Status.astro';
+import Page from '../layouts/Page.astro';
+import { t } from '../strings/en';
+
+const c = t.components;
+const colours = ['ink', 'ink-quiet', 'paper', 'wash', 'rule', 'signal', 'contrast', 'expected', 'sea'];
+---
+
+<Page title={c.title} hidden>
+  <div class="wrap stack">
+    <h1>{c.title}</h1>
+    <p class="lead">{c.lead}</p>
+
+    <h2>{c.letters}</h2>
+    <p class="small quiet">{c.lettersNote}</p>
+    <div id="letters">
+      <p lang="af">{c.afrikaans}</p>
+      <p lang="xh">{c.isixhosa}</p>
+      <p lang="ve">{c.tshivenda}</p>
+    </div>
+
+    <h2>{c.colours}</h2>
+    <ul class="colours">
+      {
+        colours.map((name) => (
+          <li>
+            <span class="swatch" style={`background: var(--${name})`} />
+            <code>{name}</code>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>{c.controls}</h2>
+    <p class="row">
+      <Button>{c.button}</Button>
+      <Button kind="secondary" href="/">{c.button}</Button>
+      <Filter label={c.filter} href="/components/" />
+      <Status>{c.status}</Status>
+      <Status unverified>{c.unverified}</Status>
+    </p>
+    <SearchField />
+    <ReadWithCare />
+    <ChartSource source={c.source} method="/components/" download="/components/" />
+  </div>
+</Page>
+
+<style>
+  .wrap {
+    padding-block: 60px;
+  }
+
+  h2 {
+    margin-top: 24px;
+  }
+
+  .colours,
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch {
+    display: block;
+    width: 120px;
+    height: 48px;
+    border: 1px solid var(--rule);
+  }
+</style>

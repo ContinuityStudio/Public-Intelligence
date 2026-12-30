@@ -1,0 +1,32 @@
+---
+import { t } from '../strings/en';
+
+interface Props {
+  label: string;
+  /** The same page without this filter. */
+  href: string;
+}
+const { label, href } = Astro.props;
+---
+
+<a href={href}><span class="aside-text">{t.filter.remove}</span>{label}<span class="cross" aria-hidden="true">×</span></a>
+
+<style>
+  a {
+    display: inline-flex;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--ink);
+    background: var(--wash);
+    font: var(--body-strong);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .cross {
+    font: var(--body);
+  }
+</style>

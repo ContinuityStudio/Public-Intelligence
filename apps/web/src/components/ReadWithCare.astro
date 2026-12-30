@@ -1,0 +1,50 @@
+---
+import { t } from '../strings/en';
+
+interface Props {
+  /** The limitations that came with the finding. Without them, the four standing notes are shown. */
+  notes?: string[];
+}
+const { notes = t.care.notes } = Astro.props;
+---
+
+<section aria-labelledby="care">
+  <h2 id="care">{t.care.title}</h2>
+  <ul>{notes.map((note) => <li>{note}</li>)}</ul>
+</section>
+
+<style>
+  section {
+    display: flex;
+    gap: 16px var(--gap);
+    padding-block: 16px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h2 {
+    flex: 0 0 150px;
+    font: var(--body-strong);
+    letter-spacing: 0;
+  }
+
+  ul {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px var(--gap);
+    padding: 0;
+    list-style: none;
+    font: var(--small);
+  }
+
+  @media (max-width: 900px) {
+    section {
+      flex-direction: column;
+    }
+
+    h2 {
+      flex-basis: auto;
+    }
+  }
+</style>
