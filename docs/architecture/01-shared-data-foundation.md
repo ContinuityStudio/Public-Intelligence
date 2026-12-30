@@ -324,9 +324,11 @@ Used by Healthcare (07), Economic (08), Education (09), Food (10).
 
 - Input: origins (H3 cell centroids, population-weighted), destinations (facility points), mode (walk, public transport, car), departure time window.
 - Engine: r5py for multimodal with GTFS; OSRM for car-only.
-- Output: `travel_time_matrix(origin_h3, dest_entity_id, mode, depart_window, minutes, run_id)`.
+- Output: `travel_time_matrix(origin_id, dest_entity_id, mode, depart_at, window_minutes, minutes, scheduled_stop_near, run_id)`.
 - Matrices are expensive. Compute once per GTFS release and road network release, share across products.
 - Record the limitation: GTFS describes scheduled service, not reliability. Informal transport (if jurisdiction relies on minibus taxis or similar) may be missing from GTFS — mark coverage per area.
+
+Built in `pi_platform/routing/travel_time.py` with r5py for all three modes (PLT-14). OSRM is not used, and origins are cell centres, not population-weighted. The [platform blueprint](../../pi_platform/BLUEPRINT.md) says how to run it.
 
 ## 7. Provenance
 

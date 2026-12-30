@@ -20,6 +20,7 @@ from pi_platform.graph import build as graph
 from pi_platform.methods import check as methods
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
+from pi_platform.routing import travel_time
 from pi_platform.taxonomy import check as taxonomy
 from pi_platform.validation.fields import SchemaChanged
 
@@ -81,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--misses", action="store_true", help="list every query that was not fully right")
     ev.add_argument("--warehouse", help="path to DuckDB warehouse file")
     candidates_cli.add_parser(sub)
+    travel_time.add_parser(sub)
     args = p.parse_args(argv)
 
     if args.cmd == "doctor":
@@ -102,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
         return methods.run()
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
+    if args.cmd == "travel-times":
+        return travel_time.run(args)
     if args.cmd == "events-check":
         return events.run(args.warehouse)
     if args.cmd == "graph":
