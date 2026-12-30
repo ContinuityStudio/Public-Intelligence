@@ -36,7 +36,7 @@ Chosen because open data exists and the topics share place and time keys, so the
 |---|---|---|
 | Water and sanitation | Anchor. ArcGIS connector and schema-change alert (PLT-08) exist. Detail below. | In progress |
 | Service requests | Cut across every topic. Profiled in `docs/research/cct-service-requests-profile.md`. | Data registered |
-| Municipal spending | Links money to outcomes (from the 04 civic spending topic pack). | To scope |
+| Municipal spending | Links money to outcomes (from the 04 municipal spending topic pack). | To scope |
 | Electricity | High public interest. | To scope |
 
 A topic counts as done for Phase 1 when it meets the coverage bar in `03` §6.1.

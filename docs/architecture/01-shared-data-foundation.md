@@ -224,7 +224,19 @@ create table gazetteer_alias (
 Rules:
 - Suburbs and wards do not nest cleanly. A suburb can map to several wards through `geo_crosswalk`, with weights. The result page says so.
 - Aliases are data with a source, not prompt text. The query interpreter proposes; the gazetteer decides.
-- The authority for Cape Town suburb names and aliases is an open decision (`00` §8).
+
+Authority for Cape Town places (SEED-04, decided 30 December 2026):
+
+| Places | Authority | Licence | Updates |
+|---|---|---|---|
+| Municipality, wards | Municipal Demarcation Board codes; City ward layer for 2026 polygons | City open data terms | Per delimitation |
+| Suburbs | City **Official Suburb** layer (`ODP_SPLIT_5/FeatureServer/3`): 778 polygons, each with a unique `SL_OFC_SBRB_KEY` | City open data terms; written permission still pending | Not stated. Records were last edited in June 2025 |
+| Informal settlements | None yet. No official public layer was found. Names stay unresolved until there is one | n/a | n/a |
+| Aliases | `gazetteer/aliases.yaml`, reviewed by pull request, each with a source | Ours | On change |
+
+Why: the City names and uses these suburbs itself, every one has a stable key and a polygon, and names can be linked to wards by area. OSM is not an authority: its place names have no official key, and ODbL share-alike would apply to the gazetteer. It may suggest aliases. Stats SA main and sub places follow census geography, not the names in City data.
+
+The key identifies a suburb, never the name. The City's population and billing tables use other suburb lists, so they must not be joined by name.
 
 ### 5.7 Topic taxonomy
 
@@ -290,6 +302,14 @@ create table graph_edge (
   primary key (src_id, dst_id, edge_type)
 );
 ```
+
+Planned for v1, after Phase 1 (`03` §10):
+
+| Type | Meaning |
+|---|---|
+| `Intervention` (node) | A programme or project with a public source, an owner, a place and dates |
+| `Gap` (node) | A coverage, evidence, service or research gap |
+| `BEFORE`, `AFTER` (edges) | Intervention → Claim. Neither means that the intervention caused the change |
 
 Rules:
 - Generated nodes and edges are rebuilt from harmonised rows, marts and claims at each release. Curated ones live as YAML in the repo and are reviewed by PR.

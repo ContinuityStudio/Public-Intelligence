@@ -25,7 +25,7 @@ The board mixes two kinds of content. These plans separate them:
 | 13 Shared data foundation | Platform | [01-shared-data-foundation.md](architecture/01-shared-data-foundation.md) |
 | (implied by 03, 14, 15) | Platform | [02-ai-integration.md](architecture/02-ai-integration.md) |
 | 14 Evidence, 15 Ethics, 16 Public value, 17 Feasibility gates | Platform controls | [03-evidence-governance-controls.md](architecture/03-evidence-governance-controls.md) |
-| 04 Civic intelligence | Product | [products/04-civic-spending/plan.md](products/04-civic-spending/plan.md) |
+| 04 Municipal spending | Product | [products/04-civic-spending/plan.md](products/04-civic-spending/plan.md) |
 | 05 Infrastructure intelligence | Product | [products/05-infrastructure/plan.md](products/05-infrastructure/plan.md) |
 | 06 Housing intelligence | Product | [products/06-housing/plan.md](products/06-housing/plan.md) |
 | 07 Healthcare equity | Product | [products/07-healthcare-access/plan.md](products/07-healthcare-access/plan.md) |

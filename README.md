@@ -216,7 +216,7 @@ numbers come from when these were planned as products. See
 | Topic pack | The question | Status |
 |---|---|---|
 | [05 Infrastructure](domains/infrastructure/BLUEPRINT.md) | Is water in my ward less reliable than elsewhere in Cape Town, and how fast are reports closed? | **Building**: raw → harmonised runs. Phase 1 anchor topic |
-| [04 Civic spending](docs/products/04-civic-spending/plan.md) | Where does public money go, and what does it deliver? | Planned |
+| [04 Municipal spending](docs/products/04-civic-spending/plan.md) | Where does public money go, and what does it deliver? | Planned |
 | [06 Housing](docs/products/06-housing/plan.md) | Where is housing becoming unaffordable, and who faces pressure to move? | Planned |
 | [07 Healthcare access](docs/products/07-healthcare-access/plan.md) | Can people realistically reach appropriate healthcare? | Planned |
 | [08 Economic opportunity](docs/products/08-economic-opportunity/plan.md) | Are jobs accessible to the people who need them? | Planned |

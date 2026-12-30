@@ -249,6 +249,12 @@ is merged to `main` like any other change, checked on staging, and shipped as a 
 
 ---
 
+### Volunteer to review sources
+
+Searches can find sources that nobody has checked yet. To help review them, comment "I'd like to review sources" on a card labelled `data-source`, or ask in Discord. A maintainer adds you. The checklist and target times are in [`03` §7.1](docs/architecture/03-evidence-governance-controls.md#71-review-checklist-and-reviewers-seed-06-decided-30-december-2026). You cannot review a source that you publish.
+
+---
+
 ## 6. Hand over for review
 
 When your pull request is open and all checks pass:

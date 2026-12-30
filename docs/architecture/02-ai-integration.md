@@ -154,8 +154,13 @@ Turns free text into a structured query. It does not answer the question.
 
 Runs when G resolves a query but the graph has no verified evidence for it, or only thin evidence.
 
-- Searches an allowlist of domains (government, municipal, Stats SA, statutory bodies, recognised research bodies). The allowlist and live-fetch policy are open decisions (`00` §8).
-- Respects robots.txt, terms and rate limits, as for `web_listing`.
+- Searches an allowlist of domains: `pi_platform/candidates/allowlist.yaml`. A host that is not on it is never fetched, and neither is a redirect to one.
+- Live-fetch policy (SEED-05, decided 30 December 2026):
+  - Obey robots.txt. If it cannot be read, do not fetch.
+  - At most one request every 2 seconds per host and 5 per search, with a clear user agent.
+  - Public pages only. No logins, forms, paywalls or CAPTCHAs. If a site's terms forbid automated access, remove it from the allowlist.
+  - Keep one snapshot of each page in the raw zone, for reviewers only.
+  - Before verification, users see the link, title, publisher, date found and an excerpt of up to 300 characters. No numbers from the page appear in an answer.
 - For each result: URL, publisher, a short excerpt, and a snapshot written to object storage. The record goes to the candidate source store (`01` §1.1).
 - The model may say why a candidate looks relevant. It may not extract numbers from it into the answer, and it may not merge it with verified evidence.
 
@@ -207,3 +212,17 @@ Prompt or model changes are PRs; the eval suite runs on every PR touching `ai/`.
 - Answering a search from its own knowledge. A search with no covered evidence gets the *not covered yet* page.
 - Turning unverified candidate sources into findings.
 - Resolving places or topics on its own. The gazetteer and topic taxonomy decide.
+- Labelling a place as underserved, or suggesting a fix for a gap (`03` §10).
+- Saying that an intervention caused a change (`03` §10.1).
+- Adding its own hypotheses to the claims store (`03` §8.1).
+
+## 8. Sovereign AI route (ARCH-05, decided 30 December 2026)
+
+The manifesto asks for less dependence on foreign AI providers. This is a long-term route, not Phase 1 work. The evals decide each step.
+
+- **One interface.** All calls go through `ai/client.py`. New backends are added behind it, and every backend writes the same log fields.
+- **Switching rule.** A route changes model only when the new one passes that route's golden set (§6) without regression. Sovereignty never lowers a gate.
+- **Order.** C (classification) and A (extraction) first: high volume, and errors are caught by review. Then G. E (narrative) and F (agent) come last.
+- **Local control** means all of these: we can run the model on hardware that we or a South African partner control; we hold the weights and the keys; prompts and logs stay in South Africa; and the service keeps working if a foreign provider stops. A server in South Africa is not enough on its own.
+- **If a provider is unavailable,** search still works without AI: places and topics resolve through the gazetteer and taxonomy, and verified claims are shown without generated text.
+- **Languages.** Grow the isiXhosa and Afrikaans queries in the touchpoint G golden set first, and report their accuracy separately. A model that is good only in English does not pass.
