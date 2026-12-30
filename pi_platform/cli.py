@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from pi_platform.candidates import cli as candidates_cli
 from pi_platform.config import warehouse_path
 from pi_platform.contracts import check as contracts
 from pi_platform.gates import check as gates
@@ -43,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     gz_look = gz_sub.add_parser("lookup", help="resolve typed text to place_ids; no match is never a guess")
     gz_look.add_argument("text")
     gz_look.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    candidates_cli.add_parser(sub)
     args = p.parse_args(argv)
 
     if args.cmd == "registry-check":
@@ -62,6 +64,8 @@ def main(argv: list[str] | None = None) -> int:
         return methods.run()
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
+    if args.cmd == "candidates":
+        return candidates_cli.run(args)
     if args.cmd == "gazetteer":
         return _gazetteer(args)
     if args.cmd in ("fetch", "run"):

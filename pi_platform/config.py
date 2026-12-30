@@ -31,6 +31,11 @@ def registry_dir() -> Path:
     return Path(_path("PI_REGISTRY_DIR", REPO_ROOT / "pi_platform" / "registry" / "sources"))
 
 
+def registry_drafts_dir() -> Path:
+    """Draft entries written by `pi candidates promote`. Never loaded as sources."""
+    return Path(_path("PI_REGISTRY_DRAFTS_DIR", REPO_ROOT / "pi_platform" / "registry" / "drafts"))
+
+
 def licences_path() -> Path:
     return Path(_path("PI_LICENCES", REPO_ROOT / "pi_platform" / "registry" / "licences.yaml"))
 
