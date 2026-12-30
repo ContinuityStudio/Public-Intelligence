@@ -35,6 +35,12 @@ The pages are static, and the API answers under `/api/` on the same address. The
 
 The search form is a plain form. `GET /api/find` reads the search and sends the reader to a page: a ward, a suburb with its wards, a choice between places with the same name, or a page that says what we do not have. With JavaScript the field also shows suggestions. The request form posts to `/api/ask` and asks for no name or contact details.
 
+## The result page
+
+`src/pages/water/ward-[number]/[...view].astro` builds four pages for each ward: `/water/ward-87/` for residents, and the same address with `journalist/`, `councillor/` or `researcher/`. `src/lib/views.ts` holds the order of the blocks. A view may change the order, one line of guidance and which details start open. A test compares the claims, values, limitations and sources of the four pages.
+
+The headline comes from `src/lib/headline.ts`. It names a kind of report only when `GET /signals` lists it for the ward, and it always shows a status. `?kind=network_leak` shows one kind of report. It hides the parts of the page that carry `data-kind` for another kind. Caveats and sources never carry it.
+
 ## The ward map
 
 `src/components/WardMap.astro` draws the wards as SVG at build time, without a map library and without tiles. Colour is only for wards outside their own expected range. A small ward can have twice its usual reports by chance, so the ratio alone gives no colour. Hidden counts, missing baselines and provisional months have a pattern. The tints pass the colour-blindness check at the values in `tokens.css`.

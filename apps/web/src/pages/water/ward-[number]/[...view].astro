@@ -1,0 +1,94 @@
+---
+import ReadWithCare from '../../../components/ReadWithCare.astro';
+import Status from '../../../components/Status.astro';
+import Findings from '../../../components/result/Findings.astro';
+import SearchRow from '../../../components/result/SearchRow.astro';
+import Sources from '../../../components/result/Sources.astro';
+import Trend from '../../../components/result/Trend.astro';
+import Unverified from '../../../components/result/Unverified.astro';
+import Page from '../../../layouts/Page.astro';
+import * as data from '../../../lib/data';
+import { headline } from '../../../lib/headline';
+import { VIEWS, type Block, type View } from '../../../lib/views';
+import { t } from '../../../strings/en';
+
+export function getStaticPaths() {
+  return (data.wards()?.features ?? []).flatMap(({ properties: { ward_code: code, name } }) =>
+    VIEWS.map((view) => ({
+      params: { number: String(Number(code)), view: view.id === 'resident' ? undefined : view.id },
+      props: { code, name, view },
+    })),
+  );
+}
+
+interface Props {
+  code: string;
+  name: string;
+  view: View;
+}
+const { code, name, view } = Astro.props;
+const found = data.series(code);
+const evidence = data.search(code);
+const main = found && headline(found, data.signals());
+const open = (block: Block) => view.open.includes(block);
+const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.limitations ?? [])])];
+---
+
+<Page title={t.ward.title(name)} hidden={view.id !== 'resident'}>
+  <SearchRow code={code} name={name} view={view} filters={Boolean(found)} />
+  <div class="wrap stack result">
+    <div class="answer">
+      <h1>{main?.text ?? t.ward.title(name)}</h1>
+      {
+        main ? (
+          <p class="state">
+            <Status>{t.status[main.status]}</Status>
+            <span class="quiet">{main.note}</span>
+            <a href="#sources">{t.result.how}</a>
+          </p>
+        ) : (
+          <p class="lead">{found ? t.ward.lead : t.ward.notPublished}</p>
+        )
+      }
+      {!found && <p>{t.ward.why}</p>}
+      <p class="small quiet">{view.guide}</p>
+    </div>
+    {
+      view.blocks.map((block) => {
+        if (block === 'care') return <ReadWithCare notes={limitations.length ? limitations : undefined} />;
+        if (block === 'trend') return found && <Trend found={found} />;
+        if (block === 'findings') return evidence && <Findings claims={evidence.claims} conflicts={evidence.conflicts} open={open(block)} />;
+        if (block === 'sources') return found && <Sources found={found} claims={evidence?.claims ?? []} open={open(block)} />;
+        if (block === 'unverified') return evidence && <Unverified candidates={evidence.candidates} />;
+        return null;
+      })
+    }
+  </div>
+</Page>
+
+<style>
+  .result {
+    gap: 52px;
+    padding-block: 44px 72px;
+  }
+
+  h1 {
+    max-width: 1040px;
+  }
+
+  .answer {
+    display: grid;
+    gap: 20px;
+  }
+
+  .state {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+  }
+
+  .state a {
+    font: var(--body-strong);
+  }
+</style>

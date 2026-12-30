@@ -95,6 +95,8 @@ def test_web_data_saves_the_answers_and_says_what_is_missing(warehouse, tmp_path
     assert build["mode"] == "preview" and build["marker"] == DRAFT_MARKER
     assert json.loads((draft / "series-061.json").read_text())["place"]["place_id"] == WARD
     assert (draft / "comparison-supply_failure.json").exists()
+    # The reading views are built from one answer for each ward. A warehouse without place names has none.
+    assert (draft / "search-061.json").exists() or "search-061" in build["missing"]
 
     assert cli.main(["web-data", "--warehouse", str(warehouse), "--out", str(public)]) == 0
     build = json.loads((public / "build.json").read_text())

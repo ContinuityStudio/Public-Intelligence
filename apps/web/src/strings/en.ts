@@ -98,6 +98,58 @@ export const en = {
     why: 'Figures appear here after the method and the sources have been reviewed.',
   },
 
+  /** The reading views. They change order, guidance and open details, never a figure or a caveat. */
+  views: {
+    label: 'Reading as',
+    resident: { label: 'Resident', guide: 'Starts with what was reported near you. All views show the same figures.' },
+    journalist: { label: 'Journalist', guide: 'Starts with findings and sources that you can check and quote. All views show the same figures.' },
+    councillor: { label: 'Councillor', guide: 'Starts with how this ward compares with other wards. All views show the same figures.' },
+    researcher: { label: 'Researcher', guide: 'Starts with sources, definitions and data. All views show the same figures.' },
+  },
+
+  confidence: { low: 'Low', medium: 'Medium', high: 'High' },
+
+  result: {
+    water: 'Water',
+    add: 'Add a filter',
+    only: (label: string) => `Only: ${label}`,
+    how: 'How we know',
+    /** "No water or low pressure" reads badly inside a sentence, so each kind has its own words. */
+    reports: (group: string, label: string) =>
+      (
+        ({
+          supply_failure: 'No-water reports',
+          network_leak: 'Leak reports',
+          water_quality: 'Water quality reports',
+          informal_settlement_water: 'Shared tap reports',
+        }) as Record<string, string>
+      )[group] ?? `Reports of ${label.toLowerCase()}`,
+    finding: (what: string, place: string, ratio: string, when: string) =>
+      `${what} in ${place} were ${ratio} times the expected level in ${when}.`,
+    findingInWords: (what: string, place: string, words: string) => `${what} in ${place}: ${words.toLowerCase()}.`,
+    quiet: (place: string) => `Nothing stands out in the water reports of ${place}.`,
+    quietNote: 'No kind of report meets our rule for standing out.',
+    total: (n: string, months: number, more: boolean) =>
+      `${more ? 'At least ' : ''}${n} reports in the last ${months} settled months`,
+    trend: 'Month by month',
+    findings: 'Findings',
+    details: 'Details',
+    period: 'Period',
+    confidence: 'Confidence',
+    from: 'Source',
+    fetched: 'Fetched',
+    number: 'Finding number',
+    conflicts: 'These findings disagree with each other',
+    sources: 'Sources and method',
+    published: (publisher: string, licence: string) => `${publisher}. Licence: ${licence}`,
+    fetchedOn: (when: string) => `Last fetched on ${when}.`,
+    definitions: 'How each figure is defined',
+    unverified: 'Found, but not checked',
+    unverifiedNote: 'Nobody has checked these sources yet. No figure on this page comes from them.',
+    notVerified: 'Not verified',
+    foundOn: (when: string) => `Found on ${when}`,
+  },
+
   home: {
     title: 'See what is happening in your ward.',
     lead: 'Search Cape Town by suburb, ward or question. Every figure leads back to the record behind it.',

@@ -1,0 +1,51 @@
+---
+/** Where the figures come from and how they are defined. */
+import type { Claim, Series, Source } from '../../lib/types';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  found: Series;
+  claims: Claim[];
+  open: boolean;
+}
+const { found, claims, open } = Astro.props;
+const all = [found, ...claims];
+const sources: Source[] = [...new Map(all.flatMap((f) => f.sources).map((s) => [s.source_id, s])).values()];
+const definitions = [...new Set(all.flatMap((f) => f.definitions))];
+---
+
+<section aria-labelledby="sources">
+  <h2 id="sources">{t.result.sources}</h2>
+  <ul class="link-list">
+    {
+      sources.map((source) => (
+        <li>
+          <a href={source.url}>{source.title}</a>
+          <p class="small">{t.result.published(source.publisher, source.licence)}</p>
+        </li>
+      ))
+    }
+  </ul>
+  {found.dates.fetched && <p class="small quiet">{t.result.fetchedOn(day(found.dates.fetched))}</p>}
+  <details open={open}>
+    <summary>{t.result.definitions}</summary>
+    <ul class="small">{definitions.map((text) => <li>{text}</li>)}</ul>
+  </details>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  details ul {
+    display: grid;
+    gap: 8px;
+    max-width: 860px;
+    margin-top: 12px;
+    padding-left: 20px;
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+/** The checked findings. Each one shows its status, and its details can be opened in every view. */
+import type { Claim, Search } from '../../lib/types';
+import { day, month } from '../../lib/words';
+import { t } from '../../strings/en';
+import Status from '../Status.astro';
+
+interface Props {
+  claims: Claim[];
+  conflicts: Search['conflicts'];
+  open: boolean;
+}
+const { claims, conflicts, open } = Astro.props;
+/** "network-leak" and "Supply-failure" in a claim are the groups `network_leak` and `supply_failure`. */
+const kind = (claim: Claim) => (claim.values.group === undefined ? undefined : String(claim.values.group).toLowerCase().replaceAll('-', '_'));
+---
+
+{
+  claims.length > 0 && (
+    <section aria-labelledby="findings">
+      <h2 id="findings">{t.result.findings}</h2>
+      <ul>
+        {claims.map((claim) => (
+          <li data-claim={claim.claim_id} data-values={JSON.stringify(claim.values)} data-kind={kind(claim)}>
+            <p>
+              <Status>{t.status[claim.epistemic]}</Status>
+              <span>{claim.text}</span>
+            </p>
+            <details open={open}>
+              <summary>{t.result.details}</summary>
+              <dl>
+                <dt>{t.result.period}</dt>
+                <dd>{t.home.span(month(claim.dates.start), month(claim.dates.end))}</dd>
+                <dt>{t.result.confidence}</dt>
+                <dd>{t.confidence[claim.confidence]}</dd>
+                <dt>{t.result.from}</dt>
+                <dd>{claim.sources.map((s) => s.title).join('; ')}</dd>
+                {claim.dates.fetched && <dt>{t.result.fetched}</dt>}
+                {claim.dates.fetched && <dd>{day(claim.dates.fetched)}</dd>}
+                <dt>{t.result.number}</dt>
+                <dd>{claim.claim_id}</dd>
+              </dl>
+            </details>
+          </li>
+        ))}
+      </ul>
+      {conflicts.length > 0 && (
+        <div class="unverified">
+          <h3>{t.result.conflicts}</h3>
+          <ul>{conflicts.map((c) => <li>{c.between.join(', ')}</li>)}</ul>
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 8px;
+    padding-block: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  li p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  li p span:last-child {
+    flex: 1 1 240px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 24px;
+    margin-top: 8px;
+    font: var(--small);
+  }
+
+  dt {
+    color: var(--ink-quiet);
+  }
+
+  .unverified {
+    padding: 16px;
+  }
+</style>

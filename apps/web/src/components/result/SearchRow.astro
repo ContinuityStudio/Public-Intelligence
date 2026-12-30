@@ -1,0 +1,131 @@
+---
+/** What the page is about, as filters that can be removed, and the reading view. Both are in the address. */
+import { groups } from '../../lib/data';
+import { MAP } from '../../lib/site';
+import { VIEWS, viewPage, type View } from '../../lib/views';
+import { t } from '../../strings/en';
+import Filter from '../Filter.astro';
+
+interface Props {
+  code: string;
+  name: string;
+  view: View;
+  /** False when there are no figures to filter. */
+  filters: boolean;
+}
+const { code, name, view, filters } = Astro.props;
+---
+
+<div class="row">
+  <div class="wrap">
+    <div class="filters">
+      <Filter label={t.result.water} href="/" />
+      <Filter label={name} href={MAP} />
+      {
+        filters && (
+          <kind-filter data-needs-script hidden>
+            {groups().map(([id, label]) => (
+              <span data-chosen={id} hidden>
+                <Filter label={label} href={viewPage(code, view.id)} />
+              </span>
+            ))}
+            <details>
+              <summary>{t.result.add}</summary>
+              <ul>
+                {groups().map(([id, label]) => (
+                  <li>
+                    <a href={`?kind=${id}`}>{t.result.only(label)}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </kind-filter>
+        )
+      }
+    </div>
+    <nav aria-label={t.views.label}>
+      <span class="quiet">{t.views.label}</span>
+      {
+        VIEWS.map(({ id, label }) => (
+          <a href={viewPage(code, id)} aria-current={id === view.id ? 'page' : undefined} data-keeps-filter>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/kind-filter';
+</script>
+
+<style>
+  .row {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px var(--gap);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+  }
+
+  .filters,
+  kind-filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  details {
+    position: relative;
+  }
+
+  summary {
+    font: var(--body-strong);
+    list-style: none;
+  }
+
+  ul {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: 0;
+    width: max-content;
+    max-width: 280px;
+    margin-top: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    list-style: none;
+  }
+
+  li {
+    padding-block: 6px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font: var(--small);
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  nav a[aria-current] {
+    font: var(--small-strong);
+    text-decoration: underline;
+  }
+</style>

@@ -115,3 +115,26 @@ export interface Places {
   suburbs: { place: Place; slug: string; wards: Place[] }[];
   shared_names: { name: string; slug: string; places: Place[] }[];
 }
+
+export interface Claim extends Finding {
+  claim_id: number;
+  epistemic: Epistemic;
+  text: string;
+  values: Record<string, string | number>;
+  release: string;
+}
+/** A source that nobody has checked. Never show it among findings. */
+export interface Candidate {
+  candidate_id: number;
+  url: string;
+  publisher: string | null;
+  found_at: string;
+  label: string;
+}
+export interface Search {
+  query: { places: { options: Place[] }[] };
+  claims: Claim[];
+  limitations: string[];
+  conflicts: { conflict_id: string; between: string[] }[];
+  candidates: Candidate[];
+}
