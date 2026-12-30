@@ -12,7 +12,7 @@ from pi_platform.registry.loader import get_source
 from pi_platform.storage.raw import list_manifests
 from pi_platform.validation.fields import SchemaChanged, check_fields
 
-SR = "schema_jan2023_iso/FeatureServer"
+SR = "schema_jan2023_iso/FeatureServer/0"
 
 
 def _conn(fake):

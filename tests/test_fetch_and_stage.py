@@ -71,7 +71,7 @@ def test_leaked_no_date_marker_is_read_as_missing():
 
 
 def test_bad_coordinates_quarantine_the_release(zones, fake_arcgis):
-    rows = fake_arcgis.layers["schema_jan2023_iso/FeatureServer"][1]
+    rows = fake_arcgis.layers["schema_jan2023_iso/FeatureServer/0"][1]
     rows["features"][0]["attributes"]["Latitude"] = 51.5  # London, not Cape Town
     fetch_source("cct_service_requests", connector=_conn(fake_arcgis))
     with pytest.raises(StagingFailed):

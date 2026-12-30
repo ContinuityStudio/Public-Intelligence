@@ -5,8 +5,10 @@
 # Ward aliases ("ward 10", "ward 010", "wyk 10") are generated from the ward table
 # and are not listed here.
 #
-# Suburb names and their aliases wait for SEED-04, which decides the authority for
-# Cape Town place names. Add spelling variants only when they are seen in real
+# Suburbs come from the City's Official Suburb layer (SEED-04). Areas that are not one
+# official suburb, such as Mitchells Plain, Gugulethu, Bellville or Kuils River, stay
+# unresolved: naming a few of their suburbs here would answer for the wrong place.
+# Add spelling variants only when they are seen in real
 # queries (for example the AI-03 gold set), never invented.
 #
 # alias_kind: official | short_name | abbreviation | spelling | language | historic | colloquial
@@ -73,3 +75,84 @@ aliases:
     alias: Cape Town metro
     alias_kind: colloquial
     source: common usage
+
+  # Suburbs. An alias listed for several suburbs means all of them: the reader is asked which one.
+  - place_id: cct:suburb:5558065   # CAMPS BAY / BAKOVEN
+    alias: Camps Bay
+    alias_kind: short_name
+    source: part of the official name
+
+  - place_id: cct:suburb:5558065   # CAMPS BAY / BAKOVEN
+    alias: Bakoven
+    alias_kind: short_name
+    source: part of the official name
+
+  - place_id: cct:suburb:5558262   # DELFT 1 & 2
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558263   # DELFT 3
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558264   # DELFT 4
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558265   # DELFT 5
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558266   # DELFT 6
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558275   # DELFT 7
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558271   # DELFT 8
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558276   # DELFT 9
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558081   # DELFT SOUTH
+    alias: Delft
+    alias_kind: short_name
+    source: first word of the official name
+
+  - place_id: cct:suburb:5558232   # FISH HOEK
+    alias: Vishoek
+    alias_kind: language
+    source: Afrikaans name
+
+  - place_id: cct:suburb:5558220   # HOUT BAY
+    alias: Houtbaai
+    alias_kind: language
+    source: Afrikaans name
+
+  - place_id: cct:suburb:5558459   # SOMERSET WEST
+    alias: Somerset-Wes
+    alias_kind: language
+    source: Afrikaans name
+
+  - place_id: cct:suburb:84549801   # TABLE VIEW
+    alias: Tableview
+    alias_kind: spelling
+    source: seen in the AI-03 gold set
+
+  - place_id: cct:suburb:5558220   # HOUT BAY
+    alias: Houtbay
+    alias_kind: spelling
+    source: seen in the AI-03 gold set

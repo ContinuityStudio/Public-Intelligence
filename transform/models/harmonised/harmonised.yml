@@ -16,7 +16,7 @@ models:
             columns: [boundary_set, vintage, area_code]
 
   - name: harm_gazetteer_place
-    description: Gazetteer places (01 §5.6). Municipality and 2026 wards; suburbs follow SEED-04.
+    description: Gazetteer places (01 §5.6). Municipality, 2026 wards and official suburbs.
     columns:
       - name: place_id
         data_tests: [unique, not_null]
@@ -24,7 +24,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: [municipality, ward]
+                values: [municipality, ward, suburb]
       - name: canonical_name
         data_tests: [not_null]
       - name: unit_id
@@ -88,5 +88,17 @@ models:
         data_tests: [not_null]
       - name: _source_ids
         data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
+
+  - name: harm_suburb_ward
+    description: Share of each official suburb's area in each 2026 ward. Slivers below 1% are left out.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [suburb_key, ward_code]
+    columns:
+      - name: area_share
+        data_tests: [share]
       - name: _transform_run_id
         data_tests: [not_null]

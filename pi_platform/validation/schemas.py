@@ -40,4 +40,14 @@ SCHEMAS: dict[str, pa.DataFrameSchema] = {
         },
         strict=False,
     ),
+    "cct_official_suburbs": pa.DataFrameSchema(
+        {
+            "object_id": pa.Column("Int64", nullable=False, unique=True),
+            "suburb_key": pa.Column("Int64", nullable=False, unique=True),
+            "suburb_name": pa.Column(str, pa.Check.str_length(min_value=1), nullable=False),
+            "geometry_geojson": pa.Column(str, nullable=False),
+            **LINEAGE,
+        },
+        strict=False,
+    ),
 }
