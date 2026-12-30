@@ -107,6 +107,32 @@ All settings come from environment variables.
 
 </details>
 
+<details>
+<summary><b>Use local S3 storage for the raw zone</b></summary>
+
+<br>
+
+The raw zone is a local folder by default. To test against S3 storage, as in production, run
+[MinIO](https://min.io) with Docker:
+
+```bash
+docker compose up -d --wait
+
+export PI_RAW_URL=s3://pi-raw
+export AWS_ENDPOINT_URL=http://localhost:9000
+export AWS_ACCESS_KEY_ID=pi-local
+export AWS_SECRET_ACCESS_KEY=pi-local-only
+
+uv run --extra s3 pi run cct_wards_2026
+```
+
+Open the console at <http://localhost:9001> and sign in with the same key and secret to see the
+files. `docker compose down` stops MinIO and keeps the files. Add `-v` to delete them too.
+
+These credentials are for local use only. The ports are bound to your own machine.
+
+</details>
+
 ## Architecture
 
 The platform is built in layers. Each layer is rebuildable from the one before it, so any published

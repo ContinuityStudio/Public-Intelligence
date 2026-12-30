@@ -79,6 +79,14 @@ uv sync
 
 `uv sync` creates a `.venv` folder with everything installed. Run all commands through `uv run` so they use it.
 
+### Check your setup
+
+```bash
+uv run pi doctor
+```
+
+It prints one line per check and says how to fix anything that fails.
+
 ### Run the checks
 
 Run the same checks that CI runs. All of them must pass before you open a pull request.
