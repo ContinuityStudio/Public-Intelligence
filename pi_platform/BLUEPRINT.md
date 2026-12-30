@@ -163,7 +163,7 @@ transform/
 | [PLT-33](https://github.com/ContinuityStudio/Public-Intelligence/issues/107) | Follow a question, and draft a request for a missing record | `python`, `legal-review` | L | PLT-31, INF-19 | Later |
 | [PLT-34](https://github.com/ContinuityStudio/Public-Intelligence/issues/108) | Ward map component | `frontend`, `geo` | M | PLT-26, PLT-27 | Done |
 | [PLT-35](https://github.com/ContinuityStudio/Public-Intelligence/issues/109) | Home page and search field | `frontend` | M | PLT-26, PLT-25, PLT-34 | Done |
-| [PLT-36](https://github.com/ContinuityStudio/Public-Intelligence/issues/110) | Result page: frame, headline finding and reading view | `frontend` | L | PLT-26, PLT-25 | Open |
+| [PLT-36](https://github.com/ContinuityStudio/Public-Intelligence/issues/110) | Result page: frame, headline finding and reading view | `frontend` | L | PLT-26, PLT-25 | Done |
 | [PLT-37](https://github.com/ContinuityStudio/Public-Intelligence/issues/113) | Explore: map, measures and time slider | `frontend`, `geo` | L | PLT-34, PLT-25 | Open |
 | [PLT-38](https://github.com/ContinuityStudio/Public-Intelligence/issues/114) | Connections: how a finding links to places, sources and institutions | `frontend` | L | PLT-26, PLT-25 | Open |
 | [PLT-39](https://github.com/ContinuityStudio/Public-Intelligence/issues/115) | Proof screen and mistake report | `frontend` | L | PLT-26, PLT-25 | Open |

@@ -1,0 +1,52 @@
+---
+/** Reports by month. The chart above this table comes with INF-13. */
+import type { Series } from '../../lib/types';
+import { count, month } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  found: Series;
+}
+const { found } = Astro.props;
+const months = found.series[0]!.months;
+---
+
+<section aria-labelledby="trend">
+  <h2 id="trend">{t.result.trend}</h2>
+  <details open>
+    <summary>{t.chart.table}</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label={t.ward.lead}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t.ward.month}</th>
+            {found.series.map((s) => <th scope="col" data-kind={s.measure.measure_group}>{s.measure.label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            months.map(({ month: when, reports }, i) => (
+              <tr>
+                <th scope="row">
+                  {month(when)}
+                  {reports.state === 'shown' && reports.provisional && <span class="quiet">({t.value.provisional})</span>}
+                </th>
+                {found.series.map((s) => (
+                  <td data-kind={s.measure.measure_group}>{count(s.months[i]!.reports)}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+</style>

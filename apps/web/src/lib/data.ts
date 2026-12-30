@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Comparison, Coverage, Corrections, Places, Series, Signals, Wards } from './types';
+import type { Comparison, Coverage, Corrections, Places, Search, Series, Signals, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -57,6 +57,13 @@ export function comparison(group: string): Comparison | null {
 export function series(code: string): Series | null {
   const found = read<Series>(`series-${code}`, 'series');
   return found?.place.place_id.endsWith(`:${code}`) ? found : null;
+}
+
+/** The checked findings about water in one ward, and the sources that nobody has checked yet. */
+export function search(code: string): Search | null {
+  const found = read<Search>(`search-${code}`, 'search');
+  const ward = found?.query.places[0]?.options[0]?.place_id;
+  return ward?.endsWith(`:${code}`) ? found : null;
 }
 
 /** Every topic of the taxonomy, with what people asked for. */

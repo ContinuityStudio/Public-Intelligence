@@ -58,7 +58,9 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
         for group in question()["measure_group_labels"]:
             out.save(f"comparison-{group}", "/comparison", measure_group=group)
         for ward in wards["features"] if wards else []:
-            out.save(f"series-{ward['properties']['ward_code']}", "/series", place_id=ward["id"])
+            code, name = ward["properties"]["ward_code"], ward["properties"]["name"]
+            out.save(f"series-{code}", "/series", place_id=ward["id"])
+            out.save(f"search-{code}", "/search", q=f"water in {name}")
     manifest = {"mode": "preview" if preview else "public", "missing": out.missing,
                 "groups": question()["measure_group_labels"], **({"marker": DRAFT_MARKER} if preview else {})}
     (folder / MANIFEST).write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")

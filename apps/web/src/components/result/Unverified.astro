@@ -1,0 +1,52 @@
+---
+/** Sources that nobody has checked. They stay apart from the findings, inside a dashed line. */
+import type { Candidate } from '../../lib/types';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+import Status from '../Status.astro';
+
+interface Props {
+  candidates: Candidate[];
+}
+const { candidates } = Astro.props;
+---
+
+{
+  candidates.length > 0 && (
+    <section class="unverified" aria-labelledby="unverified">
+      <h2 id="unverified">{t.result.unverified}</h2>
+      <p>{t.result.unverifiedNote}</p>
+      <ul>
+        {candidates.map((c) => (
+          <li>
+            <Status unverified>{t.result.notVerified}</Status>
+            <a href={c.url} rel="nofollow noopener">{c.publisher ?? new URL(c.url).hostname}</a>
+            <span class="quiet">{t.result.foundOn(day(c.found_at))}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  section {
+    display: grid;
+    gap: 14px;
+    padding: 24px;
+  }
+
+  ul {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+  }
+</style>
