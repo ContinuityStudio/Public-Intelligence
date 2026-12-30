@@ -13,6 +13,7 @@ from pi_platform.candidates.store import add_candidate
 from pi_platform.candidates.store import create_schema as create_candidates
 from pi_platform.gazetteer.store import build as build_gazetteer
 from serving.api.app import create_app
+from serving.api.store import Store
 
 WARD, SUBURB, WATER = "cct:ward:2026:061", "cct:suburb:5558235", "water_and_sanitation"
 URL = "https://example.org/unverified-report"
@@ -70,10 +71,24 @@ def test_every_link_has_evidence_and_says_what_it_does_not_show(api):
         assert link["evidence"].get("source_ids") or link["evidence"].get("reference"), link["link_id"]
         assert link["in_words"].endswith(".") and link["does_not_show"].endswith(".") and link["why"]
         assert "{" not in link["in_words"] + link["does_not_show"]
+        assert link["sources"] or not link["evidence"].get("source_ids")  # a law or a definition is not a source
+        assert ".md" not in link["why"] and ".yaml" not in link["why"]
+        for source in (x for x in (link["src_id"], link["dst_id"]) if x.startswith("Source:")):
+            assert [s["source_id"] for s in link["sources"]] == [source.removeprefix("Source:")]
     # The world holds one link without evidence. It is never returned.
     assert "Source:cct_wards_2026|REPORTS_ON|Topic:water_and_sanitation" not in {x["link_id"] for x in links}
     duty = next(x for x in links if x["link_type"] == "RESPONSIBLE_FOR")
     assert duty["origin"] == "curated" and "Constitution" in duty["why"]
+
+
+def test_a_link_says_when_its_source_was_fetched(api, world):
+    with duckdb.connect(str(world[0]), read_only=True) as con:
+        known = Store(con).fetched_by_source()
+    links = [x for x in _get(api, place_id=WARD, topic_id=WATER)["links"] if x["link_type"] == "PUBLISHED_BY"]
+    assert links and known
+    for link in links:
+        stamp = known.get(link["sources"][0]["source_id"])
+        assert link["fetched"] == (stamp and stamp.isoformat().replace("+00:00", "Z"))
 
 
 def test_one_claim(api):

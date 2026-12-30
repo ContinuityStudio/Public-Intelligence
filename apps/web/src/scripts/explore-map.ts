@@ -191,6 +191,7 @@ class ExploreMap extends HTMLElement {
     this.one('.figure strong').textContent = ratio === null ? '' : `${ratio.toFixed(1)}x`;
     this.one('.says').textContent = this.words[MARKS[marks[at]!] ?? 'missing']!;
     this.one<HTMLAnchorElement>('.answer a').href = `${link.href.baseVal}?kind=${this.kind}`;
+    this.one<HTMLAnchorElement>('.linked').href = `${link.href.baseVal}connections/`;
 
     const top = Math.max(2, ...ratios.map((r) => r ?? 0));
     const x = (i: number) => 5 + (i * 160) / Math.max(1, ratios.length - 1);

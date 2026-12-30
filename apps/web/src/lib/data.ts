@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Areas, Comparison, Coverage, Corrections, Explanations, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
+import type { Areas, Comparison, Connections, Coverage, Corrections, Explanations, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -67,6 +67,12 @@ export function search(code: string): Search | null {
   const found = read<Search>(`search-${code}`, 'search');
   const ward = found?.query.places[0]?.options[0]?.place_id;
   return ward?.endsWith(`:${code}`) ? found : null;
+}
+
+/** What the findings about one ward are linked to. */
+export function connections(code: string): Connections | null {
+  const found = read<Connections>(`connections-${code}`, 'connections');
+  return found?.nodes.some((n) => n.node_type === 'Place' && n.node_id.endsWith(`:${code}`)) ? found : null;
 }
 
 /** The small areas in and around one ward, for one kind of report. */

@@ -23,6 +23,7 @@ from urllib.parse import parse_qsl
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import RedirectResponse
+from pydantic import ValidationError
 
 from ai.client import AIClient
 from ai.query.interpret import interpret
@@ -300,6 +301,18 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         queue_coverage_request(store.con, m.CoverageRequestIn(query=request_text(form, label),
                                                               topic_id=form["topic_id"]))
         return _to_site("/ask/thanks/")
+
+    @app.post("/report", status_code=303, response_class=RedirectResponse, dependencies=[Depends(_limit_posts)])
+    async def report(request: Request) -> RedirectResponse:
+        """The "Report a mistake" form. The same as POST /corrections, for use without JavaScript."""
+        form = dict(parse_qsl((await request.body()).decode("utf-8", "replace"), max_num_fields=10))
+        try:
+            body = m.CorrectionIn(about=form.get("about", "other"), ref=form.get("ref") or None,
+                                  message=form.get("message", "").strip())
+        except ValidationError as exc:
+            raise HTTPException(422, "please write 10 to 2000 characters") from exc
+        queue_correction(body)
+        return _to_site("/report/thanks/")
 
     @app.get("/coverage")
     def get_coverage(

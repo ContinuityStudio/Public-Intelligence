@@ -18,6 +18,7 @@ from serving.api.models import (
     Finding,
     Period,
     PlaceRef,
+    SourceRef,
     TopicRef,
     _Out,
 )
@@ -217,6 +218,8 @@ class ConnectionLink(_Out):
     in_words: str = Field(description="For example: Ward 61 is in the City of Cape Town.")
     why: str
     evidence: dict[str, Any] = Field(min_length=1)
+    sources: list[SourceRef] = Field(description="Empty when the link rests on a law or another document.")
+    fetched: datetime | None = Field(description="When the newest source file behind this was fetched.")
     does_not_show: str
     origin: Literal["generated", "curated"]
 

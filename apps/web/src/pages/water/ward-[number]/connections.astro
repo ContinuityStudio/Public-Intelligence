@@ -1,0 +1,258 @@
+---
+/** What one ward's findings are linked to, and the proof for each link. No link here says "cause". */
+import Diagram from '../../../components/connections/Diagram.astro';
+import Link from '../../../components/connections/Link.astro';
+import ReadWithCare from '../../../components/ReadWithCare.astro';
+import SearchRow from '../../../components/result/SearchRow.astro';
+import Unverified from '../../../components/result/Unverified.astro';
+import Page from '../../../layouts/Page.astro';
+import * as data from '../../../lib/data';
+import { wardPage } from '../../../lib/site';
+import { shortMonth } from '../../../lib/words';
+import { t } from '../../../strings/en';
+
+export const getStaticPaths = () =>
+  (data.wards()?.features ?? []).map(({ id, properties: { ward_code: code, name } }) => ({
+    params: { number: String(Number(code)) },
+    props: { id, code, name },
+  }));
+
+interface Props {
+  id: string;
+  code: string;
+  name: string;
+}
+const { id, code, name } = Astro.props;
+const found = data.connections(code);
+const links = found?.links ?? [];
+const checked = found?.nodes ?? [];
+/** A source that nobody has checked gets a box, and never a line. */
+const nodes = [
+  ...checked,
+  ...(found?.candidates ?? []).map((c) => ({
+    node_id: `Candidate:${c.candidate_id}`, node_type: 'Candidate', label: c.publisher ?? new URL(c.url).hostname,
+    note: t.result.notVerified, column: 'place' as const, state: 'not_verified' as const,
+  })),
+];
+const byId = new Map(nodes.map((n) => [n.node_id, n]));
+const missing = checked.filter((n) => n.state === 'missing');
+const short = (text: string) => (text.length > 60 ? `${text.slice(0, 57).trimEnd()}…` : text);
+const signals = (data.signals()?.signals ?? [])
+  .filter((s) => s.place.place_id === id)
+  .toSorted((a, b) => a.since.localeCompare(b.since));
+const title = found?.title ?? t.connections.title(name);
+---
+
+<Page title={title} description={t.connections.description(name)}>
+  <SearchRow code={code} name={name} filters={false} />
+  <div class="wrap stack connections">
+    <div class="top">
+      <h1>{title}</h1>
+      <p class="lead quiet">{links.length ? t.connections.lead : t.connections.nothing}</p>
+      <p><a href={wardPage(code)}>{t.connections.back(name)}</a></p>
+    </div>
+    {
+      found && (
+        <connection-map>
+          <div class="view">
+            <div class="picture">
+              <Diagram nodes={nodes} links={links} place={`Place:${id}`} />
+              <p class="legend small">
+                <span class="solid">{t.connections.solid}</span>
+                <span class="dashes">{t.connections.dashed}</span>
+              </p>
+            </div>
+            {links.length > 0 && (
+              <section class="panel" aria-label={t.connections.panel} data-needs-script hidden>
+                <label class="small">
+                  {t.connections.choose}
+                  <select>
+                    {links.map((l, i) => (
+                      <option value={i + 1}>{`${short(byId.get(l.src_id)!.label)} – ${short(byId.get(l.dst_id)!.label)}`}</option>
+                    ))}
+                  </select>
+                </label>
+                <div class="shown" aria-live="polite" />
+              </section>
+            )}
+          </div>
+          <details class="list" open>
+            <summary>{t.connections.list}</summary>
+            <ol>
+              {links.map((link, i) => (
+                <li id={`link-${i + 1}`}>
+                  <Link link={link} nodes={byId} />
+                </li>
+              ))}
+            </ol>
+            {missing.length > 0 && (
+              <div class="unverified missing">
+                <h2>{t.connections.missing}</h2>
+                <ul>{missing.map((n) => <li>{n.label}</li>)}</ul>
+              </div>
+            )}
+          </details>
+          {found.left_out > 0 && <p class="small">{t.connections.leftOut(found.left_out)}</p>}
+        </connection-map>
+      )
+    }
+    {
+      signals.length > 0 && (
+        <section class="path" aria-labelledby="path">
+          <h2 id="path">{t.connections.path}</h2>
+          <ol>
+            {signals.map((s) => (
+              <li>
+                <p class="small quiet">{shortMonth(s.since)}</p>
+                <p class="step">{`${t.result.reports(s.measure.measure_group, s.measure.label)}: ${s.in_words.charAt(0).toLowerCase()}${s.in_words.slice(1)}`}</p>
+              </li>
+            ))}
+            <li class="gap">
+              <p class="small quiet">{t.connections.undated}</p>
+              <p class="step">{t.connections.noProjects}</p>
+            </li>
+          </ol>
+          <p class="small quiet">{t.connections.order}</p>
+        </section>
+      )
+    }
+    <Unverified candidates={found?.candidates ?? []} />
+    <ReadWithCare notes={found?.limitations} />
+  </div>
+</Page>
+
+<script>
+  import '../../../scripts/connection-map';
+</script>
+
+<style>
+  .connections {
+    gap: 48px;
+    padding-block: 44px 72px;
+  }
+
+  .top {
+    display: grid;
+    gap: 12px;
+  }
+
+  connection-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .view {
+    display: grid;
+    grid-template-columns: 860px minmax(0, 388px);
+    gap: 40px 48px;
+    align-items: start;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 32px;
+  }
+
+  .legend span::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    margin-right: 8px;
+    border-top: 1.5px solid var(--ink);
+    vertical-align: middle;
+  }
+
+  .legend .dashes::before {
+    border-top-style: dashed;
+  }
+
+  .panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 4px solid var(--signal);
+  }
+
+  select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    font: var(--small);
+  }
+
+  summary {
+    font: var(--body-strong);
+  }
+
+  .list > ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    gap: 40px var(--gap);
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list > ol > li {
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .missing h2 {
+    margin-bottom: 8px;
+    font: var(--body-strong);
+    letter-spacing: 0;
+  }
+
+  .missing {
+    margin-top: 32px;
+    padding: 20px;
+  }
+
+  .path {
+    display: grid;
+    gap: 16px;
+  }
+
+  .path ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .path li {
+    padding-top: 12px;
+    border-top: 3px solid var(--ink);
+  }
+
+  .path .gap {
+    border-top-style: dashed;
+  }
+
+  .step {
+    margin-top: 6px;
+    font: var(--body-strong);
+  }
+
+  /* The panel goes under the picture first. Then the picture goes, and the list and the panel stay. */
+  @media (max-width: 1430px) {
+    .view {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .picture {
+      display: none;
+    }
+  }
+</style>

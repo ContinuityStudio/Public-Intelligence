@@ -11,6 +11,7 @@ import Trend from '../../../components/result/Trend.astro';
 import Unverified from '../../../components/result/Unverified.astro';
 import Page from '../../../layouts/Page.astro';
 import * as data from '../../../lib/data';
+import { connectionsPage } from '../../../lib/site';
 import { headline } from '../../../lib/headline';
 import { VIEWS, type Block, type View } from '../../../lib/views';
 import { t } from '../../../strings/en';
@@ -32,6 +33,7 @@ interface Props {
 const { code, name, view } = Astro.props;
 const found = data.series(code);
 const evidence = data.search(code);
+const connected = Boolean(data.connections(code)?.links.length);
 const main = found && headline(found, data.signals());
 const group = main?.group ?? found?.series[0]?.measure.measure_group ?? '';
 const checks = data.explanations(code, group);
@@ -55,6 +57,7 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
           <p class="lead">{found ? t.ward.lead : t.ward.notPublished}</p>
         )
       }
+      {connected && <p data-no-print><a href={connectionsPage(code)}>{t.connections.open}</a></p>}
       {!found && <p>{t.ward.why}</p>}
       <p class="small quiet" data-no-print>{view.guide}</p>
     </div>

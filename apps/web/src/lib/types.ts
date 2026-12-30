@@ -139,6 +139,34 @@ export interface Search {
   candidates: Candidate[];
 }
 
+/** What the findings about a place are linked to. Every link has its proof. */
+export interface Connections {
+  title: string;
+  nodes: {
+    node_id: string;
+    node_type: string;
+    label: string;
+    note: string | null;
+    column: 'reports' | 'place' | 'records';
+    state: 'checked' | 'not_verified' | 'missing';
+  }[];
+  links: {
+    link_id: string;
+    src_id: string;
+    dst_id: string;
+    link_type: string;
+    in_words: string;
+    why: string;
+    sources: Source[];
+    fetched: string | null;
+    does_not_show: string;
+    origin: 'generated' | 'curated';
+  }[];
+  left_out: number;
+  limitations: string[];
+  candidates: Candidate[];
+}
+
 /** How much a ward reports to the City about everything else. A proxy: it never stands alone. */
 export interface Intensity extends Finding {
   rows: { month: string; per_1000: number | null; is_provisional: boolean }[];
