@@ -84,3 +84,16 @@ Harmonised rule: keep `ward_reported_code` (vintage `unknown`) and derive `ward_
 - How long until coordinates and completion dates are final for a month?
 - Do repeated `Notification` IDs mean status updates, or are they export duplicates?
 - Which ward delimitation do the `Ward` values use, and from what date did they switch to the 2026 wards?
+
+## Complaint types and topics
+
+Service requests cut across every topic. [`taxonomy/service_request_topics.yaml`](../../taxonomy/service_request_topics.yaml) maps each complaint type to a topic, or marks it `unmapped` with a reason (SEED-03). Checked on 30 December 2026 against all 765 complaint types in the requests of July to September 2026 (313,297 rows):
+
+| Topic | Rows |
+|---|---|
+| Electricity | 99,789 |
+| Water and sanitation | 96,901 |
+| Service requests (refuse, parks, roads, public spaces) | 38,317 |
+| `unmapped` (billing, council housing repairs, law enforcement, health and other) | 78,290 |
+
+Rows can repeat a `Notification` ID, so these are not counts of distinct requests. Older complaint types that no longer appear may still be missing from the mapping. Looking one up raises an error, so it cannot be miscounted silently.

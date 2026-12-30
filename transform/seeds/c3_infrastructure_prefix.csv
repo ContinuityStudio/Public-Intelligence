@@ -50,3 +50,20 @@ Tree affecting power supply,electricity
 Traffic Controller: No Power,electricity
 OSL - Electricity,electricity
 EPIC Electricity,electricity
+Sewer:,sanitation
+Sewerline,sanitation
+Sewer Pump Defective,sanitation
+Sewer spillage in a River,sanitation
+Manhole Cover Missing,sanitation
+Missing Manhole Cover,sanitation
+Damaged / Leaking Conservancy,sanitation
+Blocked Toilet,sanitation
+Damaged Toilet,sanitation
+Missing Toilet Lid,sanitation
+Missed Toilet Emptying,sanitation
+Toilet Blocked,sanitation
+Toilet Door Missing,sanitation
+Leak at WMD Meter,water
+Leak at Water Meter,water
+No Water WMD,water
+Meter Leak,water
