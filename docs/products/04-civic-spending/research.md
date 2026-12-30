@@ -227,7 +227,99 @@ In-kind: OCP and OpenUp technical support; university student projects (UWC, UCT
 - Does showing company (juristic person) names from public award lists require any POPIA steps beyond s15? Needs a legal opinion.
 - Who will be the named domain reviewer for the method gate (IBP SA, OpenUp, or a university unit)?
 
-## 12. Sources
+## 12. Cape Town scoping: can spending be a Phase 1 topic?
+
+Card: [SEED-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/49). Measured on 30 December 2026.
+
+**Yes, for the planned capital budget only. It does not meet the coverage bar ([`03` §6.1](../../architecture/03-evidence-governance-controls.md#61-coverage-bar)) today.**
+Table SA36 of the City's budget workbook names a ward for many capital projects. No source found gives actual spending,
+operating spending or contracts by ward.
+
+| Part of the bar | Can it be met? | Why |
+|---|---|---|
+| Ward-level indicator with history | Yes, in part | SA36 has a ward column. 39% of the 2025/26 capital budget names one ward. Older workbooks give history, with a gap for 2021/22 and 2022/23. |
+| Links to Place, Topic and Source | Yes | Ward number, after matching old wards to the 2026 boundaries. |
+| Epistemic status on every claim | Yes | The status follows the rule in `03` §6. The text must always say *planned*, not *spent*. |
+| Gates, methods page and caveats | Not yet | The City's terms name no licence. A method reviewer must sign. |
+
+### 12.1 What the ward column holds
+
+| Location in SA36, adopted budget 2025/26 | Projects | Budget 2025/26 (R million) | Share |
+|---|---:|---:|---:|
+| One ward | 771 | 5,064 | 39% |
+| City-Wide | 426 | 3,353 | 26% |
+| Corp Inf (corporate infrastructure) | 1,217 | 1,550 | 12% |
+| Areas (North, South, East, Central), subcouncils and other | 359 | 2,896 | 23% |
+| **All** | **2,773** | **12,863** | **100%** |
+
+- The project rows add up to the workbook's own total for the parent municipality, R12,862,638,816.
+- 113 wards have at least one project. The ten largest ward projects hold R2,649 million, 52% of all ward money. The
+  largest is the Potsdam wastewater works extension in ward 113 (R896 million), which serves a much larger area than its ward.
+- Water and Sanitation: 97 of 278 projects name a ward, with R2,771 million of R4,926 million (56%).
+- The 2024/25 workbook gives a similar share: 772 of 2,895 projects and R5,078 million of R12,106 million (42%).
+
+**Problems found**
+
+- **Do not use the GPS columns.** 180 of the 771 ward projects have a point south of 34.4°S, which is in the sea. Of
+  the 500 points that fall inside a 2026 ward, 402 match the ward named. Use the ward column.
+- **The header says "R thousand" but the values are in rand.**
+- **The item "Approved Budgets" downloads the 2024/25 workbook**, in a file with "draft and approved" in its name. The 2025/26
+  workbook is a separate item [6]. Pin the item ID, and check the year inside the file.
+- **Ward numbers follow the boundaries in force when the budget was written.** The 2026 boundaries have 118 wards, two more
+  than before. Do not join on the number alone.
+- The March 2026 adjusted workbook was not measured here, because the download did not complete.
+
+### 12.2 Sources for this topic
+
+Details and links are in section 5. "City terms" [29] name no licence.
+
+| Source | Grain | Link to place and time | Cadence | Licence | Use in Phase 1 |
+|---|---|---|---|---|---|
+| City budget workbook, SA36 | Capital project | Ward (39% of money), financial year | Adopted once a year, then adjustments | City terms | **First indicator** |
+| City historic budgets | Capital project, where SA36 is included | Same, 2011/12 onward with a gap | Yearly | City terms | History. Check the ward column in each year first. |
+| Municipal Money API (National Treasury, MFMA returns) | Municipality and function | No ward. Quarter and year | Quarterly | "Subject to Terms of Use" [11] | City-wide context: budget against actual |
+| City tender awards | Award decision | No ward and no directorate. Decision date | About monthly | City terms | Not in Phase 1 |
+| City quotation (RFQ) awards | Order | No ward. Order date | About monthly | City terms | Not in Phase 1 |
+| eTenders OCDS | Tender | No ward | Unreliable API | Conflicting: PDDL and CC BY 4.0 [13] | Not in Phase 1 |
+
+There is no shared key between a capital project number and a tender. So the topic cannot say who was paid for a ward project.
+
+### 12.3 First indicator proposed
+
+**Capital budget for projects that name the ward, in rand, by ward and financial year.**
+
+- Always show the money that has no ward beside it: 61% in 2025/26.
+- List the projects behind the number. The list is more useful than the total.
+- Label it *planned*. It does not show what was spent or built.
+- No amount per person and no ranking of wards. A bulk project serves many wards, and City-Wide money reaches all of them.
+- Compare years in the same price terms, or state that amounts are not adjusted for inflation.
+
+**Before building:** written permission from the City (the same request as for water), a check of the ward column in the older
+workbooks, a ward-boundary crosswalk, an XLSX reader in the staging step, and a method reviewer.
+
+Proposed registry entry. It is not loaded:
+
+```yaml
+id: cct_budget_2025_26
+title: City of Cape Town consolidated approved budget 2025/26 (A-schedule workbook)
+publisher: City of Cape Town
+connector: file_drop
+endpoint: https://cctegis.maps.arcgis.com/sharing/rest/content/items/5a97b46fa725475cb3a3d81b76b8f5e5/data
+item_id: 5a97b46fa725475cb3a3d81b76b8f5e5
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+legal_basis: open data publication by the City
+geography: ward (where the project names one)
+temporal_grain: financial year
+personal_data: none
+sensitivity: public
+owner_domain: civic_spending
+quality_notes: >
+  ZIP with one XLSX. Table SA36: values are rand although the header says "R thousand".
+  GPS columns are unreliable (180 of 771 ward projects are in the sea). Ward column also
+  holds City-Wide, Corp Inf, areas and subcouncils.
+```
+
+## 13. Sources
 
 All accessed 8 December 2026.
 
