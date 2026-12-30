@@ -8,7 +8,7 @@
 | **Blocked by** | — |
 | **Size** | Small |
 | **File created** | `domains/infrastructure/methods.md` |
-| **Status** | Open |
+| **Status** | Page written in `domains/infrastructure/methods.md`; reviews open |
 | **Owner** | _To be assigned_ |
 
 ---

@@ -111,7 +111,7 @@ another product's marts. They read published contracts only.
 | [INF-08](https://github.com/ContinuityStudio/Public-Intelligence/issues/27) | Apply suppression to every public mart | `dbt` | S | INF-03, PLT-04 | Open |
 | [INF-09](https://github.com/ContinuityStudio/Public-Intelligence/issues/28) | `water_fault_reports` v1 contract | `python`, `docs` | S | INF-05, PLT-03 | Open |
 | [INF-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/29) | Observation claims from the marts | `python` | M | INF-05, PLT-05 | Open |
-| [INF-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/30) ⭐ | `methods.md` with source-bias section | `docs` | S | — | Open |
+| [INF-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/30) ⭐ | `methods.md` with source-bias section | `docs` | S | — | Done |
 | [INF-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/31) ⭐ | Extend fixtures: several months, `WINF` codes, a provisional month | `python` | S | — | Open |
 | [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward water section: funnel plot, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Open |
 | [INF-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/33) | Sanitation v1.1: `SEW` and `SINF` groups on the same pipeline | `dbt`, `data-research` | M | INF-05 | Later |
