@@ -1,0 +1,15 @@
+---
+import ReportForm from '../../components/ReportForm.astro';
+import Page from '../../layouts/Page.astro';
+import { t } from '../../strings/en';
+---
+
+<Page title={t.report.title}>
+  <div class="wrap page stack">
+    <h1>{t.report.title}</h1>
+    <p class="lead">{t.report.lead}</p>
+    <ReportForm about="other" />
+    <h2>{t.report.then}</h2>
+    <ul>{t.report.steps.map((text) => <li>{text}</li>)}</ul>
+  </div>
+</Page>

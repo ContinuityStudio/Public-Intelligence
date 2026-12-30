@@ -31,7 +31,7 @@ def _history(store: Store, claim_id: int) -> list[dict[str, Any]]:
     return out
 
 
-def _contract(store: Store, table: str | None) -> tuple[str, ContractSpec] | None:
+def contract_of(store: Store, table: str | None) -> tuple[str, ContractSpec] | None:
     return next(((key, spec) for key, (_, spec) in store.contracts.items() if spec.table == table), None)
 
 
@@ -50,13 +50,15 @@ def _row(
     return (dict(zip(columns, row[:-1], strict=True)), row[-1]) if row else None
 
 
-def _steps(store: Store, question: dict[str, Any], period: m.Period) -> tuple[list[s.CleaningStep], dict[str, int]]:
+def cleaning_steps(
+    store: Store, question: dict[str, Any], period: m.Period,
+) -> tuple[list[s.CleaningStep], dict[str, int]]:
     """Records left after each step in this period, summed from the monthly table the pipeline made."""
     spec = question.get("proof_steps")
     if not spec:
         return [], {}
     names = list(spec["steps"])
-    if _contract(store, spec["table"]) is None:
+    if contract_of(store, spec["table"]) is None:
         gap = s.Missing(reason=NOT_PUBLIC)
         return [s.CleaningStep(step=n, label=spec["steps"][n], records=gap) for n in names], {}
     *sums, provisional = store.con.execute(
@@ -84,9 +86,9 @@ def proof(store: Store, claim_id: int) -> s.ProofResponse:
     parts = [s.ProofPart(part="figure", title=claim.text, note=how)]
     missing: list[s.ProofPart] = []
     rows: list[dict[str, Any]] = []
-    steps, totals = _steps(store, question, period)
+    steps, totals = cleaning_steps(store, question, period)
     for e in stored["evidence"]:
-        found = _contract(store, e["mart_table"])
+        found = contract_of(store, e["mart_table"])
         if e["mart_table"] is None:
             continue
         name = e["mart_table"].split(".")[-1].replace("_", " ").capitalize()
@@ -108,7 +110,7 @@ def proof(store: Store, claim_id: int) -> s.ProofResponse:
                 else s.Shown(value=hit[1], provisional=False)))
     fetched = f"Newest file fetched on {claim.dates.fetched:%Y-%m-%d}." if claim.dates.fetched else None
     parts += [s.ProofPart(part="records", title=x.title, note=f"Published by {x.publisher}.") for x in claim.sources]
-    missing += _gaps(totals, fetched, stored)
+    missing += gaps(totals, fetched, bool(stored["reviewed_by"]))
     return s.ProofResponse(
         claim=claim,
         review="reviewed" if stored["reviewed_by"] else "not_reviewed",
@@ -120,7 +122,7 @@ def proof(store: Store, claim_id: int) -> s.ProofResponse:
     )
 
 
-def _gaps(totals: dict[str, int], fetched: str | None, stored: dict[str, Any]) -> list[s.ProofPart]:
+def gaps(totals: dict[str, int], fetched: str | None, reviewed: bool) -> list[s.ProofPart]:
     """Records that we know are not there. A gap is never left for the reader to guess."""
     out = []
     faults, placed = totals.get("water_faults"), totals.get("with_known_ward")
@@ -131,7 +133,7 @@ def _gaps(totals: dict[str, int], fetched: str | None, stored: dict[str, Any]) -
                  "ward. They are not in the count of any ward."))
     if fetched is None:
         out.append(s.ProofPart(part="missing", title="Source files", note="The date of the files is not known."))
-    if not stored["reviewed_by"]:
+    if not reviewed:
         out.append(s.ProofPart(part="missing", title="Review by a person", note="Nobody has reviewed this yet."))
     return out
 

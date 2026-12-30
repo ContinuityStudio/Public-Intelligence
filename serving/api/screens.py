@@ -275,6 +275,31 @@ class ProofResponse(_Out):
     method_url: str
 
 
+class FigureRow(_Out):
+    """One month behind a figure. A hidden count stays hidden, and so does everything worked out from it."""
+
+    month: date
+    reports: Cell
+    expected: float | None
+    range_low: float | None
+    range_high: float | None
+    ratio: Cell
+
+
+class FigureProof(Finding):
+    """How to check the monthly figures of one ward and one kind of report. The same parts as a claim's proof."""
+
+    place: PlaceRef
+    measure: Measure
+    epistemic: Literal["known", "estimated", "reported"]
+    review: Literal["not_reviewed", "reviewed"]
+    steps: list[CleaningStep]
+    steps_period: Period
+    parts: list[ProofPart]
+    rows: list[FigureRow] = Field(min_length=1)
+    method_url: str
+
+
 class CorrectionEntry(_Out):
     corrected_at: datetime
     claim_id: int

@@ -142,3 +142,42 @@ def test_a_measure_that_is_not_published_is_named_as_missing(fixture_warehouse, 
         body = _get(public, f"/claims/{claim}/proof")
     assert body["rows"] == [] and {x["records"]["state"] for x in body["steps"]} == {"missing"}
     assert "Water fault trend" in {p["title"] for p in body["parts"] if p["part"] == "missing"}
+
+
+def _figure(api, group="network_leak", place=WARD, status=200):
+    return _get(api, f"/series/proof?place_id={place}&measure_group={group}", status)
+
+
+def test_a_monthly_figure_has_the_same_proof_as_a_claim(api):
+    body = _figure(api)
+    assert [x["step"] for x in body["steps"]] == STEPS
+    kinds = [p["part"] for p in body["parts"]]
+    assert kinds == sorted(kinds, key=["figure", "measure", "records", "missing"].index) and "missing" in kinds
+    assert body["review"] == "not_reviewed" and body["epistemic"] == "estimated" and body["sources"]
+    line = next(x for x in _get(api, f"/series?place_id={WARD}")["series"]
+                if x["measure"]["measure_group"] == "network_leak")
+    assert [(r["month"], r["reports"], r["ratio"]) for r in body["rows"]] == [
+        (p["month"], p["reports"], p["ratio"]) for p in line["months"]]
+
+
+def test_the_total_of_a_year_with_a_hidden_month_is_hidden(api):
+    """With a total, a reader could work out the hidden month."""
+    seen = set()
+    for group in ("supply_failure", "network_leak", "water_quality", "informal_settlement_water"):
+        body = _figure(api, group)
+        year = [r["reports"] for r in body["rows"]
+                if body["steps_period"]["start"] <= r["month"] <= body["steps_period"]["end"]]
+        total = body["steps"][-1]["records"]
+        hidden = any(r["state"] == "hidden" for r in year)
+        seen.add(hidden)
+        assert total["state"] == ("hidden" if hidden else "shown")
+        if not hidden:
+            assert total["value"] == sum(r["value"] for r in year)
+    assert True in seen
+
+
+def test_a_figure_that_does_not_exist_has_no_proof(api, world):
+    _figure(api, "electricity", status=404)
+    _figure(api, place="cct:municipality:cape_town", status=404)
+    with TestClient(create_app(str(world[0]), preview=False)) as public:
+        _figure(public, status=404)

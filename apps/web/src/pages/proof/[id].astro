@@ -1,0 +1,43 @@
+---
+/** The proof of one stored finding. A corrected finding keeps its address, and says what replaced it. */
+import Proof from '../../components/Proof.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { claimCheck } from '../../lib/proof';
+import { proofPage, wardCode, wardPage } from '../../lib/site';
+import type { ClaimProof } from '../../lib/types';
+import { t } from '../../strings/en';
+
+export const getStaticPaths = () =>
+  data.proofs().flatMap((found) =>
+    found.versions.map((v) => ({ params: { id: String(v.claim_id) }, props: { found, old: v.claim_id === found.claim.claim_id ? null : v } })),
+  );
+
+interface Props {
+  found: ClaimProof;
+  old: ClaimProof['versions'][number] | null;
+}
+const { found, old } = Astro.props;
+const id = found.claim.claim_id;
+const place = found.claim.coverage.place_id;
+---
+
+<Page title={old ? t.proof.corrected : t.proof.pageTitle(found.claim.text)} hidden={Boolean(old)}>
+  <div class="wrap page stack">
+    {
+      old ? (
+        <>
+          <h1>{t.proof.corrected}</h1>
+          <p class="lead">{t.proof.correctedLead}</p>
+          <p>{old.text}</p>
+          <p><a href={proofPage(id)}>{t.proof.seeNow}</a></p>
+        </>
+      ) : (
+        <>
+          {place?.includes(':ward:') && <p><a href={wardPage(wardCode(place))}>{t.proof.back(wardCode(place))}</a></p>}
+          <Proof check={claimCheck(found)} download={`/proof/${id}.csv`} />
+        </>
+      )
+    }
+  </div>
+</Page>

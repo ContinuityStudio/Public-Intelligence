@@ -6,7 +6,7 @@ from datetime import date
 
 from serving.api import models as m
 from serving.api import screens as s
-from serving.api.proof import METHOD_URL
+from serving.api.proof import BY_CODE, METHOD_URL, cleaning_steps, gaps
 from serving.api.store import CONFIDENCE, NotFound, Store, question
 
 PACK = "infrastructure"  # the only topic pack with monthly counts so far
@@ -75,6 +75,62 @@ def series(store: Store, place_id: str) -> s.SeriesResponse:
         definitions=list(dict.fromkeys(d for p in parts for d in p.definitions)),
         confidence=min((p.confidence for p in parts), key=CONFIDENCE.index),
     )
+
+
+def figure_proof(store: Store, place_id: str, group: str) -> s.FigureProof:
+    """The way from every record to the figures of one ward and one kind of report, for the settled year."""
+    found = series(store, place_id)
+    line = next((x for x in found.series if x.measure.measure_group == group), None)
+    if line is None:
+        raise NotFound(f"no monthly figures for the kind of report '{group}'")
+    late = [p for p in line.months if p.month > _last_settled(store)]
+    year = [p for p in line.months if p not in late][-12:]
+    if not year:
+        raise NotFound("there are no settled months yet")
+    period = m.Period(start=year[0].month, end=year[-1].month)
+    steps, totals = cleaning_steps(store, question(), period)
+    counts = [p.reports.value for p in year if p.reports.state == "shown"]
+    steps.append(s.CleaningStep(
+        step="counted", label=f"Counted here: {line.measure.label}, {found.place.name}",
+        records=s.Shown(value=sum(counts), provisional=False) if len(counts) == len(year)
+        else s.Hidden(reason="a month with fewer than 5 reports is hidden, so there is no total")))
+
+    keys = [k for k in (REPORTS, EXPECTED) if k in store.contracts]
+    specs = [store.contracts[k][1] for k in keys]
+    reviewed = all(x.status != "draft" for x in specs)
+    [levels] = store.con.execute(
+        f"""select list(distinct confidence) from {specs[-1].table}
+            where ward_2026 = ? and measure_group = ? and month between ? and ?""",
+        [store.unit(place_id)[1], group, period.start, period.end]).fetchone()
+    title = f"{line.measure.label} in {found.place.name}, month by month"
+    parts = [s.ProofPart(part="figure", title=title, note=BY_CODE)]
+    parts += [s.ProofPart(part="measure", title=x.name.replace("_", " ").capitalize(),
+                          note=f"Published as {k} ({x.nature}).") for k, x in zip(keys, specs, strict=True)]
+    parts += [s.ProofPart(part="records", title=x.title, note=f"Published by {x.publisher}.") for x in found.sources]
+    if late:
+        parts.append(s.ProofPart(part="missing", title=f"The last {len(late)} months",
+                                 note="The City still adds records to these months. We do not judge them yet."))
+    if EXPECTED not in store.contracts:
+        parts.append(s.ProofPart(part="missing", title="Expected range", note=NOT_PUBLISHED))
+    fetched = f"{found.dates.fetched:%Y-%m-%d}" if found.dates.fetched else None
+    parts += gaps(totals, fetched, reviewed)
+    return s.FigureProof(
+        place=found.place, measure=line.measure, epistemic="estimated" if EXPECTED in store.contracts else "reported",
+        review="reviewed" if reviewed else "not_reviewed", steps=steps, steps_period=period, parts=parts,
+        rows=[s.FigureRow(month=p.month, reports=p.reports, ratio=p.ratio, **(
+            {"expected": p.range.expected, "range_low": p.range.low, "range_high": p.range.high} if p.range
+            else {"expected": None, "range_low": None, "range_high": None})) for p in line.months],
+        method_url=found.method_url, sources=found.sources, dates=found.dates, coverage=found.coverage,
+        definitions=found.definitions, limitations=found.limitations,
+        # Of the settled year. The provisional months are named as missing.
+        confidence=min(levels or [found.confidence], key=CONFIDENCE.index),
+    )
+
+
+def _last_settled(store: Store) -> date:
+    return store.con.execute(
+        "select coalesce(max(month) filter (not is_provisional), date '1900-01-01') from pub.water_fault_reports"
+    ).fetchone()[0]
 
 
 def signals(store: Store) -> s.SignalsResponse:

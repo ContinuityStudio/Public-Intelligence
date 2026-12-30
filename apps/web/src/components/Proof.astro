@@ -1,0 +1,140 @@
+---
+/**
+ * The way from a finding back to the records: its status, how many records were left after each step, where
+ * each part comes from, what is missing, and earlier versions. Shown as a page, and beside a result page.
+ * The styles are in styles/proof.css, because the panel needs them on pages that do not hold this part.
+ */
+import type { Check } from '../lib/proof';
+import { day, month, whole } from '../lib/words';
+import { t } from '../strings/en';
+import '../styles/proof.css';
+import ReportForm from './ReportForm.astro';
+
+interface Props {
+  check: Check;
+  download: string;
+}
+const { check, download } = Astro.props;
+const states = [
+  { label: t.status[check.epistemic], means: t.proof.status[check.epistemic] },
+  { label: t.proof.confidence[check.confidence].label, means: t.proof.confidence[check.confidence].means },
+  { label: t.proof.review[check.review].label, means: t.proof.review[check.review].means, open: check.review !== 'reviewed' },
+];
+const most = Math.max(1, ...check.steps.flatMap((s) => (s.records.state === 'shown' ? [s.records.value] : [])));
+const steps = check.steps.map((step, i) => {
+  const [now, before] = [step.records, check.steps[i - 1]?.records];
+  const fewer = now.state === 'shown' && before?.state === 'shown' ? before.value - now.value : 0;
+  return { ...step, fewer, last: i === check.steps.length - 1 };
+});
+const names = Object.keys(check.table[0] ?? {});
+const show = (value: unknown) => (value === null || value === undefined ? t.proof.empty : typeof value === 'boolean' ? (value ? t.proof.yes : t.proof.no) : String(value));
+---
+
+<article class="proof">
+  <h1>{t.proof.title}</h1>
+  <blockquote>{check.text}</blockquote>
+  <dl class="states">
+    {
+      states.map((s) => (
+        <div>
+          <dt class:list={['chip', { unverified: s.open }]}>{s.label}</dt>
+          <dd>{s.means}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <section>
+    <h2>{t.proof.steps}</h2>
+    {steps.length === 0 && <p>{t.proof.noSteps}</p>}
+    <ol class="steps">
+      {
+        steps.map((s) => (
+          <li>
+            <span class="label">{s.label}</span>
+            {s.records.state === 'shown' ? (
+              <span class="amount">
+                <i class:list={{ last: s.last }} style={`width:max(3px, ${((66 * s.records.value) / most).toFixed(2)}%)`} />
+                <strong>{whole(s.records.value)}</strong>
+                {s.fewer > 0 && <span class="quiet">{t.proof.fewer(whole(s.fewer))}</span>}
+              </span>
+            ) : (
+              <span class="amount"><span class="chip unverified">{s.records.reason}</span></span>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    {check.steps_period && <p class="note">{t.proof.stepsNote(month(check.steps_period.start), month(check.steps_period.end))}</p>}
+  </section>
+
+  <section>
+    <h2>{t.proof.parts}</h2>
+    <dl class="parts">
+      {
+        check.parts.map((p) => (
+          <div class:list={{ gap: p.part === 'missing' }}>
+            <dt>{t.proof.part[p.part]}</dt>
+            <dd>
+              <strong>{p.title}</strong>
+              <span>{p.note}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="more">
+    {
+      check.table.length > 0 && (
+        <details>
+          <summary>{t.proof.rows}</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label={t.proof.rows}>
+            <table>
+              <thead><tr>{names.map((name) => <th scope="col">{name.replaceAll('_', ' ')}</th>)}</tr></thead>
+              <tbody>{check.table.map((row) => <tr>{names.map((name) => <td>{show(row[name])}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+      )
+    }
+    <details>
+      <summary>{t.proof.method}</summary>
+      <ul>{check.definitions.map((text) => <li>{text}</li>)}</ul>
+      <p><a href={check.method_url}>{t.proof.wholeMethod}</a></p>
+    </details>
+    <details>
+      <summary>{t.proof.sources}</summary>
+      <ul>
+        {check.sources.map((s) => <li><a href={s.url}>{s.title}</a>. {t.result.published(s.publisher, s.licence)}</li>)}
+      </ul>
+      {check.dates.fetched && <p>{t.result.fetchedOn(day(check.dates.fetched))}</p>}
+    </details>
+    <details>
+      <summary>{t.proof.versions}</summary>
+      {check.versions.length === 0 && <p>{t.proof.noVersions}</p>}
+      <ol class="versions">
+        {
+          check.versions.map((v, i) => (
+            <li>
+              <strong>{i === 0 ? t.proof.now : t.proof.before}, {day(v.created_at)}</strong>
+              <span>{v.text}</span>
+              {v.reason && <span class="quiet">{t.proof.because(v.reason)}</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </details>
+    <details data-no-print>
+      <summary>{t.report.title}</summary>
+      <ReportForm about={check.about} reference={check.reference} />
+    </details>
+  </section>
+  {check.table.length > 0 && <p data-no-print><a class="download" href={download} download>{t.proof.download}</a></p>}
+
+  <section>
+    <h2>{t.care.title}</h2>
+    <ul class="care">{check.limitations.map((text) => <li>{text}</li>)}</ul>
+  </section>
+</article>

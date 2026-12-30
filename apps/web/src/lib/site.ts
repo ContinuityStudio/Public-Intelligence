@@ -15,11 +15,17 @@ export interface Link {
 
 /** Add a link here when its page exists. The site test fails on a link to a page that is not built. */
 export const HEADER_LINKS: Link[] = [{ href: '/explore/', label: t.nav.explore }];
-export const FOOTER_LINKS: Link[] = [{ href: REPOSITORY, label: t.footer.source }];
+export const FOOTER_LINKS: Link[] = [
+  { href: '/report/', label: t.report.title },
+  { href: REPOSITORY, label: t.footer.source },
+];
 
 /** The page of one ward for a topic. */
 export const wardPage = (code: string): string => `/water/ward-${Number(code)}/`;
 export const connectionsPage = (code: string): string => `${wardPage(code)}connections/`;
+/** How to check a stored finding, and the monthly figures of one ward for one kind of report. */
+export const proofPage = (claimId: number): string => `/proof/${claimId}/`;
+export const figurePage = (code: string, group: string): string => `${wardPage(code)}proof/${group.replaceAll('_', '-')}/`;
 export const askPage = (topicId: string): string => `/ask/${topicId.replaceAll('_', '-')}/`;
 export const suburbPage = (slug: string): string => `/suburb/${slug}/`;
 /** The one topic that has pages of its own so far. */

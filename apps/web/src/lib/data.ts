@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Areas, Comparison, Connections, Coverage, Corrections, Explanations, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
+import type { Areas, ClaimProof, Comparison, Connections, Coverage, Corrections, Explanations, FigureProof, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -68,6 +68,31 @@ export function search(code: string): Search | null {
   const ward = found?.query.places[0]?.options[0]?.place_id;
   return ward?.endsWith(`:${code}`) ? found : null;
 }
+
+/** How to check one stored finding. */
+export function proof(claimId: number): ClaimProof | null {
+  const found = read<ClaimProof>(`proof-${claimId}`, 'proof');
+  return found?.claim.claim_id === claimId ? found : null;
+}
+
+/** The proof of every finding that a ward page shows. */
+export function proofs(): ClaimProof[] {
+  const ids = (wards()?.features ?? []).flatMap((w) => search(w.properties.ward_code)?.claims.map((c) => c.claim_id) ?? []);
+  return [...new Set(ids)].flatMap((id) => proof(id) ?? []);
+}
+
+/** How to check the monthly figures of one ward, for one kind of report. */
+export function figure(code: string, group: string): FigureProof | null {
+  const found = read<FigureProof>(`figure-${code}-${group}`, 'figure');
+  return found?.place.place_id.endsWith(`:${code}`) && found.measure.measure_group === group ? found : null;
+}
+export const figures = (): { code: string; group: string; found: FigureProof }[] =>
+  (wards()?.features ?? []).flatMap(({ properties: { ward_code: code } }) =>
+    groups().flatMap(([group]) => {
+      const found = figure(code, group);
+      return found ? [{ code, group, found }] : [];
+    }),
+  );
 
 /** What the findings about one ward are linked to. */
 export function connections(code: string): Connections | null {

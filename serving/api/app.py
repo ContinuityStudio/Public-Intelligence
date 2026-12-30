@@ -44,7 +44,7 @@ from serving.api.places import NOT_UNDERSTOOD, Places, request_text, topic_path
 from serving.api.privacy import clean_access_log
 from serving.api.proof import corrections, one_claim, proof
 from serving.api.search import search
-from serving.api.series import series, signals
+from serving.api.series import figure_proof, series, signals
 from serving.api.store import NotFound, Rules, Store, open_warehouse, queue_correction, queue_coverage_request
 
 MAX_BODY = 10_000
@@ -184,6 +184,11 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         """One ward, month by month, per measure group, with the expected range. A month without reports is 0;
         a hidden or missing number says so."""
         return series(store, place_id)
+
+    @app.get("/series/proof")
+    def get_figure_proof(store: StoreDep, place_id: str, measure_group: str) -> screens.FigureProof:
+        """How to check the monthly figures of one ward and one kind of report."""
+        return figure_proof(store, place_id, measure_group)
 
     @app.get("/signals")
     def get_signals(store: StoreDep) -> screens.SignalsResponse:

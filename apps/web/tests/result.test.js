@@ -157,7 +157,7 @@ test('each explanation has a question, a finding, a verdict and a method, and no
       const row = rows.nth(i);
       assert.equal(await row.locator('h3').innerText(), check.question);
       assert.equal(await row.locator('.verdict').innerText(), check.verdict_label);
-      assert.equal(await row.getByRole('link', { name: 'Method' }).count(), 1);
+      assert.equal(await row.getByRole('link', { name: 'How we know' }).count(), 1);
       assert.equal(await row.locator('svg[role="img"]').count(), check.line.length ? 1 : 0);
     }
     // Every verdict is drawn the same way. Only a missing record has a dashed line.

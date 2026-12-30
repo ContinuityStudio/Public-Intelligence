@@ -37,7 +37,7 @@
    "place_type": "ward",
    "name": "Ward 87"
   },
-  "method_url": "/method/infrastructure",
+  "method_url": "https://example.org/method",
   "series": [
    {
     "measure": {

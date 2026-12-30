@@ -1,0 +1,190 @@
+/* The proof of a finding, as a page and in the panel beside a result page. */
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  max-width: 760px;
+}
+
+.proof h1,
+.proof .top {
+  font: var(--title);
+  letter-spacing: var(--title-spacing);
+}
+
+.proof h2 {
+  margin-bottom: 14px;
+  font: 700 1.125rem/1.33 var(--font);
+  letter-spacing: 0;
+}
+
+.proof blockquote {
+  margin: 0;
+  font: var(--lead);
+}
+
+.proof .states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.proof .chip {
+  display: inline-block;
+  padding: 3px 8px;
+  font: var(--small-strong);
+}
+
+.proof .chip:not(.unverified) {
+  border: 1px solid var(--ink);
+}
+
+.proof dd {
+  margin: 0;
+}
+
+.proof .states dd {
+  margin-top: 8px;
+  font: var(--small);
+}
+
+.proof ol,
+.proof .care {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.proof .label {
+  display: block;
+  font: var(--small-strong);
+}
+
+.proof .amount {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin-top: 5px;
+  font: var(--small);
+}
+
+.proof .amount i {
+  height: 18px;
+  background: var(--rule);
+}
+
+.proof .amount .last {
+  background: var(--signal);
+}
+
+.proof .note {
+  margin-top: 16px;
+  color: var(--ink-quiet);
+  font: var(--small);
+}
+
+.proof .parts > div {
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.proof .parts .gap {
+  border-bottom-style: dashed;
+}
+
+.proof .parts dt {
+  color: var(--ink-quiet);
+  font: var(--small);
+}
+
+.proof .parts strong,
+.proof .versions strong {
+  display: block;
+  font: var(--body-strong);
+}
+
+.proof .parts dd span,
+.proof .care,
+.proof .more details > :not(summary) {
+  font: var(--small);
+}
+
+.proof .parts dd span {
+  color: var(--ink-quiet);
+}
+
+.proof .more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.proof summary,
+.proof .download {
+  font: var(--body-strong);
+}
+
+.proof details > :not(summary) {
+  margin-top: 10px;
+}
+
+.proof .versions span {
+  display: block;
+}
+
+.proof .scroll {
+  max-height: 420px;
+  overflow: auto;
+}
+
+@media (max-width: 480px) {
+  .proof .parts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The panel. The page stays behind it. */
+.proof-panel {
+  width: min(780px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 36px 48px 72px;
+  overflow-y: auto;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.proof-panel::backdrop {
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+/* Stays in the corner while the proof scrolls, and takes no room from it. */
+.proof-panel .close {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  width: max-content;
+  height: 0;
+  margin-left: auto;
+}
+
+.proof-panel .top {
+  padding-block: 8px;
+}
+
+@media (max-width: 700px) {
+  .proof-panel {
+    padding: 20px 20px 60px;
+  }
+}

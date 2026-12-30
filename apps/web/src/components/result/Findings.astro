@@ -1,5 +1,7 @@
 ---
 /** The checked findings. Each one shows its status, and its details can be opened in every view. */
+import { proof } from '../../lib/data';
+import { proofPage } from '../../lib/site';
 import type { Claim, Search } from '../../lib/types';
 import { day, month } from '../../lib/words';
 import { t } from '../../strings/en';
@@ -26,6 +28,7 @@ const kind = (claim: Claim) => (claim.values.group === undefined ? undefined : S
               <Status>{t.status[claim.epistemic]}</Status>
               <span>{claim.text}</span>
             </p>
+            {proof(claim.claim_id) && <p data-no-print><a href={proofPage(claim.claim_id)} data-proof>{t.result.how}</a></p>}
             <details open={open}>
               <summary>{t.result.details}</summary>
               <dl>
