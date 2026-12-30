@@ -154,7 +154,7 @@ transform/
 | [PLT-24](https://github.com/ContinuityStudio/Public-Intelligence/issues/93) | Build the designed screens: frontend and backend (tracking) | — | — | — | Open |
 | [PLT-25](https://github.com/ContinuityStudio/Public-Intelligence/issues/94) | Response shapes and sample data for every screen | `python`, `frontend` | M | — | Done |
 | [PLT-26](https://github.com/ContinuityStudio/Public-Intelligence/issues/95) | Web app scaffold, design tokens and base components | `frontend` | L | — | Open |
-| [PLT-27](https://github.com/ContinuityStudio/Public-Intelligence/issues/96) | Ward boundaries for the web map | `python`, `geo` | M | — | Open |
+| [PLT-27](https://github.com/ContinuityStudio/Public-Intelligence/issues/96) | Ward boundaries for the web map | `python`, `geo` | M | — | Done |
 | [PLT-28](https://github.com/ContinuityStudio/Public-Intelligence/issues/100) | Connections API: the graph around a finding | `python` | M | PLT-25 | Open |
 | [PLT-29](https://github.com/ContinuityStudio/Public-Intelligence/issues/101) | Proof API: records, steps and history behind a claim | `python` | L | PLT-25 | Open |
 | [PLT-30](https://github.com/ContinuityStudio/Public-Intelligence/issues/102) | Suggestions API for the search field | `python` | M | PLT-25 | Open |

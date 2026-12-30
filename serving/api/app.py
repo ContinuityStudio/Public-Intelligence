@@ -12,23 +12,27 @@ Without them, keyword rules interpret searches and no summary is written.
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.middleware.gzip import GZipMiddleware
 
 from ai.client import AIClient
 from pi_platform.config import warehouse_path
 from pi_platform.coverage.store import CoverageError, check_all
 from pi_platform.gazetteer.store import GazetteerError
+from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
 from serving.api import models as m
 from serving.api.search import search
 from serving.api.store import NotFound, Store, open_warehouse, queue_correction, queue_coverage_request
 
 MAX_BODY = 10_000
+WARDS_CACHE = "public, max-age=86400"  # wards change once in five years
 
 
 def _store(request: Request) -> Iterator[Store]:
@@ -53,6 +57,7 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         app.state.con = open_warehouse(warehouse or warehouse_path())
         # The warehouse is read-only here, so coverage cannot change while the server runs.
         app.state.coverage = check_all(app.state.con)
+        app.state.wards = None
         yield
         app.state.con.close()
 
@@ -67,6 +72,8 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     if ai is None and (summaries or os.environ.get("PI_SEARCH_AI") == "1"):
         ai = AIClient()
     app.state.preview = os.environ.get("PI_API_PREVIEW") == "1" if preview is None else preview
+
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
 
     @app.middleware("http")
     async def limit_body(request: Request, call_next):
@@ -112,6 +119,21 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
             return search(store, q, lens, request.app.state.coverage, ai, summaries)
         except GazetteerError as exc:  # `pi gazetteer build` has not run on this warehouse
             raise HTTPException(503, "search is not ready on this server") from exc
+
+    @app.get("/wards", response_class=Response, responses={200: {"content": {"application/geo+json": {}}}})
+    def get_wards(request: Request, store: StoreDep) -> Response:
+        """The wards of the newest delimitation as GeoJSON, simplified for drawing a map.
+
+        Do not use these shapes to decide which ward an address is in.
+        """
+        if request.app.state.wards is None:
+            try:
+                shapes = ward_shapes(store.con)
+            except WardShapeError as exc:
+                raise HTTPException(503, "the ward map is not ready on this server") from exc
+            request.app.state.wards = json.dumps(shapes, separators=(",", ":"), ensure_ascii=False).encode()
+        return Response(request.app.state.wards, media_type="application/geo+json",
+                        headers={"Cache-Control": WARDS_CACHE})
 
     @app.post("/coverage-requests", status_code=202)
     def post_coverage_request(store: StoreDep, body: m.CoverageRequestIn) -> m.CoverageRequestOut:
