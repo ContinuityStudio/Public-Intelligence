@@ -1,0 +1,103 @@
+version: 2
+
+# Internal marts: exact counts. Public tables with small counts hidden come from INF-08.
+models:
+  - name: int_water_fault_report
+    description: Service requests that count as water faults, with measure group and ward.
+    columns:
+      - name: notification_id
+        data_tests: [unique, not_null]
+
+  - name: m_water_fault_reports
+    description: Water fault reports per ward, month and measure group. Reports are not outages.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month, measure_group]
+    columns:
+      - name: ward_2026
+        description: 2026 ward code from the report's coordinates, or 'unknown'.
+        data_tests: [not_null]
+      - name: month
+        data_tests: [not_null]
+      - name: reports
+        data_tests: [not_null, non_negative]
+      - name: is_provisional
+        data_tests: [not_null]
+      - name: measure_group
+        data_tests: [not_null]
+      - name: reports_with_coords_share
+        data_tests: [share]
+      - name: repeat_share
+        description: Share of reports with the same ward, day and code as another report. Null when the ward is unknown.
+        data_tests: [share]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _raw_paths
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
+
+  - name: m_reporting_intensity
+    description: Proxy for how much a ward reports in general. Excludes water, sanitation and electricity infrastructure.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month]
+    columns:
+      - name: ward_2026
+        description: 2026 ward code from the report's coordinates, or 'unknown'.
+        data_tests: [not_null]
+      - name: month
+        data_tests: [not_null]
+      - name: reports
+        data_tests: [not_null, non_negative]
+      - name: is_provisional
+        data_tests: [not_null]
+      - name: label
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [proxy]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _raw_paths
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
+
+  - name: m_time_to_complete
+    description: Experimental. Share of water fault reports that the City recorded as closed within 1, 3 and 7 days.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month]
+    columns:
+      - name: ward_2026
+        description: 2026 ward code from the report's coordinates, or 'unknown'.
+        data_tests: [not_null]
+      - name: month
+        data_tests: [not_null]
+      - name: reports
+        data_tests: [not_null, non_negative]
+      - name: is_provisional
+        data_tests: [not_null]
+      - name: completion_recorded_share
+        data_tests: [share]
+      - name: closed_within_1_day_share
+        data_tests: [share]
+      - name: closed_within_3_days_share
+        data_tests: [share]
+      - name: closed_within_7_days_share
+        data_tests: [share]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [experimental]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _raw_paths
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]

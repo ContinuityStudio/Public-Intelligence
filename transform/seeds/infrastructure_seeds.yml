@@ -1,0 +1,32 @@
+version: 2
+
+seeds:
+  - name: c3_water_measure_group
+    description: >
+      C3 complaint codes that count as water faults, one row per code (INF-02). Must match
+      `measures_groups` in domains/infrastructure/question.yaml; a pytest fails if they drift.
+      Codes that are not here are excluded on purpose, as question.yaml explains.
+    columns:
+      - name: complaint_type
+        data_tests: [unique, not_null]
+      - name: measure_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [supply_failure, network_leak, water_quality, informal_settlement_water]
+
+  - name: c3_infrastructure_prefix
+    description: >
+      Complaint types that start with one of these prefixes are water, sanitation or electricity
+      infrastructure, so they do not count towards reporting intensity (INF-04). Matching ignores
+      case. Checked against the complaint types of July to September 2026 in the live layer.
+      Street lights, billing and repairs inside council homes are not infrastructure faults here.
+    columns:
+      - name: prefix
+        data_tests: [unique, not_null]
+      - name: service
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [water, sanitation, electricity]

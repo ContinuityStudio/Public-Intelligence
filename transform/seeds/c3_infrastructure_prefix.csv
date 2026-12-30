@@ -1,0 +1,52 @@
+prefix,service
+WAT,water
+(DO NOT USE) WAT,water
+(DO NOT USE)WAT,water
+WMM,water
+WMD,water
+WINF,water
+Standpipe,water
+Tap Defective,water
+Tap Missing,water
+Tap Stolen,water
+Burst Water Main,water
+No Water Supply,water
+Pipe Burst,water
+Main Leak,water
+Faulty Hydrants,water
+OSL - Water,water
+EPIC Water,water
+SEW,sanitation
+SINF,sanitation
+Clear Blocked Sewers,sanitation
+Overflowing Conservancy Tank,sanitation
+Empty Septic Tank,sanitation
+Manhole Blocked,sanitation
+OSL - Sewerage,sanitation
+No Power,electricity
+PPM,electricity
+Suspect Tampering,electricity
+Suspect Prepaid Meter Tampering,electricity
+Suspect Credit Meter Tampering,electricity
+Tampering,electricity
+Phase Missing,electricity
+Wires Down,electricity
+Wires Exposed,electricity
+Sparks on Pole,electricity
+Pole Knocked,electricity
+Kiosk Damaged,electricity
+Cable Exposed,electricity
+Cable Fault,electricity
+Identify Cables,electricity
+Equipment Damaged,electricity
+Low Voltage,electricity
+High Voltage,electricity
+Flickering Lights,electricity
+Faulty PSO,electricity
+DB:,electricity
+Pre-Paid Meter Fault,electricity
+Meter Replacement Project,electricity
+Tree affecting power supply,electricity
+Traffic Controller: No Power,electricity
+OSL - Electricity,electricity
+EPIC Electricity,electricity
