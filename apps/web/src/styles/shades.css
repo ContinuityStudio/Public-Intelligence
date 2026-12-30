@@ -1,0 +1,32 @@
+/* How a ward is filled on a map. `Patterns.astro` with the id "map" has the patterns. */
+.wards .below-strong {
+  fill: var(--contrast);
+}
+
+.wards .below {
+  fill: var(--contrast-soft);
+}
+
+.wards .within {
+  fill: var(--land);
+}
+
+.wards .above {
+  fill: var(--signal-soft);
+}
+
+.wards .above-strong {
+  fill: var(--signal);
+}
+
+.wards .hidden {
+  fill: url('#map-hidden');
+}
+
+.wards .missing {
+  fill: url('#map-missing');
+}
+
+.wards .provisional {
+  fill: url('#map-provisional');
+}

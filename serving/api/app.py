@@ -34,7 +34,7 @@ from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
 from pi_platform.taxonomy.schema import load_taxonomy
 from serving.api import models as m
 from serving.api import screens
-from serving.api.comparison import area, comparison
+from serving.api.comparison import area, comparison, ward_months
 from serving.api.connections import NotReady, connections
 from serving.api.coverage import coverage
 from serving.api.explanations import explanations
@@ -196,6 +196,13 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         `month` is the first day of a month. Without it you get the latest settled month.
         """
         return comparison(store, measure_group, month)
+
+    @app.get("/ward-months")
+    def get_ward_months(
+        store: StoreDep, measure_group: str, months: Annotated[int, Query(ge=1, le=60)] = 36,
+    ) -> screens.WardMonthsResponse:
+        """Every ward in each of the newest months, for a map that moves through time. Not a ranking."""
+        return ward_months(store, measure_group, months)
 
     @app.get("/areas")
     def get_areas(store: StoreDep, place_id: str, measure_group: str) -> screens.AreaResponse:

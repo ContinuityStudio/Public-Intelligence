@@ -8,11 +8,13 @@ import duckdb
 import pytest
 from conftest import BUSY_WARDS, busy_city
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from pi_platform import cli
 from pi_platform.stats.expected_range import ratio_interval
 from pi_platform.web_check import DRAFT_MARKER
 from serving.api.app import create_app
+from serving.api.screens import WardMonthsResponse
 
 WARD = "cct:ward:2026:061"
 
@@ -115,3 +117,35 @@ def test_a_build_with_drafts_cannot_be_published(tmp_path):
     assert cli.main(["web-check", str(tmp_path)]) == 0
     (tmp_path / "index.html").write_text(f"<meta content='{DRAFT_MARKER}'>")
     assert cli.main(["web-check", str(tmp_path)]) == 1
+
+
+def test_every_ward_in_every_month_agrees_with_the_comparison(api):
+    data = api.get("/ward-months", params={"measure_group": "supply_failure"}).json()
+    count = len(data["months"])
+    assert 1 < count <= 36 and data["months"] == sorted(data["months"]) and data["provisional"][-1]
+    assert [w["place"]["place_id"] for w in data["wards"]] == sorted(w["place"]["place_id"] for w in data["wards"])
+    for month in ("2026-06-01", "2026-09-01"):
+        i = data["months"].index(month)
+        one = api.get("/comparison", params={"measure_group": "supply_failure", "month": month}).json()["wards"]
+        for line, ward in zip(data["wards"], one, strict=True):
+            assert line["place"] == ward["place"]
+            assert line["reports"][i] == ward["reports"].get("value")
+            assert line["ratios"][i] == ward["ratio"].get("value")
+            state = ward["ratio"]["state"]
+            wanted = state if state != "shown" else ward["band"] or "provisional"
+            assert line["marks"][i] == ("hidden" if ward["reports"]["state"] == "hidden" else wanted)
+    assert api.get("/ward-months", params={"measure_group": "nothing"}).status_code == 404
+    assert len(api.get("/ward-months", params={"measure_group": "network_leak", "months": 5}).json()["months"]) == 5
+
+
+def test_a_hidden_count_cannot_be_in_the_answer():
+    line = {"place": {"place_id": "cct:ward:2026:001", "place_type": "ward", "name": "Ward 1"},
+            "marks": ["hidden"], "reports": [3], "ratios": [None]}
+    finding = {"sources": [{"source_id": "s", "title": "t", "publisher": "p", "url": "https://example.org",
+                            "licence": "l", "evidence_kind": "reported"}],
+               "dates": {"start": "2026-01-01", "end": "2026-01-31", "fetched": None},
+               "coverage": {"place_id": None, "boundary_vintage": "2026", "note": "n"}, "definitions": ["d"],
+               "limitations": ["l"], "confidence": "low", "months": ["2026-01-01"], "provisional": [False],
+               "measure": {"measure_group": "g", "label": "l", "nature": "measure"}}
+    with pytest.raises(ValidationError, match="shows a hidden count"):
+        WardMonthsResponse(**finding, wards=[line])

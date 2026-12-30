@@ -1,0 +1,533 @@
+---
+/**
+ * The full map: every ward, one kind of report, and one of 36 months. The page is built with the latest
+ * settled month. The script changes kind, month and ward, and keeps the choice in the address.
+ */
+import Button from '../../components/Button.astro';
+import ChartSource from '../../components/ChartSource.astro';
+import MapLegend from '../../components/MapLegend.astro';
+import Patterns from '../../components/Patterns.astro';
+import ReadWithCare from '../../components/ReadWithCare.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { box, project, shapes, type Shade } from '../../lib/map';
+import { strength } from '../../lib/shade';
+import { wardCode, wardPage } from '../../lib/site';
+import type { WardMonths } from '../../lib/types';
+import { month, times, whole } from '../../lib/words';
+import { t } from '../../strings/en';
+import '../../styles/shades.css';
+
+const wards = data.wards();
+const kinds = data.groups().map(([id, label]) => ({ id, label, found: data.wardMonths(id) }));
+const first = kinds.find((k) => k.found);
+const found: WardMonths | null = first?.found ?? null;
+const now = found ? Math.max(0, found.provisional.lastIndexOf(false)) : 0;
+
+/** The frame shows the suburbs. The second view shows every ward. */
+const [WIDTH, HEIGHT] = [1440, 780];
+const area = wards && box(wards, { x: 321, width: 869, bottom: 911 });
+const drawn = wards && area ? shapes(wards, area.view) : [];
+const lines = new Map(found?.wards.map((w) => [wardCode(w.place.place_id), w]));
+const rows = drawn.map((shape) => {
+  const line = lines.get(shape.code);
+  const mark = line?.marks[now];
+  const ratio = line?.ratios[now] ?? null;
+  const shade: Shade = mark ? strength(mark, ratio) : found ? 'missing' : 'within';
+  return { ...shape, shade, mark, ratio, reports: line?.reports[now] ?? null };
+});
+const cities = area
+  ? (
+      [
+        [t.map.places.city, 18.45, -33.915],
+        [t.map.places.bellville, 18.63, -33.9],
+        [t.map.places.durbanville, 18.65, -33.832],
+        [t.map.places.mitchellsPlain, 18.62, -34.05],
+        [t.map.places.somersetWest, 18.85, -34.075],
+        [t.map.places.atlantis, 18.49, -33.567],
+        [t.map.places.simonsTown, 18.43, -34.19],
+      ] as const
+    ).map(([name, x, y]) => ({ name, at: project(area.view, [x, y]) }))
+  : [];
+const bay = area && project(area.view, [18.66, -34.17]);
+/** What the script needs to say, so that it holds no text of its own. */
+const words = {
+  above: t.value.above, below: t.value.below, within: t.value.within,
+  hidden: t.map.hidden, missing: t.map.missing, provisional: t.explore.provisional,
+  play: t.explore.play, pause: t.explore.pause, next: t.explore.next,
+  whole: t.explore.whole, near: t.explore.near, hiddenCount: t.value.hidden, noFigure: t.value.missing,
+};
+const says = (mark: string | undefined) => (mark ? words[mark as keyof typeof words] : '');
+---
+
+<Page title={t.explore.title} description={t.explore.description}>
+  <explore-map data-words={JSON.stringify(words)} data-kind={first?.id} data-month={found?.months[now].slice(0, 7)}>
+    <div class="stage">
+      {
+        area && (
+          <svg class="map" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} data-near={`0 0 ${WIDTH} ${HEIGHT}`} data-narrow="310 0 890 890" data-whole={area.whole} aria-hidden="true">
+            <Patterns id="map" />
+            <g class="wards">
+              {rows.map((w) => (
+                <a href={wardPage(w.code)} tabindex="-1" data-code={w.code}>
+                  <title>{w.name}</title>
+                  <path class={w.shade} d={w.d} />
+                </a>
+              ))}
+            </g>
+            <path class="chosen" d="" />
+            <g class="places">
+              {cities.map((c) => <text x={c.at[0]} y={c.at[1]}>{c.name}</text>)}
+              <text class="bay" x={bay![0]} y={bay![1]}>{t.map.sea.bay}</text>
+            </g>
+          </svg>
+        )
+      }
+      <svg class="leader" aria-hidden="true"><path d=""></path></svg>
+
+      <div class="box controls">
+        <div>
+          <h1>{t.explore.title}</h1>
+          <p class="small quiet">{t.explore.topic}</p>
+        </div>
+        {!found && <p>{t.map.notPublished}</p>}
+        {
+          found && (
+            <fieldset data-needs-script hidden>
+              <legend class="aside-text">{t.explore.kind}</legend>
+              {kinds.map((k) => (
+                <label>
+                  <input type="radio" name="kind" value={k.id} checked={k === first} disabled={!k.found} />
+                  <span>{k.label}</span>
+                  {!k.found && <span class="small quiet">({t.explore.noKind})</span>}
+                </label>
+              ))}
+            </fieldset>
+          )
+        }
+        {
+          found && (
+            <div class="rule">
+              <MapLegend shown={new Set(['provisional', 'hidden', 'missing'])} />
+              <p class="small quiet fixed">{t.explore.fixed}</p>
+            </div>
+          )
+        }
+        <ul class="rule links">
+          {found && <li><a href="#table" data-table>{t.explore.table}</a></li>}
+          <li><button type="button" class="view" data-needs-script hidden>{t.explore.whole}</button></li>
+        </ul>
+      </div>
+
+      <div class="box card" data-needs-script hidden>
+        <p class="pick">
+          <label for="ward" class="small">{t.explore.ward}</label>
+          <select id="ward">
+            <option value="">{t.map.none}</option>
+            {rows.map((w) => <option value={w.code} data-centre={w.centre.join(' ')}>{w.name}</option>)}
+          </select>
+        </p>
+        <p class="empty small quiet">{t.explore.pick}</p>
+        <div class="answer" hidden>
+          <div aria-live="polite">
+            <p class="name"></p>
+            <p class="figure"><strong></strong><span class="small">{t.explore.expected}</span></p>
+            <p class="says small"></p>
+          </div>
+          <svg class="trend" viewBox="0 0 170 50" width="170" height="50" role="img" aria-label={t.explore.trend}>
+            <path class="one" d=""></path>
+            <path class="line" d=""></path>
+            <circle r="4.5"></circle>
+          </svg>
+          <Button href="/">{t.explore.open}</Button>
+        </div>
+      </div>
+
+      {
+        found && (
+          <div class="box time" data-needs-script hidden>
+            <Button kind="secondary" id="play">{t.explore.play}</Button>
+            <p>
+              <strong class="when">{month(found.months[now]!)}</strong>
+              <span class="small quiet note">{t.explore.drag}</span>
+            </p>
+            <div class="slider">
+              <div class="bars" aria-hidden="true">{found.months.map((m, i) => <i class:list={{ provisional: found.provisional[i] }} data-month={m.slice(0, 7)} />)}</div>
+              <label class="aside-text" for="month">{t.explore.month}</label>
+              <input type="range" id="month" min="0" max={found.months.length - 1} value={now} />
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="wrap stack">
+      {found && <p class="small quiet" data-needs-script hidden>{t.explore.bars}</p>}
+      <noscript><p>{t.explore.noScript}</p></noscript>
+      <ReadWithCare notes={found?.limitations} />
+      {found && <ChartSource source={[...new Set(found.sources.map((s) => s.title)), t.map.boundaries(wards!.source.publisher)].join('. ')} />}
+      {
+        found && (
+          <details id="table">
+            <summary>{t.explore.table}</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label={t.explore.table}>
+              <table>
+                <caption class="small quiet">{t.explore.caption(first!.label, month(found.months[now]!))}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{t.map.ward}</th>
+                    <th scope="col">{t.map.reports}</th>
+                    <th scope="col">{t.map.ratio}</th>
+                    <th scope="col">{t.map.reading}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((w) => (
+                    <tr data-row={w.code}>
+                      <th scope="row"><a href={wardPage(w.code)}>{w.name}</a></th>
+                      <td>{w.reports === null ? t.value.hidden : whole(w.reports)}</td>
+                      <td>{w.ratio === null ? (w.mark === 'hidden' ? t.value.hidden : t.value.missing) : times(w.ratio)}</td>
+                      <td>{says(w.mark)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )
+      }
+    </div>
+  </explore-map>
+</Page>
+
+<script>
+  import '../../scripts/explore-map';
+</script>
+
+<style>
+  explore-map {
+    display: block;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 780px;
+    background: var(--sea);
+    overflow: hidden;
+  }
+
+  .map {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wards path {
+    stroke: var(--paper);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+  }
+
+  .wards path:hover {
+    stroke: var(--ink);
+  }
+
+  .chosen {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  .places {
+    pointer-events: none;
+    font: var(--body-strong);
+    font-size: 15px;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 3;
+    stroke-opacity: 0.6;
+  }
+
+  .bay {
+    fill: var(--sea-ink);
+    stroke: none;
+    font-size: 21px;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .leader {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .leader path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .box {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .controls {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    display: grid;
+    gap: 20px;
+    width: 300px;
+    padding: 24px;
+  }
+
+  h1,
+  .name {
+    font: var(--title);
+    letter-spacing: var(--title-spacing);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  fieldset label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-block: 6px;
+  }
+
+  input[type='radio'] {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    appearance: none;
+  }
+
+  input[type='radio']:checked {
+    background: var(--signal);
+  }
+
+  input:checked + span {
+    font: var(--body-strong);
+  }
+
+  .rule {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .fixed {
+    margin-top: 8px;
+  }
+
+  .links {
+    display: grid;
+    gap: 6px;
+    padding-inline: 0;
+    padding-bottom: 0;
+    list-style: none;
+    font: var(--small-strong);
+  }
+
+  .view {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  .card {
+    position: absolute;
+    top: 250px;
+    right: 88px;
+    width: 340px;
+    padding: 24px;
+  }
+
+  .pick {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .empty {
+    margin-top: 12px;
+  }
+
+  .answer:not([hidden]) {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    margin-top: 16px;
+  }
+
+  .figure {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-block: 8px;
+  }
+
+  .figure[hidden] {
+    display: none;
+  }
+
+  .figure strong {
+    font: var(--headline);
+    font-size: 2.125rem;
+    letter-spacing: var(--headline-spacing);
+  }
+
+  .trend path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .trend .one {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .time:not([hidden]) {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    left: 364px;
+    display: grid;
+    grid-template-columns: 130px 150px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 12px 24px;
+  }
+
+  .time strong,
+  .note {
+    display: block;
+  }
+
+  .bars {
+    display: flex;
+    gap: 3px;
+    align-items: end;
+    height: 45px;
+    /* The middle of the first and last bar lies under the ends of the slider. */
+    padding-inline: 1px;
+  }
+
+  .bars i {
+    flex: 1;
+    min-height: 1px;
+    background: var(--rule);
+  }
+
+  .bars .provisional {
+    border: 1px dashed var(--ink-quiet);
+    background: var(--paper);
+  }
+
+  .bars .now {
+    border-color: var(--signal);
+    background: var(--signal);
+  }
+
+  .bars .provisional.now {
+    background: var(--signal-soft);
+  }
+
+  input[type='range'] {
+    display: block;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .wrap {
+    padding-block: 32px 48px;
+  }
+
+  caption {
+    padding-bottom: 8px;
+    text-align: left;
+  }
+
+  /* On a narrow screen the parts follow each other: controls, map, time, ward. */
+  @media (max-width: 1200px) {
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      min-height: 0;
+      padding: 16px 20px;
+    }
+
+    .map,
+    .controls,
+    .card,
+    .time:not([hidden]) {
+      position: static;
+      width: auto;
+    }
+
+    .map {
+      height: auto;
+      aspect-ratio: 1;
+      order: 1;
+    }
+
+    .time {
+      order: 2;
+    }
+
+    .card {
+      order: 3;
+    }
+
+    .leader {
+      display: none;
+    }
+
+    .time:not([hidden]) {
+      grid-template-columns: 130px minmax(0, 1fr);
+    }
+
+    .slider {
+      grid-column: 1 / -1;
+    }
+
+    .places {
+      font-size: 34px;
+      stroke-width: 6;
+    }
+  }
+</style>

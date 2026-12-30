@@ -97,6 +97,26 @@ def ward(n: int) -> dict[str, Any]:
             "low": round(r - wide, 2), "high": round(r + wide, 2), "band": band}
 
 
+def ward_line(n: int, group: int) -> dict[str, Any]:
+    """One ward over 36 months. Ward 87 rises, ward 17 is often hidden and ward 23 has no expected number."""
+    marks, reports, ratios = [], [], []
+    for i in range(-12, 24):
+        r = ratio(group, i) if n == 87 else 1 + 0.5 * math.sin(n * 2.3 + i / 5) * math.cos(n * 0.7 + group)
+        count = round(20 * r)
+        if n == 17 and i % 2:
+            mark, count, value = "hidden", None, None
+        elif n == 23:
+            mark, count, value = "missing", 3, None
+        else:
+            value = round(count / 20, 2)
+            mark = "provisional" if i >= 21 else "above" if value > 1.25 else "below" if value < 0.75 else "within"
+        marks.append(mark)
+        reports.append(count)
+        ratios.append(value)
+    return {"place": {"place_id": f"cct:ward:2026:{n:03d}", "place_type": "ward", "name": f"Ward {n}"},
+            "marks": marks, "reports": reports, "ratios": ratios}
+
+
 def suburb(number: int, name: str, *wards: int) -> dict[str, Any]:
     return {"place": {"place_id": f"cct:suburb:{number}", "place_type": "suburb", "name": name},
             "slug": name.lower().replace(" ", "-"),
@@ -215,6 +235,10 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
             **finding("All 118 wards."), "measure": measure(0), "period": YEAR,
             "wards": [{"place": {"place_id": f"cct:ward:2026:{n:03d}", "place_type": "ward", "name": f"Ward {n}"},
                        **ward(n)} for n in range(1, 119)]}),
+        **{f"months-{GROUPS[g][0]}": ("WardMonthsResponse", {
+            **finding("All 118 wards."), "measure": measure(g), "months": [month(i) for i in range(-12, 24)],
+            "provisional": [i >= 21 for i in range(-12, 24)], "wards": [ward_line(n, g) for n in range(1, 119)]})
+           for g in range(2)},
         "wards": ("WardMap", {
             "type": "FeatureCollection", "note": "A made-up grid, not the wards of Cape Town.",
             "source": {"source_id": "cct_wards_2026", "title": "Sample boundaries", "publisher": "City of Cape Town",
@@ -274,7 +298,7 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
             "places": [{"place": {"place_id": "cct:suburb:1", "place_type": "suburb", "name": "Khayelitsha"},
                         "wards": ["Ward 87", "Ward 88"], "path": "/suburb/khayelitsha/"},
                        {"place": WARD, "wards": [], "path": "/water/ward-87/"}],
-            "topics": [{"topic": WATER, "covered": True, "path": "/#map"},
+            "topics": [{"topic": WATER, "covered": True, "path": "/explore/"},
                        {"topic": SPENDING, "covered": False, "path": "/ask/municipal-spending/"}]}),
         "places": ("PlacesResponse", {
             "suburbs": [suburb(1, "Khayelitsha", 87, 88), suburb(2, "Sample North", 12), suburb(3, "Sample South", 22)],
@@ -288,7 +312,9 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
 
 
 def render(model: str, data: dict[str, Any]) -> str:
-    return json.dumps({"sample": SAMPLE_MARKER, "model": model, "data": data}, indent=1, ensure_ascii=False) + "\n"
+    # The map over time has thousands of values. One line keeps the file small.
+    space = {"separators": (",", ":")} if model == "WardMonthsResponse" else {"indent": 1}
+    return json.dumps({"sample": SAMPLE_MARKER, "model": model, "data": data}, ensure_ascii=False, **space) + "\n"
 
 
 if __name__ == "__main__":

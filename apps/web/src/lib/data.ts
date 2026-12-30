@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Areas, Comparison, Coverage, Corrections, Explanations, Intensity, Places, Search, Series, Signals, Wards } from './types';
+import type { Areas, Comparison, Coverage, Corrections, Explanations, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -52,6 +52,9 @@ export function comparison(group: string): Comparison | null {
   const found = read<Comparison>(`comparison-${group}`, 'comparison');
   return found?.measure.measure_group === group ? found : null;
 }
+
+/** Every ward in the newest 36 months, for one kind of report. */
+export const wardMonths = (group: string): WardMonths | null => read(`months-${group}`);
 
 /** One ward, month by month. */
 export function series(code: string): Series | null {

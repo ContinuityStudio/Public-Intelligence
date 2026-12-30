@@ -65,7 +65,7 @@ def test_a_later_word_matches_but_the_middle_of_a_word_does_not(api):
 def test_topics_say_whether_they_are_covered(api):
     [water] = _get(api, "burst pi")["topics"]
     assert water == {"topic": {"topic_id": "water_and_sanitation", "label": "Water and sanitation"}, "covered": True,
-                     "path": "/#map"}
+                     "path": "/explore/"}
     assert _get(api, "electr")["topics"][0]["covered"] is False
 
 

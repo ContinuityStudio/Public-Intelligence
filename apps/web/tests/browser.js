@@ -18,6 +18,7 @@ export function useSite() {
     const context = await use.browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
     try {
       const page = await context.newPage();
+      page.setDefaultTimeout(8000); // a missing part should fail soon
       await page.goto(use.site.url + path, { waitUntil: 'load' });
       return await check(page);
     } finally {

@@ -172,3 +172,12 @@ export interface Explanations extends Finding {
     needed: string | null;
   }[];
 }
+
+export type Mark = Band | 'provisional' | 'hidden' | 'missing';
+/** Every ward in every month. The lists of a ward have one entry for each month. */
+export interface WardMonths extends Finding {
+  measure: Measure;
+  months: string[];
+  provisional: boolean[];
+  wards: { place: Place; marks: Mark[]; reports: (number | null)[]; ratios: (number | null)[] }[];
+}
