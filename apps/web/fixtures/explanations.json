@@ -47,6 +47,11 @@
    "end": "2026-06-30"
   },
   "reviewed_by": null,
+  "record_request": {
+   "text": "To the City\n\nI would like to see sample records for Ward 87, for the period January 2026 to June 2026.\n\n[Your name]",
+   "send_url": "https://example.org/sample-request",
+   "reviewed": false
+  },
   "checks": [
    {
     "check_id": "general_reporting",

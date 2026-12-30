@@ -226,6 +226,26 @@ explanations:
       needed: The City's record of water projects and repairs per ward, with dates
       missing: We hold no record of this yet, so we cannot test it.
 
+# "A record that we do not have" on the result page (PLT-33): a draft that a reader can edit and send to the
+# City. We never send it, store it or see it. Code fills in the record, the place and the months.
+record_request:
+  reviewed_by: ""              # a person who knows access-to-information requests (PAIA). Empty: never in public
+  send_url: https://www.capetown.gov.za/city-connect/access-information/request-access-to-information/
+  record: "the City's records of water projects and pipe repairs in {place}, with the date and the kind of work"
+  text: |
+    To the Information Officer, City of Cape Town
+
+    I would like to see {record}, for the period {start} to {end}.
+
+    If this record is already public, please tell me where to find it. If not, please treat this as a request for access to a record under the Promotion of Access to Information Act 2 of 2000.
+
+    I would prefer an electronic copy, as a table if there is one. I do not need the names or contact details of any person.
+
+    If you do not hold this record, please tell me who does.
+
+    [Your name]
+    [How the City can reach you]
+
 measures:
   - id: reports_per_1000
     definition: Distinct notifications per group, per ward, per month, per 1,000 residents.

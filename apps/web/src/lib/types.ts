@@ -251,6 +251,8 @@ export type Verdict = 'supported' | 'not_supported' | 'cannot_tell' | 'missing';
 export interface Explanations extends Finding {
   /** Null until an expert has approved the rules and the wording. */
   reviewed_by: string | null;
+  /** A draft that the reader edits and sends. Null when no record is missing or nobody has checked the text. */
+  record_request: { text: string; send_url: string; reviewed: boolean } | null;
   place: Place;
   measure: Measure;
   period: Period;

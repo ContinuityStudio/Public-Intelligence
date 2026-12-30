@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 
 import duckdb
 import numpy as np
@@ -158,6 +159,12 @@ def test_the_endpoint_shows_every_check_with_its_needed_record(busy):
         by_id = {c["check_id"]: c for c in body["checks"]}
         spending = by_id["municipal_spending"]
         assert spending["verdict"] == "missing" and "water projects" in spending["needed"]
+        request = body["record_request"]
+        assert request["reviewed"] is False and request["send_url"].startswith("https://www.capetown.gov.za/")
+        assert "Ward 61 (2026 ward boundaries)" in request["text"] and "water projects" in request["text"]
+        assert "{" not in request["text"] and not CAUSE.search(request["text"])
+        for day in body["period"].values():
+            assert f"{date.fromisoformat(day):%B %Y}" in request["text"]
         assert by_id["citywide"]["verdict"] != "missing" and len(by_id["citywide"]["other_line"]) == 24
         assert not any("{" in c["finding"] or CAUSE.search(c["finding"]) for c in body["checks"])
         for other in ({**params, "place_id": "cct:ward:2026:010"}, {**params, "measure_group": "x"},
@@ -182,3 +189,9 @@ def test_nothing_is_shown_in_public_before_a_person_approves(busy, tmp_path, mon
         question.write_text(question.read_text().replace('  reviewed_by: ""', '  reviewed_by: "A. Person"', 1))
         body = public.get("/explanations", params=params).json()
         assert body["reviewed_by"] and "A. Person" not in str(body)
+        assert body["record_request"] is None  # its text needs a reviewer of its own
+        text = question.read_text()
+        head, tail = text.split("record_request:", 1)
+        question.write_text(head + "record_request:" + tail.replace('reviewed_by: ""', 'reviewed_by: "B. Person"', 1))
+        body = public.get("/explanations", params=params).json()
+        assert body["record_request"]["reviewed"] and "B. Person" not in str(body)
