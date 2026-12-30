@@ -1,0 +1,47 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "SourcesResponse",
+ "data": {
+  "sources": [
+   {
+    "source_id": "cct_service_requests",
+    "title": "Sample source",
+    "publisher": "City of Cape Town",
+    "url": "https://example.org/sample",
+    "licence": "sample",
+    "evidence_kind": "reported",
+    "licence_status": "allowed",
+    "licence_note": "Sample note.",
+    "legal_basis": "sample",
+    "updated": "daily",
+    "geography": "ward",
+    "time_detail": "day",
+    "personal_data": "indirect",
+    "fields": [
+     "SampleField",
+     "Ward"
+    ],
+    "notes": "Sample note: dates only.",
+    "fetched": "2026-10-05T00:00:00Z"
+   },
+   {
+    "source_id": "cct_official_suburbs",
+    "title": "Sample source of names",
+    "publisher": "City of Cape Town",
+    "url": "https://example.org/sample",
+    "licence": "sample terms",
+    "evidence_kind": "reported",
+    "licence_status": "permission_pending",
+    "licence_note": "",
+    "legal_basis": "sample",
+    "updated": "not stated",
+    "geography": "suburb",
+    "time_detail": "none",
+    "personal_data": "none",
+    "fields": [],
+    "notes": "",
+    "fetched": null
+   }
+  ]
+ }
+}

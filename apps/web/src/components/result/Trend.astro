@@ -1,5 +1,6 @@
 ---
 /** Reports by month: the chart, and the same figures as a table. */
+import { methodLink } from '../../lib/site';
 import type { Series } from '../../lib/types';
 import { count, month, ratio, times } from '../../lib/words';
 import { t } from '../../strings/en';
@@ -51,7 +52,7 @@ const reasons = new Set(found.series.flatMap((s) => s.months).flatMap((m) => (m.
     ))
   }
   {intensity && <p class="small everything">{t.result.everything(times(intensity.ward), times(intensity.middle))}</p>}
-  <ChartSource source={found.sources.map((s) => s.publisher).join(', ')} method="#sources" />
+  <ChartSource source={found.sources.map((s) => s.publisher).join(', ')} method={methodLink(found.method_url)} />
   <details>
     <summary>{t.chart.table}</summary>
     <div class="scroll" tabindex="0" role="region" aria-label={t.ward.lead}>

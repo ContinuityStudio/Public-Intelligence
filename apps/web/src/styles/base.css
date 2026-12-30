@@ -114,6 +114,7 @@ thead th {
 
 /* A wide table scrolls inside its own box, so that the page never does. */
 .scroll {
+  position: relative; /* keeps text for screen readers inside the box too */
   max-height: 480px;
   margin-top: 12px;
   overflow: auto;
@@ -176,6 +177,24 @@ summary {
 
 .link-list a {
   font: var(--body-strong);
+}
+
+/* Short points next to each other. */
+.page > .boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.boxes li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  background: var(--wash);
 }
 
 .field {

@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { askPage, wardPage } from './site';
-import type { Areas, ClaimProof, Comparison, Connections, Coverage, Corrections, Explanations, FigureProof, Intensity, Places, Search, Series, Signals, WardMonths, Wards } from './types';
+import type { Areas, ClaimProof, Comparison, Connections, Coverage, Corrections, Explanations, FigureProof, Intensity, MethodVersion, Places, Search, Series, Signals, SourceDetail, WardMonths, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -47,6 +47,11 @@ export const places = (): Places | null => read('places');
 export const signals = (): Signals | null => read('signals');
 export const coverage = (): Coverage | null => read('coverage');
 export const corrections = (): Corrections | null => read('corrections');
+export const sources = (): SourceDetail[] => read<{ sources: SourceDetail[] }>('sources')?.sources ?? [];
+export const source = (id: string): SourceDetail | undefined => sources().find((s) => s.source_id === id);
+/** The version of a method and who reviewed it. The text comes from `lib/methods.ts`. */
+export const methodVersion = (pack: string): MethodVersion | undefined =>
+  read<{ methods: MethodVersion[] }>('methods')?.methods.find((m) => m.pack === pack);
 
 /** Every ward in the latest settled month, for one kind of report. */
 export function comparison(group: string): Comparison | null {

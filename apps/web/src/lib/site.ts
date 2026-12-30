@@ -17,8 +17,12 @@ export interface Link {
 export const HEADER_LINKS: Link[] = [
   { href: '/explore/', label: t.nav.explore },
   { href: '/compare/', label: t.nav.compare },
+  { href: '/coverage/', label: t.coverage.title },
+  { href: '/methods/', label: t.methods.nav },
 ];
 export const FOOTER_LINKS: Link[] = [
+  { href: '/about/', label: t.about.nav },
+  { href: '/corrections/', label: t.corrections.title },
   { href: '/report/', label: t.report.title },
   { href: REPOSITORY, label: t.footer.source },
 ];
@@ -32,6 +36,10 @@ export const figurePage = (code: string, group: string): string => `${wardPage(c
 export const askPage = (topicId: string, code?: string): string =>
   `/ask/${topicId.replaceAll('_', '-')}/${code ? `ward-${Number(code)}/` : ''}`;
 export const unverifiedPage = (id: number): string => `/unverified/${id}/`;
+export const methodPage = (pack: string): string => `/methods/${pack}/`;
+/** The method page for the address of a methods.md in the repository, or the address itself. */
+export const methodLink = (url: string): string => url.replace(/^.*\/domains\/([a-z_]+)\/methods\.md$/, '/methods/$1/');
+export const sourcePage = (id: string): string => `/sources/${id.replaceAll('_', '-')}/`;
 export const suburbPage = (slug: string): string => `/suburb/${slug}/`;
 /** The one topic that has pages of its own so far. */
 export const WATER = 'water_and_sanitation';

@@ -1,6 +1,8 @@
 ---
 /** Where the figures come from and how they are defined. */
 import type { Claim, Series, Source } from '../../lib/types';
+import * as data from '../../lib/data';
+import { sourcePage } from '../../lib/site';
 import { day } from '../../lib/words';
 import { t } from '../../strings/en';
 
@@ -22,7 +24,10 @@ const definitions = [...new Set(all.flatMap((f) => f.definitions))];
       sources.map((source) => (
         <li>
           <a href={source.url}>{source.title}</a>
-          <p class="small">{t.result.published(source.publisher, source.licence)}</p>
+          <p class="small">
+            {t.result.published(source.publisher, source.licence)}
+            {data.source(source.source_id) && <a class="about" href={sourcePage(source.source_id)}>{t.sources.about}<span class="aside-text">: {source.title}</span></a>}
+          </p>
         </li>
       ))
     }
@@ -39,6 +44,10 @@ const definitions = [...new Set(all.flatMap((f) => f.definitions))];
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  a.about {
+    font: var(--small-strong);
   }
 
   details ul {

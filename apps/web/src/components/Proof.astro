@@ -7,6 +7,7 @@
 import type { Check } from '../lib/proof';
 import { day, month, whole } from '../lib/words';
 import { t } from '../strings/en';
+import { methodLink } from '../lib/site';
 import '../styles/proof.css';
 import ReportForm from './ReportForm.astro';
 
@@ -102,7 +103,7 @@ const show = (value: unknown) => (value === null || value === undefined ? t.proo
     <details>
       <summary>{t.proof.method}</summary>
       <ul>{check.definitions.map((text) => <li>{text}</li>)}</ul>
-      <p><a href={check.method_url}>{t.proof.wholeMethod}</a></p>
+      <p><a href={methodLink(check.method_url)}>{t.proof.wholeMethod}</a></p>
     </details>
     <details>
       <summary>{t.proof.sources}</summary>

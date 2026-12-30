@@ -391,4 +391,39 @@ class CoverageResponse(_Out):
     rows: list[CoverageRow] = Field(description="Empty unless a place or topic was asked for.")
 
 
+# --- sources and methods --------------------------------------------------------------------------------
+
+
+class SourcePage(SourceRef):
+    """One source of the registry, for its page on the website."""
+
+    licence_status: Literal["allowed", "permission_granted", "permission_pending", "not_reviewed"]
+    licence_note: str
+    legal_basis: str
+    updated: str = Field(description="How often the publisher updates it.")
+    geography: str
+    time_detail: str
+    personal_data: Literal["none", "indirect", "yes"]
+    fields: list[str] = Field(description="The columns that we read, with the publisher's names.")
+    notes: str
+    fetched: datetime | None = Field(description="Null when no file of this source is in this release.")
+
+
+class SourcesResponse(_Out):
+    sources: list[SourcePage]
+
+
+class MethodPage(_Out):
+    pack: str
+    version: str
+    updated: date
+    status: str
+    reviewed_by: str | None = Field(description="Null until an expert has passed the method gate.")
+    sources: list[str]
+
+
+class MethodsResponse(_Out):
+    methods: list[MethodPage]
+
+
 SeriesResponse.model_rebuild()

@@ -1,0 +1,27 @@
+/* Text that comes from a Markdown file, so its parts have no classes of their own. */
+.written {
+  display: grid;
+  grid-template-columns: minmax(0, 720px);
+  gap: 14px;
+}
+
+.written h2 {
+  margin-top: 22px;
+}
+
+.written :is(ul, ol) {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+}
+
+.written blockquote {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--wash);
+}
+
+.written table {
+  display: block;
+  overflow-x: auto;
+}

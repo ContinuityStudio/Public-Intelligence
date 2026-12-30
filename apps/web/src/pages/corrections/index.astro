@@ -1,0 +1,75 @@
+---
+/** Every correction that we made to a published finding. The old text stays visible. */
+import Button from '../../components/Button.astro';
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { proofPage } from '../../lib/site';
+import { day } from '../../lib/words';
+import { t } from '../../strings/en';
+
+const log = data.corrections()?.corrections ?? [];
+const proven = new Set(data.proofs().map((p) => p.claim.claim_id));
+---
+
+<Page title={t.corrections.title} description={t.corrections.lead}>
+  <div class="wrap page stack">
+    <h1>{t.corrections.title}</h1>
+    <p class="lead">{t.corrections.lead}</p>
+    {log.length === 0 && <p>{t.corrections.none}</p>}
+    {
+      log.length > 0 && (
+        <div class="scroll" tabindex="0" role="region" aria-label={t.corrections.title}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t.corrections.date}</th>
+                <th scope="col">{t.corrections.was}</th>
+                <th scope="col">{t.corrections.now}</th>
+                <th scope="col">{t.corrections.why}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {log.map((c) => (
+                <tr>
+                  <th scope="row"><time datetime={c.corrected_at.slice(0, 10)}>{day(c.corrected_at)}</time></th>
+                  <td>{c.was}</td>
+                  <td>
+                    {c.now}
+                    {proven.has(c.claim_id) && (
+                      <a href={proofPage(c.claim_id)}>{t.corrections.proof}<span class="aside-text">: {c.now}</span></a>
+                    )}
+                  </td>
+                  <td>{c.reason}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <p>{t.corrections.note}</p>
+    <p>{t.corrections.monthly}</p>
+    <p data-no-print><Button href="/report/">{t.report.title}</Button></p>
+  </div>
+</Page>
+
+<style>
+  .scroll {
+    max-height: none;
+  }
+
+  table {
+    width: 100%;
+    min-width: 700px;
+  }
+
+  th[scope='row'] {
+    white-space: nowrap;
+  }
+
+  td a {
+    display: block;
+    width: fit-content;
+    margin-top: 4px;
+  }
+</style>

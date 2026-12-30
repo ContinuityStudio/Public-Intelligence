@@ -56,7 +56,9 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
         signals = out.save("signals", "/signals")
         covered = out.save("coverage", "/coverage")
         topics = [t["topic"] for t in covered["topics"] if t["topic"]["topic_id"] != WATER] if covered else []
-        out.save("corrections", "/corrections")
+        out.save("corrections", "/corrections", limit=5000)
+        out.save("sources", "/sources")
+        out.save("methods", "/methods")
         for group in question()["measure_group_labels"]:
             out.save(f"comparison-{group}", "/comparison", measure_group=group)
             out.save(f"months-{group}", "/ward-months", measure_group=group)

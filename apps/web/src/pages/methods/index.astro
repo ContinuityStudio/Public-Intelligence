@@ -1,0 +1,34 @@
+---
+import Page from '../../layouts/Page.astro';
+import * as data from '../../lib/data';
+import { methods } from '../../lib/methods';
+import { methodPage, sourcePage } from '../../lib/site';
+import { t } from '../../strings/en';
+
+const all = await methods();
+const sources = data.sources();
+---
+
+<Page title={t.methods.title} description={t.methods.lead}>
+  <div class="wrap page stack">
+    <h1>{t.methods.title}</h1>
+    <p class="lead">{t.methods.lead}</p>
+    <h2>{t.methods.methods}</h2>
+    <ul class="link-list">{all.map((m) => <li><a href={methodPage(m.pack)}>{m.title}</a></li>)}</ul>
+    {
+      sources.length > 0 && (
+        <>
+          <h2>{t.methods.sources}</h2>
+          <ul class="link-list">
+            {sources.map((s) => (
+              <li>
+                <a href={sourcePage(s.source_id)}>{s.title}</a>
+                <p class="small">{s.publisher}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </div>
+</Page>

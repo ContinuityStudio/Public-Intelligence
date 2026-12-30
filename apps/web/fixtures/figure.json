@@ -65,7 +65,7 @@
    "start": "2025-07-01",
    "end": "2026-06-30"
   },
-  "method_url": "https://example.org/method",
+  "method_url": "https://github.com/ContinuityStudio/Public-Intelligence/blob/main/domains/infrastructure/methods.md",
   "parts": [
    {
     "part": "figure",

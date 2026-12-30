@@ -1,0 +1,32 @@
+---
+import Button from '../../components/Button.astro';
+import Page from '../../layouts/Page.astro';
+import { REPOSITORY } from '../../lib/site';
+import { t } from '../../strings/en';
+---
+
+<Page title={t.about.title} description={t.about.lead}>
+  <div class="wrap page stack">
+    <h1>{t.about.title}</h1>
+    <p class="lead">{t.about.lead}</p>
+    <ul class="boxes">{t.about.promises.map((p) => <li><strong>{p.name}</strong><span>{p.means}</span></li>)}</ul>
+    <h2>{t.about.who}</h2>
+    <p>{t.about.whoText}</p>
+    <h2>{t.about.privacy}</h2>
+    <p>{t.about.privacyText}</p>
+    <h2>{t.about.involved}</h2>
+    <p>{t.about.involvedText}</p>
+    <p class="row" data-no-print>
+      <Button href={`${REPOSITORY}/issues/new/choose`}>{t.about.contact}</Button>
+      <Button href={REPOSITORY} kind="secondary">{t.about.code}</Button>
+    </p>
+  </div>
+</Page>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
