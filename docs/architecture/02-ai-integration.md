@@ -200,7 +200,11 @@ All calls through one wrapper `ai/client.py` that logs: model, prompt version, i
 | G | 200+ Cape Town queries with expected place, topic, period and intent, including misspellings and other languages | Resolution accuracy, wrongly resolved places (must be near 0; unresolved is acceptable) | No regression > 2 pts |
 | H | 50+ queries with known relevant and irrelevant sources | Share of candidates a reviewer accepts, off-allowlist fetches (must be 0) | Hard gate on allowlist |
 
-Prompt or model changes are PRs; the eval suite runs on every PR touching `ai/`.
+Prompt or model changes are PRs; the eval suite runs on every PR touching `ai/`. Query interpretation (G) runs with `pi eval search`:
+
+- `--mode rules` scores the keyword interpreter, which is also the fallback when the model is off or a call fails. It is the baseline.
+- `--mode recorded` replays saved responses and is what CI runs. The first recordings are written by hand to test the code path, so scores on them say nothing about the model.
+- `--mode live --record` calls the model and saves real responses. Run it before G goes public and after every prompt or model change.
 
 ## 7. What AI is not used for
 

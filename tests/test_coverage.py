@@ -156,4 +156,4 @@ def test_cli(fixture_warehouse, tmp_path, capsys):
     path = fixture_warehouse.copy(tmp_path / "wh.duckdb")
     assert cli.main(["coverage", "--topic", WATER, "--warehouse", str(path)]) == 0
     out = capsys.readouterr().out
-    assert "0 of 53 topic and place pairs are covered" in out and store.NO_INDICATOR in out
+    assert "0 of 55 topic and place pairs are covered" in out and store.NO_INDICATOR in out

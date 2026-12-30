@@ -1,0 +1,545 @@
+{
+ "origin": "handwritten",
+ "note": "Written by hand to test the code path. Not model output, so scores on it say nothing about the model. Replace with `pi eval search --mode live --record`.",
+ "model": "handwritten",
+ "prompt_version": "1",
+ "responses": {
+  "Why is there no water in Khayelitsha this morning": {
+   "places": [
+    {
+     "typed": "Khayelitsha",
+     "proposed": "Khayelitsha"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "no water",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "How many sewer complaints were reported in Claremont in 2025": {
+   "places": [
+    {
+     "typed": "Claremont",
+     "proposed": "Claremont"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "sewer complaints",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "intent": "overview"
+  },
+  "Streetlights are out on several roads in Hout Bay, how many reports are open": {
+   "places": [
+    {
+     "typed": "Hout Bay",
+     "proposed": "Hout Bay"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Streetlights",
+     "proposed": "electricity"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "What is the electricity outage schedule for Nyanga in January 2026": {
+   "places": [
+    {
+     "typed": "Nyanga",
+     "proposed": "Nyanga"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "electricity outage",
+     "proposed": "electricity"
+    }
+   ],
+   "period": {
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+   },
+   "intent": "overview"
+  },
+  "Are water complaints in Rondebosch rising between 2023 and 2025": {
+   "places": [
+    {
+     "typed": "Rondebosch",
+     "proposed": "Rondebosch"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "water complaints",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+   },
+   "intent": "trend"
+  },
+  "How have service requests in Kommetjie changed in the first quarter of 2026": {
+   "places": [
+    {
+     "typed": "Kommetjie",
+     "proposed": "Kommetjie"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "service requests",
+     "proposed": "service_requests"
+    }
+   ],
+   "period": {
+    "start": "2026-01-01",
+    "end": "2026-03-31"
+   },
+   "intent": "trend"
+  },
+  "Compare water complaints in Somerset West and Sea Point in 2025": {
+   "places": [
+    {
+     "typed": "Somerset West",
+     "proposed": "Somerset West"
+    },
+    {
+     "typed": "Sea Point",
+     "proposed": "Sea Point"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "water complaints",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "intent": "comparison"
+  },
+  "Which had more power outages in 2024, Milnerton or Athlone": {
+   "places": [
+    {
+     "typed": "Milnerton",
+     "proposed": "Milnerton"
+    },
+    {
+     "typed": "Athlone",
+     "proposed": "Athlone"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "power outages",
+     "proposed": "electricity"
+    }
+   ],
+   "period": {
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "intent": "comparison"
+  },
+  "Is refuse collection more reliable in Nyanga than in Fish Hoek": {
+   "places": [
+    {
+     "typed": "Nyanga",
+     "proposed": "Nyanga"
+    },
+    {
+     "typed": "Fish Hoek",
+     "proposed": "Fish Hoek"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "refuse collection",
+     "proposed": "service_requests"
+    }
+   ],
+   "period": null,
+   "intent": "comparison"
+  },
+  "How much did the city spend on water in Milnerton in 2025": {
+   "places": [
+    {
+     "typed": "Milnerton",
+     "proposed": "Milnerton"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "spend",
+     "proposed": "municipal_spending"
+    },
+    {
+     "typed": "water",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "intent": "money"
+  },
+  "Camps Bay water tariff charges in 2026, what will households pay": {
+   "places": [
+    {
+     "typed": "Camps Bay",
+     "proposed": "Camps Bay"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "tariff charges",
+     "proposed": "municipal_spending"
+    },
+    {
+     "typed": "water",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "intent": "money"
+  },
+  "Show the sources behind the water outage numbers for Parow": {
+   "places": [
+    {
+     "typed": "Parow",
+     "proposed": "Parow"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "water outage",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "sources"
+  },
+  "Water outages in Khayelitsha by ward": {
+   "places": [
+    {
+     "typed": "Khayelitsha",
+     "proposed": "Khayelitsha"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Water outages",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "What is happening with water in Cape Town": {
+   "places": [
+    {
+     "typed": "Cape Town",
+     "proposed": "Cape Town"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "water",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Compare water complaints in Khayelitsha and Mitchells Plain in 2025": {
+   "places": [
+    {
+     "typed": "Khayelitsha",
+     "proposed": "Khayelitsha"
+    },
+    {
+     "typed": "Mitchells Plain",
+     "proposed": null
+    }
+   ],
+   "topics": [
+    {
+     "typed": "water complaints",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "intent": "comparison"
+  },
+  "Watr leak in Khayelisha": {
+   "places": [
+    {
+     "typed": "Khayelisha",
+     "proposed": "Khayelitsha"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Watr leak",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Stretlight broken Observatry": {
+   "places": [
+    {
+     "typed": "Observatry",
+     "proposed": "Observatory"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Stretlight",
+     "proposed": "electricity"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "No electrcity Camp Bay": {
+   "places": [
+    {
+     "typed": "Camp Bay",
+     "proposed": "Camps Bay"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "electrcity",
+     "proposed": "electricity"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Garbage bin not picked up Woodstok": {
+   "places": [
+    {
+     "typed": "Woodstok",
+     "proposed": "Woodstock"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Garbage bin",
+     "proposed": "service_requests"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Burst pipe Fishook main rd": {
+   "places": [
+    {
+     "typed": "Fishook",
+     "proposed": "Fish Hoek"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Burst pipe",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Amanzi awekho eLanga namhlanje": {
+   "places": [
+    {
+     "typed": "eLanga",
+     "proposed": "Langa"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Amanzi",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Umbane ucimile eNyanga": {
+   "places": [
+    {
+     "typed": "eNyanga",
+     "proposed": "Nyanga"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Umbane",
+     "proposed": "electricity"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Slaggat op Hoofweg Claremont": {
+   "places": [
+    {
+     "typed": "Claremont",
+     "proposed": "Claremont"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Slaggat",
+     "proposed": "service_requests"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Vuil water in Somerset-Wes": {
+   "places": [
+    {
+     "typed": "Somerset-Wes",
+     "proposed": "Somerset West"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Vuil water",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Moederstad waterbeperkings 2026": {
+   "places": [
+    {
+     "typed": "Moederstad",
+     "proposed": "Mother City"
+    }
+   ],
+   "topics": [
+    {
+     "typed": "waterbeperkings",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "intent": "overview"
+  },
+  "Water leak in Johannesburg CBD": {
+   "places": [
+    {
+     "typed": "Johannesburg CBD",
+     "proposed": null
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Water leak",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Loadshedding schedule Sandton": {
+   "places": [
+    {
+     "typed": "Sandton",
+     "proposed": null
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Loadshedding",
+     "proposed": "electricity"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Water outage Polokwane Ward 12": {
+   "places": [
+    {
+     "typed": "Polokwane Ward 12",
+     "proposed": null
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Water outage",
+     "proposed": "water_and_sanitation"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  },
+  "Water tariffs City of Tshwane 2026": {
+   "places": [
+    {
+     "typed": "City of Tshwane",
+     "proposed": null
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Water tariffs",
+     "proposed": "municipal_spending"
+    }
+   ],
+   "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "intent": "money"
+  },
+  "Trash collection George Municipality": {
+   "places": [
+    {
+     "typed": "George Municipality",
+     "proposed": null
+    }
+   ],
+   "topics": [
+    {
+     "typed": "Trash collection",
+     "proposed": "service_requests"
+    }
+   ],
+   "period": null,
+   "intent": "overview"
+  }
+ }
+}

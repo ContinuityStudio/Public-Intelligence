@@ -61,6 +61,14 @@ def main(argv: list[str] | None = None) -> int:
     cov.add_argument("--place", help="only this place_id")
     cov.add_argument("--topic", help="only this topic_id")
     cov.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    ev = sub.add_parser("eval", help="score query interpretation against the gold set")
+    ev.add_argument("suite", choices=["search"])
+    ev.add_argument("--mode", choices=["rules", "recorded", "live"], default="recorded",
+                    help="live calls the Claude API and costs money")
+    ev.add_argument("--record", action="store_true", help="with --mode live, save the responses for CI")
+    ev.add_argument("--limit", type=int, help="score only the first N queries")
+    ev.add_argument("--misses", action="store_true", help="list every query that was not fully right")
+    ev.add_argument("--warehouse", help="path to DuckDB warehouse file")
     candidates_cli.add_parser(sub)
     args = p.parse_args(argv)
 
@@ -93,6 +101,12 @@ def main(argv: list[str] | None = None) -> int:
         return candidates_cli.run(args)
     if args.cmd == "gazetteer":
         return _gazetteer(args)
+    if args.cmd == "eval":
+        from ai.evals.search import run as search_eval  # loads the AI code only when asked
+
+        return search_eval.main(
+            str(args.warehouse or warehouse_path()), args.mode, args.limit, args.record, args.misses
+        )
     if args.cmd in ("fetch", "run"):
         try:
             out = fetch_source(args.source_id, where_override=args.where)
