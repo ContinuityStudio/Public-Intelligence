@@ -1,0 +1,30 @@
+---
+import { t } from '../strings/en';
+
+interface Props {
+  source: string;
+  method?: string;
+  download?: string;
+}
+const { source, method, download } = Astro.props;
+---
+
+<p>
+  <span class="quiet">{source}</span>
+  {method && <a href={method}>{t.chart.method}</a>}
+  {download && <a href={download}>{t.chart.download}</a>}
+</p>
+
+<style>
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding-block: 8px;
+    font: var(--small);
+  }
+
+  a {
+    font: var(--small-strong);
+  }
+</style>

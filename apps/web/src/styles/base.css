@@ -1,0 +1,117 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--body);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font: var(--headline);
+  letter-spacing: var(--headline-spacing);
+}
+
+h2 {
+  font: var(--title);
+  letter-spacing: var(--title-spacing);
+}
+
+h3 {
+  font: var(--body-strong);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* One focus style for everything that can be reached with a keyboard. */
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A column of parts that may shrink to the width of the screen. */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.lead {
+  font: var(--lead);
+}
+
+.small {
+  font: var(--small);
+}
+
+.quiet {
+  color: var(--ink-quiet);
+}
+
+/* Read out by a screen reader, not drawn. */
+.aside-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A dashed line always means missing or unverified. Never use it for decoration. */
+.unverified {
+  border: 1px dashed var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

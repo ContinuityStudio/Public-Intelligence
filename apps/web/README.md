@@ -1,0 +1,42 @@
+# Website
+
+A static site built with [Astro](https://astro.build). Every page is written to HTML at build time. There is no web server code here and no UI framework in the browser. Small scripts add to pages that already work without them.
+
+## Run it
+
+You need Node 22.23.4 or newer (CI uses 24) and Google Chrome for the tests.
+
+```sh
+cd apps/web
+npm ci
+npm run dev      # local site with reload
+npm run check    # types
+npm run build    # writes dist/
+npm test         # checks dist/ in a real browser
+```
+
+Set `CHROME=/path/to/chrome` if Chrome is not in its usual place.
+
+## Which data a build shows
+
+`PI_WEB_DATA` chooses it. Only `public` may go live, and it is the default.
+
+| Mode | Shows | Notice on every page |
+|---|---|---|
+| `public` | released findings that passed their gates | none |
+| `preview` | drafts too | "Draft for review" |
+| `sample` | the made-up files in `fixtures/` | "Sample figures" |
+
+`uv run pi web-check apps/web/dist` fails if a build holds sample data.
+
+## Rules that the tests enforce
+
+- The first load of every page is under 500 KB, and nothing is loaded from another site.
+- Every page has its core content with JavaScript off. A control that needs a script has the attribute `data-needs-script` and stays hidden without it.
+- No accessibility errors (axe) at 360, 768 and 1440 px, and no sideways scrolling.
+- Every control can be reached with the Tab key and has a visible focus outline.
+- All text is in `src/strings/en.ts`. Text about the data comes from the API.
+- Colours are defined only in `src/styles/tokens.css`.
+- Every link inside the site leads to a page that exists. Add pages to `src/lib/site.ts` when they are built.
+
+`/components/` shows the shared parts in one place. Square corners, thin lines, no shadows or gradients. A dashed line always means missing or unverified.

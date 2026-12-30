@@ -1,0 +1,59 @@
+---
+import latin from '@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { t } from '../strings/en';
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Keep the page out of search engines. */
+  hidden?: boolean;
+}
+const { title, description = t.siteLine, hidden = false } = Astro.props;
+const full = title === t.siteName ? title : `${title} | ${t.siteName}`;
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/beacon-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--gutter);
+    top: 0;
+    padding: 12px 20px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    font: var(--body-strong);
+    transform: translateY(-120%);
+  }
+
+  .skip:focus {
+    transform: none;
+    z-index: 10;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

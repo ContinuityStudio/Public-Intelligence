@@ -18,7 +18,7 @@ Each stage becomes a system layer:
 | Relationships | Harmonised zone: geography, time, entities; gazetteer, topic taxonomy and knowledge graph | Platform utilities, topic pack decisions | PostGIS, H3, Splink, crosswalk tables, Postgres graph tables |
 | Analysis | Domain marts + indicator contracts | Topic pack | dbt models, Python notebooks promoted to assets |
 | Interpretation | Claims store + AI narrative layer | Platform (store), topic pack (claims) | Postgres, Claude API with grounding checks |
-| Public understanding | Serving: search, result pages with audience lenses, API, tiles, exports | Platform | FastAPI, vector tiles, MapLibre web app |
+| Public understanding | Serving: search, result pages with audience lenses, API, tiles, exports | Platform | FastAPI, static web pages, vector tiles |
 
 The board says the model is *investigative, not linear*. In the system that means: every layer can be re-run from the raw zone, and every claim keeps a pointer back to the exact source records and transform versions. Going "back to earlier assumptions" is a re-materialisation, not a manual rebuild.
 
@@ -190,7 +190,7 @@ Rule from board section 13: **preserve the original record and its meaning.** `s
 | Search | Query interpretation (Claude API) + gazetteer lookup + graph walk; Postgres full-text and pgvector as fallback | Structured retrieval first, loose text matching second |
 | API | FastAPI | Typed, OpenAPI docs for researcher users |
 | Tiles | Martin or pg_tileserv (dynamic), PMTiles (static releases) | Map serving |
-| Web | MapLibre GL + React | Open map stack |
+| Web | Astro static site with small scripts; MapLibre GL only when a reader asks for a street map | Works on slow phones and with JavaScript off (PLT-26) |
 | CI | GitHub Actions: dbt build on sample data, Pandera checks, AI eval suite | Regression gates |
 
 ## 5. Repository layout

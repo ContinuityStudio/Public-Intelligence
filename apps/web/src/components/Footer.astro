@@ -1,0 +1,67 @@
+---
+import { FOOTER_LINKS } from '../lib/site';
+import { t } from '../strings/en';
+---
+
+<footer>
+  <div class="wrap row">
+    <div class="who">
+      <p class="name">{t.siteName}</p>
+      <p class="quiet small">{t.siteLine}</p>
+    </div>
+    <nav aria-label={t.footer.label}>
+      <ul>
+        {
+          FOOTER_LINKS.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: 72px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px var(--gap);
+    padding-block: 32px;
+  }
+
+  .who {
+    max-width: 420px;
+  }
+
+  .name {
+    font: var(--body-strong);
+    margin-bottom: 6px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--gap);
+    padding: 0;
+    list-style: none;
+    font: var(--small);
+  }
+
+  a {
+    display: block;
+    padding-block: 4px;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

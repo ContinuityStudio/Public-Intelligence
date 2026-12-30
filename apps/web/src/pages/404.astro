@@ -1,0 +1,19 @@
+---
+import SearchField from '../components/SearchField.astro';
+import Page from '../layouts/Page.astro';
+import { t } from '../strings/en';
+---
+
+<Page title={t.notFound.title} hidden>
+  <div class="wrap stack">
+    <h1>{t.notFound.title}</h1>
+    <p class="lead">{t.notFound.lead}</p>
+    <SearchField />
+  </div>
+</Page>
+
+<style>
+  .wrap {
+    padding-block: 72px;
+  }
+</style>
