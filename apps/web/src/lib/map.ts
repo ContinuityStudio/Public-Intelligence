@@ -24,6 +24,27 @@ export function fit(wards: Wards, box: { x: number; y: number; width: number; he
   return { scale, west: west - left / (SHRINK * scale), north: north + top / scale };
 }
 
+/**
+ * A view of some points in the middle of a box. The box is never narrower than `least` kilometres, so that a
+ * small ward is not drawn so large that a cell looks like one address.
+ */
+export function centred(points: readonly (readonly [number, number])[], box: { width: number; height: number }, pad: number, least: number): View {
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const [west, east] = [Math.min(...xs), Math.max(...xs)];
+  const [south, north] = [Math.min(...ys), Math.max(...ys)];
+  const scale = Math.min(
+    (box.width - 2 * pad) / ((east - west) * SHRINK),
+    (box.height - 2 * pad) / (north - south),
+    (box.width * KM_PER_DEGREE) / least,
+  );
+  return {
+    scale,
+    west: (west + east) / 2 - box.width / 2 / (SHRINK * scale),
+    north: (north + south) / 2 + box.height / 2 / scale,
+  };
+}
+
 const round = (n: number): number => Math.round(n * 10) / 10;
 
 export const project = (view: View, [x, y]: readonly [number, number]): [number, number] => [

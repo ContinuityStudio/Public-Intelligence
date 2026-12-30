@@ -66,7 +66,7 @@ test('unverified sources are apart from the findings and labelled', () =>
 
 test('a filter is in the address and stays when the view changes', () =>
   use.on(WARD, {}, async (page) => {
-    const kinds = () => page.locator('thead th:not([hidden])').count();
+    const kinds = () => page.locator('section[aria-labelledby="trend"] thead th:not([hidden])').count();
     assert.equal(await kinds(), 9);
     await page.getByText('Add a filter').click();
     await page.getByRole('link', { name: 'Only: Leaks' }).click();
@@ -114,3 +114,35 @@ test('every view prints on one A4 page, with every caveat', async () => {
     });
   }
 });
+
+test('small areas hide low counts, and the map is too coarse for an address', () =>
+  use.on(WARD, {}, async (page) => {
+    const { data: area } = JSON.parse(await readFile(new URL('../fixtures/area.json', import.meta.url), 'utf8'));
+    const map = page.locator('section[aria-labelledby="cluster-supply_failure"]');
+    const hidden = area.cells.filter((c) => c.reports.state === 'hidden').length;
+    assert.ok(hidden > 0);
+    assert.deepEqual([...new Set(await map.locator('svg .unknown title').allTextContents())], ['Hidden']);
+    assert.equal(await map.locator('svg .unknown').count(), hidden);
+    assert.equal((await map.locator('td').allTextContents()).filter((text) => text === 'Hidden').length, hidden);
+    // The frame is 400 wide. One kilometre is at most 80 of them, so the map never shows less than 5 km.
+    const kilometre = Number((await map.locator('.scale').getAttribute('d')).split('h')[1]);
+    assert.ok(kilometre > 0 && kilometre <= 80);
+    assert.match(await map.innerText(), /Settled months only/);
+  }));
+
+test('kinds of report stay apart, with provisional months marked', () =>
+  use.on(WARD, {}, async (page) => {
+    const chart = page.locator('section[aria-labelledby="kinds"]');
+    assert.equal(await chart.locator('svg[role="img"] g[data-kind]').count(), 4);
+    assert.ok((await chart.locator('svg[role="img"] rect.provisional').count()) >= 9);
+    assert.match(await chart.locator('svg[role="img"]').innerHTML(), /Provisional/);
+    assert.equal(await chart.locator('thead th').count(), 5);
+    assert.doesNotMatch(await chart.innerText(), /total|score/i);
+  }));
+
+test('choosing the kind that already leads keeps its charts', () =>
+  use.on(`${WARD}?kind=supply_failure`, {}, async (page) => {
+    for (const id of ['trend', 'cluster-supply_failure', 'against-supply_failure', 'kinds'])
+      assert.ok(await page.locator(`section[aria-labelledby="${id}"]`).isVisible(), id);
+    assert.equal(await page.locator('section[aria-labelledby="trend"] svg:visible').count(), 1);
+  }));

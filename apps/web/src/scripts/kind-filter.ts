@@ -13,11 +13,8 @@ class KindFilter extends HTMLElement {
     for (const part of document.querySelectorAll<HTMLElement | SVGElement>('[data-kind]')) {
       if (part.dataset.kind !== kind) part.setAttribute('hidden', '');
     }
-    // A chart that shows two kinds together makes way for the chart of the chosen kind.
-    for (const both of document.querySelectorAll<HTMLElement>('[data-kinds="all"]')) both.hidden = true;
-    for (const one of document.querySelectorAll<HTMLElement>('[data-kinds]')) {
-      if (one.dataset.kinds === kind) one.hidden = false;
-    }
+    // Charts with a version for each kind. The one that shows two kinds together has no kind of its own.
+    for (const one of document.querySelectorAll<HTMLElement>('[data-kinds]')) one.hidden = one.dataset.kinds !== kind;
     for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-keeps-filter]')) {
       link.search = `?kind=${encodeURIComponent(kind)}`;
     }

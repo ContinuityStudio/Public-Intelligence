@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Comparison, Coverage, Corrections, Intensity, Places, Search, Series, Signals, Wards } from './types';
+import type { Areas, Comparison, Coverage, Corrections, Intensity, Places, Search, Series, Signals, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -64,6 +64,12 @@ export function search(code: string): Search | null {
   const found = read<Search>(`search-${code}`, 'search');
   const ward = found?.query.places[0]?.options[0]?.place_id;
   return ward?.endsWith(`:${code}`) ? found : null;
+}
+
+/** The small areas in and around one ward, for one kind of report. */
+export function areas(code: string, group: string): Areas | null {
+  const found = read<Areas & { place: { place_id: string } }>(`areas-${code}-${group}`, 'area');
+  return found?.place.place_id.endsWith(`:${code}`) && found.measure.measure_group === group ? found : null;
 }
 
 /** Reports about everything except water, for each 1,000 residents: the mean of the last 12 settled months. */

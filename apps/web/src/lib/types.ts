@@ -143,3 +143,11 @@ export interface Search {
 export interface Intensity extends Finding {
   rows: { month: string; per_1000: number | null; is_provisional: boolean }[];
 }
+
+/** Reports by small area, for one ward and one kind of report. Settled months only. */
+export interface Areas extends Finding {
+  measure: Measure;
+  period: Period;
+  located_share: number;
+  cells: { cell: string; outline: [number, number][]; reports: Cell; crosses_ward_boundary: boolean }[];
+}
