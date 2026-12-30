@@ -54,7 +54,7 @@ class Store:
 
     # --- shared parts -----------------------------------------------------------------------------
 
-    def _sources(self, ids: set[str]) -> list[m.SourceRef]:
+    def sources(self, ids: set[str]) -> list[m.SourceRef]:
         return [
             m.SourceRef(source_id=i, title=s.title, publisher=s.publisher, url=s.endpoint, licence=s.licence,
                         evidence_kind=s.evidence_kind)
@@ -66,7 +66,7 @@ class Store:
         stamps = [t.group(1) for p in raw_paths if (t := FETCH_TS.search(p))]
         return datetime.strptime(max(stamps), "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC) if stamps else None
 
-    def _unit(self, place_id: str) -> tuple[str, str]:
+    def unit(self, place_id: str) -> tuple[str, str]:
         row = self.con.execute(
             f"select place_type, unit_id from {PLACE_TABLE} where place_id = ?", [place_id]
         ).fetchone()
@@ -100,7 +100,7 @@ class Store:
             raise NotFound(f"indicator '{contract}' has no public table")
         where, params = ["true"], []
         if place_id is not None:
-            kind, unit = self._unit(place_id)
+            kind, unit = self.unit(place_id)
             if kind == "ward":
                 if spec.boundary_set not in WARD_ROWS:
                     raise NotFound(f"indicator '{contract}' is for the whole city only")
@@ -129,7 +129,7 @@ class Store:
             contract=contract, status=spec.status, nature=spec.nature, licence=spec.licence,
             columns={c.name: c.description for c in spec.columns},
             total=total, rows=[dict(zip(columns, r, strict=True)) for r in cur.fetchall()],
-            sources=self._sources(set(source_ids)),
+            sources=self.sources(set(source_ids)),
             dates=m.Dates(start=first, end=last, fetched=self._fetched(raw_paths)),
             coverage=m.Coverage(place_id=place_id, boundary_vintage=spec.boundary_vintage,
                                 note="Months are given by their first day. No row means no reports."),
@@ -154,7 +154,7 @@ class Store:
         limit: int = 100, offset: int = 0,
     ) -> m.ClaimsResponse:
         if place_id is not None:
-            self._unit(place_id)
+            self.unit(place_id)
         found = [
             c for c in (get_claims(self.con, claim_ids=claim_ids, domain=domain) if self._has_claims() else [])
             if c["domain"] in self.packs
@@ -180,7 +180,7 @@ class Store:
             evidence=[m.EvidenceRef(evidence_kind=e["evidence_kind"], table=e["mart_table"],
                                     row_keys=e["mart_row_keys"], source_ids=e["source_ids"],
                                     transform_run_id=e["transform_run_id"]) for e in c["evidence"]],
-            sources=self._sources({s for e in c["evidence"] for s in e["source_ids"]}),
+            sources=self.sources({s for e in c["evidence"] for s in e["source_ids"]}),
             dates=m.Dates(**c["period"], fetched=self._fetched([p for e in c["evidence"] for p in e["raw_paths"]])),
             coverage=m.Coverage(place_id=(c["geography"] or {}).get("place_id"), boundary_vintage="2026",
                                 note=f"One area and one period. Part of: {question['question'].strip()}"),

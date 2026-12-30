@@ -85,6 +85,21 @@ measures_groups:
     requests (shut-off, locate meter) are excluded: they are not service
     failures as residents experience them. Meter leaks may become their own group later.
 
+# How each group is named for readers.
+measure_group_labels:
+  supply_failure: No water or low pressure
+  network_leak: Leaks and burst pipes
+  water_quality: Water that looks or tastes wrong
+  informal_settlement_water: Shared taps in informal settlements
+
+# "Standing out now" on the home page (INF-18). Readers see `rule` as it is written here.
+signals:
+  min_months: 2
+  rule: >
+    We list a ward when the latest 2 settled months were both above, or both below, the expected range
+    for one kind of report. The list is in ward order. It is not a ranking. It shows unusual reporting,
+    and does not prove an outage or a cause.
+
 measures:
   - id: reports_per_1000
     definition: Distinct notifications per group, per ward, per month, per 1,000 residents.

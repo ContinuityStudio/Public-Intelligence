@@ -137,3 +137,17 @@ models:
         data_tests: [not_null]
       - name: _transform_run_id
         data_tests: [not_null]
+
+  - name: water_fault_signals
+    description: Public. Wards and measure groups whose latest settled months are outside the expected range. Often empty.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, measure_group]
+    columns:
+      - name: band
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [above, below]

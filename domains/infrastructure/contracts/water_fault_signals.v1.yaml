@@ -1,0 +1,25 @@
+# Published columns of pub.water_fault_signals (INF-18). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: water_fault_signals
+version: 1
+status: draft   # becomes published when the product's gates are signed
+nature: measure
+table: pub.water_fault_signals
+unit_of_analysis: ward
+boundary_set: cct_ward
+boundary_vintage: "2026"
+period_grain: months in a row
+period_columns: [since, until]
+definition: >
+  Wards and measure groups whose latest settled months were all above, or all below, the expected range.
+  It shows unusual reporting, not outages, and it says nothing about the cause. It is not a ranking.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: ward_2026, type: str, nullable: false, description: 3-digit 2026 ward code from the report's location.}
+  - {name: measure_group, type: str, nullable: false, description: "supply_failure, network_leak, water_quality or informal_settlement_water."}
+  - {name: band, type: str, nullable: false, description: above or below the expected range.}
+  - {name: since, type: date, nullable: false, description: First month of the run.}
+  - {name: until, type: date, nullable: false, description: Latest settled month.}
+  - {name: months, type: bigint, nullable: false, description: Months in a row outside the range.}
+  - {name: confidence, type: str, nullable: false, description: "medium. The range is an estimate and the reports are not faults."}

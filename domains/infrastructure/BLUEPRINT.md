@@ -118,7 +118,7 @@ another product's marts. They read published contracts only.
 | [INF-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/97) | Contracts for the trend, reporting-intensity and time-to-complete tables | `python`, `docs` | M | — | Done |
 | [INF-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/98) | Expected range for monthly water reports | `python`, `dbt` | L | — | Done |
 | [INF-17](https://github.com/ContinuityStudio/Public-Intelligence/issues/99) | Water reports by small area (H3 resolution 8), with suppression | `dbt`, `geo` | L | — | Done |
-| [INF-18](https://github.com/ContinuityStudio/Public-Intelligence/issues/104) | "Standing out now": wards and topics with unusual reporting | `python`, `dbt` | M | INF-16, PLT-25 | Open |
+| [INF-18](https://github.com/ContinuityStudio/Public-Intelligence/issues/104) | "Standing out now": wards and topics with unusual reporting | `python`, `dbt` | M | INF-16, PLT-25 | Done |
 | [INF-19](https://github.com/ContinuityStudio/Public-Intelligence/issues/105) | "What could explain it?": tests and verdict rules | `python`, `domain-review` | L | INF-16, INF-17 | Open |
 | [INF-20](https://github.com/ContinuityStudio/Public-Intelligence/issues/111) | Result page: small-area map and month-by-type chart | `frontend` | M | PLT-36, PLT-34 | Open |
 | [INF-21](https://github.com/ContinuityStudio/Public-Intelligence/issues/112) | Result page: possible explanations, timeline and missing records | `frontend` | M | PLT-36 | Open |
