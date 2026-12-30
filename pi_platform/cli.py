@@ -61,7 +61,11 @@ def main(argv: list[str] | None = None) -> int:
     cov.add_argument("--place", help="only this place_id")
     cov.add_argument("--topic", help="only this topic_id")
     cov.add_argument("--warehouse", help="path to DuckDB warehouse file")
-    wc = sub.add_parser("web-check", help="fail if a website build contains sample data")
+    wd = sub.add_parser("web-data", help="write the data that the website is built from")
+    wd.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    wd.add_argument("--out", default="apps/web/data", help="folder to write to")
+    wd.add_argument("--preview", action="store_true", help="also export drafts; such a build cannot be published")
+    wc = sub.add_parser("web-check", help="fail if a website build contains sample data or drafts")
     wc.add_argument("build", help="folder with the built site")
     cr = sub.add_parser("coverage-requests", help="count the requests that the API queued, then list them")
     cr.add_argument("--warehouse", help="path to DuckDB warehouse file")
@@ -103,6 +107,10 @@ def main(argv: list[str] | None = None) -> int:
         return _coverage(args)
     if args.cmd == "web-check":
         return web_check.run(args.build)
+    if args.cmd == "web-data":
+        from serving.web_data import run as web_data  # loads the API only when asked
+
+        return web_data(str(args.warehouse or warehouse_path()), args.out, args.preview)
     if args.cmd == "coverage-requests":
         return _coverage_requests(args)
     if args.cmd == "candidates":

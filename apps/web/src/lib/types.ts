@@ -1,0 +1,112 @@
+/** The API answers that the pages use. The full definitions are in serving/api/models.py and screens.py. */
+export interface Shown {
+  state: 'shown';
+  value: number;
+  provisional: boolean;
+}
+export type Cell = Shown | { state: 'hidden'; reason: string } | { state: 'missing'; reason: string };
+export type Band = 'above' | 'within' | 'below';
+export type Epistemic = 'known' | 'estimated' | 'reported';
+
+export interface Place {
+  place_id: string;
+  place_type: string;
+  name: string;
+}
+export interface Topic {
+  topic_id: string;
+  label: string;
+}
+export interface Period {
+  start: string;
+  end: string;
+}
+export interface Source {
+  source_id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  licence: string;
+  evidence_kind: string;
+}
+export interface Finding {
+  sources: Source[];
+  dates: { start: string; end: string; fetched: string | null };
+  coverage: { place_id: string | null; boundary_vintage: string; note: string };
+  definitions: string[];
+  limitations: string[];
+  confidence: 'low' | 'medium' | 'high';
+}
+export interface Measure {
+  measure_group: string;
+  label: string;
+  nature: 'measure' | 'proxy' | 'experimental';
+}
+
+export interface WardPoint {
+  place: Place;
+  reports: Cell;
+  expected: number | null;
+  ratio: Cell;
+  low: number | null;
+  high: number | null;
+  band: Band | null;
+}
+export interface Comparison extends Finding {
+  measure: Measure;
+  period: Period;
+  wards: WardPoint[];
+}
+
+export interface MonthPoint {
+  month: string;
+  reports: Cell;
+  ratio: Cell;
+  range: { low: number; expected: number; high: number } | null;
+  no_range_reason: string | null;
+  band: Band | null;
+}
+export interface Series extends Finding {
+  place: Place;
+  series: { measure: Measure; epistemic: Epistemic; months: MonthPoint[] }[];
+  method_url: string;
+}
+
+export interface Signal {
+  place: Place;
+  measure: Measure;
+  direction: Band;
+  since: string;
+  in_words: string;
+  epistemic: Epistemic;
+  period: Period;
+  points: Cell[];
+  query: string;
+}
+export interface Signals {
+  rule: string;
+  signals: Signal[];
+  note: string | null;
+  sources: string[];
+  limitations: string[];
+}
+
+export interface Coverage {
+  topics: { topic: Topic; covered_places: number; places: number; missing: string[]; requests: number }[];
+  rows: { topic_id: string; topic: string; place_id: string; place: string; covered: boolean; missing: string[] }[];
+}
+export interface Corrections {
+  total: number;
+  corrections: { corrected_at: string; claim_id: number; was: string; now: string; reason: string }[];
+}
+
+type Point = [number, number];
+export interface Wards {
+  source: { title: string; publisher: string; url: string; licence: string };
+  note: string;
+  features: {
+    id: string;
+    properties: { ward_code: string; name: string };
+    geometry: { coordinates: Point[][][] };
+  }[];
+}

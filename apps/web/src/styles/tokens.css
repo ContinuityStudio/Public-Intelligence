@@ -9,8 +9,12 @@
   /* Data colours. Signal is above the expected range, contrast is below it. */
   --signal: #a8175f;
   --contrast: #12a08c;
+  --signal-soft: #d58fb4;
+  --contrast-soft: #7fcabd;
   --expected: #edede9;
+  --land: #e6e6e2;
   --sea: #e8eef0;
+  --sea-ink: #4f6b76;
 
   --font: 'Overpass', 'Noto Sans', 'Segoe UI', sans-serif;
 
@@ -21,6 +25,7 @@
   --body: 400 1rem/1.5 var(--font);
   --body-strong: 600 1rem/1.5 var(--font);
   --small: 400 0.875rem/1.43 var(--font);
+  --tiny: 400 0.75rem/1.33 var(--font);
   --small-strong: 600 0.875rem/1.43 var(--font);
 
   --display-spacing: -0.025em;

@@ -1,5 +1,6 @@
 ---
-import { DATA_MODE, HEADER_LINKS } from '../lib/site';
+import { MODE } from '../lib/data';
+import { HEADER_LINKS } from '../lib/site';
 import { t } from '../strings/en';
 
 const here = Astro.url.pathname;
@@ -7,9 +8,9 @@ const here = Astro.url.pathname;
 
 <header>
   {
-    DATA_MODE !== 'public' && (
+    MODE !== 'public' && (
       <div class="notice">
-        <p class="wrap">{t.notice[DATA_MODE]}</p>
+        <p class="wrap">{t.notice[MODE]}</p>
       </div>
     )
   }

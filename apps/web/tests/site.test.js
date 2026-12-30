@@ -6,28 +6,22 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { after, before, test } from 'node:test';
-import { chromium } from 'playwright-core';
-import { pagePaths, serve } from './server.js';
+import { test } from 'node:test';
+import { useSite } from './browser.js';
+import { pagePaths } from './server.js';
 
 const LIMIT = 500_000;
 const WIDTHS = [360, 768, 1440];
 const axe = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const pages = await pagePaths();
-let site;
-let browser;
-
-before(async () => {
-  site = await serve();
-  browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
-});
-after(async () => {
-  await browser?.close();
-  site?.close();
-});
+const all = await pagePaths();
+/** Wards and suburbs have hundreds of pages from one template. Two of each are opened in the browser. */
+const pages = Object.values(Object.groupBy(all, (path) => path.replace(/\/(ward-|suburb\/|choose\/)[^/]+/, '/$1')))
+  .flatMap((same) => [...new Set([same[0], same.find((path) => path.includes('ward-87')) ?? same.at(-1)])])
+  .sort();
+const use = useSite();
 
 async function open(path, options = {}) {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
+  const context = await use.browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
   const page = await context.newPage();
   const problems = [];
   const requests = [];
@@ -36,7 +30,7 @@ async function open(path, options = {}) {
   page.on('response', (response) => {
     if (response.status() >= 400 && !path.startsWith('/404')) problems.push(`${response.status()} ${response.url()}`);
   });
-  await page.goto(site.url + path, { waitUntil: 'networkidle' });
+  await page.goto(use.site.url + path, { waitUntil: 'networkidle' });
   return { page, problems, requests, close: () => context.close() };
 }
 
@@ -44,12 +38,12 @@ test('the build has pages', () => assert.ok(pages.length > 0));
 
 for (const path of pages) {
   test(`${path} loads under ${LIMIT / 1000} KB, only from this site, without errors`, async () => {
-    const start = site.sent();
+    const start = use.site.sent();
     const { problems, requests, close } = await open(path);
-    const bytes = site.sent() - start;
+    const bytes = use.site.sent() - start;
     await close();
     assert.deepEqual(problems, []);
-    assert.deepEqual(requests.filter((url) => !url.startsWith(site.url) && !url.startsWith('data:')), []);
+    assert.deepEqual(requests.filter((url) => !url.startsWith(use.site.url) && !url.startsWith('data:')), []);
     assert.ok(bytes > 0 && bytes < LIMIT, `first load is ${bytes} bytes`);
   });
 
@@ -88,7 +82,7 @@ for (const path of pages) {
       const all = document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]');
       const names = new Set();
       const usable = [...all].filter((el) => {
-        if (el.disabled || el.type === 'hidden' || !el.checkVisibility({ visibilityProperty: true })) return false;
+        if (el.disabled || el.tabIndex < 0 || el.type === 'hidden' || !el.checkVisibility({ visibilityProperty: true })) return false;
         // One stop per radio group; the arrow keys move inside it.
         if (el.type !== 'radio') return true;
         const first = !names.has(el.name);
@@ -117,24 +111,23 @@ for (const path of pages) {
 }
 
 test('links inside the site lead to a page and a place on it', async () => {
-  const { page, close } = await open('/');
-  const missing = [];
-  const checked = new Map();
-  for (const path of pages) {
-    await page.goto(site.url + path);
-    const links = await page.locator('a[href]').evaluateAll((all) => all.map((a) => a.href));
-    for (const link of new Set(links)) {
-      const url = new URL(link);
-      if (url.origin !== site.url) continue;
-      const file = url.origin + url.pathname;
-      if (!checked.has(file)) checked.set(file, await fetch(file).then((r) => (r.ok ? r.text() : null)));
-      const html = checked.get(file);
-      if (html === null) missing.push(`${path}: ${url.pathname}`);
-      else if (url.hash && !html.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`)) missing.push(`${path}: ${link}`);
+  const missing = new Set();
+  const files = new Map();
+  const get = async (path) => {
+    if (!files.has(path)) files.set(path, await fetch(use.site.url + path).then((r) => (r.ok ? r.text() : null)));
+    return files.get(path);
+  };
+  for (const path of all) {
+    const html = await get(path);
+    for (const [, link] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+      const url = new URL(link.replaceAll('&amp;', '&'), use.site.url + path);
+      if (url.origin !== use.site.url) continue;
+      const target = await get(url.pathname);
+      const place = decodeURIComponent(url.hash.slice(1));
+      if (target === null || (place && !target.includes(`id="${place}"`))) missing.add(`${path}: ${link}`);
     }
   }
-  await close();
-  assert.deepEqual(missing, []);
+  assert.deepEqual([...missing].slice(0, 20), []);
 });
 
 test('Afrikaans, isiXhosa and Tshivenḓa letters are drawn in Overpass', async () => {

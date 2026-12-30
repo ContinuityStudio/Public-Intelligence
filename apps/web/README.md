@@ -9,9 +9,9 @@ You need Node 22.23.4 or newer (CI uses 24) and Google Chrome for the tests.
 ```sh
 cd apps/web
 npm ci
-npm run dev      # local site with reload
+PI_WEB_DATA=sample npm run dev      # local site with reload
 npm run check    # types
-npm run build    # writes dist/
+PI_WEB_DATA=sample npm run build    # writes dist/
 npm test         # checks dist/ in a real browser
 ```
 
@@ -19,15 +19,19 @@ Set `CHROME=/path/to/chrome` if Chrome is not in its usual place.
 
 ## Which data a build shows
 
-`PI_WEB_DATA` chooses it. Only `public` may go live, and it is the default.
+The pages are made from answers of the read-only API. `uv run pi web-data` runs that API and saves its answers in `apps/web/data/` (not in git). Then `npm run build` reads them.
 
-| Mode | Shows | Notice on every page |
-|---|---|---|
-| `public` | released findings that passed their gates | none |
-| `preview` | drafts too | "Draft for review" |
-| `sample` | the made-up files in `fixtures/` | "Sample figures" |
+| Data | How | Shows | Notice on every page |
+|---|---|---|---|
+| public | `uv run pi web-data` | released findings that passed their gates | none |
+| preview | `uv run pi web-data --preview` | drafts too | "Draft for review" |
+| sample | `PI_WEB_DATA=sample` | the made-up files in `fixtures/` | "Sample figures" |
 
-`uv run pi web-check apps/web/dist` fails if a build holds sample data.
+`PI_WEB_DATA` can also be the path of a folder that `pi web-data --out` wrote. Only a public build may go live: `uv run pi web-check apps/web/dist` fails on the other two. When an answer does not exist, the page says that nothing is published yet.
+
+## The ward map
+
+`src/components/WardMap.astro` draws the wards as SVG at build time, without a map library and without tiles. Colour is only for wards outside their own expected range. A small ward can have twice its usual reports by chance, so the ratio alone gives no colour. Hidden counts, missing baselines and provisional months have a pattern. The tints pass the colour-blindness check at the values in `tokens.css`.
 
 ## Rules that the tests enforce
 

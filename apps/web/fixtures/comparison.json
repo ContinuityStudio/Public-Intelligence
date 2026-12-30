@@ -48,6 +48,12 @@
      "place_type": "ward",
      "name": "Ward 1"
     },
+    "reports": {
+     "state": "shown",
+     "value": 24,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.18,
@@ -63,6 +69,12 @@
      "place_type": "ward",
      "name": "Ward 2"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.95,
@@ -78,6 +90,12 @@
      "place_type": "ward",
      "name": "Ward 3"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.91,
@@ -93,6 +111,12 @@
      "place_type": "ward",
      "name": "Ward 4"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.93,
@@ -108,6 +132,12 @@
      "place_type": "ward",
      "name": "Ward 5"
     },
+    "reports": {
+     "state": "shown",
+     "value": 25,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.26,
@@ -123,6 +153,12 @@
      "place_type": "ward",
      "name": "Ward 6"
     },
+    "reports": {
+     "state": "shown",
+     "value": 17,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.85,
@@ -138,6 +174,12 @@
      "place_type": "ward",
      "name": "Ward 7"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.98,
@@ -153,6 +195,12 @@
      "place_type": "ward",
      "name": "Ward 8"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.89,
@@ -168,6 +216,12 @@
      "place_type": "ward",
      "name": "Ward 9"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.31,
@@ -183,6 +237,12 @@
      "place_type": "ward",
      "name": "Ward 10"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.8,
@@ -198,6 +258,12 @@
      "place_type": "ward",
      "name": "Ward 11"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.01,
@@ -213,6 +279,12 @@
      "place_type": "ward",
      "name": "Ward 12"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.9,
@@ -228,6 +300,12 @@
      "place_type": "ward",
      "name": "Ward 13"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.3,
@@ -243,6 +321,12 @@
      "place_type": "ward",
      "name": "Ward 14"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.79,
@@ -258,6 +342,12 @@
      "place_type": "ward",
      "name": "Ward 15"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.99,
@@ -273,6 +363,12 @@
      "place_type": "ward",
      "name": "Ward 16"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.95,
@@ -288,6 +384,11 @@
      "place_type": "ward",
      "name": "Ward 17"
     },
+    "reports": {
+     "state": "hidden",
+     "reason": "fewer than 5 reports"
+    },
+    "expected": 6,
     "ratio": {
      "state": "hidden",
      "reason": "fewer than 5 reports"
@@ -302,6 +403,12 @@
      "place_type": "ward",
      "name": "Ward 18"
     },
+    "reports": {
+     "state": "shown",
+     "value": 17,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.83,
@@ -317,6 +424,12 @@
      "place_type": "ward",
      "name": "Ward 19"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.93,
@@ -332,6 +445,12 @@
      "place_type": "ward",
      "name": "Ward 20"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.04,
@@ -347,6 +466,12 @@
      "place_type": "ward",
      "name": "Ward 21"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.16,
@@ -362,6 +487,12 @@
      "place_type": "ward",
      "name": "Ward 22"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.9,
@@ -377,14 +508,19 @@
      "place_type": "ward",
      "name": "Ward 23"
     },
-    "ratio": {
+    "reports": {
      "state": "shown",
-     "value": 0.86,
+     "value": 3,
      "provisional": false
     },
-    "low": 0.68,
-    "high": 1.03,
-    "band": "within"
+    "expected": null,
+    "ratio": {
+     "state": "missing",
+     "reason": "This ward has too few reports for an expected range."
+    },
+    "low": null,
+    "high": null,
+    "band": null
    },
    {
     "place": {
@@ -392,6 +528,12 @@
      "place_type": "ward",
      "name": "Ward 24"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.14,
@@ -407,6 +549,12 @@
      "place_type": "ward",
      "name": "Ward 25"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.06,
@@ -422,6 +570,12 @@
      "place_type": "ward",
      "name": "Ward 26"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.97,
@@ -437,6 +591,12 @@
      "place_type": "ward",
      "name": "Ward 27"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.79,
@@ -452,6 +612,12 @@
      "place_type": "ward",
      "name": "Ward 28"
     },
+    "reports": {
+     "state": "shown",
+     "value": 25,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.23,
@@ -467,6 +633,12 @@
      "place_type": "ward",
      "name": "Ward 29"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.97,
@@ -482,6 +654,12 @@
      "place_type": "ward",
      "name": "Ward 30"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.02,
@@ -497,6 +675,12 @@
      "place_type": "ward",
      "name": "Ward 31"
     },
+    "reports": {
+     "state": "shown",
+     "value": 15,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.75,
@@ -512,6 +696,12 @@
      "place_type": "ward",
      "name": "Ward 32"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.29,
@@ -527,6 +717,12 @@
      "place_type": "ward",
      "name": "Ward 33"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.93,
@@ -542,6 +738,12 @@
      "place_type": "ward",
      "name": "Ward 34"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.03,
@@ -557,6 +759,12 @@
      "place_type": "ward",
      "name": "Ward 35"
     },
+    "reports": {
+     "state": "shown",
+     "value": 15,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.76,
@@ -572,6 +780,12 @@
      "place_type": "ward",
      "name": "Ward 36"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.29,
@@ -587,6 +801,12 @@
      "place_type": "ward",
      "name": "Ward 37"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.94,
@@ -602,6 +822,12 @@
      "place_type": "ward",
      "name": "Ward 38"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.98,
@@ -617,6 +843,12 @@
      "place_type": "ward",
      "name": "Ward 39"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.82,
@@ -632,6 +864,12 @@
      "place_type": "ward",
      "name": "Ward 40"
     },
+    "reports": {
+     "state": "shown",
+     "value": 25,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.24,
@@ -647,6 +885,12 @@
      "place_type": "ward",
      "name": "Ward 41"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.98,
@@ -662,6 +906,12 @@
      "place_type": "ward",
      "name": "Ward 42"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.9,
@@ -677,6 +927,12 @@
      "place_type": "ward",
      "name": "Ward 43"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.92,
@@ -692,6 +948,12 @@
      "place_type": "ward",
      "name": "Ward 44"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.16,
@@ -707,6 +969,12 @@
      "place_type": "ward",
      "name": "Ward 45"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.05,
@@ -722,6 +990,12 @@
      "place_type": "ward",
      "name": "Ward 46"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.81,
@@ -737,6 +1011,12 @@
      "place_type": "ward",
      "name": "Ward 47"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.03,
@@ -752,6 +1032,12 @@
      "place_type": "ward",
      "name": "Ward 48"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.08,
@@ -767,6 +1053,12 @@
      "place_type": "ward",
      "name": "Ward 49"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.12,
@@ -782,6 +1074,12 @@
      "place_type": "ward",
      "name": "Ward 50"
     },
+    "reports": {
+     "state": "shown",
+     "value": 15,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.73,
@@ -797,6 +1095,12 @@
      "place_type": "ward",
      "name": "Ward 51"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.12,
@@ -812,6 +1116,12 @@
      "place_type": "ward",
      "name": "Ward 52"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.02,
@@ -827,6 +1137,12 @@
      "place_type": "ward",
      "name": "Ward 53"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.15,
@@ -842,6 +1158,12 @@
      "place_type": "ward",
      "name": "Ward 54"
     },
+    "reports": {
+     "state": "shown",
+     "value": 14,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.68,
@@ -857,6 +1179,12 @@
      "place_type": "ward",
      "name": "Ward 55"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.17,
@@ -872,6 +1200,12 @@
      "place_type": "ward",
      "name": "Ward 56"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.0,
@@ -887,6 +1221,12 @@
      "place_type": "ward",
      "name": "Ward 57"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.14,
@@ -902,6 +1242,12 @@
      "place_type": "ward",
      "name": "Ward 58"
     },
+    "reports": {
+     "state": "shown",
+     "value": 14,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.69,
@@ -917,6 +1263,12 @@
      "place_type": "ward",
      "name": "Ward 59"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.16,
@@ -932,6 +1284,12 @@
      "place_type": "ward",
      "name": "Ward 60"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.03,
@@ -947,6 +1305,12 @@
      "place_type": "ward",
      "name": "Ward 61"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.08,
@@ -962,6 +1326,12 @@
      "place_type": "ward",
      "name": "Ward 62"
     },
+    "reports": {
+     "state": "shown",
+     "value": 15,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.75,
@@ -977,6 +1347,12 @@
      "place_type": "ward",
      "name": "Ward 63"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.12,
@@ -992,6 +1368,11 @@
      "place_type": "ward",
      "name": "Ward 64"
     },
+    "reports": {
+     "state": "hidden",
+     "reason": "fewer than 5 reports"
+    },
+    "expected": 6,
     "ratio": {
      "state": "hidden",
      "reason": "fewer than 5 reports"
@@ -1006,6 +1387,12 @@
      "place_type": "ward",
      "name": "Ward 65"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.98,
@@ -1021,6 +1408,12 @@
      "place_type": "ward",
      "name": "Ward 66"
     },
+    "reports": {
+     "state": "shown",
+     "value": 17,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.84,
@@ -1036,6 +1429,12 @@
      "place_type": "ward",
      "name": "Ward 67"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.05,
@@ -1051,6 +1450,12 @@
      "place_type": "ward",
      "name": "Ward 68"
     },
+    "reports": {
+     "state": "shown",
+     "value": 24,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.18,
@@ -1066,6 +1471,12 @@
      "place_type": "ward",
      "name": "Ward 69"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.88,
@@ -1081,6 +1492,12 @@
      "place_type": "ward",
      "name": "Ward 70"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.93,
@@ -1096,6 +1513,12 @@
      "place_type": "ward",
      "name": "Ward 71"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.98,
@@ -1111,6 +1534,12 @@
      "place_type": "ward",
      "name": "Ward 72"
     },
+    "reports": {
+     "state": "shown",
+     "value": 25,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.25,
@@ -1126,6 +1555,12 @@
      "place_type": "ward",
      "name": "Ward 73"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.79,
@@ -1141,14 +1576,19 @@
      "place_type": "ward",
      "name": "Ward 74"
     },
-    "ratio": {
+    "reports": {
      "state": "shown",
-     "value": 1.01,
+     "value": 0,
      "provisional": false
     },
-    "low": 0.76,
-    "high": 1.25,
-    "band": "within"
+    "expected": null,
+    "ratio": {
+     "state": "missing",
+     "reason": "This ward has too few reports for an expected range."
+    },
+    "low": null,
+    "high": null,
+    "band": null
    },
    {
     "place": {
@@ -1156,6 +1596,12 @@
      "place_type": "ward",
      "name": "Ward 75"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.94,
@@ -1171,6 +1617,12 @@
      "place_type": "ward",
      "name": "Ward 76"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.28,
@@ -1186,6 +1638,12 @@
      "place_type": "ward",
      "name": "Ward 77"
     },
+    "reports": {
+     "state": "shown",
+     "value": 15,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.74,
@@ -1201,6 +1659,12 @@
      "place_type": "ward",
      "name": "Ward 78"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.04,
@@ -1216,6 +1680,12 @@
      "place_type": "ward",
      "name": "Ward 79"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.95,
@@ -1231,6 +1701,12 @@
      "place_type": "ward",
      "name": "Ward 80"
     },
+    "reports": {
+     "state": "shown",
+     "value": 25,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.27,
@@ -1246,6 +1722,12 @@
      "place_type": "ward",
      "name": "Ward 81"
     },
+    "reports": {
+     "state": "shown",
+     "value": 15,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.74,
@@ -1261,6 +1743,12 @@
      "place_type": "ward",
      "name": "Ward 82"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.02,
@@ -1276,6 +1764,12 @@
      "place_type": "ward",
      "name": "Ward 83"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.0,
@@ -1291,6 +1785,12 @@
      "place_type": "ward",
      "name": "Ward 84"
     },
+    "reports": {
+     "state": "shown",
+     "value": 24,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.2,
@@ -1306,6 +1806,12 @@
      "place_type": "ward",
      "name": "Ward 85"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.79,
@@ -1321,6 +1827,12 @@
      "place_type": "ward",
      "name": "Ward 86"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.97,
@@ -1336,6 +1848,12 @@
      "place_type": "ward",
      "name": "Ward 87"
     },
+    "reports": {
+     "state": "shown",
+     "value": 36,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.82,
@@ -1351,6 +1869,12 @@
      "place_type": "ward",
      "name": "Ward 88"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.1,
@@ -1366,6 +1890,12 @@
      "place_type": "ward",
      "name": "Ward 89"
     },
+    "reports": {
+     "state": "shown",
+     "value": 17,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.87,
@@ -1381,6 +1911,12 @@
      "place_type": "ward",
      "name": "Ward 90"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.89,
@@ -1396,6 +1932,12 @@
      "place_type": "ward",
      "name": "Ward 91"
     },
+    "reports": {
+     "state": "shown",
+     "value": 24,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.19,
@@ -1411,6 +1953,12 @@
      "place_type": "ward",
      "name": "Ward 92"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.0,
@@ -1426,6 +1974,12 @@
      "place_type": "ward",
      "name": "Ward 93"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.94,
@@ -1441,6 +1995,12 @@
      "place_type": "ward",
      "name": "Ward 94"
     },
+    "reports": {
+     "state": "shown",
+     "value": 17,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.83,
@@ -1456,6 +2016,12 @@
      "place_type": "ward",
      "name": "Ward 95"
     },
+    "reports": {
+     "state": "shown",
+     "value": 25,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.27,
@@ -1471,6 +2037,12 @@
      "place_type": "ward",
      "name": "Ward 96"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.92,
@@ -1486,6 +2058,12 @@
      "place_type": "ward",
      "name": "Ward 97"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.99,
@@ -1501,6 +2079,12 @@
      "place_type": "ward",
      "name": "Ward 98"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.8,
@@ -1516,6 +2100,12 @@
      "place_type": "ward",
      "name": "Ward 99"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.31,
@@ -1531,6 +2121,12 @@
      "place_type": "ward",
      "name": "Ward 100"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.88,
@@ -1546,6 +2142,12 @@
      "place_type": "ward",
      "name": "Ward 101"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.0,
@@ -1561,6 +2163,12 @@
      "place_type": "ward",
      "name": "Ward 102"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.82,
@@ -1576,6 +2184,12 @@
      "place_type": "ward",
      "name": "Ward 103"
     },
+    "reports": {
+     "state": "shown",
+     "value": 26,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.3,
@@ -1591,6 +2205,12 @@
      "place_type": "ward",
      "name": "Ward 104"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.88,
@@ -1606,6 +2226,12 @@
      "place_type": "ward",
      "name": "Ward 105"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.96,
@@ -1621,6 +2247,12 @@
      "place_type": "ward",
      "name": "Ward 106"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.89,
@@ -1636,14 +2268,19 @@
      "place_type": "ward",
      "name": "Ward 107"
     },
-    "ratio": {
+    "reports": {
      "state": "shown",
-     "value": 1.24,
+     "value": 3,
      "provisional": false
     },
-    "low": 1.07,
-    "high": 1.42,
-    "band": "within"
+    "expected": null,
+    "ratio": {
+     "state": "missing",
+     "reason": "This ward has too few reports for an expected range."
+    },
+    "low": null,
+    "high": null,
+    "band": null
    },
    {
     "place": {
@@ -1651,6 +2288,12 @@
      "place_type": "ward",
      "name": "Ward 108"
     },
+    "reports": {
+     "state": "shown",
+     "value": 19,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.93,
@@ -1666,6 +2309,12 @@
      "place_type": "ward",
      "name": "Ward 109"
     },
+    "reports": {
+     "state": "shown",
+     "value": 18,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.88,
@@ -1681,6 +2330,12 @@
      "place_type": "ward",
      "name": "Ward 110"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.99,
@@ -1696,6 +2351,12 @@
      "place_type": "ward",
      "name": "Ward 111"
     },
+    "reports": {
+     "state": "shown",
+     "value": 23,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.16,
@@ -1711,6 +2372,12 @@
      "place_type": "ward",
      "name": "Ward 112"
     },
+    "reports": {
+     "state": "shown",
+     "value": 20,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.0,
@@ -1726,6 +2393,12 @@
      "place_type": "ward",
      "name": "Ward 113"
     },
+    "reports": {
+     "state": "shown",
+     "value": 16,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.8,
@@ -1741,6 +2414,12 @@
      "place_type": "ward",
      "name": "Ward 114"
     },
+    "reports": {
+     "state": "shown",
+     "value": 22,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.1,
@@ -1756,6 +2435,12 @@
      "place_type": "ward",
      "name": "Ward 115"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.07,
@@ -1771,6 +2456,12 @@
      "place_type": "ward",
      "name": "Ward 116"
     },
+    "reports": {
+     "state": "shown",
+     "value": 21,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.07,
@@ -1786,6 +2477,12 @@
      "place_type": "ward",
      "name": "Ward 117"
     },
+    "reports": {
+     "state": "shown",
+     "value": 14,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 0.72,
@@ -1801,6 +2498,12 @@
      "place_type": "ward",
      "name": "Ward 118"
     },
+    "reports": {
+     "state": "shown",
+     "value": 24,
+     "provisional": false
+    },
+    "expected": 20,
     "ratio": {
      "state": "shown",
      "value": 1.18,

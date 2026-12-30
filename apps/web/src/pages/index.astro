@@ -1,8 +1,14 @@
 ---
 import ReadWithCare from '../components/ReadWithCare.astro';
 import SearchField from '../components/SearchField.astro';
+import WardMap from '../components/WardMap.astro';
 import Page from '../layouts/Page.astro';
+import * as data from '../lib/data';
 import { t } from '../strings/en';
+
+const wards = data.wards();
+const first = data.groups()[0]?.[0];
+const signal = data.signals()?.signals.find((s) => s.place.place_type === 'ward');
 ---
 
 <Page title={t.siteName}>
@@ -12,6 +18,17 @@ import { t } from '../strings/en';
       <p class="lead">{t.home.lead}</p>
       <SearchField />
     </div>
+    {
+      wards && (
+        <div class="map">
+          <WardMap
+            wards={wards}
+            comparison={first ? data.comparison(first) : null}
+            selected={signal?.place.place_id.split(':').at(-1)}
+          />
+        </div>
+      )
+    }
     <ReadWithCare />
   </div>
 </Page>
@@ -20,6 +37,11 @@ import { t } from '../strings/en';
   .intro {
     max-width: 760px;
     padding-block: 72px;
+  }
+
+  .map {
+    max-width: 760px;
+    margin-bottom: 48px;
   }
 
   h1 {

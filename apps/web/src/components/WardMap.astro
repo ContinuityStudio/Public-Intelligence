@@ -1,0 +1,382 @@
+---
+/**
+ * The 118 wards, each compared with its own expected level (PLT-34).
+ *
+ * The drawing is for people who can see and point. It is hidden from screen readers, because the table below
+ * it has the same values in a form they can read. With a keyboard, the list under the map selects a ward.
+ */
+import { fit, kilometres, project, shade, shapes, type Shade } from '../lib/map';
+import { wardPage } from '../lib/site';
+import type { Comparison, Wards } from '../lib/types';
+import { count, month, ratio, reading, times, whole } from '../lib/words';
+import { t } from '../strings/en';
+import ChartSource from './ChartSource.astro';
+import MapLegend from './MapLegend.astro';
+import Patterns from './Patterns.astro';
+
+interface Props {
+  wards: Wards;
+  comparison: Comparison | null;
+  /** The ward that is selected at first. */
+  selected?: string;
+}
+const { wards, comparison, selected } = Astro.props;
+
+const FRAME = { x: 22, y: 22, width: 716, height: 816 };
+const view = fit(wards, { x: 40, y: 40, width: 680, height: 780 });
+const points = new Map(comparison?.wards.map((w) => [w.place.place_id.split(':').at(-1)!, w]));
+const drawn = shapes(wards, view).map((shape) => {
+  const point = points.get(shape.code);
+  const value = point?.ratio.state === 'shown' ? t.value.times(times(point.ratio.value)) : point ? count(point.ratio) : '';
+  return { ...shape, point, value, shade: comparison ? shade(point) : ('within' as Shade), says: point ? reading(point.ratio, point.band) : '' };
+});
+const shown = new Set(drawn.map((d) => d.shade));
+const at = (lon: number, lat: number) => project(view, [lon, lat]);
+
+const across = ['A', 'B', 'C', 'D', 'E', 'F'];
+const down = ['1', '2', '3', '4', '5', '6', '7'];
+const [wide, tall] = [FRAME.width / across.length, FRAME.height / down.length];
+const [right, bottom] = [FRAME.x + FRAME.width, FRAME.y + FRAME.height];
+const places = [
+  { name: t.map.places.atlantis, at: at(18.49, -33.567) },
+  { name: t.map.places.bellville, at: at(18.63, -33.9) },
+  { name: t.map.places.simonsTown, at: at(18.475, -34.19) },
+  { name: t.map.places.somersetWest, at: at(18.95, -34.08), end: true },
+];
+const city = at(18.424, -33.924);
+const twenty = kilometres(view, 20);
+---
+
+<ward-map data-selected={selected}>
+  <figure>
+    <div class="canvas">
+      <svg viewBox="0 0 760 860" aria-hidden="true">
+        <Patterns id="map" />
+        <rect class="sea" x={FRAME.x} y={FRAME.y} width={FRAME.width} height={FRAME.height}></rect>
+        <g class="wards">
+          {
+            drawn.map((w) => (
+              <a href={wardPage(w.code)} tabindex="-1" data-code={w.code}>
+                <title>{[w.name, w.value, w.says].filter(Boolean).join(', ')}</title>
+                <path class={w.shade} d={w.d} />
+              </a>
+            ))
+          }
+        </g>
+        <path class="chosen" d=""></path>
+        <path class="leader" d=""></path>
+        <rect class="frame" x={FRAME.x} y={FRAME.y} width={FRAME.width} height={FRAME.height}></rect>
+        <g class="grid">
+          {
+            across.flatMap((letter, i) => [
+              <text x={FRAME.x + (i + 0.5) * wide} y="13">{letter}</text>,
+              <text x={FRAME.x + (i + 0.5) * wide} y="855">{letter}</text>,
+              i > 0 && <path d={`M${FRAME.x + i * wide} 16v6M${FRAME.x + i * wide} ${bottom}v6`} />,
+            ])
+          }
+          {
+            down.flatMap((number, i) => [
+              <text x="8" y={FRAME.y + (i + 0.5) * tall + 4}>{number}</text>,
+              <text x="752" y={FRAME.y + (i + 0.5) * tall + 4}>{number}</text>,
+              i > 0 && <path d={`M16 ${FRAME.y + i * tall}h6M${right} ${FRAME.y + i * tall}h6`} />,
+            ])
+          }
+        </g>
+        <g class="water">
+          <text x="70" y="330">{t.map.sea.atlantic}<tspan x="70" dy="1.2em">{t.map.sea.ocean}</tspan></text>
+          <text x="500" y="690">{t.map.sea.bay}</text>
+        </g>
+        <g class="places">
+          {places.map((p) => <text class:list={{ end: p.end }} x={p.at[0]} y={p.at[1]}>{p.name}</text>)}
+          <path d={`M${city[0]} ${city[1]}H${city[0] - 42}`}></path>
+          <text class="end" x={city[0] - 48} y={city[1] + 4}>{t.map.places.city}</text>
+        </g>
+        <g class="scale">
+          <path d={`M44 803v5h${twenty}v-5`}></path>
+          <text x="44" y="825">{t.map.zero}</text>
+          <text class="end" x={44 + twenty + 16} y="825">{t.map.scale}</text>
+        </g>
+      </svg>
+      {comparison && <div class="key-box"><MapLegend shown={shown} /></div>}
+      <div class="picked" data-needs-script hidden aria-live="polite">
+        <p class="name"></p>
+        <p class="value small"></p>
+        <p class="says small quiet"></p>
+        <a class="open small" href="/">{t.map.open}</a>
+      </div>
+    </div>
+
+    <p class="pick" data-needs-script hidden>
+      <label for="map-ward">{t.map.choose}</label>
+      <select id="map-ward">
+        <option value="">{t.map.none}</option>
+        {
+          drawn.map((w) => (
+            <option value={w.code} data-value={w.value} data-says={w.says} data-centre={w.centre.join(' ')}>
+              {w.name}
+            </option>
+          ))
+        }
+      </select>
+      <span class="small quiet">{t.map.hint}</span>
+    </p>
+
+    {
+      comparison ? (
+        <figcaption>
+          <p>{t.map.caption(comparison.measure.label, month(comparison.period.start))}</p>
+          <ChartSource
+            source={[...new Set(comparison.sources.map((s) => s.title)), t.map.boundaries(wards.source.publisher)].join('. ')}
+          />
+        </figcaption>
+      ) : (
+        <figcaption>
+          <p>{t.map.notPublished}</p>
+          <ChartSource source={t.map.boundaries(wards.source.publisher)} />
+        </figcaption>
+      )
+    }
+  </figure>
+
+  {
+    comparison && (
+      <details>
+        <summary>{t.chart.table}</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label={t.chart.table}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t.map.ward}</th>
+                <th scope="col">{t.map.reports}</th>
+                <th scope="col">{t.map.expectedNumber}</th>
+                <th scope="col">{t.map.ratio}</th>
+                <th scope="col">{t.map.reading}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {drawn.map(({ code, name, point, says }) => (
+                <tr>
+                  <th scope="row">
+                    <a href={wardPage(code)}>{name}</a>
+                  </th>
+                  <td>{point && count(point.reports)}</td>
+                  <td>{point?.expected == null ? t.value.missing : whole(point.expected)}</td>
+                  <td>{point && ratio(point.ratio)}</td>
+                  <td>{says}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    )
+  }
+</ward-map>
+
+<script>
+  import '../scripts/ward-map';
+</script>
+
+<style>
+  ward-map {
+    display: block;
+  }
+
+  .canvas {
+    position: relative;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font: var(--tiny);
+  }
+
+  .sea {
+    fill: var(--sea);
+  }
+
+  .frame {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+
+  .wards path {
+    stroke: var(--paper);
+    stroke-width: 1;
+    cursor: pointer;
+  }
+
+  .wards path:hover {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .below-strong {
+    fill: var(--contrast);
+  }
+
+  .below {
+    fill: var(--contrast-soft);
+  }
+
+  .within {
+    fill: var(--land);
+  }
+
+  .above {
+    fill: var(--signal-soft);
+  }
+
+  .above-strong {
+    fill: var(--signal);
+  }
+
+  .hidden {
+    fill: url('#map-hidden');
+  }
+
+  .missing {
+    fill: url('#map-missing');
+  }
+
+  .provisional {
+    fill: url('#map-provisional');
+  }
+
+  .chosen,
+  .leader {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    pointer-events: none;
+  }
+
+  .leader {
+    stroke-width: 1.2;
+  }
+
+  .grid path,
+  .places path,
+  .scale path {
+    fill: none;
+    stroke: var(--ink);
+  }
+
+  .grid text {
+    fill: var(--ink-quiet);
+    font-size: 11px;
+    text-anchor: middle;
+  }
+
+  .places,
+  .water,
+  .scale {
+    pointer-events: none;
+  }
+
+  .places text {
+    font-size: 13px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 2.5;
+    stroke-opacity: 0.75;
+  }
+
+  .water text {
+    fill: var(--sea-ink);
+    font-size: 17px;
+    font-style: italic;
+  }
+
+  .end {
+    text-anchor: end;
+  }
+
+  .key-box {
+    position: absolute;
+    left: 5.8%;
+    bottom: 11%;
+  }
+
+  .picked:not([hidden]) {
+    position: absolute;
+    left: 57.5%;
+    top: 85%;
+    display: grid;
+    width: 200px;
+  }
+
+  .name {
+    font: var(--body-strong);
+  }
+
+  .open {
+    font: var(--small-strong);
+  }
+
+  .pick:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 16px;
+  }
+
+  label {
+    font: var(--body-strong);
+  }
+
+  select {
+    padding: 8px 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font: var(--small);
+  }
+
+  summary {
+    width: fit-content;
+    font: var(--small-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    svg {
+      font-size: 26px;
+    }
+
+    .grid,
+    .scale text {
+      display: none;
+    }
+
+    .places text {
+      font-size: 24px;
+    }
+
+    .water text {
+      font-size: 28px;
+    }
+
+    .key-box,
+    .picked:not([hidden]) {
+      position: static;
+      width: auto;
+      margin-top: 16px;
+    }
+
+    .leader {
+      display: none;
+    }
+  }
+</style>

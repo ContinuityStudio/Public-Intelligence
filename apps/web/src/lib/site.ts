@@ -14,11 +14,5 @@ export interface Link {
 export const HEADER_LINKS: Link[] = [];
 export const FOOTER_LINKS: Link[] = [{ href: REPOSITORY, label: t.footer.source }];
 
-/**
- * Which data this build shows. `public` is released findings only and is the only mode that may go live.
- * The other two put a notice on every page.
- */
-export type DataMode = 'public' | 'preview' | 'sample';
-const mode = process.env.PI_WEB_DATA ?? 'public';
-if (!['public', 'preview', 'sample'].includes(mode)) throw new Error(`PI_WEB_DATA: unknown mode "${mode}"`);
-export const DATA_MODE = mode as DataMode;
+/** The page of one ward for a topic. */
+export const wardPage = (code: string): string => `/water/ward-${Number(code)}/`;

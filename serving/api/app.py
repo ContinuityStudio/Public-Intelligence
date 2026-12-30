@@ -31,6 +31,7 @@ from pi_platform.geo.ward_shapes import WardShapeError, ward_shapes
 from pi_platform.taxonomy.schema import load_taxonomy
 from serving.api import models as m
 from serving.api import screens
+from serving.api.comparison import area, comparison
 from serving.api.connections import NotReady, connections
 from serving.api.coverage import coverage
 from serving.api.explanations import explanations
@@ -39,7 +40,7 @@ from serving.api.privacy import clean_access_log
 from serving.api.proof import corrections, one_claim, proof
 from serving.api.search import search
 from serving.api.series import series, signals
-from serving.api.store import NotFound, Store, open_warehouse, queue_correction, queue_coverage_request
+from serving.api.store import NotFound, Rules, Store, open_warehouse, queue_correction, queue_coverage_request
 
 MAX_BODY = 10_000
 WARDS_CACHE = "public, max-age=86400"  # wards change once in five years
@@ -49,7 +50,7 @@ def _store(request: Request) -> Iterator[Store]:
     """A cursor per request: DuckDB connections are not shared between threads."""
     cursor = request.app.state.con.cursor()
     try:
-        yield Store(cursor, preview=request.app.state.preview)
+        yield Store(cursor, rules=request.app.state.rules)
     except NotFound as exc:
         raise HTTPException(404, str(exc)) from exc
     finally:
@@ -74,6 +75,7 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
         # The warehouse is read-only here, so coverage cannot change while the server runs.
         app.state.coverage = check_all(app.state.con)
         app.state.wards = None
+        app.state.rules = Rules(app.state.preview)
         app.state.topics = load_taxonomy(taxonomy_path()).topics
         try:
             app.state.suggest = build_index(app.state.con, app.state.topics)
@@ -170,6 +172,19 @@ def create_app(warehouse: str | None = None, preview: bool | None = None, ai: AI
     def get_signals(store: StoreDep) -> screens.SignalsResponse:
         """Wards with unusual reporting now, in ward order. Not a ranking. `rule` says how they are chosen."""
         return signals(store)
+
+    @app.get("/comparison")
+    def get_comparison(store: StoreDep, measure_group: str, month: date | None = None) -> screens.ComparisonResponse:
+        """Every ward against its own expected level in one month, in ward order. Not a ranking.
+
+        `month` is the first day of a month. Without it you get the latest settled month.
+        """
+        return comparison(store, measure_group, month)
+
+    @app.get("/areas")
+    def get_areas(store: StoreDep, place_id: str, measure_group: str) -> screens.AreaResponse:
+        """Reports per small area in and around one ward, for the newest half year."""
+        return area(store, place_id, measure_group)
 
     @app.get("/explanations")
     def get_explanations(store: StoreDep, place_id: str, measure_group: str) -> screens.ExplanationResponse:
