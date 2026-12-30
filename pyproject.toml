@@ -22,9 +22,10 @@ dependencies = [
 
 [project.optional-dependencies]
 s3 = ["s3fs"]
+osm = ["osmium>=4.1"]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "dagster-webserver"]
+dev = ["pytest", "ruff", "dagster-webserver", "osmium>=4.1"]
 
 [project.scripts]
 pi = "pi_platform.cli:main"

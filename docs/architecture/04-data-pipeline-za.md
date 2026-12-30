@@ -84,7 +84,7 @@ flowchart LR
 | `arcgis_rest` | CCT Open Data Service layers (service requests, zoning, assets, building plans) | Daily (service requests), monthly (others) | `objectid` + edit date field | `resultOffset` paging; `f=geojson`; request `outSR=4326` and also store native SR. |
 | `file_drop` | Stats SA CSV/XLSX, DBE Master List (DataFirst), CPI average prices | Manual register + monthly check | File hash | Some DataFirst files need login → download manually into `inbox/` bucket; connector picks up. |
 | `geofile` | MDB boundaries, WorldPop GeoTIFF | Manual per release | Hash | Large; stored once per vintage. |
-| `osm` | Geofabrik `south-africa-latest.osm.pbf` | Weekly | Extract date | Filter with osmium tag filters per domain. |
+| `osm` | Geofabrik `south-africa-latest.osm.pbf` | Manual download into the inbox | Extract date | Geofabrik's `robots.txt` asks automatic clients not to download PBF files. Filter with osmium tag filters per domain. |
 | `pdf_document` | AGSA, DWS Drop reports, PMBEJD, NEIMS, university handbooks | Watch listing page weekly | URL + hash | Store PDF; text/layout extraction in clean step; AI extraction where tables fail. |
 | `openaq` | OpenAQ v3 | Hourly | `datetime` | Check ZA station coverage first. |
 | `adzuna` | Job adverts `jobs/za/search` | Daily | `created` | Rate-limited; store full advert JSON. |

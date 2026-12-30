@@ -85,7 +85,7 @@ One connector class per *access pattern*, not per dataset.
 | `ocds` | Procurement (Open Contracting Data Standard) | Release packages; keep `ocid` as stable key |
 | `gtfs` | Public transport schedules | Feeds into routing service |
 | `openaq` | Air quality | Incremental by timestamp |
-| `osm` | Roads, shops, facilities | Geofabrik extracts; tag-based filters per domain |
+| `osm` | Roads, shops, facilities | PBF extracts from the inbox; tag-based filters per domain |
 | `census` | Population, income, household data | Jurisdiction-specific, `TBD` |
 | `file_drop` | CSV/XLSX published as files | Detect schema drift by hashing header row |
 | `pdf_document` | Budgets, audit reports, curricula, permits | Stores PDF in raw; text and layout extraction runs in `ai/extraction` |
