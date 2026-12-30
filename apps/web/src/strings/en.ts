@@ -140,6 +140,28 @@ export const en = {
     ratioOf: (kind: string) => `${kind}, times expected`,
     everything: (ward: string, middle: string) =>
       `About everything else, people here made ${ward} reports a month for each 1,000 residents. In the middle ward of the city it was ${middle}. This is a stand-in for how readily people report, not a measure of it.`,
+    cluster: 'Where reports cluster',
+    clusterNote: (kind: string, place: string, start: string, end: string) =>
+      `${kind}, in and around ${place}, ${start} to ${end}. Settled months only. Dashed cells hold fewer than five reports, or are hidden to protect such a count.`,
+    clusterNone: 'No small area has a report of this kind.',
+    clusterLabel: (kind: string, place: string, words: string) => `Map of ${kind} by small area in and around ${place}. ${words}`,
+    clusterWords: (most: string, shown: number, hidden: number, share: string) =>
+      `The cell with the most reports has ${most}. ${shown} of ${shown + hidden} cells have a figure, and the others are hidden. ${share}% of these reports in the city have a location.`,
+    clusterHidden: (hidden: number, share: string) => `All ${hidden} cells are hidden. ${share}% of these reports in the city have a location.`,
+    clusterEmpty: 'A place without a cell had no report with a location.',
+    clusterCell: 'A cell is about 0.7 square kilometres. It is never one street or address.',
+    km: '1 km',
+    area: 'Small area (H3 cell)',
+    fromTo: (from: string, to: string) => `${from} to ${to}`,
+    kinds: 'Which kinds of report',
+    kindsNote: 'Each square is one month. Colour is only for months outside the expected range of that kind.',
+    kindsLabel: (place: string, words: string) => `Kinds of report by month in ${place}. ${words}`,
+    kindsWords: (kind: string, above: number, below: number, judged: number) =>
+      judged === 0
+        ? `${kind}: no month can be judged.`
+        : `${kind}: ${above} of ${judged} settled months above the expected range, ${below} below.`,
+    strong: '2x or more',
+    less: 'Below',
     against: 'Against every other ward',
     againstNote: (n: number, when: string) => `Each dot is one of ${n} wards in ${when}, in ward order. The line through a dot is its likely range.`,
     againstLabel: (kind: string, words: string) => `${kind}. ${words}`,

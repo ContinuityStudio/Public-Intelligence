@@ -41,7 +41,7 @@ def walk_graph(
         raise ValueError("max_depth must be 0 or more")
     start, kinds = sorted(set(start_nodes)), sorted(set(edge_types))
     nodes = {
-        r[0]: {"node_id": r[0], "node_type": r[1], "label": r[2], "props": json.loads(r[3]), "origin": r[4]}
+        r[0]: {"node_id": r[0], "node_type": r[1], "label": r[2], "props": r[3], "origin": r[4]}
         for r in con.execute("select node_id, node_type, label, props, origin from graph.graph_node").fetchall()
     }
     if missing := [s for s in start if s not in nodes]:
@@ -53,10 +53,7 @@ def walk_graph(
            where list_contains(?::varchar[], edge_type) order by src_id, edge_type, dst_id""",
         [kinds],
     ).fetchall():
-        proof = json.loads(evidence) if evidence else None
-        if not has_evidence(proof):
-            continue
-        edge = {"src_id": src, "edge_type": kind, "dst_id": dst, "evidence": proof, "origin": origin}
+        edge = {"src_id": src, "edge_type": kind, "dst_id": dst, "evidence": evidence, "origin": origin}
         steps[src].append((dst, edge))
         if kind not in UP_ONLY:
             steps[dst].append((src, edge))
@@ -66,12 +63,18 @@ def walk_graph(
         reached = set()
         for node in frontier:
             for other, edge in steps[node]:
+                # Read the JSON only of edges that the walk reaches: the whole graph has tens of thousands.
+                if isinstance(edge["evidence"], str):
+                    edge["evidence"] = json.loads(edge["evidence"])
+                if not has_evidence(edge["evidence"]):
+                    continue
                 used[(edge["src_id"], edge["edge_type"], edge["dst_id"])] = edge
                 if other not in depth:
                     depth[other] = level
                     reached.add(other)
         frontier = sorted(reached)
     return WalkResult(
-        nodes=[{**nodes[n], "depth": d} for n, d in sorted(depth.items(), key=lambda kv: (kv[1], kv[0]))],
+        nodes=[{**nodes[n], "props": json.loads(nodes[n]["props"]), "depth": d}
+               for n, d in sorted(depth.items(), key=lambda kv: (kv[1], kv[0]))],
         edges=[used[k] for k in sorted(used)],
     )

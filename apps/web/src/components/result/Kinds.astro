@@ -1,0 +1,171 @@
+---
+/** The last 12 months of each kind of report, one row each. The kinds are never added up into one score. */
+import { shade } from '../../lib/map';
+import type { Series } from '../../lib/types';
+import { count, month, ratio, reading, shortMonth } from '../../lib/words';
+import { t } from '../../strings/en';
+import Patterns from '../Patterns.astro';
+
+interface Props {
+  found: Series;
+}
+const { found } = Astro.props;
+const MONTHS = 12;
+const rows = found.series.map(({ measure, months }) => ({ measure, months: months.slice(-MONTHS) }));
+const months = rows[0]!.months;
+const provisional = months.findIndex((m) => m.reports.state === 'shown' && m.reports.provisional);
+const [WIDTH, LEFT, SIZE, HIGH, TOP] = [400, 0, 400 / months.length, 44, 24];
+/** The name of a kind stands above its row, because the names are long. */
+const top = (i: number) => TOP + i * (HIGH + 30) + 22;
+const height = top(rows.length - 1) + HIGH + 26;
+
+/** Colour is only for settled months outside the range. Twice the expected number has the strong colour. */
+const look = (m: Series['series'][number]['months'][number]) => {
+  const kind = shade(m);
+  if (!kind.startsWith('above') || m.ratio.state !== 'shown') return kind.replace('-strong', '');
+  return m.ratio.value >= 2 ? 'above-strong' : 'above';
+};
+const words = rows.map(({ measure, months: all }) => {
+  const judged = all.filter((m) => m.band);
+  const n = (band: string) => judged.filter((m) => m.band === band).length;
+  return t.result.kindsWords(measure.label, n('above'), n('below'), judged.length);
+});
+---
+
+<section aria-labelledby="kinds">
+  <h2 id="kinds">{t.result.kinds}</h2>
+  <p class="small quiet">{t.result.kindsNote}</p>
+  <svg viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={t.result.kindsLabel(found.place.name, words.join(' '))}>
+    <Patterns id="kinds" />
+    {rows.map(({ measure, months: all }, i) => (
+      <g data-kind={measure.measure_group}>
+        <text class="name" x={LEFT} y={top(i) - 8}>{measure.label}</text>
+        {all.map((m, k) => (
+          <rect class={look(m)} x={+(LEFT + k * SIZE + 1).toFixed(1)} y={top(i)} width={+(SIZE - 2).toFixed(1)} height={HIGH}>
+            <title>{`${month(m.month)}: ${count(m.reports)}, ${reading(m.ratio, m.band)}`}</title>
+          </rect>
+        ))}
+      </g>
+    ))}
+    {provisional > 0 && (
+      <g>
+        <path class="cut" d={`M${+(LEFT + provisional * SIZE).toFixed(1)} 6V${height - 26}`} />
+        <text x={+(LEFT + provisional * SIZE + 6).toFixed(1)} y="16">{t.result.provisional}</text>
+      </g>
+    )}
+    <text x={LEFT} y={height - 8}>{shortMonth(months[0]!.month)}</text>
+    <text x={WIDTH} y={height - 8} text-anchor="end">{shortMonth(months.at(-1)!.month)}</text>
+  </svg>
+  <ul class="legend small quiet" aria-hidden="true">
+    {([['within', t.map.expected], ['above', t.map.more], ['above-strong', t.result.strong], ['below', t.result.less], ['hidden', t.value.hidden], ['missing', t.value.missing], ['provisional', t.result.provisional]] as const).map(([kind, label]) => (
+      <li><svg width="16" height="12"><rect class={kind} x="0.5" y="0.5" width="15" height="11" /></svg>{label}</li>
+    ))}
+  </ul>
+  <ul class="small words">{words.map((w, i) => <li data-kind={rows[i]!.measure.measure_group}>{w}</li>)}</ul>
+  <details>
+    <summary>{t.chart.table}</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label={t.result.kinds}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t.map.ratio}</th>
+            {rows.map(({ measure }) => <th scope="col" data-kind={measure.measure_group}>{measure.label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {months.map((m, k) => (
+            <tr>
+              <th scope="row">{month(m.month)}{provisional >= 0 && k >= provisional && <span class="quiet"> ({t.value.provisional})</span>}</th>
+              {rows.map((row) => <td data-kind={row.measure.measure_group}>{ratio(row.months[k]!.ratio)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  section > svg {
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    fill: var(--ink-quiet);
+    font: var(--small);
+  }
+
+  .name {
+    fill: var(--ink);
+    font: var(--small-strong);
+  }
+
+  .cut {
+    stroke: var(--ink);
+    stroke-dasharray: 2 4;
+  }
+
+  .within {
+    fill: var(--expected);
+  }
+
+  .above {
+    fill: var(--signal-soft);
+  }
+
+  .above-strong {
+    fill: var(--signal);
+  }
+
+  .below {
+    fill: var(--contrast-soft);
+  }
+
+  .hidden,
+  .missing,
+  .provisional {
+    stroke: var(--ink-quiet);
+    stroke-width: 0.8;
+  }
+
+  .hidden {
+    fill: var(--paper);
+    stroke-dasharray: 3 3;
+  }
+
+  .missing {
+    fill: url('#kinds-missing');
+  }
+
+  .provisional {
+    fill: url('#kinds-provisional');
+    stroke: none;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .legend svg {
+    margin-right: 6px;
+  }
+
+  .words {
+    display: grid;
+    gap: 4px;
+  }
+</style>

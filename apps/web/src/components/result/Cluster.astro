@@ -1,0 +1,173 @@
+---
+/**
+ * Reports by small area. The drawing cannot be zoomed: it never shows less than five kilometres, and a cell
+ * is never smaller than about 0.7 square kilometres. Points are never drawn.
+ */
+import { centred, kilometres, project } from '../../lib/map';
+import type { Areas, Wards } from '../../lib/types';
+import { count, month, whole } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  areas: Areas;
+  wards: Wards;
+  code: string;
+  name: string;
+}
+const { areas, wards, code, name } = Astro.props;
+const { cells, measure, period, located_share: located } = areas;
+const box = { width: 400, height: 360 };
+const own = wards.features.find((w) => w.properties.ward_code === code)!;
+const view = centred([...own.geometry.coordinates.flat(2), ...cells.flatMap((c) => c.outline)], box, 6, 5);
+
+const shown = cells.flatMap((c) => (c.reports.state === 'shown' ? [c.reports.value] : []));
+const most = Math.max(...shown);
+const hidden = cells.length - shown.length;
+const STEPS = 5;
+/** Five even steps from the smallest count that may be shown to the largest. */
+const step = (value: number) => Math.min(STEPS, 1 + Math.floor((STEPS * (value - 5)) / Math.max(1, most - 4)));
+const line = (points: readonly (readonly [number, number])[]) => `M${points.map((p) => project(view, p).join(' ')).join('L')}Z`;
+
+/** Boundaries of the wards inside the frame. */
+const near = wards.features
+  .filter((w) => w !== own)
+  .flatMap((w) => w.geometry.coordinates.flat())
+  .filter((ring) => ring.some((p) => {
+    const [x, y] = project(view, p);
+    return x > 0 && x < box.width && y > 0 && y < box.height;
+  }))
+  .map(line)
+  .join('');
+const share = whole(100 * located);
+const words = shown.length ? t.result.clusterWords(whole(most), shown.length, hidden, share) : t.result.clusterHidden(hidden, share);
+const id = `cluster-${measure.measure_group}`;
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}>{t.result.cluster}</h2>
+  <p class="small quiet">{t.result.clusterNote(measure.label, name, month(period.start), month(period.end))}</p>
+  {cells.length === 0 ? <p>{t.result.clusterNone}</p> : (
+    <Fragment>
+    <svg viewBox={`0 0 ${box.width} ${box.height}`} role="img" aria-label={t.result.clusterLabel(measure.label, name, words)}>
+      {cells.map((c) => (
+        <path class={c.reports.state === 'shown' ? `step-${step(c.reports.value)}` : 'unknown'} d={line(c.outline)}>
+          <title>{count(c.reports)}</title>
+        </path>
+      ))}
+      <path class="near" d={near} />
+      <path class="own" d={own.geometry.coordinates.flat().map(line).join('')} />
+      <path class="scale" d={`M12 ${box.height - 14}h${kilometres(view, 1)}`} />
+      <text x="12" y={box.height - 20}>{t.result.km}</text>
+    </svg>
+    {shown.length > 0 && (
+      <p class="legend small quiet" aria-hidden="true">
+        {Array.from({ length: STEPS }, (_, i) => <span class={`step-${i + 1}`}></span>)}
+        {t.result.fromTo('5', whole(most))}
+      </p>
+    )}
+    <p class="small">{words}</p>
+    <p class="small quiet">{t.result.clusterEmpty} {t.result.clusterCell}</p>
+    <details>
+      <summary>{t.chart.table}</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label={t.result.cluster}>
+        <table>
+          <thead><tr><th scope="col">{t.result.area}</th><th scope="col">{t.map.reports}</th></tr></thead>
+          <tbody>
+            {cells.map((c) => <tr><th scope="row">{c.cell}</th><td>{count(c.reports)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    </Fragment>
+  )}
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    background: var(--wash);
+  }
+
+  svg path {
+    fill: var(--signal);
+    stroke: var(--paper);
+  }
+
+  .step-1 {
+    --strength: 0.12;
+  }
+
+  .step-2 {
+    --strength: 0.3;
+  }
+
+  .step-3 {
+    --strength: 0.5;
+  }
+
+  .step-4 {
+    --strength: 0.75;
+  }
+
+  .step-5 {
+    --strength: 1;
+  }
+
+  svg [class^='step'] {
+    fill-opacity: var(--strength);
+  }
+
+  svg .unknown {
+    fill: var(--paper);
+    stroke: var(--ink-quiet);
+    stroke-dasharray: 3 3;
+  }
+
+  svg .near,
+  svg .own,
+  svg .scale {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 0.8;
+  }
+
+  svg .own {
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  svg .scale {
+    stroke-width: 2;
+  }
+
+  text {
+    fill: var(--ink);
+    font: var(--small);
+    stroke: var(--paper);
+    stroke-width: 3;
+    paint-order: stroke;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+  }
+
+  .legend span {
+    width: 24px;
+    height: 12px;
+    background: var(--signal);
+    opacity: var(--strength);
+  }
+
+  .legend span:last-of-type {
+    margin-right: 8px;
+  }
+</style>

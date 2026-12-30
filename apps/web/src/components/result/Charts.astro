@@ -1,29 +1,43 @@
 ---
 /** The charts beside each other. Each one has room for its own kind of report. */
 import * as data from '../../lib/data';
+import type { Series, Wards } from '../../lib/types';
 import Against from './Against.astro';
+import Cluster from './Cluster.astro';
+import Kinds from './Kinds.astro';
 
 interface Props {
+  found: Series;
   code: string;
   main: string;
 }
-const { code, main } = Astro.props;
-const found = data.groups().flatMap(([id]) => data.comparison(id) ?? []);
+const { found, code, main } = Astro.props;
+const wards: Wards | null = data.wards();
+const areas = data.groups().flatMap(([id]) => data.areas(code, id) ?? []);
+const all = data.groups().flatMap(([id]) => data.comparison(id) ?? []);
 ---
 
-{
-  found.length > 0 && (
-    <div class="charts">
-      <div>
-        {found.map((c) => (
-          <div data-kinds={c.measure.measure_group === main ? 'all' : c.measure.measure_group} hidden={c.measure.measure_group !== main}>
-            <Against comparison={c} code={code} />
+<div class="charts">
+    {wards && areas.length > 0 && (
+      <div data-no-print>
+        {areas.map((a) => (
+          <div data-kinds={a.measure.measure_group} hidden={a.measure.measure_group !== main}>
+            <Cluster areas={a} {wards} {code} name={found.place.name} />
           </div>
         ))}
       </div>
+    )}
+    <div>
+      {all.map((c) => (
+        <div data-kinds={c.measure.measure_group} hidden={c.measure.measure_group !== main}>
+          <Against comparison={c} code={code} />
+        </div>
+      ))}
     </div>
-  )
-}
+    <div data-no-print>
+      <Kinds {found} />
+    </div>
+  </div>
 
 <style>
   .charts {

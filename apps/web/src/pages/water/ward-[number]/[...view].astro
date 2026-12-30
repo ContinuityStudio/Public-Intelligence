@@ -59,7 +59,7 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
       view.blocks.map((block) => {
         if (block === 'care') return <ReadWithCare notes={limitations.length ? limitations : undefined} />;
         if (block === 'trend') return found && <Trend found={found} main={group} intensity={data.intensity(code)} />;
-        if (block === 'charts') return found && <Charts code={code} main={group} />;
+        if (block === 'charts') return found && <Charts found={found} code={code} main={group} />;
         if (block === 'findings') return evidence && <Findings claims={evidence.claims} conflicts={evidence.conflicts} open={open(block)} />;
         if (block === 'sources') return found && <Sources found={found} claims={evidence?.claims ?? []} open={open(block)} />;
         if (block === 'unverified') return evidence && <Unverified candidates={evidence.candidates} />;
