@@ -1,7 +1,10 @@
 ---
+/** Says which parts we need, and lets the reader pick them. Never a guess, and never an empty list. */
+import Button from '../components/Button.astro';
 import SearchField from '../components/SearchField.astro';
 import Page from '../layouts/Page.astro';
-import { MAP } from '../lib/site';
+import * as data from '../lib/data';
+import { MAP, search, SEARCH_ACTION, WATER } from '../lib/site';
 import { t } from '../strings/en';
 ---
 
@@ -9,8 +12,35 @@ import { t } from '../strings/en';
   <div class="wrap page stack">
     <h1>{t.notUnderstood.title}</h1>
     <p class="lead">{t.notUnderstood.lead}</p>
+    <form class="pick" action={SEARCH_ACTION} method="get">
+      <p class="field">
+        <label for="topic">{t.notUnderstood.topic}</label>
+        <select id="topic" name="topic_id">
+          {data.topics().map(({ topic }) => <option value={topic.topic_id} selected={topic.topic_id === WATER}>{topic.label}</option>)}
+        </select>
+      </p>
+      <p class="field">
+        <label for="place">{t.notUnderstood.place}</label>
+        <input id="place" name="place" maxlength="200" autocomplete="off" required aria-describedby="hint" />
+        <span id="hint" class="small quiet">{t.notUnderstood.placeHint}. <a href={MAP}>{t.outside.map}</a></span>
+      </p>
+      <p><Button type="submit">{t.notUnderstood.show}</Button></p>
+    </form>
+    <h2>{t.notUnderstood.works}</h2>
+    <ul class="link-list">{t.search.examples.map((text) => <li><a href={search(text)}>{text}</a></li>)}</ul>
     <SearchField />
-    <ul>{t.notUnderstood.tips.map((tip) => <li>{tip}</li>)}</ul>
-    <p><a href={MAP}>{t.outside.map}</a></p>
   </div>
 </Page>
+
+<style>
+  .pick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px var(--gap);
+    max-width: 860px;
+  }
+
+  .pick > :last-child {
+    grid-column: 1 / -1;
+  }
+</style>

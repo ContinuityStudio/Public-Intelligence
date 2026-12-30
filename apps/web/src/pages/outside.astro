@@ -1,16 +1,36 @@
 ---
+import RequestForm from '../components/RequestForm.astro';
 import SearchField from '../components/SearchField.astro';
+import Status from '../components/Status.astro';
 import Page from '../layouts/Page.astro';
-import { MAP } from '../lib/site';
+import * as data from '../lib/data';
+import { MAP, wardCode, wardPage } from '../lib/site';
 import { t } from '../strings/en';
+
+const signal = data.signals()?.signals.find((s) => s.place.place_type === 'ward')?.place;
+const ward = data.wards()?.features[0];
+const example = signal ?? (ward && { place_id: ward.id, name: ward.properties.name });
 ---
 
 <Page title={t.outside.title} hidden>
   <div class="wrap page stack">
+    <p><Status unverified>{t.ask.missing}</Status></p>
     <h1>{t.outside.title}</h1>
     <p class="lead">{t.outside.lead}</p>
-    <SearchField />
+    <h2>{t.outside.instead}</h2>
     <ul>{t.outside.tips.map((tip) => <li>{tip}</li>)}</ul>
+    <SearchField />
     <p><a href={MAP}>{t.outside.map}</a></p>
+    <h2>{t.outside.ask}</h2>
+    <p>{t.outside.askLead}</p>
+    <RequestForm placeLabel={t.ask.placeOutside} />
+    {
+      example && (
+        <>
+          <h2>{t.outside.example}</h2>
+          <p><a href={wardPage(wardCode(example.place_id))}>{t.ward.title(example.name)}</a></p>
+        </>
+      )
+    }
   </div>
 </Page>

@@ -27,7 +27,9 @@ def site(fixture_warehouse, tmp_path, monkeypatch):
     ("water in ward 61", "/water/ward-61/"),
     ("leaking pipe ward 61", "/water/ward-61/"),
     ("burst pipe", "/explore/"),
-    ("budget for ward 61", "/ask/municipal-spending/"),
+    ("budget for ward 61", "/ask/municipal-spending/ward-61/"),
+    ("electricity", "/ask/electricity/"),
+    ("electricity in ward 10 and ward 61", "/ask/electricity/"),
     ("water in Durban", "/outside/"),
     ("ward 10 and ward 61", "/not-understood/"),
     ("qwerty", "/not-understood/"),
@@ -36,6 +38,17 @@ def site(fixture_warehouse, tmp_path, monkeypatch):
 def test_find_sends_the_reader_to_a_page(site, typed, page):
     response = site.get("/find", params={"q": typed})
     assert response.status_code == 303 and response.headers["location"] == page
+
+
+@pytest.mark.parametrize("picked, page", [
+    ({"topic_id": "water_and_sanitation", "place": "Ward 61"}, "/water/ward-61/"),
+    ({"topic_id": "electricity", "place": " ward 61 "}, "/ask/electricity/ward-61/"),
+    ({"topic_id": "water_and_sanitation", "place": ""}, "/explore/"),
+    ({"topic_id": "water_and_sanitation", "place": "Durban"}, "/outside/"),
+    ({"topic_id": "nothing", "place": ""}, "/not-understood/"),
+])  # fmt: skip
+def test_a_picked_topic_and_place_work_like_a_search(site, picked, page):
+    assert site.get("/find", params=picked).headers["location"] == page
 
 
 def test_places_have_a_page_and_wards_in_order(site):

@@ -65,7 +65,9 @@ class Places:
         """The page for a search. The address never holds the words that were typed."""
         other = [t for t in q.topics if t != WATER]
         if other:
-            return topic_path(other[0])
+            options = q.places[0].options if len(q.places) == 1 else ()
+            ward = options[0] if len(options) == 1 and options[0].place_type == "ward" else None
+            return topic_path(other[0]) + (f"ward-{int(self.units[ward.place_id])}/" if ward else "")
         if q.unresolved_places:
             return OUTSIDE
         if len(q.places) > 1:

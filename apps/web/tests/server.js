@@ -15,6 +15,19 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
+/** Where the real API sends a search, for the searches in the sample files. */
+async function pageFor(query) {
+  for (const [name, page] of Object.entries({
+    'search-not-covered': '/ask/municipal-spending/ward-87/',
+    'search-outside': '/outside/',
+    'search-not-understood': '/not-understood/',
+  })) {
+    const { data } = JSON.parse(await readFile(new URL(`../fixtures/${name}.json`, import.meta.url), 'utf8'));
+    if (query.get('q') === data.query.text) return page;
+  }
+  return '/water/ward-87/';
+}
+
 /** Answers like the real API, from the sample files. */
 async function api(url, response) {
   const path = url.pathname.slice('/api'.length);
@@ -24,7 +37,7 @@ async function api(url, response) {
     const empty = { places: [], topics: [] };
     response.writeHead(200, { 'content-type': 'application/json' });
     response.end(JSON.stringify(typed.startsWith('zz') ? empty : data));
-  } else if (path === '/find') response.writeHead(303, { location: '/water/ward-87/' }).end();
+  } else if (path === '/find') response.writeHead(303, { location: await pageFor(url.searchParams) }).end();
   else if (path === '/ask') response.writeHead(303, { location: '/ask/thanks/' }).end();
   else if (path === '/report') response.writeHead(303, { location: '/report/thanks/' }).end();
   else response.writeHead(404).end();

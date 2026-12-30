@@ -15,7 +15,7 @@ const WIDTHS = [360, 768, 1440];
 const axe = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const all = await pagePaths();
 /** Wards and suburbs have hundreds of pages from one template. Two of each are opened in the browser. */
-const pages = Object.values(Object.groupBy(all, (path) => path.replace(/\/(ward-|suburb\/|choose\/|proof\/)[^/]+/, '/$1')))
+const pages = Object.values(Object.groupBy(all, (path) => path.replace(/\/(ward-|suburb\/|choose\/|proof\/|ask\/[a-z-]+\/ward-|unverified\/)[^/]+/, '/$1')))
   .flatMap((same) => [...new Set([same[0], same.find((path) => path.includes('ward-87')) ?? same.at(-1)])])
   .sort();
 const use = useSite();
