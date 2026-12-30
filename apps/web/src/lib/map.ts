@@ -24,6 +24,23 @@ export function fit(wards: Wards, box: { x: number; y: number; width: number; he
   return { scale, west: west - left / (SHRINK * scale), north: north + top / scale };
 }
 
+/** A view where the wards fill a width and end at `bottom`. `whole` is the viewBox that shows every ward. */
+export function box(wards: Wards, at: { x: number; width: number; bottom: number }): { view: View; whole: string } {
+  const points = wards.features.flatMap((f) => f.geometry.coordinates.flat(2));
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const [west, east] = [Math.min(...xs), Math.max(...xs)];
+  const [south, north] = [Math.min(...ys), Math.max(...ys)];
+  const scale = at.width / ((east - west) * SHRINK);
+  const top = at.bottom - (north - south) * scale;
+  const height = at.bottom - top + 40;
+  const width = (height * 1440) / 780;
+  return {
+    view: { scale, west: west - at.x / (SHRINK * scale), north: north + top / scale },
+    whole: [at.x + at.width / 2 - width / 2, top - 20, width, height].map(round).join(' '),
+  };
+}
+
 /**
  * A view of some points in the middle of a box. The box is never narrower than `least` kilometres, so that a
  * small ward is not drawn so large that a cell looks like one address.

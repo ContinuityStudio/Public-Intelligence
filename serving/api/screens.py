@@ -116,6 +116,41 @@ class ComparisonResponse(Finding):
         return self
 
 
+Mark = Literal["above", "within", "below", "provisional", "hidden", "missing"]
+
+
+class WardLine(_Out):
+    """One ward over time. The three lists have one entry for each month."""
+
+    place: PlaceRef
+    marks: list[Mark] = Field(description="Hidden: a small count. Missing: no fair expected number. Provisional: "
+                              "the month is not settled, so it is not judged.")
+    reports: list[int | None] = Field(description="Null when hidden.")
+    ratios: list[float | None] = Field(description="Reports divided by the expected number, or null.")
+
+
+class WardMonthsResponse(Finding):
+    """GET /ward-months: every ward in every month, small enough for a map that moves through time."""
+
+    measure: Measure
+    months: list[date] = Field(min_length=1)
+    provisional: list[bool]
+    wards: list[WardLine]
+
+    @model_validator(mode="after")
+    def _lists_fit(self) -> WardMonthsResponse:
+        ids = [w.place.place_id for w in self.wards]
+        if ids != sorted(ids):
+            raise ValueError("wards must be ordered by ward number, never by value")
+        for w in self.wards:
+            if {len(w.marks), len(w.reports), len(w.ratios), len(self.provisional)} != {len(self.months)}:
+                raise ValueError(f"{w.place.name} does not have one entry for each month")
+            if any(m == "hidden" and (n is not None or r is not None)
+                   for m, n, r in zip(w.marks, w.reports, w.ratios, strict=True)):
+                raise ValueError(f"{w.place.name} shows a hidden count")
+        return self
+
+
 class WardMap(_Out):
     """GET /wards: GeoJSON, with the source of the boundaries."""
 

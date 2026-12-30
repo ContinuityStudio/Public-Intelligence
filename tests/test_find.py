@@ -26,7 +26,7 @@ def site(fixture_warehouse, tmp_path, monkeypatch):
 @pytest.mark.parametrize("typed, page", [
     ("water in ward 61", "/water/ward-61/"),
     ("leaking pipe ward 61", "/water/ward-61/"),
-    ("burst pipe", "/#map"),
+    ("burst pipe", "/explore/"),
     ("budget for ward 61", "/ask/municipal-spending/"),
     ("water in Durban", "/outside/"),
     ("ward 10 and ward 61", "/not-understood/"),
@@ -45,7 +45,7 @@ def test_places_have_a_page_and_wards_in_order(site):
         ids = [w["place_id"] for w in suburb["wards"]]
         assert ids == sorted(ids)
         page = site.get("/find", params={"q": suburb["place"]["name"]}).headers["location"]
-        assert page.startswith(("/suburb/", "/choose/", "/not-understood/", "/ask/", "/#map"))
+        assert page.startswith(("/suburb/", "/choose/", "/not-understood/", "/ask/", "/explore/"))
     for name in data["shared_names"]:  # never one of them by itself
         assert site.get("/find", params={"q": name["name"]}).headers["location"] == f"/choose/{name['slug']}/"
 

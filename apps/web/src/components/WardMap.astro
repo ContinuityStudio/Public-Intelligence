@@ -13,6 +13,7 @@ import { t } from '../strings/en';
 import ChartSource from './ChartSource.astro';
 import MapLegend from './MapLegend.astro';
 import Patterns from './Patterns.astro';
+import '../styles/shades.css';
 
 interface Props {
   wards: Wards;
@@ -213,38 +214,6 @@ const twenty = kilometres(view, 20);
   .wards path:hover {
     stroke: var(--ink);
     stroke-width: 1.5;
-  }
-
-  .below-strong {
-    fill: var(--contrast);
-  }
-
-  .below {
-    fill: var(--contrast-soft);
-  }
-
-  .within {
-    fill: var(--land);
-  }
-
-  .above {
-    fill: var(--signal-soft);
-  }
-
-  .above-strong {
-    fill: var(--signal);
-  }
-
-  .hidden {
-    fill: url('#map-hidden');
-  }
-
-  .missing {
-    fill: url('#map-missing');
-  }
-
-  .provisional {
-    fill: url('#map-provisional');
   }
 
   .chosen,

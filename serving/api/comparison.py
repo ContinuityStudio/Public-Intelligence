@@ -72,6 +72,50 @@ def comparison(store: Store, measure_group: str, month: date | None = None) -> s
     )
 
 
+def ward_months(store: Store, measure_group: str, months: int) -> s.WardMonthsResponse:
+    """The newest months of every ward, for a map that moves through time. In ward order."""
+    spec = _known(measure_group)
+    if REPORTS not in store.contracts:
+        raise NotFound("no monthly counts are published yet")
+    newest = store.con.execute(
+        "select month, bool_or(is_provisional) from pub.water_fault_reports group by month order by month desc limit ?",
+        [months]).fetchall()[::-1]
+    if not newest:
+        raise NotFound("there are no figures yet")
+    times = [month for month, _ in newest]
+    counts = {(w, month): (n, hidden) for w, month, n, hidden in store.con.execute(
+        """select ward_2026, month, reports, suppressed from pub.water_fault_reports
+           where month >= ? and measure_group = ?""", [times[0], measure_group]).fetchall()}
+    ranges = {} if EXPECTED not in store.contracts else {(w, month): rest for w, month, *rest in store.con.execute(
+        """select ward_2026, month, range_expected, band from pub.water_fault_expected
+           where month >= ? and measure_group = ?""", [times[0], measure_group]).fetchall()}
+
+    def point(unit: str, month: date, provisional: bool) -> tuple[s.Mark, int | None, float | None]:
+        n, hidden = counts.get((unit, month), (0, False))
+        expected, band = ranges.get((unit, month)) or (None, None)
+        if hidden:
+            return "hidden", None, None
+        if expected is None:
+            return "missing", n, None
+        return "provisional" if provisional else band or "missing", n, round(n / expected, 2)
+
+    wards = []
+    for unit, place_id, name in store.con.execute(
+        """select unit_id, place_id, canonical_name from harm.harm_gazetteer_place
+           where place_type = 'ward' order by place_id""").fetchall():
+        marks, reports, ratios = zip(*(point(unit, *time) for time in newest), strict=True)
+        wards.append(s.WardLine(place=m.PlaceRef(place_id=place_id, place_type="ward", name=name),
+                                marks=marks, reports=reports, ratios=ratios))
+    parts = [store.indicator(c, start=times[0], limit=1) for c in (REPORTS, EXPECTED) if c in store.contracts]
+    return s.WardMonthsResponse(
+        measure=measure(spec["measure_group_labels"], measure_group, parts[0].nature),
+        months=times, provisional=[p for _, p in newest], wards=wards,
+        sources=parts[0].sources, dates=parts[0].dates, coverage=parts[0].coverage, limitations=parts[0].limitations,
+        definitions=list(dict.fromkeys(d for p in parts for d in p.definitions)),
+        confidence=min((p.confidence for p in parts), key=CONFIDENCE.index),
+    )
+
+
 def area(store: Store, place_id: str, measure_group: str) -> s.AreaResponse:
     """Small areas in and around one ward, for the newest half year. An area without reports is left out."""
     spec = _known(measure_group)

@@ -13,7 +13,7 @@ export const en = {
     preview: 'Draft for review. These figures have not been checked by a reviewer. Do not quote them.',
   },
 
-  nav: { label: 'Main', language: 'English', languageLabel: 'Language:' },
+  nav: { explore: 'Explore', label: 'Main', language: 'English', languageLabel: 'Language:' },
   footer: { label: 'About this site', source: 'Source code' },
 
   search: {
@@ -87,7 +87,35 @@ export const en = {
       bellville: 'Bellville',
       simonsTown: 'Simon’s Town',
       somersetWest: 'Somerset West',
+      durbanville: 'Durbanville',
+      mitchellsPlain: 'Mitchells Plain',
     },
+  },
+
+  explore: {
+    title: 'Explore wards',
+    topic: 'Water reports',
+    kind: 'Kind of report',
+    noKind: 'no figures',
+    table: 'Show as a table',
+    whole: 'Show the whole city',
+    near: 'Show the suburbs larger',
+    ward: 'Ward',
+    pick: 'Choose a ward to see its figure.',
+    month: 'Month',
+    play: 'Play',
+    pause: 'Pause',
+    next: 'Next month',
+    drag: 'Drag to change',
+    provisional: 'Provisional, not judged yet',
+    expected: 'the number of reports expected here',
+    trend: 'Reports against the expected level, over all these months',
+    open: 'Open the answer',
+    bars: 'The bars show the reports of all wards together. Hidden counts are not in them.',
+    fixed: 'Colours mean the same in every month.',
+    noScript: 'This page shows the latest settled month. With JavaScript you can choose other months and kinds of report.',
+    description: 'Reports about water in every ward of Cape Town, for 36 months, against the expected level.',
+    caption: (what: string, when: string) => `${what}, ${when}, by ward`,
   },
 
   ward: {

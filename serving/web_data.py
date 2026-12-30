@@ -57,6 +57,7 @@ def export(warehouse: str, folder: Path, preview: bool) -> dict[str, Any]:
         out.save("corrections", "/corrections")
         for group in question()["measure_group_labels"]:
             out.save(f"comparison-{group}", "/comparison", measure_group=group)
+            out.save(f"months-{group}", "/ward-months", measure_group=group)
         for signal in signals["signals"] if signals else []:
             place, group = signal["place"], signal["measure"]["measure_group"]
             out.save(f"explanations-{place['place_id'].rsplit(':', 1)[-1]}-{group}", "/explanations",

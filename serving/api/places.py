@@ -19,7 +19,7 @@ from serving.api import models as m
 from serving.api import screens as s
 
 WATER = "water_and_sanitation"  # the only topic with pages of its own so far
-MAP, NOT_UNDERSTOOD, OUTSIDE = "/#map", "/not-understood/", "/outside/"
+MAP, NOT_UNDERSTOOD, OUTSIDE = "/explore/", "/not-understood/", "/outside/"
 
 
 def slug(text: str) -> str:
