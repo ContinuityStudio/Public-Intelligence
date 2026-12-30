@@ -144,7 +144,7 @@ transform/
 | [AI-01](https://github.com/ContinuityStudio/Public-Intelligence/issues/44) | ai/client.py wrapper with call log | `python` | M | — | Done |
 | [AI-02](https://github.com/ContinuityStudio/Public-Intelligence/issues/55) | Query interpretation (touchpoint G) | `python`, `ai` | M | AI-01, AI-03, PLT-17, PLT-18 | Done |
 | [AI-03](https://github.com/ContinuityStudio/Public-Intelligence/issues/45) ⭐ | Gold set: Cape Town search queries | `data-research` | M | — | Done |
-| [AI-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/56) | Question agent over the graph (touchpoint F) | `python`, `ai` | L | AI-01, PLT-05, PLT-20 | Open |
+| [AI-04](https://github.com/ContinuityStudio/Public-Intelligence/issues/56) | Question agent over the graph (touchpoint F) | `python`, `ai` | L | AI-01, PLT-05, PLT-20 | Done |
 | [AI-05](https://github.com/ContinuityStudio/Public-Intelligence/issues/58) | Source discovery (touchpoint H) | `python`, `ai` | M | SEED-05, PLT-21, AI-02 | Later |
 
 ### PLT-01: Boundary vintages and crosswalk

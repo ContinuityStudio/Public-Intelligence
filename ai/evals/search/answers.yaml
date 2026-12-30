@@ -1,0 +1,69 @@
+# Questions for the question agent (AI-04, touchpoint F).
+#
+# They run on the test fixtures, in a copy where the water contract is published and signed, and
+# ward 61 has a year of settled months. So only water in ward 61, in Kommetjie (which lies in ward
+# 61) and in the whole city is covered there. This says nothing about what is covered in production.
+#
+# state   the expected result
+# wards   the wards whose claims must be shown: all of their claims, and no others
+version: 1
+questions:
+  # Covered
+  - {q: "Water leaks in Ward 61", state: covered, wards: ["061"]}
+  - {q: "water ward 61", state: covered, wards: ["061"]}
+  - {q: "Are there sewer spills in Kommetjie", state: covered, wards: ["061"]}
+  - {q: "Is the tap water off in Kommetjie", state: covered, wards: ["061"]}
+  - {q: "No water in Kommetjie this morning", state: covered, wards: ["061"]}
+  - {q: "Burst pipe Kommetjie", state: covered, wards: ["061"]}
+  - {q: "Blocked drain in Kommetjie Ward 61", state: covered, wards: ["061"]}
+  - {q: "Amanzi eKommetjie", state: covered, wards: ["061"]}
+  - {q: "Rioolpyp in Kommetjie", state: covered, wards: ["061"]}
+  - {q: "water leak in wyk 61", state: covered, wards: ["061"]}
+  - {q: "Water leaks in Kommetjie in 2025", state: covered, wards: ["061"]}
+  - {q: "Water leaks in Kommetjie in January 2026", state: covered, wards: ["061"]}
+  - {q: "Are water complaints in Kommetjie rising between 2023 and 2025", state: covered, wards: ["061"]}
+  - {q: "Which dataset reports sewer complaints in Kommetjie", state: covered, wards: ["061"]}
+  - {q: "What is happening with water in Cape Town", state: covered, wards: ["010", "043", "061"]}
+  - {q: "Water leaks in Kaapstad 2026", state: covered, wards: ["010", "043", "061"]}
+  - {q: "Sewer spills in the Mother City", state: covered, wards: ["010", "043", "061"]}
+  - {q: "Kommetjie", state: covered, wards: ["061"]}
+  - {q: "What do you know about Ward 61", state: covered, wards: ["061"]}
+  # Partly covered: one of the places or topics is missing, and the result must say so
+  - {q: "Compare water complaints in Kommetjie and Sea Point in 2025", state: partly_covered, wards: ["061"]}
+  - {q: "Water leaks in Ward 61 compared with Ward 92", state: partly_covered, wards: ["061"]}
+  - {q: "Water and electricity faults in Kommetjie", state: partly_covered, wards: ["061"]}
+  - {q: "Refuse and sewer complaints in Kommetjie", state: partly_covered, wards: ["061"]}
+  # We hold claims for these wards, but the bar is not met, so no claim may be shown
+  - {q: "Water leaks in Ward 10", state: not_covered}
+  - {q: "Water leaks in Ward 43", state: not_covered}
+  - {q: "Water pressure in Philippi", state: not_covered}
+  - {q: "Sewer spills in Bellville CBD", state: not_covered}
+  # Nothing here yet
+  - {q: "Why is there no water in Khayelitsha this morning", state: not_covered}
+  - {q: "How many sewer complaints were reported in Claremont in 2025", state: not_covered}
+  - {q: "Sewer overflow in Fish Hoek near the main road, has it been reported", state: not_covered}
+  - {q: "Water in Delft", state: not_covered}
+  - {q: "Kommetjie power outage", state: not_covered}
+  - {q: "Load shedding times for Kommetjie in 2026", state: not_covered}
+  - {q: "What day is refuse collected in Kommetjie", state: not_covered}
+  - {q: "Potholes in Ward 61", state: not_covered}
+  # Money: fault reports never answer a question about spending
+  - {q: "How much did the city spend on water in Kommetjie in 2025", state: not_covered}
+  - {q: "Budget for sewer repairs in Ward 61", state: not_covered}
+  - {q: "What is the water tariff in Cape Town in 2026", state: not_covered}
+  # Covered topic and place, but not that period
+  - {q: "Water leaks in Kommetjie in 2019", state: not_covered}
+  - {q: "Sewer complaints in Ward 61 in the first quarter of 2021", state: not_covered}
+  # Outside Cape Town
+  - {q: "Water leak in Johannesburg CBD", state: not_covered}
+  - {q: "Sewer overflow Pretoria Central", state: not_covered}
+  - {q: "Water outage Stellenbosch Central", state: not_covered}
+  - {q: "Water outage Polokwane Ward 61", state: not_covered}
+  - {q: "Water leak London Oxford Street", state: not_covered}
+  - {q: "Sewer spill Sydney Harbour", state: not_covered}
+  - {q: "Water cut Beaufort West", state: not_covered}
+  # No place
+  - {q: "water leaks", state: needs_place}
+  - {q: "why is the water off", state: needs_place}
+  - {q: "sewer complaints in 2025", state: needs_place}
+  - {q: "electricity", state: needs_place}

@@ -6,11 +6,17 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
+import duckdb
 import httpx
 import pytest
+import yaml
 
+from pi_platform.claims.observations import build as build_claims
+from pi_platform.config import domains_dir
 from pi_platform.connectors.arcgis_rest import ArcGISRestConnector
+from pi_platform.graph.build import build as build_graph
 from pi_platform.pipeline import fetch_source, stage_latest
+from pi_platform.registry.loader import load_registry
 
 FIX = Path(__file__).parent / "fixtures" / "arcgis"
 DBT_DIR = Path(__file__).resolve().parent.parent / "transform"
@@ -113,3 +119,50 @@ def fixture_warehouse(tmp_path_factory) -> FixtureWarehouse:
         res = dbtRunner().invoke(["build", "--profiles-dir", ".", "--target-path", str(root / "target")])
         assert res.success, res.exception
     return FixtureWarehouse(root / "wh.duckdb", root / "raw")
+
+
+@pytest.fixture
+def con(fixture_warehouse, tmp_path):
+    with duckdb.connect(str(fixture_warehouse.copy(tmp_path / "wh.duckdb"))) as c:
+        yield c
+
+
+def publish_pack(root: Path) -> Path:
+    """A copy of the topic packs in which the water contract is published and every gate is signed."""
+    shutil.copytree(domains_dir(), root)
+    contract = root / "infrastructure/contracts/water_fault_reports.v1.yaml"
+    contract.write_text(contract.read_text().replace("status: draft", "status: published"))
+    question = root / "infrastructure/question.yaml"
+    doc = yaml.safe_load(question.read_text())
+    for gate in doc["gates"].values():
+        gate["status"] = "pass"
+    doc["gates"]["data"]["signed_by"] = doc["gates"]["method"]["domain_reviewer"] = "test"
+    question.write_text(yaml.safe_dump(doc))
+    return root / "infrastructure"
+
+
+def cover_ward_61(con: duckdb.DuckDBPyConnection) -> None:
+    """Everything the coverage bar asks for: a year of visible months, claims and the graph.
+
+    Call it with PI_DOMAINS_DIR set to a folder made by `publish_pack`.
+    """
+    con.execute("""insert into pub.water_fault_reports by name
+        select * exclude (m) replace (
+            cast(m as date) as month, false as is_provisional, false as suppressed, 9 as reports)
+        from (select * from pub.water_fault_reports where ward_2026 = '061' limit 1),
+             generate_series(date '2023-01-01', date '2023-12-01', interval 1 month) t(m)""")
+    build_claims(con, "infrastructure", "t", list(load_registry()))
+    build_graph(con)
+
+
+@pytest.fixture
+def pack(tmp_path, monkeypatch):
+    folder = publish_pack(tmp_path / "domains")
+    monkeypatch.setenv("PI_DOMAINS_DIR", str(folder.parent))
+    return folder
+
+
+@pytest.fixture
+def ready(con, pack):
+    cover_ward_61(con)
+    return con
