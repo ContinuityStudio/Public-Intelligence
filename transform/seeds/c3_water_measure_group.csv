@@ -1,0 +1,25 @@
+complaint_type,measure_group
+WMM: No Water Below 40mm,supply_failure
+WMM: No Water 20mm and below,supply_failure
+WAT: No Water 40mm and Above,supply_failure
+WAT: No Supply,supply_failure
+WAT: Low Pressure,supply_failure
+WAT: Burst Pipe,network_leak
+WAT: Leak in Road/Pavement/Undergr,network_leak
+WAT: Leak at Valve,network_leak
+WAT: Leak at Fire Hydrant,network_leak
+WAT: Run to Waste,network_leak
+WAT: Broken Leading,network_leak
+WAT: Quality Discoloration,water_quality
+WAT: Quality Taste,water_quality
+WINF: Pipe Burst,informal_settlement_water
+WINF: Leak at Main,informal_settlement_water
+WINF: Leak at Standpipe,informal_settlement_water
+WINF: Faulty Tap,informal_settlement_water
+WINF: Missing Tap,informal_settlement_water
+WINF: Stolen Tap,informal_settlement_water
+WINF: Faulty Water Trough,informal_settlement_water
+Standpipe Leak,informal_settlement_water
+Tap Defective,informal_settlement_water
+Tap Missing,informal_settlement_water
+Tap Stolen,informal_settlement_water
