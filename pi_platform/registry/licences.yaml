@@ -1,0 +1,23 @@
+# Licence allowlist, checked when a release is published (PLT-09, 03 §2).
+# `licence` must equal the `licence` text of a registry entry exactly, so a changed licence
+# text is a new licence and blocks until someone reviews it. Anything not listed is blocked.
+#
+# status:
+#   allowed             the licence itself permits reuse and publication
+#   permission_granted  the publisher gave written permission; `permission` says where it is recorded
+#   permission_pending  terms reviewed, written permission not received yet: blocks a release
+
+licences:
+  - licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+    status: permission_pending
+    note: >
+      The City's terms name no standard licence. Written confirmation of reuse and of the
+      attribution wording is still needed (docs/products/05-infrastructure/research.md §1).
+  - licence: CC BY 4.0
+    status: allowed
+    note: Attribution required.
+  - licence: CC0 1.0
+    status: allowed
+  - licence: ODbL 1.0
+    status: allowed
+    note: Attribution and share-alike apply to derived databases. Say so on every export.

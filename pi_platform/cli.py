@@ -1,4 +1,4 @@
-"""Command line: pi registry-check | fetch | stage | run | gates-check | taxonomy-check | gazetteer"""
+"""Command line entry point. Run `pi --help` for the list of commands."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pi_platform.config import warehouse_path
 from pi_platform.contracts import check as contracts
 from pi_platform.gates import check as gates
 from pi_platform.gazetteer import store as gazetteer
+from pi_platform.methods import check as methods
 from pi_platform.pipeline import fetch_source, stage_latest
 from pi_platform.registry.loader import load_registry
 from pi_platform.taxonomy import check as taxonomy
@@ -33,6 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--warehouse", help="path to DuckDB warehouse file")
     c.add_argument("--require-warehouse", action="store_true", help="fail if contracts exist and warehouse is missing")
     c.add_argument("--base-ref", help="git ref to compare published contract versions against")
+    sub.add_parser("methods-check", help="check that methods.md explains the bias of every source")
     sub.add_parser("taxonomy-check", help="validate the topic taxonomy and its indicator links")
     gz = sub.add_parser("gazetteer", help="build the alias table or look up a place name")
     gz_sub = gz.add_subparsers(dest="gz_cmd", required=True)
@@ -56,6 +58,8 @@ def main(argv: list[str] | None = None) -> int:
             require_warehouse=args.require_warehouse,
             base_ref=args.base_ref,
         )
+    if args.cmd == "methods-check":
+        return methods.run()
     if args.cmd == "taxonomy-check":
         return taxonomy.run()
     if args.cmd == "gazetteer":

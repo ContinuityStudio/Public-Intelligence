@@ -26,6 +26,9 @@ scope:
   window: 2023-01 to latest settled month
   settled_after_months: 3       # Coordinates and completion dates are back-filled. Newer months are "provisional".
 
+# Registry ids of every source this topic pack uses. Read by gates-check (licences) and methods-check.
+sources: [cct_service_requests, cct_wards_2026]
+
 source:
   id: cct_service_requests_tabular
   publisher: City of Cape Town
