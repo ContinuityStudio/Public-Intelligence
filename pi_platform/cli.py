@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from pi_platform import doctor
+from pi_platform import doctor, web_check
 from pi_platform.candidates import cli as candidates_cli
 from pi_platform.claims import observations
 from pi_platform.config import warehouse_path
@@ -61,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
     cov.add_argument("--place", help="only this place_id")
     cov.add_argument("--topic", help="only this topic_id")
     cov.add_argument("--warehouse", help="path to DuckDB warehouse file")
+    wc = sub.add_parser("web-check", help="fail if a website build contains sample data")
+    wc.add_argument("build", help="folder with the built site")
     cr = sub.add_parser("coverage-requests", help="count the requests that the API queued, then list them")
     cr.add_argument("--warehouse", help="path to DuckDB warehouse file")
     ev = sub.add_parser("eval", help="score query interpretation against the gold set")
@@ -99,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
         return _claims(args)
     if args.cmd == "coverage":
         return _coverage(args)
+    if args.cmd == "web-check":
+        return web_check.run(args.build)
     if args.cmd == "coverage-requests":
         return _coverage_requests(args)
     if args.cmd == "candidates":

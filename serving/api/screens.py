@@ -1,0 +1,300 @@
+"""Response shapes for the designed screens (PLT-25). GET /search is in `models`.
+
+A number is never sent alone. `Cell` says whether it is shown, hidden or missing, so a hidden count
+or a missing record can never be read as zero.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from typing import Annotated, Any, Literal
+
+from pydantic import Field, model_validator
+
+from serving.api.models import (
+    Candidate,
+    ClaimOut,
+    CoverageRow,
+    Finding,
+    Period,
+    PlaceRef,
+    TopicRef,
+    _Out,
+)
+
+Nature = Literal["measure", "proxy", "experimental"]
+Band = Literal["above", "within", "below"]
+
+
+class Shown(_Out):
+    state: Literal["shown"] = "shown"
+    value: float
+    provisional: bool = Field(description="True while the City is still adding records for this period.")
+
+
+class Hidden(_Out):
+    state: Literal["hidden"] = "hidden"
+    reason: str = Field(description="For example: fewer than 5 reports.")
+
+
+class Missing(_Out):
+    state: Literal["missing"] = "missing"
+    reason: str = Field(description="What is missing. A missing value is not zero.")
+
+
+Cell = Annotated[Shown | Hidden | Missing, Field(discriminator="state")]
+
+
+class Measure(_Out):
+    measure_group: str
+    label: str
+    nature: Nature
+
+
+# --- result page --------------------------------------------------------------------------------------
+
+
+class ExpectedRange(_Out):
+    low: float
+    expected: float = Field(gt=0)
+    high: float
+
+
+class MonthPoint(_Out):
+    month: date
+    reports: Cell
+    ratio: Cell = Field(description="Reports divided by the expected number.")
+    range: ExpectedRange | None = Field(description="Null when there is no fair baseline; see `no_range_reason`.")
+    no_range_reason: str | None
+    band: Band | None = Field(description="Null for provisional or hidden months, and when there is no range.")
+
+    @model_validator(mode="after")
+    def _honest(self) -> MonthPoint:
+        if (self.range is None) == (self.no_range_reason is None):
+            raise ValueError("give either a range or the reason why there is none")
+        if self.band and (self.range is None or not isinstance(self.reports, Shown) or self.reports.provisional):
+            raise ValueError("only a shown, settled month with a range has a band")
+        return self
+
+
+class SeriesResponse(Finding):
+    """One place, month by month, for each measure group. Months with no reports are shown as 0."""
+
+    place: PlaceRef
+    series: list[MeasureSeries] = Field(min_length=1)
+    method_url: str
+
+
+class MeasureSeries(_Out):
+    measure: Measure
+    epistemic: Literal["known", "estimated", "reported"]
+    months: list[MonthPoint] = Field(min_length=1)
+
+
+class WardPoint(_Out):
+    place: PlaceRef
+    ratio: Cell
+    low: float | None = Field(description="Low end of the 90% interval. Wide for wards with few reports.")
+    high: float | None
+    band: Band | None
+
+
+class ComparisonResponse(Finding):
+    """Every ward against its own expected level. Ordered by ward number: this is not a ranking."""
+
+    measure: Measure
+    period: Period
+    wards: list[WardPoint]
+
+    @model_validator(mode="after")
+    def _by_ward_number(self) -> ComparisonResponse:
+        ids = [w.place.place_id for w in self.wards]
+        if ids != sorted(ids):
+            raise ValueError("wards must be ordered by ward number, never by value")
+        return self
+
+
+class AreaCell(_Out):
+    cell: str = Field(description="H3 cell, resolution 8 (about 0.7 square kilometres).")
+    outline: list[tuple[float, float]] = Field(min_length=6, description="Corners as longitude, latitude.")
+    reports: Cell
+    crosses_ward_boundary: bool
+
+
+class AreaResponse(Finding):
+    place: PlaceRef
+    measure: Measure
+    period: Period
+    located_share: float = Field(ge=0, le=1, description="Share of reports in this period that have a location.")
+    cells: list[AreaCell]
+
+
+class Check(_Out):
+    """One possible explanation and what the data says about it. It never states a cause."""
+
+    check_id: str
+    question: str
+    verdict: Literal["supported", "not_supported", "cannot_tell", "missing"]
+    verdict_label: str
+    finding: str
+    compared_with: str | None = Field(description="Name of the second line in the small chart.")
+    line: list[Cell]
+    other_line: list[Cell]
+    needed: str | None = Field(description="The record that would settle it, when the verdict is `missing`.")
+
+
+class ExplanationResponse(Finding):
+    place: PlaceRef
+    measure: Measure
+    period: Period
+    checks: list[Check] = Field(min_length=1)
+    reviewed_by: str | None = Field(description="Null until a person has approved the rules and the wording.")
+
+
+# --- connections --------------------------------------------------------------------------------------
+
+
+class ConnectionNode(_Out):
+    node_id: str
+    node_type: str
+    label: str
+    note: str | None
+    column: Literal["reports", "place", "records"]
+    state: Literal["checked", "not_verified", "missing"]
+
+
+class ConnectionLink(_Out):
+    link_id: str
+    src_id: str
+    dst_id: str
+    link_type: str
+    in_words: str = Field(description="For example: Ward 61 is in the City of Cape Town.")
+    why: str
+    evidence: dict[str, Any] = Field(min_length=1)
+    does_not_show: str
+    origin: Literal["generated", "curated"]
+
+
+class ConnectionsResponse(_Out):
+    title: str
+    nodes: list[ConnectionNode]
+    links: list[ConnectionLink]
+    left_out: int = Field(ge=0, description="Nodes not returned because of the size limit.")
+    limitations: list[str]
+    candidates: list[Candidate] = Field(description="Unverified sources. They have no links.")
+
+    @model_validator(mode="after")
+    def _links_have_ends(self) -> ConnectionsResponse:
+        ids = {n.node_id for n in self.nodes}
+        if any({x.src_id, x.dst_id} - ids for x in self.links):
+            raise ValueError("a link points at a node that is not in the response")
+        return self
+
+
+# --- proof --------------------------------------------------------------------------------------------
+
+
+class CleaningStep(_Out):
+    step: str
+    label: str
+    records: Cell
+
+
+class ProofPart(_Out):
+    part: Literal["figure", "measure", "records", "missing"]
+    title: str
+    note: str
+
+
+class ClaimVersion(_Out):
+    claim_id: int
+    text: str
+    release: str
+    created_at: datetime
+    reason: str | None = Field(description="Why it replaced the version before it. Null for the first version.")
+
+
+class ProofResponse(_Out):
+    claim: ClaimOut
+    review: Literal["not_reviewed", "reviewed"]
+    steps: list[CleaningStep] = Field(description="Records left after each step, counted by the pipeline.")
+    steps_period: Period | None
+    parts: list[ProofPart]
+    versions: list[ClaimVersion] = Field(min_length=1, description="Newest first.")
+    rows: list[dict[str, Any]] = Field(description="The published rows behind the figure. Never single requests.")
+    method_url: str
+
+
+class CorrectionEntry(_Out):
+    corrected_at: datetime
+    claim_id: int
+    was: str
+    now: str
+    reason: str
+
+
+class CorrectionsResponse(_Out):
+    total: int
+    corrections: list[CorrectionEntry]
+
+
+# --- home and search field ----------------------------------------------------------------------------
+
+
+class Signal(_Out):
+    place: PlaceRef
+    measure: Measure
+    direction: Band
+    since: date
+    in_words: str
+    epistemic: Literal["known", "estimated", "reported"]
+    period: Period
+    points: list[Cell]
+    query: str = Field(description="The search that opens the full result.")
+
+
+class SignalsResponse(_Out):
+    """Months outside the expected range. In ward order: no position, no score."""
+
+    rule: str
+    signals: list[Signal]
+    note: str | None = Field(description="Set when nothing stands out.")
+    sources: list[str]
+    limitations: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _says_when_empty(self) -> SignalsResponse:
+        if not self.signals and not self.note:
+            raise ValueError("an empty list must say that nothing stands out")
+        return self
+
+
+class PlaceSuggestion(_Out):
+    place: PlaceRef
+    wards: list[str] = Field(description="Wards the place lies in, so places with the same name can be told apart.")
+
+
+class TopicSuggestion(_Out):
+    topic: TopicRef
+    covered: bool = Field(description="True when at least one place is covered.")
+
+
+class SuggestionsResponse(_Out):
+    places: list[PlaceSuggestion]
+    topics: list[TopicSuggestion]
+
+
+class TopicCoverage(_Out):
+    topic: TopicRef
+    covered_places: int
+    places: int
+    missing: list[str] = Field(description="What is still needed, most common first.")
+    requests: int = Field(description="How many people asked for this topic.")
+
+
+class CoverageResponse(_Out):
+    topics: list[TopicCoverage]
+    rows: list[CoverageRow] = Field(description="Empty unless a place or topic was asked for.")
+
+
+SeriesResponse.model_rebuild()

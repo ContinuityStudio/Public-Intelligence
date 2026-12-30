@@ -1,0 +1,113 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "ConnectionsResponse",
+ "data": {
+  "title": "What connects to water in Ward 87",
+  "nodes": [
+   {
+    "node_id": "Indicator:sample",
+    "node_type": "Indicator",
+    "label": "No-water reports",
+    "note": "1.82x expected",
+    "column": "reports",
+    "state": "checked"
+   },
+   {
+    "node_id": "Place:cct:ward:2026:087",
+    "node_type": "Place",
+    "label": "Ward 87",
+    "note": "Khayelitsha",
+    "column": "place",
+    "state": "checked"
+   },
+   {
+    "node_id": "Source:sample",
+    "node_type": "Source",
+    "label": "Service requests",
+    "note": null,
+    "column": "records",
+    "state": "checked"
+   },
+   {
+    "node_id": "Institution:cct",
+    "node_type": "Institution",
+    "label": "Water and Sanitation",
+    "note": "Responsible department",
+    "column": "records",
+    "state": "checked"
+   },
+   {
+    "node_id": "Missing:completion",
+    "node_type": "Record",
+    "label": "Completion record",
+    "note": "Not found",
+    "column": "records",
+    "state": "missing"
+   }
+  ],
+  "links": [
+   {
+    "link_id": "Indicator:sample|DERIVED_FROM|Source:sample",
+    "src_id": "Indicator:sample",
+    "dst_id": "Source:sample",
+    "link_type": "DERIVED_FROM",
+    "in_words": "No-water reports come from the service requests.",
+    "why": "The measure is counted from this source.",
+    "evidence": {
+     "source_ids": [
+      "cct_service_requests"
+     ]
+    },
+    "does_not_show": "Faults that nobody reported.",
+    "origin": "generated"
+   },
+   {
+    "link_id": "Source:sample|REPORTS_ON|Place:cct:ward:2026:087",
+    "src_id": "Source:sample",
+    "dst_id": "Place:cct:ward:2026:087",
+    "link_type": "REPORTS_ON",
+    "in_words": "The service requests cover Ward 87.",
+    "why": "The records carry a ward number.",
+    "evidence": {
+     "source_ids": [
+      "cct_service_requests"
+     ]
+    },
+    "does_not_show": "That every record has the right ward.",
+    "origin": "generated"
+   },
+   {
+    "link_id": "Source:sample|PUBLISHED_BY|Institution:cct",
+    "src_id": "Source:sample",
+    "dst_id": "Institution:cct",
+    "link_type": "PUBLISHED_BY",
+    "in_words": "The City publishes the service requests.",
+    "why": "The City's data portal lists it.",
+    "evidence": {
+     "source_ids": [
+      "cct_service_requests"
+     ]
+    },
+    "does_not_show": "That the department checked each record.",
+    "origin": "generated"
+   }
+  ],
+  "left_out": 0,
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "candidates": [
+   {
+    "candidate_id": 1,
+    "url": "https://example.org/sample-article",
+    "publisher": "Sample publisher",
+    "found_at": "2026-06-01T00:00:00Z",
+    "status": "candidate",
+    "label": "found, not yet verified"
+   }
+  ]
+ }
+}

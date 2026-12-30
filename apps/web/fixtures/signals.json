@@ -1,0 +1,185 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "SignalsResponse",
+ "data": {
+  "rule": "Sample rule: three settled months in a row outside the expected range.",
+  "note": null,
+  "sources": [
+   "City of Cape Town service requests"
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "signals": [
+   {
+    "place": {
+     "place_id": "cct:municipality:cape_town",
+     "place_type": "municipality",
+     "name": "City of Cape Town"
+    },
+    "measure": {
+     "measure_group": "water_quality",
+     "label": "Water quality",
+     "nature": "measure"
+    },
+    "direction": "below",
+    "since": "2026-01-01",
+    "in_words": "Fewer reports than expected since January",
+    "epistemic": "reported",
+    "period": {
+     "start": "2025-07-01",
+     "end": "2026-06-30"
+    },
+    "points": [
+     {
+      "state": "shown",
+      "value": 0.94,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.01,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.06,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.98,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.95,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.04,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.04,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.95,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.97,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.06,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.94,
+      "provisional": false
+     }
+    ],
+    "query": "Water quality in City of Cape Town"
+   },
+   {
+    "place": {
+     "place_id": "cct:ward:2026:087",
+     "place_type": "ward",
+     "name": "Ward 87"
+    },
+    "measure": {
+     "measure_group": "supply_failure",
+     "label": "No water or low pressure",
+     "nature": "measure"
+    },
+    "direction": "above",
+    "since": "2026-01-01",
+    "in_words": "Above the expected range since January",
+    "epistemic": "reported",
+    "period": {
+     "start": "2025-07-01",
+     "end": "2026-06-30"
+    },
+    "points": [
+     {
+      "state": "shown",
+      "value": 1.02,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.94,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.06,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 0.99,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.05,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.23,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.37,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.38,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.48,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.68,
+      "provisional": false
+     },
+     {
+      "state": "shown",
+      "value": 1.77,
+      "provisional": false
+     }
+    ],
+    "query": "No water or low pressure in Ward 87"
+   }
+  ]
+ }
+}

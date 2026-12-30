@@ -1,0 +1,1962 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "SeriesResponse",
+ "data": {
+  "sources": [
+   {
+    "source_id": "cct_service_requests",
+    "title": "Sample source",
+    "publisher": "City of Cape Town",
+    "url": "https://example.org/sample",
+    "licence": "sample",
+    "evidence_kind": "reported"
+   }
+  ],
+  "dates": {
+   "start": "2024-10-01",
+   "end": "2026-09-30",
+   "fetched": "2026-10-05T00:00:00Z"
+  },
+  "coverage": {
+   "place_id": "cct:ward:2026:087",
+   "boundary_vintage": "2026",
+   "note": "One ward."
+  },
+  "definitions": [
+   "Sample definition: reports about water faults. Reports are not outages."
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "confidence": "medium",
+  "place": {
+   "place_id": "cct:ward:2026:087",
+   "place_type": "ward",
+   "name": "Ward 87"
+  },
+  "method_url": "/method/infrastructure",
+  "series": [
+   {
+    "measure": {
+     "measure_group": "supply_failure",
+     "label": "No water or low pressure",
+     "nature": "measure"
+    },
+    "epistemic": "reported",
+    "months": [
+     {
+      "month": "2024-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 14,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.0,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 15,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-12-01",
+      "reports": {
+       "state": "shown",
+       "value": 14,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.98,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 13,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 14,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.03,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-03-01",
+      "reports": {
+       "state": "shown",
+       "value": 15,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 13,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.96,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 13,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.96,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 15,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 14,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.02,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 13,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-09-01",
+      "reports": {
+       "state": "shown",
+       "value": 14,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.99,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 15,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 14,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.99,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-12-01",
+      "reports": {
+       "state": "shown",
+       "value": 15,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 17,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.23,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 19,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.37,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-03-01",
+      "reports": {
+       "state": "shown",
+       "value": 19,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.38,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 21,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.48,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 23,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.68,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 25,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.77,
+       "provisional": false
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 25,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.79,
+       "provisional": true
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 27,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.93,
+       "provisional": true
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-09-01",
+      "reports": {
+       "state": "shown",
+       "value": 30,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 2.11,
+       "provisional": true
+      },
+      "range": {
+       "low": 10.5,
+       "expected": 14,
+       "high": 17.5
+      },
+      "no_range_reason": null,
+      "band": null
+     }
+    ]
+   },
+   {
+    "measure": {
+     "measure_group": "network_leak",
+     "label": "Leaks",
+     "nature": "measure"
+    },
+    "epistemic": "reported",
+    "months": [
+     {
+      "month": "2024-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 23,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 23,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.03,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-12-01",
+      "reports": {
+       "state": "shown",
+       "value": 21,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 22,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.99,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 23,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-03-01",
+      "reports": {
+       "state": "shown",
+       "value": 22,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.0,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 21,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 25,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.15,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 29,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.31,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2025-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 30,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.36,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2025-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 32,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.47,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2025-09-01",
+      "reports": {
+       "state": "shown",
+       "value": 37,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.7,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2025-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 37,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.68,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2025-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 35,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.6,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2025-12-01",
+      "reports": {
+       "state": "shown",
+       "value": 36,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.63,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 38,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.71,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 36,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.65,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-03-01",
+      "reports": {
+       "state": "shown",
+       "value": 35,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.59,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 37,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.66,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 38,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.71,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 36,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.62,
+       "provisional": false
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": "above"
+     },
+     {
+      "month": "2026-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 35,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.6,
+       "provisional": true
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 37,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.69,
+       "provisional": true
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-09-01",
+      "reports": {
+       "state": "shown",
+       "value": 37,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.69,
+       "provisional": true
+      },
+      "range": {
+       "low": 16.5,
+       "expected": 22,
+       "high": 27.5
+      },
+      "no_range_reason": null,
+      "band": null
+     }
+    ]
+   },
+   {
+    "measure": {
+     "measure_group": "water_quality",
+     "label": "Water quality",
+     "nature": "measure"
+    },
+    "epistemic": "reported",
+    "months": [
+     {
+      "month": "2024-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.97,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-12-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.95,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.04,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.04,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-03-01",
+      "reports": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "ratio": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "range": null,
+      "no_range_reason": "a range would give the hidden count away",
+      "band": null
+     },
+     {
+      "month": "2025-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.98,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.01,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.01,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-09-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.98,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.95,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-12-01",
+      "reports": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "ratio": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "range": null,
+      "no_range_reason": "a range would give the hidden count away",
+      "band": null
+     },
+     {
+      "month": "2026-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.04,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.95,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-03-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.97,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.02,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.0,
+       "provisional": true
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 7,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": true
+      },
+      "range": {
+       "low": 5.25,
+       "expected": 7,
+       "high": 8.75
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-09-01",
+      "reports": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "ratio": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "range": null,
+      "no_range_reason": "a range would give the hidden count away",
+      "band": null
+     }
+    ]
+   },
+   {
+    "measure": {
+     "measure_group": "informal_settlement_water",
+     "label": "Shared taps",
+     "nature": "measure"
+    },
+    "epistemic": "reported",
+    "months": [
+     {
+      "month": "2024-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.01,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2024-12-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.01,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.06,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-02-01",
+      "reports": {
+       "state": "missing",
+       "reason": "the City's file has no records for this month"
+      },
+      "ratio": {
+       "state": "missing",
+       "reason": "no reports to compare"
+      },
+      "range": null,
+      "no_range_reason": "the month is missing",
+      "band": null
+     },
+     {
+      "month": "2025-03-01",
+      "reports": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "ratio": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "range": null,
+      "no_range_reason": "a range would give the hidden count away",
+      "band": null
+     },
+     {
+      "month": "2025-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.04,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.04,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.95,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.97,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-09-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.02,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-10-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-11-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.0,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2025-12-01",
+      "reports": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "ratio": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "range": null,
+      "no_range_reason": "a range would give the hidden count away",
+      "band": null
+     },
+     {
+      "month": "2026-01-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.99,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-02-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.94,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-03-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.03,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-04-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-05-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.96,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-06-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": false
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 0.96,
+       "provisional": false
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": "within"
+     },
+     {
+      "month": "2026-07-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.05,
+       "provisional": true
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-08-01",
+      "reports": {
+       "state": "shown",
+       "value": 8,
+       "provisional": true
+      },
+      "ratio": {
+       "state": "shown",
+       "value": 1.03,
+       "provisional": true
+      },
+      "range": {
+       "low": 6.0,
+       "expected": 8,
+       "high": 10.0
+      },
+      "no_range_reason": null,
+      "band": null
+     },
+     {
+      "month": "2026-09-01",
+      "reports": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "ratio": {
+       "state": "hidden",
+       "reason": "fewer than 5 reports"
+      },
+      "range": null,
+      "no_range_reason": "a range would give the hidden count away",
+      "band": null
+     }
+    ]
+   }
+  ]
+ }
+}

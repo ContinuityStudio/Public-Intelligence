@@ -1,0 +1,161 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "ProofResponse",
+ "data": {
+  "claim": {
+   "claim_id": 1,
+   "level": "observation",
+   "epistemic": "reported",
+   "text": "Ward 87 logged 1.82 times the expected number of no-water reports in June 2026.",
+   "values": {
+    "ward": "87",
+    "ratio": 1.82
+   },
+   "author_type": "machine",
+   "release": "sample",
+   "supersedes": null,
+   "evidence": [
+    {
+     "evidence_kind": "reported",
+     "table": "pub.water_fault_reports",
+     "row_keys": {
+      "ward_2026": "087"
+     },
+     "source_ids": [
+      "cct_service_requests"
+     ],
+     "transform_run_id": "sample"
+    }
+   ],
+   "sources": [
+    {
+     "source_id": "cct_service_requests",
+     "title": "Sample source",
+     "publisher": "City of Cape Town",
+     "url": "https://example.org/sample",
+     "licence": "sample",
+     "evidence_kind": "reported"
+    }
+   ],
+   "dates": {
+    "start": "2024-10-01",
+    "end": "2026-09-30",
+    "fetched": "2026-10-05T00:00:00Z"
+   },
+   "coverage": {
+    "place_id": "cct:ward:2026:087",
+    "boundary_vintage": "2026",
+    "note": "One area and one period."
+   },
+   "definitions": [
+    "Sample definition: reports about water faults. Reports are not outages."
+   ],
+   "limitations": [
+    "Reports measure what people reported, not every fault.",
+    "Low report counts may mean under-reporting, not good service.",
+    "Last 3 months are provisional.",
+    "Times are recorded as dates only."
+   ],
+   "confidence": "medium"
+  },
+  "review": "reviewed",
+  "steps": [
+   {
+    "step": "fetched",
+    "label": "All reports the City published",
+    "records": {
+     "state": "shown",
+     "value": 482310,
+     "provisional": false
+    }
+   },
+   {
+    "step": "distinct",
+    "label": "Duplicates removed",
+    "records": {
+     "state": "shown",
+     "value": 453900,
+     "provisional": false
+    }
+   },
+   {
+    "step": "ward",
+    "label": "Ward recorded",
+    "records": {
+     "state": "shown",
+     "value": 412600,
+     "provisional": false
+    }
+   },
+   {
+    "step": "group",
+    "label": "No water or low pressure",
+    "records": {
+     "state": "shown",
+     "value": 18420,
+     "provisional": false
+    }
+   },
+   {
+    "step": "place",
+    "label": "In Ward 87",
+    "records": {
+     "state": "shown",
+     "value": 312,
+     "provisional": false
+    }
+   }
+  ],
+  "steps_period": {
+   "start": "2025-07-01",
+   "end": "2026-06-30"
+  },
+  "versions": [
+   {
+    "claim_id": 1,
+    "text": "Ward 87 logged 1.82 times the expected number of no-water reports in June 2026.",
+    "release": "sample-2",
+    "created_at": "2026-10-05T00:00:00Z",
+    "reason": "The City added late records."
+   },
+   {
+    "claim_id": 0,
+    "text": "Ward 87 logged 1.75 times the expected number of no-water reports in June 2026.",
+    "release": "sample-1",
+    "created_at": "2026-09-05T00:00:00Z",
+    "reason": null
+   }
+  ],
+  "method_url": "/method/infrastructure",
+  "parts": [
+   {
+    "part": "figure",
+    "title": "1.82 times expected",
+    "note": "Calculated by code, not by AI"
+   },
+   {
+    "part": "measure",
+    "title": "No-water reports by ward and month",
+    "note": "Method version sample"
+   },
+   {
+    "part": "records",
+    "title": "City of Cape Town service requests",
+    "note": "91% carry a ward number"
+   },
+   {
+    "part": "missing",
+    "title": "Last three months",
+    "note": "Still being filled in by the City"
+   }
+  ],
+  "rows": [
+   {
+    "ward_2026": "087",
+    "month": "2026-06-01",
+    "measure_group": "supply_failure",
+    "reports": 25
+   }
+  ]
+ }
+}

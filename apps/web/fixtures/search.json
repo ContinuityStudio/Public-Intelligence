@@ -1,0 +1,147 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "SearchResponse",
+ "data": {
+  "claims": [
+   {
+    "claim_id": 1,
+    "level": "observation",
+    "epistemic": "reported",
+    "text": "Ward 87 logged 1.82 times the expected number of no-water reports in June 2026.",
+    "values": {
+     "ward": "87",
+     "ratio": 1.82
+    },
+    "author_type": "machine",
+    "release": "sample",
+    "supersedes": null,
+    "evidence": [
+     {
+      "evidence_kind": "reported",
+      "table": "pub.water_fault_reports",
+      "row_keys": {
+       "ward_2026": "087"
+      },
+      "source_ids": [
+       "cct_service_requests"
+      ],
+      "transform_run_id": "sample"
+     }
+    ],
+    "sources": [
+     {
+      "source_id": "cct_service_requests",
+      "title": "Sample source",
+      "publisher": "City of Cape Town",
+      "url": "https://example.org/sample",
+      "licence": "sample",
+      "evidence_kind": "reported"
+     }
+    ],
+    "dates": {
+     "start": "2024-10-01",
+     "end": "2026-09-30",
+     "fetched": "2026-10-05T00:00:00Z"
+    },
+    "coverage": {
+     "place_id": "cct:ward:2026:087",
+     "boundary_vintage": "2026",
+     "note": "One area and one period."
+    },
+    "definitions": [
+     "Sample definition: reports about water faults. Reports are not outages."
+    ],
+    "limitations": [
+     "Reports measure what people reported, not every fault.",
+     "Low report counts may mean under-reporting, not good service.",
+     "Last 3 months are provisional.",
+     "Times are recorded as dates only."
+    ],
+    "confidence": "medium"
+   }
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "conflicts": [],
+  "path": {
+   "nodes": [],
+   "edges": []
+  },
+  "steps": [],
+  "summary": null,
+  "presentation": {
+   "lens": "citizen",
+   "label": "Concerned citizen",
+   "wording": "plain",
+   "open_sections": [
+    "claims"
+   ],
+   "section_order": [
+    "summary",
+    "claims",
+    "limitations",
+    "conflicts",
+    "sources",
+    "path",
+    "candidates"
+   ],
+   "always_open": [
+    "limitations"
+   ]
+  },
+  "query": {
+   "text": "water in Ward 87",
+   "intent": "overview",
+   "places": [
+    {
+     "typed": "Ward 87",
+     "corrected_to": null,
+     "options": [
+      {
+       "place_id": "cct:ward:2026:087",
+       "place_type": "ward",
+       "name": "Ward 87"
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "topic_id": "water_and_sanitation",
+     "label": "Water and sanitation"
+    }
+   ],
+   "period": null,
+   "ambiguities": [],
+   "unresolved_places": [],
+   "unresolved_topics": [],
+   "interpreted_by": "rules"
+  },
+  "state": "covered",
+  "coverage": [
+   {
+    "topic_id": "water_and_sanitation",
+    "topic": "Water and sanitation",
+    "place_id": "cct:ward:2026:087",
+    "place": "Ward 87",
+    "covered": true,
+    "missing": []
+   }
+  ],
+  "candidates": [
+   {
+    "candidate_id": 1,
+    "url": "https://example.org/sample-article",
+    "publisher": "Sample publisher",
+    "found_at": "2026-06-01T00:00:00Z",
+    "status": "candidate",
+    "label": "found, not yet verified"
+   }
+  ],
+  "not_covered_yet": null
+ }
+}
