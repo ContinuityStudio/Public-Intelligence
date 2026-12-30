@@ -47,4 +47,15 @@ const { notes = t.care.notes } = Astro.props;
       flex-basis: auto;
     }
   }
+
+  @media print {
+    section {
+      gap: 6px;
+      padding-block: 8px;
+    }
+
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
 </style>

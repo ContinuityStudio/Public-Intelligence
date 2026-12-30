@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Comparison, Coverage, Corrections, Places, Search, Series, Signals, Wards } from './types';
+import type { Comparison, Coverage, Corrections, Intensity, Places, Search, Series, Signals, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -64,6 +64,23 @@ export function search(code: string): Search | null {
   const found = read<Search>(`search-${code}`, 'search');
   const ward = found?.query.places[0]?.options[0]?.place_id;
   return ward?.endsWith(`:${code}`) ? found : null;
+}
+
+/** Reports about everything except water, for each 1,000 residents: the mean of the last 12 settled months. */
+function intensityOf(code: string): number | null {
+  const rows = read<Intensity>(`intensity-${code}`, 'intensity')?.rows ?? [];
+  const settled = rows.filter((r) => !r.is_provisional).toSorted((a, b) => a.month.localeCompare(b.month));
+  const shown = settled.slice(-12).flatMap((r) => (r.per_1000 === null ? [] : [r.per_1000]));
+  return shown.length ? shown.reduce((a, b) => a + b, 0) / shown.length : null;
+}
+let middle: number | null | undefined;
+export function intensity(code: string): { ward: number; middle: number } | null {
+  if (middle === undefined) {
+    const all = (wards()?.features ?? []).flatMap((w) => intensityOf(w.properties.ward_code) ?? []);
+    middle = all.toSorted((a, b) => a - b)[Math.floor(all.length / 2)] ?? null;
+  }
+  const ward = intensityOf(code);
+  return ward === null || middle === null ? null : { ward, middle };
 }
 
 /** Every topic of the taxonomy, with what people asked for. */

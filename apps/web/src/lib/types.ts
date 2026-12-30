@@ -138,3 +138,8 @@ export interface Search {
   conflicts: { conflict_id: string; between: string[] }[];
   candidates: Candidate[];
 }
+
+/** How much a ward reports to the City about everything else. A proxy: it never stands alone. */
+export interface Intensity extends Finding {
+  rows: { month: string; per_1000: number | null; is_provisional: boolean }[];
+}

@@ -1,26 +1,70 @@
 ---
-/** Reports by month. The chart above this table comes with INF-13. */
+/** Reports by month: the chart, and the same figures as a table. */
 import type { Series } from '../../lib/types';
-import { count, month } from '../../lib/words';
+import { count, month, ratio, times } from '../../lib/words';
 import { t } from '../../strings/en';
+import ChartSource from '../ChartSource.astro';
+import TrendChart from './TrendChart.astro';
 
 interface Props {
   found: Series;
+  /** The kind of report that the page leads with. */
+  main: string;
+  intensity: { ward: number; middle: number } | null;
 }
-const { found } = Astro.props;
+const { found, main, intensity } = Astro.props;
 const months = found.series[0]!.months;
+/** No water and leaks are drawn together. The other kinds are small, and have a chart of their own. */
+const PAIR = ['supply_failure', 'network_leak'];
+const hasLine = (s: Series['series'][number]) => s.months.some((m) => m.ratio.state === 'shown');
+const drawn = found.series.filter(hasLine);
+const lead = drawn.find((s) => s.measure.measure_group === main);
+const together = [
+  ...(lead ? [lead] : []),
+  ...drawn.filter((s) => s !== lead && PAIR.includes(s.measure.measure_group)),
+].slice(0, 2);
+const reasons = new Set(found.series.flatMap((s) => s.months).flatMap((m) => (m.ratio.state === 'missing' ? [m.ratio.reason] : [])));
 ---
 
 <section aria-labelledby="trend">
   <h2 id="trend">{t.result.trend}</h2>
-  <details open>
+  {drawn.length > 0 ? <p class="small quiet">{t.result.trendNote}</p> : <p>{[...reasons].join(' ')}</p>}
+  {
+    together.length > 0 && (
+      <div data-kinds="all">
+        <TrendChart lines={together} place={found.place.name} />
+      </div>
+    )
+  }
+  {
+    drawn.map((s) => (
+      <div data-kinds={s.measure.measure_group} hidden>
+        <TrendChart lines={[s]} place={found.place.name} />
+      </div>
+    ))
+  }
+  {
+    found.series.filter((s) => !hasLine(s)).map((s) => (
+      <p data-kinds={s.measure.measure_group} hidden>
+        {t.result.noLine(s.measure.label, s.months.flatMap(({ ratio: r }) => (r.state === 'shown' ? [] : [r.reason])).at(0) ?? '')}
+      </p>
+    ))
+  }
+  {intensity && <p class="small everything">{t.result.everything(times(intensity.ward), times(intensity.middle))}</p>}
+  <ChartSource source={found.sources.map((s) => s.publisher).join(', ')} method="#sources" />
+  <details>
     <summary>{t.chart.table}</summary>
     <div class="scroll" tabindex="0" role="region" aria-label={t.ward.lead}>
       <table>
         <thead>
           <tr>
             <th scope="col">{t.ward.month}</th>
-            {found.series.map((s) => <th scope="col" data-kind={s.measure.measure_group}>{s.measure.label}</th>)}
+            {found.series.map(({ measure }) => (
+              <Fragment>
+                <th scope="col" data-kind={measure.measure_group}>{measure.label}</th>
+                <th scope="col" data-kind={measure.measure_group}>{t.result.ratioOf(measure.label)}</th>
+              </Fragment>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -32,7 +76,10 @@ const months = found.series[0]!.months;
                   {reports.state === 'shown' && reports.provisional && <span class="quiet">({t.value.provisional})</span>}
                 </th>
                 {found.series.map((s) => (
-                  <td data-kind={s.measure.measure_group}>{count(s.months[i]!.reports)}</td>
+                  <Fragment>
+                    <td data-kind={s.measure.measure_group}>{count(s.months[i]!.reports)}</td>
+                    <td data-kind={s.measure.measure_group}>{ratio(s.months[i]!.ratio)}</td>
+                  </Fragment>
                 ))}
               </tr>
             ))
@@ -40,6 +87,7 @@ const months = found.series[0]!.months;
         </tbody>
       </table>
     </div>
+    <ul class="small quiet">{[...reasons].map((reason) => <li>{`${t.value.missing}: ${reason}`}</li>)}</ul>
   </details>
 </section>
 
@@ -48,5 +96,21 @@ const months = found.series[0]!.months;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .everything {
+    max-width: 860px;
+  }
+
+  details ul {
+    margin-top: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media print {
+    section {
+      gap: 4px;
+    }
   }
 </style>

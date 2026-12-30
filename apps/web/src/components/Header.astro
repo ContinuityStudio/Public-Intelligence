@@ -98,4 +98,10 @@ const here = Astro.url.pathname;
   .language {
     font: var(--body-strong);
   }
+
+  @media print {
+    header .wrap {
+      padding-block: 6px;
+    }
+  }
 </style>

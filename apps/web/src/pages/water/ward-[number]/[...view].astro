@@ -1,6 +1,7 @@
 ---
 import ReadWithCare from '../../../components/ReadWithCare.astro';
 import Status from '../../../components/Status.astro';
+import Charts from '../../../components/result/Charts.astro';
 import Findings from '../../../components/result/Findings.astro';
 import SearchRow from '../../../components/result/SearchRow.astro';
 import Sources from '../../../components/result/Sources.astro';
@@ -30,6 +31,7 @@ const { code, name, view } = Astro.props;
 const found = data.series(code);
 const evidence = data.search(code);
 const main = found && headline(found, data.signals());
+const group = main?.group ?? found?.series[0]?.measure.measure_group ?? '';
 const open = (block: Block) => view.open.includes(block);
 const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.limitations ?? [])])];
 ---
@@ -51,12 +53,13 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
         )
       }
       {!found && <p>{t.ward.why}</p>}
-      <p class="small quiet">{view.guide}</p>
+      <p class="small quiet" data-no-print>{view.guide}</p>
     </div>
     {
       view.blocks.map((block) => {
         if (block === 'care') return <ReadWithCare notes={limitations.length ? limitations : undefined} />;
-        if (block === 'trend') return found && <Trend found={found} />;
+        if (block === 'trend') return found && <Trend found={found} main={group} intensity={data.intensity(code)} />;
+        if (block === 'charts') return found && <Charts code={code} main={group} />;
         if (block === 'findings') return evidence && <Findings claims={evidence.claims} conflicts={evidence.conflicts} open={open(block)} />;
         if (block === 'sources') return found && <Sources found={found} claims={evidence?.claims ?? []} open={open(block)} />;
         if (block === 'unverified') return evidence && <Unverified candidates={evidence.candidates} />;
@@ -90,5 +93,45 @@ const limitations = [...new Set([...(found?.limitations ?? []), ...(evidence?.li
 
   .state a {
     font: var(--body-strong);
+  }
+
+  /* One A4 page: the finding, the chart, the comparison, the caveats and the sources. */
+  @media print {
+    .result {
+      --trend-height: 130px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: repeat(5, auto) 1fr;
+      gap: 10px 24px;
+      padding-block: 10px 0;
+    }
+
+    .result > :global(*) {
+      grid-column: 1 / -1;
+      order: 1;
+    }
+
+    .result > .answer {
+      order: 0;
+      gap: 8px;
+    }
+
+    /* The comparison has the left side. The words go beside it. */
+    .result > :global(.charts) {
+      grid-row: span 3;
+      grid-column: 1;
+      order: 2;
+    }
+
+    .result > :global([aria-labelledby='findings']),
+    .result > :global([aria-labelledby='sources']),
+    .result > :global([aria-labelledby='unverified']) {
+      grid-column: 2;
+      gap: 6px;
+      order: 3;
+    }
+
+    .result > :global([aria-labelledby='unverified']) {
+      padding: 10px;
+    }
   }
 </style>

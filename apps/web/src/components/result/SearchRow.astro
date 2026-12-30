@@ -16,7 +16,7 @@ interface Props {
 const { code, name, view, filters } = Astro.props;
 ---
 
-<div class="row">
+<div class="row" data-no-print>
   <div class="wrap">
     <div class="filters">
       <Filter label={t.result.water} href="/" />

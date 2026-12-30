@@ -7,6 +7,8 @@ export interface Headline {
   text: string;
   status: Epistemic;
   note: string;
+  /** The kind of report that the page leads with. */
+  group: string;
 }
 
 const settled = (points: MonthPoint[]): MonthPoint[] =>
@@ -34,7 +36,7 @@ export function headline(found: Series, signals: Signals | null): Headline | nul
       return line && last ? [{ signal, line, last, far: last.ratio.state === 'shown' ? Math.abs(Math.log(last.ratio.value)) : 0 }] : [];
     })
     .toSorted((a, b) => b.far - a.far);
-  if (!main) return { text: t.result.quiet(name), status: 'reported', note: t.result.quietNote };
+  if (!main) return { text: t.result.quiet(name), status: 'reported', note: t.result.quietNote, group: found.series[0]!.measure.measure_group };
   const { signal, line, last } = main;
   const what = t.result.reports(signal.measure.measure_group, signal.measure.label);
   return {
@@ -44,5 +46,6 @@ export function headline(found: Series, signals: Signals | null): Headline | nul
         : t.result.findingInWords(what, name, signal.in_words),
     status: signal.epistemic,
     note: total(line.months),
+    group: signal.measure.measure_group,
   };
 }

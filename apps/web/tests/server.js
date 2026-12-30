@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+const DIST = new URL(`../${process.env.PI_WEB_DIST ?? 'dist'}/`, import.meta.url).pathname;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',

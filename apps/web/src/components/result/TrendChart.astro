@@ -1,0 +1,270 @@
+---
+/**
+ * Reports divided by the expected number, for one or two kinds. The first kind leads: it has the thick line,
+ * and the grey band is its expected range. Provisional months are dotted.
+ */
+import type { Series } from '../../lib/types';
+import { plot } from '../../lib/trend';
+import { shortMonth } from '../../lib/words';
+import { t } from '../../strings/en';
+
+interface Props {
+  lines: Series['series'];
+  place: string;
+}
+const { lines, place } = Astro.props;
+const chart = plot(lines.map((l) => l.months));
+const label = t.result.trendLabel(lines.map((l) => l.measure.label).join(', '), place);
+---
+
+<div class="chart">
+  <div class="plot">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={label}>
+      <path class="band" d={chart.band}></path>
+      {chart.rows.map(({ at, value }) => <path class={value === 0 ? 'axis' : 'rule'} d={`M0 ${at}H100`} />)}
+      <path class="above" d={chart.above}></path>
+      {chart.cut !== null && <path class="cut" d={`M${chart.cut} 0V100`} />}
+      {
+        chart.lines
+          .map((line, i) => (
+            <g class:list={['line', lines[i]!.measure.measure_group, { lead: i === 0 }]}>
+              <path d={line.settled} />
+              <path class="dotted" d={line.provisional} />
+            </g>
+          ))
+          .toReversed()
+      }
+    </svg>
+    <div aria-hidden="true">
+      {chart.rows.map(({ at, value }) => <span class="row" style={`top:${at}%`}>{value === 0 ? '0' : `${value}x`}</span>)}
+      {chart.cut !== null && <span class="provisional" style={`--at:${chart.cut}%`}>{t.result.provisional}</span>}
+      {
+        chart.ticks.map(({ month, at, edge }) => (
+          <span class:list={['tick', { edge, first: at === 0 }]} style={`--at:${at}%`}>
+            {shortMonth(month)}
+          </span>
+        ))
+      }
+    </div>
+    <ul>
+      {
+        lines.map(({ measure }, i) => (
+          <li style={`top:${chart.ends[i]}%`} class:list={[measure.measure_group, { lead: i === 0 }]}>
+            {measure.label}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="small quiet"><span class="key"></span>{t.result.band(lines[0]!.measure.label)}</p>
+  {chart.gaps && <p class="small quiet">{t.result.gap}</p>}
+</div>
+
+<style>
+  .chart {
+    --line: var(--ink);
+    padding: 20px 214px 0 44px;
+  }
+
+  .plot {
+    position: relative;
+    height: var(--trend-height, 372px);
+    margin-bottom: 40px;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .supply_failure {
+    --line: var(--signal);
+  }
+
+  .network_leak {
+    --line: var(--contrast);
+  }
+
+  .water_quality {
+    --line: var(--sea-ink);
+  }
+
+  .band {
+    fill: var(--expected);
+  }
+
+  .above {
+    fill: var(--signal-soft);
+    fill-opacity: 0.3;
+  }
+
+  .rule {
+    stroke: var(--rule);
+  }
+
+  .axis {
+    stroke: var(--ink);
+  }
+
+  .cut {
+    stroke: var(--ink);
+    stroke-dasharray: 2 4;
+  }
+
+  .line {
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .line.lead {
+    stroke-width: 4;
+  }
+
+  .dotted {
+    stroke-linecap: butt;
+    stroke-dasharray: 2 5;
+  }
+
+  .lead .dotted {
+    stroke-dasharray: 4 6;
+  }
+
+  .row,
+  .tick,
+  .provisional {
+    position: absolute;
+    color: var(--ink-quiet);
+    font: var(--small);
+    white-space: nowrap;
+  }
+
+  .row {
+    left: -44px;
+    transform: translateY(-50%);
+  }
+
+  .tick {
+    top: calc(100% + 10px);
+    left: var(--at);
+    transform: translateX(-50%);
+  }
+
+  .tick.first {
+    transform: none;
+  }
+
+  .provisional {
+    bottom: 100%;
+    left: calc(var(--at) + 8px);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: absolute;
+    left: calc(100% + 12px);
+    width: 200px;
+    padding-left: 24px;
+    transform: translateY(-50%);
+    font: var(--body-strong);
+    line-height: 1.25;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 16px;
+    border-top: 2px solid var(--line);
+  }
+
+  li.lead::before {
+    border-top-width: 4px;
+  }
+
+  .key {
+    display: inline-block;
+    width: 16px;
+    height: 12px;
+    margin-right: 8px;
+    background: var(--expected);
+    outline: 1px solid var(--rule);
+  }
+
+  /* On a narrow screen the names go above the drawing. */
+  @media (max-width: 900px) {
+    .chart {
+      padding: 64px 0 0 32px;
+    }
+
+    .plot {
+      height: var(--trend-height, 260px);
+    }
+
+    .row {
+      left: -32px;
+    }
+
+    .tick:not(.edge) {
+      display: none;
+    }
+
+    .tick.edge:not(.first) {
+      right: 0;
+      left: auto;
+      transform: none;
+    }
+
+    .provisional {
+      right: 0;
+      left: auto;
+    }
+
+    ul {
+      position: absolute;
+      bottom: calc(100% + 24px);
+      left: -32px;
+      display: flex;
+      gap: 4px 20px;
+    }
+
+    li {
+      position: relative;
+      top: 0 !important;
+      left: 0;
+      width: auto;
+      transform: none;
+    }
+  }
+
+  @media print {
+    .chart {
+      padding-top: 40px;
+    }
+
+    .plot {
+      margin-bottom: 26px;
+    }
+
+    .tick {
+      top: calc(100% + 4px);
+    }
+
+    ul {
+      bottom: calc(100% + 18px);
+    }
+  }
+</style>

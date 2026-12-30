@@ -113,7 +113,7 @@ another product's marts. They read published contracts only.
 | [INF-10](https://github.com/ContinuityStudio/Public-Intelligence/issues/29) | Observation claims from the marts | `python` | M | INF-05, PLT-05 | Done |
 | [INF-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/30) ⭐ | `methods.md` with source-bias section | `docs` | S | — | Done |
 | [INF-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/31) ⭐ | Extend fixtures: several months, `WINF` codes, a provisional month | `python` | S | — | Done |
-| [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward water section: funnel plot, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Open |
+| [INF-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/32) | Ward water section: ward comparison, trend, caveats | `frontend` | L | INF-06, PLT-06, PLT-07 | Done |
 | [INF-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/33) | Sanitation v1.1: `SEW` and `SINF` groups on the same pipeline | `dbt`, `data-research` | M | INF-05 | Later |
 | [INF-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/97) | Contracts for the trend, reporting-intensity and time-to-complete tables | `python`, `docs` | M | — | Done |
 | [INF-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/98) | Expected range for monthly water reports | `python`, `dbt` | L | — | Done |
@@ -221,8 +221,8 @@ another product's marts. They read published contracts only.
 
 ### INF-13: Ward water section
 
-- **Goal:** the water section of a ward's search result page (`00` §1.1): funnel-plot position, trend chart with a provisional
-  hatch, the reporting-intensity baseline, caveats, and links to source and method.
+- **Goal:** the water section of a ward's search result page (`00` §1.1): position among all wards (a dot plot in ward order, with
+  likely ranges), trend chart with provisional months dotted, the reporting-intensity baseline, caveats, and links to source and method.
 - **Done when:** the page weighs under 500 KB on first load, works without a map, prints on one
   A4 page, and shows every caveat in `question.yaml`.
 

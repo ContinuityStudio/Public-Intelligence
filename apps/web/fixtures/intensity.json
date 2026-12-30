@@ -1,0 +1,238 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "IndicatorResponse",
+ "data": {
+  "sources": [
+   {
+    "source_id": "cct_service_requests",
+    "title": "Sample source",
+    "publisher": "City of Cape Town",
+    "url": "https://example.org/sample",
+    "licence": "sample",
+    "evidence_kind": "reported"
+   }
+  ],
+  "dates": {
+   "start": "2024-10-01",
+   "end": "2026-09-30",
+   "fetched": "2026-10-05T00:00:00Z"
+  },
+  "coverage": {
+   "place_id": "cct:ward:2026:087",
+   "boundary_vintage": "2026",
+   "note": "One ward."
+  },
+  "definitions": [
+   "Sample definition: reports about water faults. Reports are not outages."
+  ],
+  "limitations": [
+   "Reports measure what people reported, not every fault.",
+   "Low report counts may mean under-reporting, not good service.",
+   "Last 3 months are provisional.",
+   "Times are recorded as dates only."
+  ],
+  "confidence": "medium",
+  "contract": "reporting_intensity.v1",
+  "status": "sample",
+  "nature": "proxy",
+  "licence": "sample",
+  "columns": {
+   "per_1000": "Reports per 1,000 residents."
+  },
+  "total": 24,
+  "rows": [
+   {
+    "ward_2026": "087",
+    "month": "2024-10-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2024-11-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2024-12-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-01-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-02-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-03-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-04-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-05-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-06-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-07-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-08-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-09-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-10-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-11-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2025-12-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-01-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-02-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-03-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-04-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-05-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-06-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": false
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-07-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": true
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-08-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": true
+   },
+   {
+    "ward_2026": "087",
+    "month": "2026-09-01",
+    "reports": 210,
+    "per_1000": 5.2,
+    "suppressed": false,
+    "is_provisional": true
+   }
+  ]
+ }
+}
