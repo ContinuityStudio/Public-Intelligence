@@ -1,0 +1,37 @@
+---
+/** Fills that stand for "hidden", "no figure" and "provisional", so that none depends on colour alone. */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<defs>
+  <pattern id={`${id}-hidden`} width="7" height="7" patternUnits="userSpaceOnUse">
+    <rect width="7" height="7" class="ground"></rect>
+    <circle cx="2" cy="2" r="1.1" class="mark"></circle>
+    <circle cx="5.5" cy="5.5" r="1.1" class="mark"></circle>
+  </pattern>
+  <pattern id={`${id}-missing`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="7" height="7" class="ground"></rect>
+    <rect width="1.2" height="7" class="mark"></rect>
+  </pattern>
+  <pattern id={`${id}-provisional`} width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" class="land"></rect>
+    <rect width="6" height="2" class="ground"></rect>
+  </pattern>
+</defs>
+
+<style>
+  .ground {
+    fill: var(--paper);
+  }
+
+  .mark {
+    fill: var(--ink-quiet);
+  }
+
+  .land {
+    fill: var(--land);
+  }
+</style>

@@ -2,6 +2,7 @@
 import latin from '@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { MARKER } from '../lib/data';
 import { t } from '../strings/en';
 import '../styles/tokens.css';
 import '../styles/fonts.css';
@@ -25,6 +26,7 @@ const full = title === t.siteName ? title : `${title} | ${t.siteName}`;
     <title>{full}</title>
     <meta name="description" content={description} />
     {hidden && <meta name="robots" content="noindex" />}
+    {MARKER && <meta name="data" content={MARKER} />}
     <link rel="icon" href="/beacon-mark.svg" type="image/svg+xml" />
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
   </head>

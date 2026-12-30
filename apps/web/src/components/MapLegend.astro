@@ -1,0 +1,108 @@
+---
+import type { Shade } from '../lib/map';
+import { t } from '../strings/en';
+
+interface Props {
+  /** The kinds of shading on the map. Only the keys that the reader can see are explained. */
+  shown: Set<Shade>;
+}
+const { shown } = Astro.props;
+const steps: Shade[] = ['below-strong', 'below', 'within', 'above', 'above-strong'];
+const other = (['provisional', 'hidden', 'missing'] as const).filter((s) => shown.has(s));
+---
+
+<div class="legend">
+  <p class="title">{t.map.legend}</p>
+  <div class="bar" aria-hidden="true">{steps.map((s) => <span class={`key ${s}`} />)}</div>
+  <p class="words">
+    <span>{t.map.fewer}</span><span>{t.map.expected}</span><span>{t.map.more}</span>
+  </p>
+  {
+    other.length > 0 && (
+      <ul>
+        {other.map((s) => (
+          <li>
+            <span class={`key ${s}`} aria-hidden="true" />
+            {t.map[s]}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  .legend {
+    width: 220px;
+    font: var(--tiny);
+  }
+
+  .title {
+    font: var(--small-strong);
+    margin-bottom: 6px;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 10px;
+  }
+
+  .words {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  ul {
+    display: grid;
+    gap: 4px;
+    margin-top: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  li .key {
+    width: 20px;
+    height: 12px;
+    border: 1px solid var(--ink-quiet);
+  }
+
+  .below-strong {
+    background: var(--contrast);
+  }
+
+  .below {
+    background: var(--contrast-soft);
+  }
+
+  .within {
+    background: var(--land);
+  }
+
+  .above {
+    background: var(--signal-soft);
+  }
+
+  .above-strong {
+    background: var(--signal);
+  }
+
+  .hidden {
+    background: radial-gradient(var(--ink-quiet) 1px, transparent 1.4px) 0 0 / 5px 5px var(--paper);
+  }
+
+  .missing {
+    background: repeating-linear-gradient(135deg, var(--ink-quiet) 0 1px, var(--paper) 1px 5px);
+  }
+
+  .provisional {
+    background: repeating-linear-gradient(var(--paper) 0 2px, var(--land) 2px 5px);
+  }
+</style>

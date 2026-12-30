@@ -67,6 +67,20 @@ class Expected:
         return "above" if count > self.high else "below" if count < self.low else "within"
 
 
+def ratio_interval(count: float, expected: float, high: float, rule_level: float, level: float) -> tuple[float, float]:
+    """The interval around one area's reports / expected, from its published range.
+
+    `high` is the top of the range at `rule_level`. The same spread, on the same square-root scale, is put
+    around the count itself. So the interval is wide for an area with few or erratic reports.
+    """
+    normal = NormalDist()
+    root = sqrt(count + SHIFT)
+    half = (sqrt(high + SHIFT) - sqrt(expected + SHIFT)) * (
+        normal.inv_cdf(0.5 + level / 2) / normal.inv_cdf(0.5 + rule_level / 2))
+    low = max(root - half, sqrt(SHIFT)) ** 2 - SHIFT
+    return max(low, 0.0) / expected, ((root + half) ** 2 - SHIFT) / expected
+
+
 def season(totals: np.ndarray, calendar_month: np.ndarray, usable: np.ndarray) -> np.ndarray:
     """Row t holds the season factor of every month, worked out without month t. NaN when unknown."""
     n = len(totals)

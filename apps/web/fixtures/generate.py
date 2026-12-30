@@ -85,11 +85,25 @@ def point(group: int, i: int) -> dict[str, Any]:
 
 def ward(n: int) -> dict[str, Any]:
     if n in (17, 64):
-        return {"ratio": HIDDEN, "low": None, "high": None, "band": None}
+        return {"reports": HIDDEN, "expected": 6, "ratio": HIDDEN, "low": None, "high": None, "band": None}
+    if n in (23, 74, 107):
+        why = "This ward has too few reports for an expected range."
+        return {"reports": shown(3 * (n % 2)), "expected": None, "ratio": missing(why), "low": None,
+                "high": None, "band": None}
     r = 1.82 if n == 87 else 1 + 0.32 * math.sin(n * 2.3) * math.cos(n * 0.7)
     wide = 0.1 + 0.25 * (n % 7) / 7
     band = "above" if r - wide > 1.1 else "below" if r + wide < 0.9 else "within"
-    return {"ratio": shown(r), "low": round(r - wide, 2), "high": round(r + wide, 2), "band": band}
+    return {"reports": shown(round(r * 20)), "expected": 20, "ratio": shown(r),
+            "low": round(r - wide, 2), "high": round(r + wide, 2), "band": band}
+
+
+def ward_shape(n: int) -> dict[str, Any]:
+    """A made-up grid of squares. The real boundaries are not needed to test a map."""
+    x, y = 18.36 + (n - 1) % 10 * 0.06, -33.52 - (n - 1) // 10 * 0.06
+    ring = [[x, y], [x + 0.06, y], [x + 0.06, y - 0.06], [x, y - 0.06], [x, y]]
+    return {"type": "Feature", "id": f"cct:ward:2026:{n:03d}",
+            "properties": {"ward_code": f"{n:03d}", "name": f"Ward {n}", "boundary_vintage": 2026},
+            "geometry": {"type": "MultiPolygon", "coordinates": [[[[round(a, 4), round(b, 4)] for a, b in ring]]]}}
 
 
 def hexagon(q: int, r: int) -> list[list[float]]:
@@ -190,6 +204,11 @@ def samples() -> dict[str, tuple[str, dict[str, Any]]]:
             **finding("All 118 wards."), "measure": measure(0), "period": YEAR,
             "wards": [{"place": {"place_id": f"cct:ward:2026:{n:03d}", "place_type": "ward", "name": f"Ward {n}"},
                        **ward(n)} for n in range(1, 119)]}),
+        "wards": ("WardMap", {
+            "type": "FeatureCollection", "note": "A made-up grid, not the wards of Cape Town.",
+            "source": {"source_id": "cct_wards_2026", "title": "Sample boundaries", "publisher": "City of Cape Town",
+                       "url": "https://example.org/sample", "licence": "sample"},
+            "features": [ward_shape(n) for n in range(1, 119)]}),
         "area": ("AreaResponse", {**finding("In and around one ward."), "place": WARD, "measure": measure(0),
                                   "period": YEAR, "located_share": 0.91, "cells": cells()}),
         "explanations": ("ExplanationResponse", {

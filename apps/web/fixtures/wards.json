@@ -1,0 +1,4501 @@
+{
+ "sample": "SAMPLE-DATA-NOT-A-FINDING",
+ "model": "WardMap",
+ "data": {
+  "type": "FeatureCollection",
+  "note": "A made-up grid, not the wards of Cape Town.",
+  "source": {
+   "source_id": "cct_wards_2026",
+   "title": "Sample boundaries",
+   "publisher": "City of Cape Town",
+   "url": "https://example.org/sample",
+   "licence": "sample"
+  },
+  "features": [
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:001",
+    "properties": {
+     "ward_code": "001",
+     "name": "Ward 1",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.52
+        ],
+        [
+         18.42,
+         -33.52
+        ],
+        [
+         18.42,
+         -33.58
+        ],
+        [
+         18.36,
+         -33.58
+        ],
+        [
+         18.36,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:002",
+    "properties": {
+     "ward_code": "002",
+     "name": "Ward 2",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.52
+        ],
+        [
+         18.48,
+         -33.52
+        ],
+        [
+         18.48,
+         -33.58
+        ],
+        [
+         18.42,
+         -33.58
+        ],
+        [
+         18.42,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:003",
+    "properties": {
+     "ward_code": "003",
+     "name": "Ward 3",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.52
+        ],
+        [
+         18.54,
+         -33.52
+        ],
+        [
+         18.54,
+         -33.58
+        ],
+        [
+         18.48,
+         -33.58
+        ],
+        [
+         18.48,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:004",
+    "properties": {
+     "ward_code": "004",
+     "name": "Ward 4",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.52
+        ],
+        [
+         18.6,
+         -33.52
+        ],
+        [
+         18.6,
+         -33.58
+        ],
+        [
+         18.54,
+         -33.58
+        ],
+        [
+         18.54,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:005",
+    "properties": {
+     "ward_code": "005",
+     "name": "Ward 5",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.52
+        ],
+        [
+         18.66,
+         -33.52
+        ],
+        [
+         18.66,
+         -33.58
+        ],
+        [
+         18.6,
+         -33.58
+        ],
+        [
+         18.6,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:006",
+    "properties": {
+     "ward_code": "006",
+     "name": "Ward 6",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.52
+        ],
+        [
+         18.72,
+         -33.52
+        ],
+        [
+         18.72,
+         -33.58
+        ],
+        [
+         18.66,
+         -33.58
+        ],
+        [
+         18.66,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:007",
+    "properties": {
+     "ward_code": "007",
+     "name": "Ward 7",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.52
+        ],
+        [
+         18.78,
+         -33.52
+        ],
+        [
+         18.78,
+         -33.58
+        ],
+        [
+         18.72,
+         -33.58
+        ],
+        [
+         18.72,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:008",
+    "properties": {
+     "ward_code": "008",
+     "name": "Ward 8",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.52
+        ],
+        [
+         18.84,
+         -33.52
+        ],
+        [
+         18.84,
+         -33.58
+        ],
+        [
+         18.78,
+         -33.58
+        ],
+        [
+         18.78,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:009",
+    "properties": {
+     "ward_code": "009",
+     "name": "Ward 9",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.52
+        ],
+        [
+         18.9,
+         -33.52
+        ],
+        [
+         18.9,
+         -33.58
+        ],
+        [
+         18.84,
+         -33.58
+        ],
+        [
+         18.84,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:010",
+    "properties": {
+     "ward_code": "010",
+     "name": "Ward 10",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.52
+        ],
+        [
+         18.96,
+         -33.52
+        ],
+        [
+         18.96,
+         -33.58
+        ],
+        [
+         18.9,
+         -33.58
+        ],
+        [
+         18.9,
+         -33.52
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:011",
+    "properties": {
+     "ward_code": "011",
+     "name": "Ward 11",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.58
+        ],
+        [
+         18.42,
+         -33.58
+        ],
+        [
+         18.42,
+         -33.64
+        ],
+        [
+         18.36,
+         -33.64
+        ],
+        [
+         18.36,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:012",
+    "properties": {
+     "ward_code": "012",
+     "name": "Ward 12",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.58
+        ],
+        [
+         18.48,
+         -33.58
+        ],
+        [
+         18.48,
+         -33.64
+        ],
+        [
+         18.42,
+         -33.64
+        ],
+        [
+         18.42,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:013",
+    "properties": {
+     "ward_code": "013",
+     "name": "Ward 13",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.58
+        ],
+        [
+         18.54,
+         -33.58
+        ],
+        [
+         18.54,
+         -33.64
+        ],
+        [
+         18.48,
+         -33.64
+        ],
+        [
+         18.48,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:014",
+    "properties": {
+     "ward_code": "014",
+     "name": "Ward 14",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.58
+        ],
+        [
+         18.6,
+         -33.58
+        ],
+        [
+         18.6,
+         -33.64
+        ],
+        [
+         18.54,
+         -33.64
+        ],
+        [
+         18.54,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:015",
+    "properties": {
+     "ward_code": "015",
+     "name": "Ward 15",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.58
+        ],
+        [
+         18.66,
+         -33.58
+        ],
+        [
+         18.66,
+         -33.64
+        ],
+        [
+         18.6,
+         -33.64
+        ],
+        [
+         18.6,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:016",
+    "properties": {
+     "ward_code": "016",
+     "name": "Ward 16",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.58
+        ],
+        [
+         18.72,
+         -33.58
+        ],
+        [
+         18.72,
+         -33.64
+        ],
+        [
+         18.66,
+         -33.64
+        ],
+        [
+         18.66,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:017",
+    "properties": {
+     "ward_code": "017",
+     "name": "Ward 17",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.58
+        ],
+        [
+         18.78,
+         -33.58
+        ],
+        [
+         18.78,
+         -33.64
+        ],
+        [
+         18.72,
+         -33.64
+        ],
+        [
+         18.72,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:018",
+    "properties": {
+     "ward_code": "018",
+     "name": "Ward 18",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.58
+        ],
+        [
+         18.84,
+         -33.58
+        ],
+        [
+         18.84,
+         -33.64
+        ],
+        [
+         18.78,
+         -33.64
+        ],
+        [
+         18.78,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:019",
+    "properties": {
+     "ward_code": "019",
+     "name": "Ward 19",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.58
+        ],
+        [
+         18.9,
+         -33.58
+        ],
+        [
+         18.9,
+         -33.64
+        ],
+        [
+         18.84,
+         -33.64
+        ],
+        [
+         18.84,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:020",
+    "properties": {
+     "ward_code": "020",
+     "name": "Ward 20",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.58
+        ],
+        [
+         18.96,
+         -33.58
+        ],
+        [
+         18.96,
+         -33.64
+        ],
+        [
+         18.9,
+         -33.64
+        ],
+        [
+         18.9,
+         -33.58
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:021",
+    "properties": {
+     "ward_code": "021",
+     "name": "Ward 21",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.64
+        ],
+        [
+         18.42,
+         -33.64
+        ],
+        [
+         18.42,
+         -33.7
+        ],
+        [
+         18.36,
+         -33.7
+        ],
+        [
+         18.36,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:022",
+    "properties": {
+     "ward_code": "022",
+     "name": "Ward 22",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.64
+        ],
+        [
+         18.48,
+         -33.64
+        ],
+        [
+         18.48,
+         -33.7
+        ],
+        [
+         18.42,
+         -33.7
+        ],
+        [
+         18.42,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:023",
+    "properties": {
+     "ward_code": "023",
+     "name": "Ward 23",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.64
+        ],
+        [
+         18.54,
+         -33.64
+        ],
+        [
+         18.54,
+         -33.7
+        ],
+        [
+         18.48,
+         -33.7
+        ],
+        [
+         18.48,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:024",
+    "properties": {
+     "ward_code": "024",
+     "name": "Ward 24",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.64
+        ],
+        [
+         18.6,
+         -33.64
+        ],
+        [
+         18.6,
+         -33.7
+        ],
+        [
+         18.54,
+         -33.7
+        ],
+        [
+         18.54,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:025",
+    "properties": {
+     "ward_code": "025",
+     "name": "Ward 25",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.64
+        ],
+        [
+         18.66,
+         -33.64
+        ],
+        [
+         18.66,
+         -33.7
+        ],
+        [
+         18.6,
+         -33.7
+        ],
+        [
+         18.6,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:026",
+    "properties": {
+     "ward_code": "026",
+     "name": "Ward 26",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.64
+        ],
+        [
+         18.72,
+         -33.64
+        ],
+        [
+         18.72,
+         -33.7
+        ],
+        [
+         18.66,
+         -33.7
+        ],
+        [
+         18.66,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:027",
+    "properties": {
+     "ward_code": "027",
+     "name": "Ward 27",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.64
+        ],
+        [
+         18.78,
+         -33.64
+        ],
+        [
+         18.78,
+         -33.7
+        ],
+        [
+         18.72,
+         -33.7
+        ],
+        [
+         18.72,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:028",
+    "properties": {
+     "ward_code": "028",
+     "name": "Ward 28",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.64
+        ],
+        [
+         18.84,
+         -33.64
+        ],
+        [
+         18.84,
+         -33.7
+        ],
+        [
+         18.78,
+         -33.7
+        ],
+        [
+         18.78,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:029",
+    "properties": {
+     "ward_code": "029",
+     "name": "Ward 29",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.64
+        ],
+        [
+         18.9,
+         -33.64
+        ],
+        [
+         18.9,
+         -33.7
+        ],
+        [
+         18.84,
+         -33.7
+        ],
+        [
+         18.84,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:030",
+    "properties": {
+     "ward_code": "030",
+     "name": "Ward 30",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.64
+        ],
+        [
+         18.96,
+         -33.64
+        ],
+        [
+         18.96,
+         -33.7
+        ],
+        [
+         18.9,
+         -33.7
+        ],
+        [
+         18.9,
+         -33.64
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:031",
+    "properties": {
+     "ward_code": "031",
+     "name": "Ward 31",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.7
+        ],
+        [
+         18.42,
+         -33.7
+        ],
+        [
+         18.42,
+         -33.76
+        ],
+        [
+         18.36,
+         -33.76
+        ],
+        [
+         18.36,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:032",
+    "properties": {
+     "ward_code": "032",
+     "name": "Ward 32",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.7
+        ],
+        [
+         18.48,
+         -33.7
+        ],
+        [
+         18.48,
+         -33.76
+        ],
+        [
+         18.42,
+         -33.76
+        ],
+        [
+         18.42,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:033",
+    "properties": {
+     "ward_code": "033",
+     "name": "Ward 33",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.7
+        ],
+        [
+         18.54,
+         -33.7
+        ],
+        [
+         18.54,
+         -33.76
+        ],
+        [
+         18.48,
+         -33.76
+        ],
+        [
+         18.48,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:034",
+    "properties": {
+     "ward_code": "034",
+     "name": "Ward 34",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.7
+        ],
+        [
+         18.6,
+         -33.7
+        ],
+        [
+         18.6,
+         -33.76
+        ],
+        [
+         18.54,
+         -33.76
+        ],
+        [
+         18.54,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:035",
+    "properties": {
+     "ward_code": "035",
+     "name": "Ward 35",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.7
+        ],
+        [
+         18.66,
+         -33.7
+        ],
+        [
+         18.66,
+         -33.76
+        ],
+        [
+         18.6,
+         -33.76
+        ],
+        [
+         18.6,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:036",
+    "properties": {
+     "ward_code": "036",
+     "name": "Ward 36",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.7
+        ],
+        [
+         18.72,
+         -33.7
+        ],
+        [
+         18.72,
+         -33.76
+        ],
+        [
+         18.66,
+         -33.76
+        ],
+        [
+         18.66,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:037",
+    "properties": {
+     "ward_code": "037",
+     "name": "Ward 37",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.7
+        ],
+        [
+         18.78,
+         -33.7
+        ],
+        [
+         18.78,
+         -33.76
+        ],
+        [
+         18.72,
+         -33.76
+        ],
+        [
+         18.72,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:038",
+    "properties": {
+     "ward_code": "038",
+     "name": "Ward 38",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.7
+        ],
+        [
+         18.84,
+         -33.7
+        ],
+        [
+         18.84,
+         -33.76
+        ],
+        [
+         18.78,
+         -33.76
+        ],
+        [
+         18.78,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:039",
+    "properties": {
+     "ward_code": "039",
+     "name": "Ward 39",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.7
+        ],
+        [
+         18.9,
+         -33.7
+        ],
+        [
+         18.9,
+         -33.76
+        ],
+        [
+         18.84,
+         -33.76
+        ],
+        [
+         18.84,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:040",
+    "properties": {
+     "ward_code": "040",
+     "name": "Ward 40",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.7
+        ],
+        [
+         18.96,
+         -33.7
+        ],
+        [
+         18.96,
+         -33.76
+        ],
+        [
+         18.9,
+         -33.76
+        ],
+        [
+         18.9,
+         -33.7
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:041",
+    "properties": {
+     "ward_code": "041",
+     "name": "Ward 41",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.76
+        ],
+        [
+         18.42,
+         -33.76
+        ],
+        [
+         18.42,
+         -33.82
+        ],
+        [
+         18.36,
+         -33.82
+        ],
+        [
+         18.36,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:042",
+    "properties": {
+     "ward_code": "042",
+     "name": "Ward 42",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.76
+        ],
+        [
+         18.48,
+         -33.76
+        ],
+        [
+         18.48,
+         -33.82
+        ],
+        [
+         18.42,
+         -33.82
+        ],
+        [
+         18.42,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:043",
+    "properties": {
+     "ward_code": "043",
+     "name": "Ward 43",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.76
+        ],
+        [
+         18.54,
+         -33.76
+        ],
+        [
+         18.54,
+         -33.82
+        ],
+        [
+         18.48,
+         -33.82
+        ],
+        [
+         18.48,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:044",
+    "properties": {
+     "ward_code": "044",
+     "name": "Ward 44",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.76
+        ],
+        [
+         18.6,
+         -33.76
+        ],
+        [
+         18.6,
+         -33.82
+        ],
+        [
+         18.54,
+         -33.82
+        ],
+        [
+         18.54,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:045",
+    "properties": {
+     "ward_code": "045",
+     "name": "Ward 45",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.76
+        ],
+        [
+         18.66,
+         -33.76
+        ],
+        [
+         18.66,
+         -33.82
+        ],
+        [
+         18.6,
+         -33.82
+        ],
+        [
+         18.6,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:046",
+    "properties": {
+     "ward_code": "046",
+     "name": "Ward 46",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.76
+        ],
+        [
+         18.72,
+         -33.76
+        ],
+        [
+         18.72,
+         -33.82
+        ],
+        [
+         18.66,
+         -33.82
+        ],
+        [
+         18.66,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:047",
+    "properties": {
+     "ward_code": "047",
+     "name": "Ward 47",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.76
+        ],
+        [
+         18.78,
+         -33.76
+        ],
+        [
+         18.78,
+         -33.82
+        ],
+        [
+         18.72,
+         -33.82
+        ],
+        [
+         18.72,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:048",
+    "properties": {
+     "ward_code": "048",
+     "name": "Ward 48",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.76
+        ],
+        [
+         18.84,
+         -33.76
+        ],
+        [
+         18.84,
+         -33.82
+        ],
+        [
+         18.78,
+         -33.82
+        ],
+        [
+         18.78,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:049",
+    "properties": {
+     "ward_code": "049",
+     "name": "Ward 49",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.76
+        ],
+        [
+         18.9,
+         -33.76
+        ],
+        [
+         18.9,
+         -33.82
+        ],
+        [
+         18.84,
+         -33.82
+        ],
+        [
+         18.84,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:050",
+    "properties": {
+     "ward_code": "050",
+     "name": "Ward 50",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.76
+        ],
+        [
+         18.96,
+         -33.76
+        ],
+        [
+         18.96,
+         -33.82
+        ],
+        [
+         18.9,
+         -33.82
+        ],
+        [
+         18.9,
+         -33.76
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:051",
+    "properties": {
+     "ward_code": "051",
+     "name": "Ward 51",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.82
+        ],
+        [
+         18.42,
+         -33.82
+        ],
+        [
+         18.42,
+         -33.88
+        ],
+        [
+         18.36,
+         -33.88
+        ],
+        [
+         18.36,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:052",
+    "properties": {
+     "ward_code": "052",
+     "name": "Ward 52",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.82
+        ],
+        [
+         18.48,
+         -33.82
+        ],
+        [
+         18.48,
+         -33.88
+        ],
+        [
+         18.42,
+         -33.88
+        ],
+        [
+         18.42,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:053",
+    "properties": {
+     "ward_code": "053",
+     "name": "Ward 53",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.82
+        ],
+        [
+         18.54,
+         -33.82
+        ],
+        [
+         18.54,
+         -33.88
+        ],
+        [
+         18.48,
+         -33.88
+        ],
+        [
+         18.48,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:054",
+    "properties": {
+     "ward_code": "054",
+     "name": "Ward 54",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.82
+        ],
+        [
+         18.6,
+         -33.82
+        ],
+        [
+         18.6,
+         -33.88
+        ],
+        [
+         18.54,
+         -33.88
+        ],
+        [
+         18.54,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:055",
+    "properties": {
+     "ward_code": "055",
+     "name": "Ward 55",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.82
+        ],
+        [
+         18.66,
+         -33.82
+        ],
+        [
+         18.66,
+         -33.88
+        ],
+        [
+         18.6,
+         -33.88
+        ],
+        [
+         18.6,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:056",
+    "properties": {
+     "ward_code": "056",
+     "name": "Ward 56",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.82
+        ],
+        [
+         18.72,
+         -33.82
+        ],
+        [
+         18.72,
+         -33.88
+        ],
+        [
+         18.66,
+         -33.88
+        ],
+        [
+         18.66,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:057",
+    "properties": {
+     "ward_code": "057",
+     "name": "Ward 57",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.82
+        ],
+        [
+         18.78,
+         -33.82
+        ],
+        [
+         18.78,
+         -33.88
+        ],
+        [
+         18.72,
+         -33.88
+        ],
+        [
+         18.72,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:058",
+    "properties": {
+     "ward_code": "058",
+     "name": "Ward 58",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.82
+        ],
+        [
+         18.84,
+         -33.82
+        ],
+        [
+         18.84,
+         -33.88
+        ],
+        [
+         18.78,
+         -33.88
+        ],
+        [
+         18.78,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:059",
+    "properties": {
+     "ward_code": "059",
+     "name": "Ward 59",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.82
+        ],
+        [
+         18.9,
+         -33.82
+        ],
+        [
+         18.9,
+         -33.88
+        ],
+        [
+         18.84,
+         -33.88
+        ],
+        [
+         18.84,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:060",
+    "properties": {
+     "ward_code": "060",
+     "name": "Ward 60",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.82
+        ],
+        [
+         18.96,
+         -33.82
+        ],
+        [
+         18.96,
+         -33.88
+        ],
+        [
+         18.9,
+         -33.88
+        ],
+        [
+         18.9,
+         -33.82
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:061",
+    "properties": {
+     "ward_code": "061",
+     "name": "Ward 61",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.88
+        ],
+        [
+         18.42,
+         -33.88
+        ],
+        [
+         18.42,
+         -33.94
+        ],
+        [
+         18.36,
+         -33.94
+        ],
+        [
+         18.36,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:062",
+    "properties": {
+     "ward_code": "062",
+     "name": "Ward 62",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.88
+        ],
+        [
+         18.48,
+         -33.88
+        ],
+        [
+         18.48,
+         -33.94
+        ],
+        [
+         18.42,
+         -33.94
+        ],
+        [
+         18.42,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:063",
+    "properties": {
+     "ward_code": "063",
+     "name": "Ward 63",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.88
+        ],
+        [
+         18.54,
+         -33.88
+        ],
+        [
+         18.54,
+         -33.94
+        ],
+        [
+         18.48,
+         -33.94
+        ],
+        [
+         18.48,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:064",
+    "properties": {
+     "ward_code": "064",
+     "name": "Ward 64",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.88
+        ],
+        [
+         18.6,
+         -33.88
+        ],
+        [
+         18.6,
+         -33.94
+        ],
+        [
+         18.54,
+         -33.94
+        ],
+        [
+         18.54,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:065",
+    "properties": {
+     "ward_code": "065",
+     "name": "Ward 65",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.88
+        ],
+        [
+         18.66,
+         -33.88
+        ],
+        [
+         18.66,
+         -33.94
+        ],
+        [
+         18.6,
+         -33.94
+        ],
+        [
+         18.6,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:066",
+    "properties": {
+     "ward_code": "066",
+     "name": "Ward 66",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.88
+        ],
+        [
+         18.72,
+         -33.88
+        ],
+        [
+         18.72,
+         -33.94
+        ],
+        [
+         18.66,
+         -33.94
+        ],
+        [
+         18.66,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:067",
+    "properties": {
+     "ward_code": "067",
+     "name": "Ward 67",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.88
+        ],
+        [
+         18.78,
+         -33.88
+        ],
+        [
+         18.78,
+         -33.94
+        ],
+        [
+         18.72,
+         -33.94
+        ],
+        [
+         18.72,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:068",
+    "properties": {
+     "ward_code": "068",
+     "name": "Ward 68",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.88
+        ],
+        [
+         18.84,
+         -33.88
+        ],
+        [
+         18.84,
+         -33.94
+        ],
+        [
+         18.78,
+         -33.94
+        ],
+        [
+         18.78,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:069",
+    "properties": {
+     "ward_code": "069",
+     "name": "Ward 69",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.88
+        ],
+        [
+         18.9,
+         -33.88
+        ],
+        [
+         18.9,
+         -33.94
+        ],
+        [
+         18.84,
+         -33.94
+        ],
+        [
+         18.84,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:070",
+    "properties": {
+     "ward_code": "070",
+     "name": "Ward 70",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.88
+        ],
+        [
+         18.96,
+         -33.88
+        ],
+        [
+         18.96,
+         -33.94
+        ],
+        [
+         18.9,
+         -33.94
+        ],
+        [
+         18.9,
+         -33.88
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:071",
+    "properties": {
+     "ward_code": "071",
+     "name": "Ward 71",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -33.94
+        ],
+        [
+         18.42,
+         -33.94
+        ],
+        [
+         18.42,
+         -34.0
+        ],
+        [
+         18.36,
+         -34.0
+        ],
+        [
+         18.36,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:072",
+    "properties": {
+     "ward_code": "072",
+     "name": "Ward 72",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -33.94
+        ],
+        [
+         18.48,
+         -33.94
+        ],
+        [
+         18.48,
+         -34.0
+        ],
+        [
+         18.42,
+         -34.0
+        ],
+        [
+         18.42,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:073",
+    "properties": {
+     "ward_code": "073",
+     "name": "Ward 73",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -33.94
+        ],
+        [
+         18.54,
+         -33.94
+        ],
+        [
+         18.54,
+         -34.0
+        ],
+        [
+         18.48,
+         -34.0
+        ],
+        [
+         18.48,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:074",
+    "properties": {
+     "ward_code": "074",
+     "name": "Ward 74",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -33.94
+        ],
+        [
+         18.6,
+         -33.94
+        ],
+        [
+         18.6,
+         -34.0
+        ],
+        [
+         18.54,
+         -34.0
+        ],
+        [
+         18.54,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:075",
+    "properties": {
+     "ward_code": "075",
+     "name": "Ward 75",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -33.94
+        ],
+        [
+         18.66,
+         -33.94
+        ],
+        [
+         18.66,
+         -34.0
+        ],
+        [
+         18.6,
+         -34.0
+        ],
+        [
+         18.6,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:076",
+    "properties": {
+     "ward_code": "076",
+     "name": "Ward 76",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -33.94
+        ],
+        [
+         18.72,
+         -33.94
+        ],
+        [
+         18.72,
+         -34.0
+        ],
+        [
+         18.66,
+         -34.0
+        ],
+        [
+         18.66,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:077",
+    "properties": {
+     "ward_code": "077",
+     "name": "Ward 77",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -33.94
+        ],
+        [
+         18.78,
+         -33.94
+        ],
+        [
+         18.78,
+         -34.0
+        ],
+        [
+         18.72,
+         -34.0
+        ],
+        [
+         18.72,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:078",
+    "properties": {
+     "ward_code": "078",
+     "name": "Ward 78",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -33.94
+        ],
+        [
+         18.84,
+         -33.94
+        ],
+        [
+         18.84,
+         -34.0
+        ],
+        [
+         18.78,
+         -34.0
+        ],
+        [
+         18.78,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:079",
+    "properties": {
+     "ward_code": "079",
+     "name": "Ward 79",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -33.94
+        ],
+        [
+         18.9,
+         -33.94
+        ],
+        [
+         18.9,
+         -34.0
+        ],
+        [
+         18.84,
+         -34.0
+        ],
+        [
+         18.84,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:080",
+    "properties": {
+     "ward_code": "080",
+     "name": "Ward 80",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -33.94
+        ],
+        [
+         18.96,
+         -33.94
+        ],
+        [
+         18.96,
+         -34.0
+        ],
+        [
+         18.9,
+         -34.0
+        ],
+        [
+         18.9,
+         -33.94
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:081",
+    "properties": {
+     "ward_code": "081",
+     "name": "Ward 81",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -34.0
+        ],
+        [
+         18.42,
+         -34.0
+        ],
+        [
+         18.42,
+         -34.06
+        ],
+        [
+         18.36,
+         -34.06
+        ],
+        [
+         18.36,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:082",
+    "properties": {
+     "ward_code": "082",
+     "name": "Ward 82",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -34.0
+        ],
+        [
+         18.48,
+         -34.0
+        ],
+        [
+         18.48,
+         -34.06
+        ],
+        [
+         18.42,
+         -34.06
+        ],
+        [
+         18.42,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:083",
+    "properties": {
+     "ward_code": "083",
+     "name": "Ward 83",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -34.0
+        ],
+        [
+         18.54,
+         -34.0
+        ],
+        [
+         18.54,
+         -34.06
+        ],
+        [
+         18.48,
+         -34.06
+        ],
+        [
+         18.48,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:084",
+    "properties": {
+     "ward_code": "084",
+     "name": "Ward 84",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -34.0
+        ],
+        [
+         18.6,
+         -34.0
+        ],
+        [
+         18.6,
+         -34.06
+        ],
+        [
+         18.54,
+         -34.06
+        ],
+        [
+         18.54,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:085",
+    "properties": {
+     "ward_code": "085",
+     "name": "Ward 85",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -34.0
+        ],
+        [
+         18.66,
+         -34.0
+        ],
+        [
+         18.66,
+         -34.06
+        ],
+        [
+         18.6,
+         -34.06
+        ],
+        [
+         18.6,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:086",
+    "properties": {
+     "ward_code": "086",
+     "name": "Ward 86",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -34.0
+        ],
+        [
+         18.72,
+         -34.0
+        ],
+        [
+         18.72,
+         -34.06
+        ],
+        [
+         18.66,
+         -34.06
+        ],
+        [
+         18.66,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:087",
+    "properties": {
+     "ward_code": "087",
+     "name": "Ward 87",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -34.0
+        ],
+        [
+         18.78,
+         -34.0
+        ],
+        [
+         18.78,
+         -34.06
+        ],
+        [
+         18.72,
+         -34.06
+        ],
+        [
+         18.72,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:088",
+    "properties": {
+     "ward_code": "088",
+     "name": "Ward 88",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -34.0
+        ],
+        [
+         18.84,
+         -34.0
+        ],
+        [
+         18.84,
+         -34.06
+        ],
+        [
+         18.78,
+         -34.06
+        ],
+        [
+         18.78,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:089",
+    "properties": {
+     "ward_code": "089",
+     "name": "Ward 89",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -34.0
+        ],
+        [
+         18.9,
+         -34.0
+        ],
+        [
+         18.9,
+         -34.06
+        ],
+        [
+         18.84,
+         -34.06
+        ],
+        [
+         18.84,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:090",
+    "properties": {
+     "ward_code": "090",
+     "name": "Ward 90",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -34.0
+        ],
+        [
+         18.96,
+         -34.0
+        ],
+        [
+         18.96,
+         -34.06
+        ],
+        [
+         18.9,
+         -34.06
+        ],
+        [
+         18.9,
+         -34.0
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:091",
+    "properties": {
+     "ward_code": "091",
+     "name": "Ward 91",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -34.06
+        ],
+        [
+         18.42,
+         -34.06
+        ],
+        [
+         18.42,
+         -34.12
+        ],
+        [
+         18.36,
+         -34.12
+        ],
+        [
+         18.36,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:092",
+    "properties": {
+     "ward_code": "092",
+     "name": "Ward 92",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -34.06
+        ],
+        [
+         18.48,
+         -34.06
+        ],
+        [
+         18.48,
+         -34.12
+        ],
+        [
+         18.42,
+         -34.12
+        ],
+        [
+         18.42,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:093",
+    "properties": {
+     "ward_code": "093",
+     "name": "Ward 93",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -34.06
+        ],
+        [
+         18.54,
+         -34.06
+        ],
+        [
+         18.54,
+         -34.12
+        ],
+        [
+         18.48,
+         -34.12
+        ],
+        [
+         18.48,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:094",
+    "properties": {
+     "ward_code": "094",
+     "name": "Ward 94",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -34.06
+        ],
+        [
+         18.6,
+         -34.06
+        ],
+        [
+         18.6,
+         -34.12
+        ],
+        [
+         18.54,
+         -34.12
+        ],
+        [
+         18.54,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:095",
+    "properties": {
+     "ward_code": "095",
+     "name": "Ward 95",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -34.06
+        ],
+        [
+         18.66,
+         -34.06
+        ],
+        [
+         18.66,
+         -34.12
+        ],
+        [
+         18.6,
+         -34.12
+        ],
+        [
+         18.6,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:096",
+    "properties": {
+     "ward_code": "096",
+     "name": "Ward 96",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -34.06
+        ],
+        [
+         18.72,
+         -34.06
+        ],
+        [
+         18.72,
+         -34.12
+        ],
+        [
+         18.66,
+         -34.12
+        ],
+        [
+         18.66,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:097",
+    "properties": {
+     "ward_code": "097",
+     "name": "Ward 97",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -34.06
+        ],
+        [
+         18.78,
+         -34.06
+        ],
+        [
+         18.78,
+         -34.12
+        ],
+        [
+         18.72,
+         -34.12
+        ],
+        [
+         18.72,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:098",
+    "properties": {
+     "ward_code": "098",
+     "name": "Ward 98",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -34.06
+        ],
+        [
+         18.84,
+         -34.06
+        ],
+        [
+         18.84,
+         -34.12
+        ],
+        [
+         18.78,
+         -34.12
+        ],
+        [
+         18.78,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:099",
+    "properties": {
+     "ward_code": "099",
+     "name": "Ward 99",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -34.06
+        ],
+        [
+         18.9,
+         -34.06
+        ],
+        [
+         18.9,
+         -34.12
+        ],
+        [
+         18.84,
+         -34.12
+        ],
+        [
+         18.84,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:100",
+    "properties": {
+     "ward_code": "100",
+     "name": "Ward 100",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -34.06
+        ],
+        [
+         18.96,
+         -34.06
+        ],
+        [
+         18.96,
+         -34.12
+        ],
+        [
+         18.9,
+         -34.12
+        ],
+        [
+         18.9,
+         -34.06
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:101",
+    "properties": {
+     "ward_code": "101",
+     "name": "Ward 101",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -34.12
+        ],
+        [
+         18.42,
+         -34.12
+        ],
+        [
+         18.42,
+         -34.18
+        ],
+        [
+         18.36,
+         -34.18
+        ],
+        [
+         18.36,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:102",
+    "properties": {
+     "ward_code": "102",
+     "name": "Ward 102",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -34.12
+        ],
+        [
+         18.48,
+         -34.12
+        ],
+        [
+         18.48,
+         -34.18
+        ],
+        [
+         18.42,
+         -34.18
+        ],
+        [
+         18.42,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:103",
+    "properties": {
+     "ward_code": "103",
+     "name": "Ward 103",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -34.12
+        ],
+        [
+         18.54,
+         -34.12
+        ],
+        [
+         18.54,
+         -34.18
+        ],
+        [
+         18.48,
+         -34.18
+        ],
+        [
+         18.48,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:104",
+    "properties": {
+     "ward_code": "104",
+     "name": "Ward 104",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -34.12
+        ],
+        [
+         18.6,
+         -34.12
+        ],
+        [
+         18.6,
+         -34.18
+        ],
+        [
+         18.54,
+         -34.18
+        ],
+        [
+         18.54,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:105",
+    "properties": {
+     "ward_code": "105",
+     "name": "Ward 105",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -34.12
+        ],
+        [
+         18.66,
+         -34.12
+        ],
+        [
+         18.66,
+         -34.18
+        ],
+        [
+         18.6,
+         -34.18
+        ],
+        [
+         18.6,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:106",
+    "properties": {
+     "ward_code": "106",
+     "name": "Ward 106",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -34.12
+        ],
+        [
+         18.72,
+         -34.12
+        ],
+        [
+         18.72,
+         -34.18
+        ],
+        [
+         18.66,
+         -34.18
+        ],
+        [
+         18.66,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:107",
+    "properties": {
+     "ward_code": "107",
+     "name": "Ward 107",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -34.12
+        ],
+        [
+         18.78,
+         -34.12
+        ],
+        [
+         18.78,
+         -34.18
+        ],
+        [
+         18.72,
+         -34.18
+        ],
+        [
+         18.72,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:108",
+    "properties": {
+     "ward_code": "108",
+     "name": "Ward 108",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -34.12
+        ],
+        [
+         18.84,
+         -34.12
+        ],
+        [
+         18.84,
+         -34.18
+        ],
+        [
+         18.78,
+         -34.18
+        ],
+        [
+         18.78,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:109",
+    "properties": {
+     "ward_code": "109",
+     "name": "Ward 109",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.84,
+         -34.12
+        ],
+        [
+         18.9,
+         -34.12
+        ],
+        [
+         18.9,
+         -34.18
+        ],
+        [
+         18.84,
+         -34.18
+        ],
+        [
+         18.84,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:110",
+    "properties": {
+     "ward_code": "110",
+     "name": "Ward 110",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.9,
+         -34.12
+        ],
+        [
+         18.96,
+         -34.12
+        ],
+        [
+         18.96,
+         -34.18
+        ],
+        [
+         18.9,
+         -34.18
+        ],
+        [
+         18.9,
+         -34.12
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:111",
+    "properties": {
+     "ward_code": "111",
+     "name": "Ward 111",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.36,
+         -34.18
+        ],
+        [
+         18.42,
+         -34.18
+        ],
+        [
+         18.42,
+         -34.24
+        ],
+        [
+         18.36,
+         -34.24
+        ],
+        [
+         18.36,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:112",
+    "properties": {
+     "ward_code": "112",
+     "name": "Ward 112",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.42,
+         -34.18
+        ],
+        [
+         18.48,
+         -34.18
+        ],
+        [
+         18.48,
+         -34.24
+        ],
+        [
+         18.42,
+         -34.24
+        ],
+        [
+         18.42,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:113",
+    "properties": {
+     "ward_code": "113",
+     "name": "Ward 113",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.48,
+         -34.18
+        ],
+        [
+         18.54,
+         -34.18
+        ],
+        [
+         18.54,
+         -34.24
+        ],
+        [
+         18.48,
+         -34.24
+        ],
+        [
+         18.48,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:114",
+    "properties": {
+     "ward_code": "114",
+     "name": "Ward 114",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.54,
+         -34.18
+        ],
+        [
+         18.6,
+         -34.18
+        ],
+        [
+         18.6,
+         -34.24
+        ],
+        [
+         18.54,
+         -34.24
+        ],
+        [
+         18.54,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:115",
+    "properties": {
+     "ward_code": "115",
+     "name": "Ward 115",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.6,
+         -34.18
+        ],
+        [
+         18.66,
+         -34.18
+        ],
+        [
+         18.66,
+         -34.24
+        ],
+        [
+         18.6,
+         -34.24
+        ],
+        [
+         18.6,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:116",
+    "properties": {
+     "ward_code": "116",
+     "name": "Ward 116",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.66,
+         -34.18
+        ],
+        [
+         18.72,
+         -34.18
+        ],
+        [
+         18.72,
+         -34.24
+        ],
+        [
+         18.66,
+         -34.24
+        ],
+        [
+         18.66,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:117",
+    "properties": {
+     "ward_code": "117",
+     "name": "Ward 117",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.72,
+         -34.18
+        ],
+        [
+         18.78,
+         -34.18
+        ],
+        [
+         18.78,
+         -34.24
+        ],
+        [
+         18.72,
+         -34.24
+        ],
+        [
+         18.72,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "cct:ward:2026:118",
+    "properties": {
+     "ward_code": "118",
+     "name": "Ward 118",
+     "boundary_vintage": 2026
+    },
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         18.78,
+         -34.18
+        ],
+        [
+         18.84,
+         -34.18
+        ],
+        [
+         18.84,
+         -34.24
+        ],
+        [
+         18.78,
+         -34.24
+        ],
+        [
+         18.78,
+         -34.18
+        ]
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -93,6 +93,32 @@ svg {
   color: var(--ink-quiet);
 }
 
+table {
+  border-collapse: collapse;
+  font: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom-color: var(--ink);
+  font: var(--small-strong);
+}
+
+/* A wide table scrolls inside its own box, so that the page never does. */
+.scroll {
+  max-height: 480px;
+  margin-top: 12px;
+  overflow: auto;
+}
+
 /* Read out by a screen reader, not drawn. */
 .aside-text {
   position: absolute;

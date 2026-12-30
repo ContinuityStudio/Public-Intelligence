@@ -34,7 +34,60 @@ export const en = {
     ],
   },
 
-  chart: { method: 'Method', download: 'Download' },
+  chart: { method: 'Method', download: 'Download', table: 'Show as a table' },
+
+  /** Ways to say a number. A hidden or missing number uses the reason that the data gives. */
+  value: {
+    times: (ratio: string) => `${ratio}x expected`,
+    within: 'within the expected range',
+    above: 'above the expected range',
+    below: 'below the expected range',
+    provisional: 'provisional',
+    hidden: 'Hidden',
+    missing: 'No figure',
+  },
+
+  map: {
+    legend: 'Reports against expected level',
+    fewer: 'Fewer',
+    expected: 'Expected range',
+    more: 'More',
+    half: '0.5x',
+    half_more: '1.5x',
+    hidden: 'Hidden: a small count',
+    missing: 'No fair baseline',
+    provisional: 'Provisional, not judged yet',
+    choose: 'Choose a ward',
+    none: 'None',
+    hint: 'Select a ward to see its figure.',
+    open: 'Open the answer',
+    notPublished: 'There are no published figures for this map yet. The wards are shown without values.',
+    caption: (what: string, when: string) => `${what}, ${when}, by ward`,
+    scale: '20 km',
+    zero: '0',
+    ward: 'Ward',
+    reports: 'Reports',
+    expectedNumber: 'Expected',
+    ratio: 'Times expected',
+    reading: 'Reading',
+    boundaries: (publisher: string) => `Ward boundaries: ${publisher}`,
+    sea: { atlantic: 'Atlantic', ocean: 'Ocean', bay: 'False Bay' },
+    places: {
+      atlantis: 'Atlantis',
+      city: 'City centre',
+      bellville: 'Bellville',
+      simonsTown: 'Simon’s Town',
+      somersetWest: 'Somerset West',
+    },
+  },
+
+  ward: {
+    title: (name: string) => `Water in ${name}`,
+    lead: 'Reports about water faults, month by month.',
+    month: 'Month',
+    notPublished: 'We have not published figures for this ward yet.',
+    why: 'Figures appear here after the method and the sources have been reviewed.',
+  },
 
   home: {
     title: 'What do public records say about your area?',

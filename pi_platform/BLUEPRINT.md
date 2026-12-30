@@ -161,7 +161,7 @@ transform/
 | [PLT-31](https://github.com/ContinuityStudio/Public-Intelligence/issues/103) | Coverage and topic-request API | `python` | M | PLT-25 | Done |
 | [PLT-32](https://github.com/ContinuityStudio/Public-Intelligence/issues/106) | Timeline events: public projects and news near a finding | `python`, `data-research` | L | SEED-01, AI-05 | Later |
 | [PLT-33](https://github.com/ContinuityStudio/Public-Intelligence/issues/107) | Follow a question, and draft a request for a missing record | `python`, `legal-review` | L | PLT-31, INF-19 | Later |
-| [PLT-34](https://github.com/ContinuityStudio/Public-Intelligence/issues/108) | Ward map component | `frontend`, `geo` | M | PLT-26, PLT-27 | Open |
+| [PLT-34](https://github.com/ContinuityStudio/Public-Intelligence/issues/108) | Ward map component | `frontend`, `geo` | M | PLT-26, PLT-27 | Done |
 | [PLT-35](https://github.com/ContinuityStudio/Public-Intelligence/issues/109) | Home page and search field | `frontend` | M | PLT-26, PLT-25, PLT-34 | Open |
 | [PLT-36](https://github.com/ContinuityStudio/Public-Intelligence/issues/110) | Result page: frame, headline finding and reading view | `frontend` | L | PLT-26, PLT-25 | Open |
 | [PLT-37](https://github.com/ContinuityStudio/Public-Intelligence/issues/113) | Explore: map, measures and time slider | `frontend`, `geo` | L | PLT-34, PLT-25 | Open |

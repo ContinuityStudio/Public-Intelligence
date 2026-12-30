@@ -10,6 +10,7 @@ import json
 import re
 import uuid
 from datetime import UTC, date, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -37,20 +38,36 @@ class NotFound(LookupError):
     pass
 
 
-class Store:
-    def __init__(self, con: duckdb.DuckDBPyConnection, preview: bool = False):
-        self.con = con
+@lru_cache(maxsize=16)
+def _parsed(path: str, changed: int) -> dict[str, Any]:
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+
+
+def question(pack: str = "infrastructure") -> dict[str, Any]:
+    """The question file of a topic pack. Read again only when it changes. Do not modify the result."""
+    path = domains_dir() / pack / "question.yaml"
+    return _parsed(str(path), path.stat().st_mtime_ns)
+
+
+class Rules:
+    """What may be served, from the registry, the contracts and the gates. The server reads it once."""
+
+    def __init__(self, preview: bool = False):
         self.preview = preview
         self.registry = load_registry()
         self.contracts: dict[str, tuple[str, ContractSpec]] = {}
         for key, spec in load_contracts(domains_dir()).items():
             if spec.status != "draft" or preview:
                 self.contracts[f"{spec.name}.v{spec.version}"] = (key.split("/", 1)[0], spec)
-        self.packs = {
-            p.parent.name: yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-            for p in sorted(domains_dir().glob("*/question.yaml"))
-            if preview or check_file(p).all_pass
-        }
+        self.packs = {p.parent.name: question(p.parent.name) for p in sorted(domains_dir().glob("*/question.yaml"))
+                      if preview or check_file(p).all_pass}
+
+
+class Store:
+    def __init__(self, con: duckdb.DuckDBPyConnection, preview: bool = False, rules: Rules | None = None):
+        rules = rules or Rules(preview)
+        self.con, self.preview = con, rules.preview
+        self.registry, self.contracts, self.packs = rules.registry, rules.contracts, rules.packs
 
     # --- shared parts -----------------------------------------------------------------------------
 
@@ -124,7 +141,6 @@ class Store:
             f"select {', '.join(columns)} from {spec.table} where {clause} order by all limit ? offset ?",
             [*params, limit, offset],
         )
-        question = yaml.safe_load((domains_dir() / pack / "question.yaml").read_text(encoding="utf-8"))
         return m.IndicatorResponse(
             contract=contract, status=spec.status, nature=spec.nature, licence=spec.licence,
             columns={c.name: c.description for c in spec.columns},
@@ -134,7 +150,7 @@ class Store:
             coverage=m.Coverage(place_id=place_id, boundary_vintage=spec.boundary_vintage,
                                 note="Months are given by their first day. No row means no reports."),
             definitions=[spec.definition.strip()],
-            limitations=question["caveats_shown_with_every_view"],
+            limitations=question(pack)["caveats_shown_with_every_view"],
             confidence=min(confidence, key=CONFIDENCE.index),
         )
 
@@ -170,7 +186,7 @@ class Store:
         return found[0]
 
     def _claim(self, c: dict[str, Any]) -> m.ClaimOut:
-        question = self.packs[c["domain"]]
+        pack = self.packs[c["domain"]]
         contracts = {s.table: s for p, s in self.contracts.values() if p == c["domain"]}
         definitions = [contracts[t].definition.strip() for t in
                        sorted({e["mart_table"] for e in c["evidence"]} & set(contracts))]
@@ -183,8 +199,8 @@ class Store:
             sources=self.sources({s for e in c["evidence"] for s in e["source_ids"]}),
             dates=m.Dates(**c["period"], fetched=self._fetched([p for e in c["evidence"] for p in e["raw_paths"]])),
             coverage=m.Coverage(place_id=(c["geography"] or {}).get("place_id"), boundary_vintage="2026",
-                                note=f"One area and one period. Part of: {question['question'].strip()}"),
-            definitions=definitions or [x["definition"].strip() for x in question["measures"]],
+                                note=f"One area and one period. Part of: {pack['question'].strip()}"),
+            definitions=definitions or [x["definition"].strip() for x in pack["measures"]],
             limitations=c["limitations"], confidence=c["confidence"],
         )
 

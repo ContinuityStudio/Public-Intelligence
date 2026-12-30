@@ -3,15 +3,11 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Any
 
-import yaml
-
-from pi_platform.config import domains_dir
 from serving.api import models as m
 from serving.api import screens as s
 from serving.api.proof import METHOD_URL
-from serving.api.store import CONFIDENCE, NotFound, Store
+from serving.api.store import CONFIDENCE, NotFound, Store, question
 
 PACK = "infrastructure"  # the only topic pack with monthly counts so far
 REPORTS, EXPECTED, SIGNALS = "water_fault_reports.v1", "water_fault_expected.v1", "water_fault_signals.v1"
@@ -24,14 +20,8 @@ NOT_PUBLISHED = "The expected range is not published yet."
 MONTHS = 24
 
 
-def question(pack: str = PACK) -> dict[str, Any]:
-    return yaml.safe_load((domains_dir() / pack / "question.yaml").read_text(encoding="utf-8"))
-
-
 def month_points(store: Store, ward: str, months: int = MONTHS) -> dict[str, list[s.MonthPoint]]:
     """The latest months of every measure group. A month without a row had no reports, so it is a real 0."""
-    if REPORTS not in store.contracts:
-        raise NotFound("no monthly counts are published yet")
     dates = store.con.execute(
         """select month, bool_or(is_provisional) from pub.water_fault_reports group by month
            order by month desc limit ?""", [months]).fetchall()[::-1]
@@ -68,6 +58,8 @@ def series(store: Store, place_id: str) -> s.SeriesResponse:
     kind, unit = store.unit(place_id)
     if kind != "ward":
         raise NotFound("monthly figures are per ward; choose one of the wards of this place")
+    if REPORTS not in store.contracts:
+        raise NotFound("no monthly counts are published yet")
     spec, base = question(), store.indicator(REPORTS, place_id, limit=1)
     name = store.place(place_id)[1]
     parts = [base] + ([store.indicator(EXPECTED, place_id, limit=1)] if EXPECTED in store.contracts else [])

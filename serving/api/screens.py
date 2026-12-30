@@ -93,7 +93,9 @@ class MeasureSeries(_Out):
 
 class WardPoint(_Out):
     place: PlaceRef
-    ratio: Cell
+    reports: Cell
+    expected: float | None = Field(description="Null when there is no fair baseline.")
+    ratio: Cell = Field(description="Reports divided by the expected number.")
     low: float | None = Field(description="Low end of the 90% interval. Wide for wards with few reports.")
     high: float | None
     band: Band | None
@@ -112,6 +114,15 @@ class ComparisonResponse(Finding):
         if ids != sorted(ids):
             raise ValueError("wards must be ordered by ward number, never by value")
         return self
+
+
+class WardMap(_Out):
+    """GET /wards: GeoJSON, with the source of the boundaries."""
+
+    type: Literal["FeatureCollection"]
+    source: dict[str, str | None]
+    note: str
+    features: list[dict[str, Any]] = Field(min_length=1)
 
 
 class AreaCell(_Out):

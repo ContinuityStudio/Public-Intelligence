@@ -58,19 +58,23 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - name: Website build
+      - name: Website, built with sample data (every screen has content)
         working-directory: apps/web
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
+          PI_WEB_DATA: sample
         run: |
           npm ci --no-audit --no-fund
           npm run check
           npm run build
-      - name: Website has no sample data
-        run: uv run pi web-check apps/web/dist
-      - name: Website size, accessibility, keyboard, no JavaScript
-        working-directory: apps/web
-        run: npm test
+          npm test
+      - name: Website, built the way it goes live (released findings only)
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          uv run pi web-data
+          cd apps/web && npm run build && npm run test:pages && cd ../..
+          uv run pi web-check apps/web/dist
 
   # A release goes to production only if every gate is passed and signed.
   release-gates:
