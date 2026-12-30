@@ -1,0 +1,30 @@
+# Runs r5py itself on a small made-up town. Separate from ci.yml because it needs Java and large
+# libraries that nothing else in the project uses.
+name: travel-times
+
+on:
+  pull_request:
+    paths:
+      - pi_platform/routing/**
+      - tests/test_travel_time.py
+      - .github/workflows/travel-times.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r5py:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Travel times with r5py
+        run: uv run --locked --with r5py==1.1.7 pytest -v -rs tests/test_travel_time.py

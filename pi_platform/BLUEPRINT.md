@@ -126,7 +126,7 @@ transform/
 | [PLT-11](https://github.com/ContinuityStudio/Public-Intelligence/issues/14) | Mart column allowlist (data minimisation) | `python`, `dbt` | M | — | Done |
 | [PLT-12](https://github.com/ContinuityStudio/Public-Intelligence/issues/15) | `osm` connector (PBF extracts, tag filters) | `python`, `geo` | M | — | Done |
 | [PLT-13](https://github.com/ContinuityStudio/Public-Intelligence/issues/16) | `ckan` and `ocds` connectors | `python` | M each | — | Done |
-| [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Later |
+| [PLT-14](https://github.com/ContinuityStudio/Public-Intelligence/issues/17) | Travel-time service (r5py) | `python`, `geo` | L | PLT-02, PLT-12 | Done |
 | [PLT-15](https://github.com/ContinuityStudio/Public-Intelligence/issues/18) ⭐ | Local S3 raw zone with MinIO (docker compose) | `python` | S | — | Done |
 | [PLT-16](https://github.com/ContinuityStudio/Public-Intelligence/issues/19) ⭐ | Contributor setup check: `pi doctor` | `python` | S | — | Done |
 
@@ -291,6 +291,31 @@ transform/
 - **Not included:** no source is registered. XLSX files can be fetched but not staged.
 - **Done when:** tests on made-up responses cover paging, capped pages, changed counts, windows, a missing
   `ocid` and a changed column.
+
+### PLT-14: Travel-time service
+
+- **Goal:** travel times between places on foot, by scheduled public transport and by car, computed once and
+  shared by every topic.
+- **Run:** `uv run --with r5py==1.1.7 pi travel-times --osm area.osm.pbf --gtfs feed.zip --origins o.csv
+  --destinations d.csv --mode walk transit --depart 2026-12-01T07:00`. It needs Java 21 or newer. r5py is not a
+  project dependency, because it brings Java and large map libraries that nothing else uses.
+- **Input:** a road extract and a timetable that a person downloaded. Origins are H3 cells or points. A
+  cell counts from its centre, not from where its people live.
+- **Output:** one row for every origin, destination and mode, in the lake under `travel_time/`, with a manifest.
+  `minutes` is empty when no route was found within the limit. For transit it is the median over the departure
+  window.
+- **Once per release:** the run ID is a hash of the road file, the timetables, the points and the settings. The
+  same inputs return the stored matrix.
+- **Refused:** a timetable with no trips on the chosen day, because the result would be walking times that look
+  like transit times.
+- **Coverage:** a timetable is not reliability, and minibus taxis are not in it. Every transit row says whether
+  a scheduled stop lies within 1 km of the origin, and the manifest lists the limits. A page that shows these
+  times must show the limits too.
+- **Not included:** no road extract or timetable is registered as a source, no Cape Town matrix has been
+  computed, and no topic uses the service yet.
+- **Done when:** tests cover missing routes, reuse, expired timetables and unusable points, and a run of r5py on
+  a small made-up town gives the times that its map implies. That run has its own workflow,
+  `travel-times.yml`, which starts when the routing code changes.
 
 ### PLT-15 ⭐: Local MinIO
 
