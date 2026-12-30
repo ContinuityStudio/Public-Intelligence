@@ -1,0 +1,49 @@
+complaint_type,measure_group
+SEW: Blocked/Overflow,sewer_fault
+SEW: Broken Pipe,sewer_fault
+SEW: Collapse,sewer_fault
+SEW: Faulty Pump Station,sewer_fault
+SEW: Overflow Pump Station,sewer_fault
+Sewer: Blocked/Overflow,sewer_fault
+Sewer: Pipe Broken,sewer_fault
+Sewer Pump Station: Faulty,sewer_fault
+SINF: Blocked Manhole,informal_settlement_sanitation
+SINF: Blocked Manhole - Overflow,informal_settlement_sanitation
+SINF: Blocked Gulley,informal_settlement_sanitation
+SINF: Blocked Sewerline,informal_settlement_sanitation
+SINF: Blocked Toilet,informal_settlement_sanitation
+SINF: Faulty Sewerline,informal_settlement_sanitation
+SINF: Faulty Outlet Bend,informal_settlement_sanitation
+SINF: Faulty Pan Connector,informal_settlement_sanitation
+SINF: Faulty Cistern,informal_settlement_sanitation
+SINF: Faulty Pump,informal_settlement_sanitation
+SINF: Faulty Toilet Door,informal_settlement_sanitation
+SINF: Faulty Toilet Top Structure,informal_settlement_sanitation
+SINF: Missing Toilet Door,informal_settlement_sanitation
+SINF: Missing Toilet Pan,informal_settlement_sanitation
+SINF: Missing Toilet Container,informal_settlement_sanitation
+SINF: Missing Toilet Top Structure,informal_settlement_sanitation
+SINF: Missing Rodding Eye,informal_settlement_sanitation
+SINF: Unhygienic Toilet,informal_settlement_sanitation
+Blocked Toilet - Full Flush Tlt,informal_settlement_sanitation
+Blocked Toilet - Chemical Tlt,informal_settlement_sanitation
+Blocked Toilet - Container Tlt,informal_settlement_sanitation
+Damaged Toilet - Full Flush Toilet,informal_settlement_sanitation
+Damaged Toilet - Chemical,informal_settlement_sanitation
+Damaged Toilet - Container Toilet,informal_settlement_sanitation
+Damaged Toilet - Portable Flush Toilet,informal_settlement_sanitation
+Damaged Toilet Foundation / Anchorage,informal_settlement_sanitation
+Damaged Concrete Toilet Top Structure,informal_settlement_sanitation
+Missed Toilet Emptying Service,informal_settlement_sanitation
+Dirty Toilet - Full Flush Toilet,informal_settlement_sanitation
+Manhole Blocked,informal_settlement_sanitation
+Sewerline Blocked,informal_settlement_sanitation
+Sewerline Defective,informal_settlement_sanitation
+Sewer Spillage,informal_settlement_sanitation
+Toilet Blocked,informal_settlement_sanitation
+Toilet Door Defective,informal_settlement_sanitation
+Toilet Door Missing,informal_settlement_sanitation
+Toilet Pan Missing,informal_settlement_sanitation
+Toilet Container Missing,informal_settlement_sanitation
+Toilet Top Structure Damaged,informal_settlement_sanitation
+Toilet Unhygienic,informal_settlement_sanitation

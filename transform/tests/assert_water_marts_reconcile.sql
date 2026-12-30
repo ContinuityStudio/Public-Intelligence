@@ -5,6 +5,10 @@ totals as (
         (select count(*) from r where complaint_type in (select complaint_type from {{ ref('c3_water_measure_group') }})) as expected,
         (select sum(reports) from {{ ref('m_water_fault_reports') }}) as actual
     union all
+    select 'm_sanitation_fault_reports',
+        (select count(*) from r where complaint_type in (select complaint_type from {{ ref('c3_sanitation_measure_group') }})),
+        (select coalesce(sum(reports), 0) from {{ ref('m_sanitation_fault_reports') }})
+    union all
     select 'm_time_to_complete',
         (select count(*) from r where complaint_type in (select complaint_type from {{ ref('c3_water_measure_group') }})),
         (select sum(reports) from {{ ref('m_time_to_complete') }})

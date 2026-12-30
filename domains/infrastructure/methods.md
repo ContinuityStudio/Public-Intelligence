@@ -27,6 +27,8 @@ We leave out water meter faults, stolen meters, missing covers and office reques
 
 The full list of complaint codes is in the [question file](question.yaml).
 
+**Sanitation.** We also count reports about blocked, overflowing or broken sewers, and about shared toilets in informal settlements. They stay in a table of their own and are never added to the water reports. We leave out routine work such as emptying tanks, and plumbing inside council homes. The pages do not show these counts yet, and an expert still has to review the list of codes.
+
 ## Where we place each report
 
 We use the location of the report to find its ward. We use the 118 wards of 2026 ([profile](../../docs/research/cct-service-requests-profile.md#ward-boundaries-changed-in-2026)).

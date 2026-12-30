@@ -15,11 +15,23 @@ QUESTION = yaml.safe_load((REPO_ROOT / "domains" / "infrastructure" / "question.
 DBT_DIR = REPO_ROOT / "transform"
 
 
-def test_measure_group_seed_matches_question_yaml():
-    with (DBT_DIR / "seeds" / "c3_water_measure_group.csv").open() as fh:
+@pytest.mark.parametrize(
+    ("seed_name", "key"),
+    [
+        ("c3_water_measure_group", "measures_groups"),
+        ("c3_sanitation_measure_group", "sanitation_measures_groups"),
+    ],
+)
+def test_measure_group_seed_matches_question_yaml(seed_name, key):
+    with (DBT_DIR / "seeds" / f"{seed_name}.csv").open() as fh:
         seed = {(r["complaint_type"], r["measure_group"]) for r in csv.DictReader(fh)}
-    spec = {(code, g) for g, codes in QUESTION["measures_groups"].items() if isinstance(codes, list) for code in codes}
+    spec = {(code, g) for g, codes in QUESTION[key].items() if isinstance(codes, list) for code in codes}
     assert seed == spec
+
+
+def test_every_sanitation_group_has_a_label():
+    groups = {g for g, codes in QUESTION["sanitation_measures_groups"].items() if isinstance(codes, list)}
+    assert set(QUESTION["sanitation_measure_group_labels"]) == groups
 
 
 def test_dbt_thresholds_match_question_yaml():
@@ -40,6 +52,16 @@ def con(fixture_warehouse):
 def test_every_measure_group_is_covered_by_the_fixture(con):
     groups = {g for (g,) in con.execute("select distinct measure_group from infra.m_water_fault_reports").fetchall()}
     assert {"supply_failure", "network_leak", "informal_settlement_water"} <= groups
+
+
+def test_sanitation_counts_sewer_faults_and_leaves_routine_work_out(con):
+    """INF-14. The fixture has blocked sewers, and also tank emptying and a missing cover, which do not count."""
+    types = dict(con.execute("""select complaint_type, count(*) from harm.harm_service_request
+        where complaint_type like 'SEW%' group by 1""").fetchall())
+    assert {"SEW: Blocked/Overflow", "SEW: Empty Conservancy Tank", "SEW: Missing Manhole Cover"} == set(types)
+    counted = dict(con.execute("""select measure_group, sum(reports) from infra.m_sanitation_fault_reports
+        group by 1""").fetchall())
+    assert counted == {"sewer_fault": types["SEW: Blocked/Overflow"]}
 
 
 def test_reports_without_a_ward_are_unknown_not_dropped(con):

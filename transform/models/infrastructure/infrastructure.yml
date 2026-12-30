@@ -41,6 +41,45 @@ models:
       - name: _transform_run_id
         data_tests: [not_null]
 
+  - name: int_sanitation_fault_report
+    description: Service requests that count as sanitation faults, with measure group and ward.
+    columns:
+      - name: notification_id
+        data_tests: [unique, not_null]
+
+  - name: m_sanitation_fault_reports
+    description: Sanitation fault reports per ward, month and measure group. A report is not a confirmed fault.
+    data_tests:
+      - dbt_utils_free_unique_combo:
+          arguments:
+            columns: [ward_2026, month, measure_group]
+    columns:
+      - name: ward_2026
+        description: 2026 ward code from the report's coordinates, or 'unknown'.
+        data_tests: [not_null]
+      - name: month
+        data_tests: [not_null]
+      - name: reports
+        data_tests: [not_null, non_negative]
+      - name: per_1000
+        description: Reports per 1,000 residents. Null when the ward or its population is unknown.
+        data_tests: [non_negative]
+      - name: is_provisional
+        data_tests: [not_null]
+      - name: measure_group
+        data_tests: [not_null]
+      - name: reports_with_coords_share
+        data_tests: [share]
+      - name: repeat_share
+        description: Share of reports with the same ward, day and code as another report. Null when the ward is unknown.
+        data_tests: [share]
+      - name: _source_ids
+        data_tests: [not_null]
+      - name: _raw_paths
+        data_tests: [not_null]
+      - name: _transform_run_id
+        data_tests: [not_null]
+
   - name: m_reporting_intensity
     description: Proxy for how much a ward reports in general. Excludes water, sanitation and electricity infrastructure.
     data_tests:

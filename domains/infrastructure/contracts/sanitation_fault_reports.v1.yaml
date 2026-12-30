@@ -1,0 +1,29 @@
+# Published columns of pub.sanitation_fault_reports (INF-14). Checked by `pi contract-check`.
+# Once the status is `published`, this file never changes: a change needs a v2.
+name: sanitation_fault_reports
+version: 1
+status: draft   # becomes published when the product's gates are signed
+table: pub.sanitation_fault_reports
+unit_of_analysis: ward
+boundary_set: cct_ward
+boundary_vintage: "2026"
+period_grain: month
+definition: >
+  Distinct service requests about sanitation faults, as reported to the City of Cape Town, per 2026
+  ward, month and measure group, and per 1,000 residents. A report is not a confirmed fault. A low count can
+  mean under-reporting. The two measure groups are never added into one score. No row means no
+  reports. Counts below 5 are hidden.
+confidence_field: confidence
+licence: City of Cape Town open data terms of use (https://www.capetown.gov.za/General/Terms-of-use-open-data)
+columns:
+  - {name: ward_2026, type: str, nullable: false, description: "3-digit 2026 ward code from the report's location, or 'unknown'."}
+  - {name: month, type: date, nullable: false, description: First day of the month in which the reports were made.}
+  - {name: measure_group, type: str, nullable: false, description: "sewer_fault or informal_settlement_sanitation."}
+  - {name: reports, type: bigint, description: Distinct reports. Null when hidden.}
+  - {name: per_1000, type: double, description: "Reports per 1,000 residents. Null when hidden, or when the ward is unknown."}
+  - {name: population, type: double, description: "Estimated residents in 2026: WorldPop scaled to the Stats SA city total. Null when the ward is unknown."}
+  - {name: repeat_share, type: double, description: "Share of reports with the same ward, day and code as another report. Null when hidden, or when the ward is unknown."}
+  - {name: suppressed, type: bool, nullable: false, description: True when the count is hidden.}
+  - {name: suppression_reason, type: str, description: "primary: the count is below 5."}
+  - {name: is_provisional, type: bool, nullable: false, description: True until three months after the month ended.}
+  - {name: confidence, type: str, nullable: false, description: "low for provisional months and for the unknown ward, otherwise medium. Never high."}
