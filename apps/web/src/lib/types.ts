@@ -151,3 +151,24 @@ export interface Areas extends Finding {
   located_share: number;
   cells: { cell: string; outline: [number, number][]; reports: Cell; crosses_ward_boundary: boolean }[];
 }
+
+export type Verdict = 'supported' | 'not_supported' | 'cannot_tell' | 'missing';
+/** What fixed checks say about a kind of report that stands out. They never state a cause. */
+export interface Explanations extends Finding {
+  /** Null until an expert has approved the rules and the wording. */
+  reviewed_by: string | null;
+  place: Place;
+  measure: Measure;
+  period: Period;
+  checks: {
+    check_id: string;
+    question: string;
+    verdict: Verdict;
+    verdict_label: string;
+    finding: string;
+    compared_with: string | null;
+    line: Cell[];
+    other_line: Cell[];
+    needed: string | null;
+  }[];
+}

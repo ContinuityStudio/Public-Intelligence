@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Areas, Comparison, Coverage, Corrections, Intensity, Places, Search, Series, Signals, Wards } from './types';
+import type { Areas, Comparison, Coverage, Corrections, Explanations, Intensity, Places, Search, Series, Signals, Wards } from './types';
 
 export type Mode = 'public' | 'preview' | 'sample';
 interface Build {
@@ -69,6 +69,12 @@ export function search(code: string): Search | null {
 /** The small areas in and around one ward, for one kind of report. */
 export function areas(code: string, group: string): Areas | null {
   const found = read<Areas & { place: { place_id: string } }>(`areas-${code}-${group}`, 'area');
+  return found?.place.place_id.endsWith(`:${code}`) && found.measure.measure_group === group ? found : null;
+}
+
+/** The checks for a kind of report that stands out in one ward. */
+export function explanations(code: string, group: string): Explanations | null {
+  const found = read<Explanations>(`explanations-${code}-${group}`, 'explanations');
   return found?.place.place_id.endsWith(`:${code}`) && found.measure.measure_group === group ? found : null;
 }
 

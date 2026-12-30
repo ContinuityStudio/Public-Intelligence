@@ -153,7 +153,7 @@ explanations:
       cannot_tell: The share of reports with a known ward moved enough to matter, but it is not most of the change.
     - id: municipal_spending
       question: Was there pipe work or other spending in the ward?
-      needed: The City's record of water projects and repairs per ward, with dates (SEED-01)
+      needed: The City's record of water projects and repairs per ward, with dates
       missing: We hold no record of this yet, so we cannot test it.
 
 measures:
