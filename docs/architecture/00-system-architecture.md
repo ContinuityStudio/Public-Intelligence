@@ -22,6 +22,8 @@ Each stage becomes a system layer:
 
 The board says the model is *investigative, not linear*. In the system that means: every layer can be re-run from the raw zone, and every claim keeps a pointer back to the exact source records and transform versions. Going "back to earlier assumptions" is a re-materialisation, not a manual rebuild.
 
+**Learn stage (ARCH-04, decided 30 December 2026).** The manifesto adds a last step: what an intervention changed should feed back into the question. This is part of the model, after Phase 1. It adds no new layer. Interventions become graph nodes linked to claims from before and after them (`01` §5.8), under the rules in `03` §10.1.
+
 ### 1.1 Search-first entry point
 
 Decided 19 Dec 2026 ([#37](https://github.com/ContinuityStudio/Public-Intelligence/issues/37)).
@@ -249,7 +251,7 @@ flowchart LR
     ENT[Entity registry\nagencies, facilities, schools, suppliers, employers]
   end
 
-  CIV[04 Civic spending]
+  CIV[04 Municipal spending]
   INF[05 Infrastructure]
   HOU[06 Housing]
   HEA[07 Healthcare access]
@@ -296,9 +298,9 @@ Publishing is a release action: a tagged domain release copies marts to serving,
 ## 8. Open questions (search-first)
 
 1. **Name.** "Intelligence" carries state-security associations in South Africa. Test the name with community organisations and municipal staff.
-2. **Verification capacity.** Who reviews candidate sources, how often, and against what checklist?
-3. **Live fetch limits.** Which domains may source discovery query in real time? Robots.txt, rate limits and licence rules need a written policy.
+2. **Verification capacity.** *Decided 30 December 2026* (SEED-06): checklist, reviewers and target times are in `03` §7.1.
+3. **Live fetch limits.** *Decided 30 December 2026* (SEED-05): policy in `02` §3 H, domains in `pi_platform/candidates/allowlist.yaml`.
 4. **Graph build.** How much of the graph is generated from the harmonised zone and marts, and how much is curated by hand (institutions, responsibilities)?
 5. **Lens default.** Is there a default audience lens, or must users pick one first?
-6. **Gazetteer authority.** Which boundary and place-name sources are the authority for Cape Town suburbs and aliases?
+6. **Gazetteer authority.** *Decided 30 December 2026* (SEED-04): the City's Official Suburb layer. See `01` §5.6.
 7. **Search evaluation.** A gold set of Cape Town queries with expected place, topic and evidence is needed before launch (`02` §6).

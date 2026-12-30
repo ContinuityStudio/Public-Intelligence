@@ -1,4 +1,4 @@
-# 04 — Civic Intelligence: Public Spending & Accountability
+# 04 — Municipal Spending: Public Spending & Accountability
 
 ## 1. Question
 Where does public money go, what is it intended to achieve, and what can be established about the public value delivered?

@@ -1,0 +1,23 @@
+# Domains that source discovery (02 §3 H) may query in real time (SEED-05).
+# A host matches an entry when it is equal to it or a subdomain of it. Anything else is never fetched.
+# Add a domain by pull request, with a reason. Search engines and social media do not belong here.
+
+version: 1
+
+defaults:
+  min_seconds_between_requests: 2   # per host
+  max_requests_per_search: 5
+  timeout_seconds: 15
+  max_bytes: 5000000
+  obey_robots_txt: true             # an unreadable robots.txt counts as "not allowed"
+
+domains:
+  - {domain: capetown.gov.za, reason: City of Cape Town}
+  - {domain: odp-cctegis.opendata.arcgis.com, reason: City of Cape Town open data portal}
+  - {domain: westerncape.gov.za, reason: Western Cape Government}
+  - {domain: statssa.gov.za, reason: Statistics South Africa}
+  - {domain: treasury.gov.za, reason: National Treasury and Municipal Money}
+  - {domain: agsa.co.za, reason: Auditor-General of South Africa}
+  - {domain: dws.gov.za, reason: Department of Water and Sanitation}
+  - {domain: demarcation.org.za, reason: Municipal Demarcation Board}
+  - {domain: gov.za, reason: National government sites and gazettes}
