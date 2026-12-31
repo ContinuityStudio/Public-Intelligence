@@ -25,7 +25,7 @@ const definitions = [...new Set(all.flatMap((f) => f.definitions))];
         <li>
           <a href={source.url}>{source.title}</a>
           <p class="small">
-            {t.result.published(source.publisher, source.licence)}
+            {t.result.published(source.publisher, source.licence)}{' '}
             {data.source(source.source_id) && <a class="about" href={sourcePage(source.source_id)}>{t.sources.about}<span class="aside-text">: {source.title}</span></a>}
           </p>
         </li>

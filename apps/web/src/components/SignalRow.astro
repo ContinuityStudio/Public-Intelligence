@@ -27,7 +27,7 @@ const title = t.home.signal(measure.label, place.name);
     <h3><a href={ward ? wardPage(ward) : search(signal.query)}>{title}</a></h3>
     <p class="small quiet">{signal.in_words}</p>
     <p class="small quiet">
-      {t.status[signal.epistemic]}. {t.home.span(shortMonth(settled?.[0]?.month ?? period.start), shortMonth(period.end))}
+      {t.status[signal.epistemic]}. {t.home.span(shortMonth(settled?.[0]?.month ?? period.start), shortMonth(period.end))}{' '}
       {ward && data.figure(ward, measure.measure_group) && <a class="how" href={figurePage(ward, measure.measure_group)}>{t.result.how}</a>}
     </p>
   </div>

@@ -227,7 +227,7 @@ export const en = {
     noLine: (kind: string, reason: string) => `${kind}: ${reason}`,
     noDot: (place: string, reason: string) => `${place} has no dot. ${reason.charAt(0).toUpperCase()}${reason.slice(1)}${reason.endsWith('.') ? '' : '.'}`,
     others: (above: number, below: number, without: number) =>
-      `${above} wards are above their own expected range and ${below} are below. ${without} have no fair figure.`,
+      `Wards above their own expected range: ${above}. Below: ${below}. Without a fair figure: ${without}.`,
     findings: 'Findings',
     details: 'Details',
     period: 'Period',
