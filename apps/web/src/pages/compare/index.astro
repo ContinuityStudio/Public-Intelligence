@@ -79,7 +79,7 @@ function scale(found: Comparison) {
                           <tr data-ward={Number(wardCode(w.place.place_id))}>
                             <th scope="row"><a href={wardPage(wardCode(w.place.place_id))}>{w.place.name}</a></th>
                             <td>{count(w.reports)}</td>
-                            <td>{w.expected ?? t.value.missing}</td>
+                            <td>{w.expected === null ? t.value.missing : +w.expected.toFixed(1)}</td>
                             <td>{ratio(w.ratio)}</td>
                             <td class="wide">
                               {shown === null ? (

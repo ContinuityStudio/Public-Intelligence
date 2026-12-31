@@ -24,6 +24,9 @@ type Row = Record<string, string | number | boolean | null>;
 /** A hidden or missing figure says so, in the table and in the download. */
 const plain = (cell: Cell): number | string => (cell.state === 'shown' ? cell.value : cell.state === 'hidden' ? t.value.hidden : t.value.missing);
 
+/** An expected level is a calculation. More than one decimal would look more exact than it is. */
+const rounded = (value: number | null): number | null => (value === null ? null : +value.toFixed(1));
+
 export const claimCheck = (found: ClaimProof): Check => ({
   ...found,
   ...found.claim,
@@ -41,9 +44,9 @@ export const figureCheck = (found: FigureProof): Check => ({
     month: r.month,
     reports: plain(r.reports),
     provisional: r.reports.state === 'shown' ? r.reports.provisional : null,
-    expected: r.expected,
-    range_low: r.range_low,
-    range_high: r.range_high,
+    expected: rounded(r.expected),
+    range_low: rounded(r.range_low),
+    range_high: rounded(r.range_high),
     times_expected: plain(r.ratio),
   })),
   versions: [],
